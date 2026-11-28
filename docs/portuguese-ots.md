@@ -87,3 +87,24 @@ readers,masters,textbook/reading tests,paper/final interactions and private-key
 absence still require built/browser review. Service outputs are separate PR#419;
 this branch does not include that service commit. No deployed or full-course
 acceptance is claimed. Keep all draft notices and Wayne's production gate.
+
+## Browser/schema repair
+
+The initial source review passed, but interaction tracing found three gaps:
+live textbook prompt installation and fill rendering omitted PT; paper topic
+selection read only EN/ES; Astro’s paper-topic schema stripped the new PT field.
+The clients now retain/render PT prompts (including missed-question review),the
+PT topic field is explicitly optional in the schema,and only PT selects its
+translated topic/placeholder. Existing English/Spanish/French behavior is kept.
+55paper/final interface dictionary entries now cover controls,validation,pending,
+results and recovery messages. No grading,storage,ID or activation rules change.
+
+The actual clients passed a phone browser regression using public prompts and
+synthetic API replies:20textbook/20reading questions including reload/typed-text
+retention,six paper topics and short-paper validation,and14final prompts. This
+proves display/request-language behavior,not actual server grading or credit.
+Separately,the paired private test passes90fill groups through the real Worker
+exact matcher. The initial complete build passed the no-public-keys audit and
+451existing masters requirement checks. A fresh build is running for the schema
+and copied-client repair; built topic preservation and all-reader checks remain
+required. Faculty acceptance and the preview companion/download limits remain.
