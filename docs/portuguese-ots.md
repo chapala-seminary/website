@@ -1,0 +1,89 @@
+# Old Testament Survey Portuguese draft tranche
+
+Status: machine draft in progress; not faculty-approved or a complete Portuguese
+course. Wayne approves the theological wording, glossary and Scripture edition.
+English is the source. No paid translation service is used.
+
+## Startup receipt
+
+CTS / chapala-seminary/website verified from its remote. Instructions read:
+workspace AGENTS.md; brain MEMORY.md then CLAUDE.md, USER.md, AGENTS.md,
+AGENT_RULES.md, GIT_WORKFLOW.md, SECURITY.md, website PROJECT/DECISIONS/GLOSSARY;
+website AGENTS.md and beta/content release runbooks. Shared reviewed agent-ops
+main b9c38f337e47b8b28cb4605a857266e48b926cd4 verified via current-main GitHub
+retrieval and committed policy reads (AGENTS, README, task contract, task-routing,
+delivery, pr-review-repair, batched-ci). Local policy fetch failed outside writable
+roots and was reported; no CTS profile exists. Primary main is
+726ace61bbf8f7d2bbe261a8ccde887237714e82; explicit PR target beta, source/base
+e73359d2bb08db0d6d9939970a6c9483d68edf40. Isolated branch
+codex/portuguese-ots-20261127. Refreshed beta before source work: textbook,
+readings, paper, final and room sources unchanged from d1dda572. Parent remains
+beta integrator for #406/#331/#412. No beta/main write or deployment here.
+Robert requested satoshisound beta publication permission; documentation PR #418
+is separate. Codex owns this draft; independent technical and Wayne language
+review remain gates. Startup receipt also recorded in task chat before writing.
+
+## Scope and review limits
+
+Begin with all five assigned James Oscar Boyd textbook excerpts, preserving the
+English body and original author's interpretations. Translate title, subtitle,
+credits and body; record machine provenance against current English source hashes.
+The historical author's claims are translated faithfully, not corrected or
+endorsed. Existing public-domain attribution is retained; no new rights claim or
+Portuguese Scripture edition is manufactured. Quotations are draft translations
+of the English source, pending Wayne's Scripture decision.
+
+Faculty wording questions include the historical source's divine name Jehovah
+(draft Jeová), covenant (aliança), birthright (direito de primogenitura), and
+conquest terminology devoted (consagrados à destruição). Historical chronological
+claims remain the source author's. No accepted faculty Portuguese for these
+excerpts was found in canonical textbook data; Matos/Hennis held packets concern
+other courses and are not substituted here.
+
+Public PT assessment prompts are paired with a separately reviewed private draft:
+40textbook prompts,40reading prompts,10finalfill prompts and4finalwritten prompts.
+The public paper adds its title,six topics andten rubric display fields; point
+weights,requirements,activation,stable question order and IDs remain unchanged.
+Private primary/alternate answers,models and grading rubrics remain private.
+Structural/security review is not theological acceptance.
+
+## Linked resources and completed draft scope (28 November)
+
+Five Boyd excerpts (34paragraphs),five complete inline CTS digests,95room/card
+pairs,all five standalone PartI readers and all five PartII readers are now
+Portuguese machine drafts. PartII covers21,361English source words. PartI reuse
+was based on exact normalized source-leaf matches (33or34perreader); each
+standalone source-credit line was translated separately. All packets retain
+machine provenance and source hashes. Masters guidance and course metadata are
+also translated. Existing source claims of supervision/attribution describe the
+English material; they do not constitute approval of this Portuguese wording.
+
+The publisher offers Randall McElwain's modern course in Portuguese online:
+[Explorando o Antigo Testamento](https://courses.shepherdsglobal.org/portuguese/exploring-the-old-testament).
+The PT masters guidance links that existing edition. The linked print package
+returned404; only the online course is verified available. Do not present a
+working PT download or create a translation of the publisher's copyrighted book
+without permission. No purchase or publisher contact was submitted.
+
+The separate complete-books shelf remains faculty-preview material with EN/ES/FR/SW
+original downloads and no verified PT download. Keep it coordinated with held
+source/review work (#337/private#25) before changing its mapping or publishing it.
+The full recommended Boyd portion beyond the assigned excerpts is not translated
+here. The masters source lists EN/ES/FR/SW submission languages; that constraint is
+translated faithfully rather than silently adding a new approved language.
+Wayne must decide the final Portuguese submission wording and source equivalence.
+
+## Validation and remaining gates
+
+Five focused tests check complete block structure/provenance and preserve every
+pre-existing public source value,array order and requirement. PT/EN/ES phone
+reading-room checks pass: disclosures,English source toggle,three-reading limit,
+PTcounter/date/validation,titles and unchanged English-backed honor storage;
+no horizontal overflow. Synthetic phone output was visually inspected. No
+student record or earned credit is used by that room test.
+
+A full current draft build with paired private keys is in progress. Standalone
+readers,masters,textbook/reading tests,paper/final interactions and private-key
+absence still require built/browser review. Service outputs are separate PR#419;
+this branch does not include that service commit. No deployed or full-course
+acceptance is claimed. Keep all draft notices and Wayne's production gate.
