@@ -6,6 +6,11 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
+function readPrivateJson(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch { throw new Error('Cannot read private assessment JSON; file contents withheld.'); }
+}
+
 export function privateFieldCounts(value) {
   const counts = {};
   const present = v => typeof v === 'string' ? !!v.trim() : Array.isArray(v) && v.length > 0 && v.every(present);
@@ -33,7 +38,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const file = path.join(relative, item.name);
         if (item.isDirectory()) visit(file);
         else if (item.name.endsWith('.json')) {
-          const privateData = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+          const privateData = readPrivateJson(path.join(root, file));
           const publicFile = path.join(website, 'src/content', file.replace(/^units\//, 'units-public/'));
           if (!fs.existsSync(publicFile)) continue;
           const publicData = JSON.parse(fs.readFileSync(publicFile, 'utf8'));
