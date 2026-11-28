@@ -72,10 +72,13 @@ checks PT registration, first foundation-unit credit, English source controls
 and restoration on a phone. It does not claim textbook/readings/paper/final or
 full-course acceptance.
 
-Status: focused checks pass; build/full-suite/journey and independent final review
-are in progress. All six final synthetic PDF renders were inspected, including the translation
-notice, accented names and program wording; no clipping or overlap was observed. No PR, deployment,
-live acceptance or production readiness is claimed. The broader source inventory
+Status: focused checks, build and independent exact-head review pass. Hosted PR
+tests at 24c10b9dd9f9811ad2eef26c20e14b60d2e4e766 pass, including full feature
+and journey jobs (run 46115790641). The local full run was interrupted and is
+not claimed as complete. All six final synthetic PDF renders were inspected, including the translation
+notice, accented names and program wording; no clipping or overlap was observed.
+Draft PR #419 is published; no deployment, live acceptance or production readiness
+is claimed. The broader source inventory
 and foundation-content/private-key work remain separate slices.
 
 ## Review repair
@@ -89,3 +92,12 @@ issued, revoked and escaped output. The reviewer independently verified the fix.
 Local Wrangler startup initially failed with spawn EBADF. Polling file watching
 (CHOKIDAR_USEPOLLING=true, CHOKIDAR_INTERVAL=2000) starts a healthy local Worker;
 complete suites are running with that environment. No test assertion is disabled.
+
+## Hosted code-health repair
+
+The Sonar workflow completed successfully but its quality gate reported39.9%
+duplication, all224new duplicated lines in the generated certificate-name data.
+The scan already excludes generated required-test data from duplication checks.
+Apply that same narrow data-only duplication exclusion to cts-cert-names.js; its
+generator and all security/other analysis remain in scope. No runtime file is
+changed by this repair. Fresh hosted quality-gate acceptance remains required.
