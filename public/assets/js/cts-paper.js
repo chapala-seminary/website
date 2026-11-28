@@ -104,6 +104,21 @@
     var bc = host.querySelector("#pp-body-count"), nc = host.querySelector("#pp-notes-count");
     if (bc) bc.innerHTML = words(draft.body) + t(W.wordsLbl) + " · " + draft.body.length + " / " + P.maxChars;
     if (nc) nc.innerHTML = words(draft.notes) + t(W.wordsLbl) + " · " + draft.notes.length + " / " + P.maxNotesChars;
+    syncTopicSource();
+  }
+  function syncTopicSource() {
+    var language = lang(), select = host.querySelector("#pp-topic");
+    if (!select) return;
+    var topic = P.topics.find(function (tp) { return tp.id === draft.topic; });
+    var translated = topic && (language === "pt" ? topic.pt : language === "es" ? topic.es : null);
+    var source = host.querySelector("#pp-topic-source");
+    if (!translated || !topic.en) { if (source) source.remove(); return; }
+    if (!source) {
+      source = document.createElement("p"); source.id = "pp-topic-source";
+      source.className = "cts-source"; source.lang = "en";
+      select.insertAdjacentElement("afterend", source);
+    }
+    if (source.textContent !== topic.en) source.textContent = topic.en;
   }
   function save() { lsSet(KEY.draft, JSON.stringify(draft)); }
   function msg(html) { var m = host.querySelector("#pp-msg"); if (m) m.innerHTML = html ? '<p class="tb-bad">' + html + "</p>" : ""; }
