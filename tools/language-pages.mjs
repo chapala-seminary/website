@@ -16,7 +16,7 @@ import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fall
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
 import roomsData from '../src/data/rooms.json' with { type: 'json' };
 import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
+import { dictionary, applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
 
 /* Swahili and any later language: interface words from a dictionary
    (tools/language-dictionary.mjs), not from the layouts. */
@@ -227,7 +227,8 @@ export function buildLanguagePages(dir) {
         brandRow.insertAdjacentHTML('beforeend', controls);
       } else if (nav) nav.insertAdjacentHTML('beforeend', controls); else b.insertAdjacentHTML('afterbegin', controls);
       const draftFrench = lang === 'fr' && (file === 'CTS_WiseSpeak_Preaching.html' || staticDraft || frenchStatic || !!lesson?.blocks.some(block => block.tr?.fr?.status === 'machine'));
-      const draftDictionary = fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine');
+      const declaredDraft = fromDictionary(lang) && dictionary(lang).dict['@draftPages']?.includes(file) === true;
+      const draftDictionary = declaredDraft || (fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine'));
       if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
         if (!h.querySelector('meta[name="robots"]')) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');

@@ -108,3 +108,25 @@ exact matcher. The initial complete build passed the no-public-keys audit and
 451existing masters requirement checks. A fresh build is running for the schema
 and copied-client repair; built topic preservation and all-reader checks remain
 required. Faculty acceptance and the preview companion/download limits remain.
+
+## Final built/browser checks and draft notices
+
+The complete de80d4dc build passed seven focused source/built checks and the
+full no-public-keys audit. Actual-client synthetic browser regression passes;
+all ten readers plus masters guidance pass phone/desktop source toggles and
+horizontal-overflow checks. Phone/desktop sample renders were inspected.
+
+A final notice audit found that fully translated non-lesson pages could omit a
+reader-facing draft notice. An explicit @draftPages dictionary registry now
+covers these17newcourse surfaces; the existing localized draft/draftAnswers
+notices are applied by the language builder. This is presentation metadata,
+not approval. A built test requires the notice on every declared page.
+
+Beta advanced through #331 to359b3858fdea3a8e8fa3247e2b9790f6cc6dad6c.
+Read its committed AGENTS.md and new readings-source rule. The prescribed
+`node tools/audit-elective-readings.mjs --course CTS` rejects CTS because the
+tool supports only20electives. No automated pass is claimed. Explicit manual
+source comparison: assigned textbook is James Oscar Boyd; the five CTS reading
+surveys draw on other works by Edersheim,Kirkpatrick,Arnot,Robinson and Baron.
+English sources are unchanged; none of these readings is a summary of Boyd's
+assigned textbook. The held companion/source-mapping limits still apply.

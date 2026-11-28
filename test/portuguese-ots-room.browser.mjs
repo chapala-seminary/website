@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createServer} from 'node:http';
 import {chromium} from 'playwright';
+import {parse} from 'node-html-parser';
 const root = path.resolve(process.env.BUILT_SITE || 'dist');
 const server = createServer((req,res) => {
   let file = path.resolve(root, '.' + new URL(req.url,'http://localhost').pathname);
@@ -57,5 +58,21 @@ try {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await context.close();
   }
-  console.log('PASS — PT/EN/ES phone honors validation, counters, record, unchanged storage and no horizontal overflow.');
+  const readers=fs.readdirSync('public').filter(file=>/^CTS_OTS_.*_digest\.html$/.test(file));
+  for(const viewport of [{width:390,height:844},{width:1280,height:900}]) {
+    const context=await browser.newContext({viewport});const page=await context.newPage();
+    for(const file of [...readers,'CTSOTSMasters.html']) {
+      await page.goto(`http://127.0.0.1:${server.address().port}/pt/${file}`);
+      const sourceTitle=parse(fs.readFileSync('public/'+file,'utf8')).querySelector('h1').text;
+      await page.locator('#cts-show-source').uncheck();
+      assert.ok(!(await page.locator('h1').first().innerText()).includes(sourceTitle));
+      await page.locator('#cts-show-source').check();
+      assert.ok((await page.locator('h1').first().innerText()).includes(sourceTitle));
+      await page.locator('#cts-show-source').uncheck();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),file+' overflow');
+      if(file==='CTS_OTS_Story-of-the-OT_Part2_digest.html')await page.screenshot({path:'/tmp/cts-portuguese-ots-reader-'+viewport.width+'.png'});
+    }
+    await context.close();
+  }
+  console.log('PASS — PT/EN/ES phone honors/storage;10readers+masters phone/desktop English source toggles and no horizontal overflow.');
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

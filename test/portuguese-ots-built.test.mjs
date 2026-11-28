@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
 import {test} from 'node:test';import {parse} from 'node-html-parser';
 const root=process.env.BUILT_SITE||'dist';
+const declaredDrafts=JSON.parse(fs.readFileSync('src/data/interface/pt.json'))['@draftPages'];
 const html=file=>fs.readFileSync(path.join(root,'pt',file),'utf8');
 test('built OTS readers keep complete Portuguese prose and English source controls',()=>{
  const files=fs.readdirSync('public').filter(f=>/^CTS_OTS_.*_digest\.html$/.test(f));assert.equal(files.length,10);
@@ -17,4 +18,9 @@ test('built assessment schema retains six PT topics and14finalprompts; copied cl
  const paper=JSON.parse(html('CTSOTSPaper.html').match(/window\.CTS_PAPER\s*=\s*(\{[\s\S]*?\});/)[1]);assert.equal(paper.topics.filter(t=>t.pt?.trim()).length,6);assert.equal(paper.criteria.filter(c=>c.name.pt?.trim()&&c.look.pt?.trim()).length,5);
  const final=JSON.parse(html('CTSOTSFinal.html').match(/window\.CTS_FINAL\s*=\s*(\{[\s\S]*?\});/)[1]);assert.equal([...final.fill,...final.sa].filter(q=>q.prompt.pt?.trim()).length,14);
  for(const file of ['cts-paper.js','cts-fill.js','cts-textbook.js'])assert.equal(fs.readFileSync(path.join(root,'assets/js',file),'utf8'),fs.readFileSync('public/assets/js/'+file,'utf8'),file+' stale build');
+});
+
+test('every declared Portuguese OTS draft displays an explicit reader-facing draft notice',()=>{
+ assert.equal(declaredDrafts.length,17);
+ for(const file of declaredDrafts)assert.ok(parse(html(file)).querySelectorAll('.cts-translation-pending[lang=pt]').some(n=>n.text.includes('tradução preliminar')),file+' missing draft notice');
 });
