@@ -24,3 +24,26 @@ test('every declared Portuguese OTS draft displays an explicit reader-facing dra
  assert.equal(declaredDrafts.length,17);
  for(const file of declaredDrafts)assert.ok(parse(html(file)).querySelectorAll('.cts-translation-pending[lang=pt]').some(n=>n.text.includes('tradução preliminar')),file+' missing draft notice');
 });
+
+test('standalone Part I note and reflection boxes reuse complete Portuguese room text',()=>{
+ const room=JSON.parse(fs.readFileSync('src/data/interface/rooms/pt/CTSOTSReadings.json'));
+ const names=['Story-of-the-OT','Divine-Library','Wisdom-of-the-OT','Isaiah-and-the-Prophets','Christ-in-the-OT'];
+ const norm=n=>n.structuredText.replace(/\s+/g,' ').trim();
+ for(let i=0;i<names.length;i++){
+  const file=`CTS_OTS_${names[i]}_digest.html`;
+  const packet=JSON.parse(fs.readFileSync(`src/data/interface/rooms/pt/${file.replace('.html','.json')}`));
+  const standalone=parse(packet.blocks[0]),inline=parse(room.blocks[i]);
+  const built=parse(html(file));
+  for(const cls of ['note','reflect']) {
+   const expected=norm(inline.querySelector('.dg-'+cls));
+   assert.equal(norm(standalone.querySelector('.'+cls)),expected,`${file}: ${cls} translation`);
+   assert.ok(built.querySelectorAll('.'+cls).some(n=>n.querySelector('.cts-reading[lang=pt]')&&norm(n.querySelector('.cts-reading[lang=pt]'))===expected),`${file}: ${cls} rendered in Portuguese`);
+  }
+  const quotes=standalone.querySelectorAll('blockquote'),originalQuotes=inline.querySelectorAll('blockquote');
+  assert.equal(quotes.length,originalQuotes.length);
+  for(let j=0;j<quotes.length;j++)assert.equal(norm(quotes[j]),norm(originalQuotes[j]),file+': complete quotation');
+ }
+ const bylines=parse(html('CTSOTSReadings.html')).querySelectorAll('.byline');
+ assert.equal(bylines.length,5);
+ for(const byline of bylines){assert.ok(byline.querySelector('.cts-reading[lang=pt]')?.text.startsWith('Um panorama da CTS'));assert.ok(byline.querySelector('.cts-source[lang=en]')?.text.startsWith('A CTS survey'));}
+});

@@ -46,10 +46,21 @@ function rewriteLinks(root, file, lang, files) {
 function addLanguageBlocks(root, file, lang) {
   const data = `src/data/interface/rooms/${lang}/${file.replace(/\.html$/, '')}.json`;
   if (!fs.existsSync(data)) return;
-  const { after, blocks, cards } = JSON.parse(fs.readFileSync(data, 'utf8'));
+  const { after, blocks, cards, bylines } = JSON.parse(fs.readFileSync(data, 'utf8'));
   const anchors = root.querySelectorAll(after);
   if (anchors.length !== blocks.length) throw new Error(`${data}: ${blocks.length} blocks, but ${file} has ${anchors.length} "${after}"`);
   anchors.forEach((node, i) => node.insertAdjacentHTML('afterend', blocks[i]));
+  // Legacy room bylines are unmarked source text. Add this language only at
+  // build time so the French dictionary still sees its unchanged source.
+  if (bylines) {
+    const nodes = root.querySelectorAll('article.entry .byline');
+    if (nodes.length !== bylines.length) throw new Error(data + ': byline count changed');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    nodes.forEach((node, i) => {
+      if (node.innerHTML !== bylines[i].en || !bylines[i].pt?.trim()) throw new Error(data + ': byline source changed');
+      node.set_content('<span class="lang-en">' + node.innerHTML + '</span><span class="lang-' + lang + '">' + esc(bylines[i].pt) + '</span>');
+    });
+  }
   // Reading-card metadata belongs beside the English card text, just like the
   // digest translation. Preserve the source's intentional <em> book titles.
   if (cards) {

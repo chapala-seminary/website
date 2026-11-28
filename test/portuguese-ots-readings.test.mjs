@@ -25,6 +25,12 @@ test('all existing room/card English fragments have a nonblank PT display pair',
   const pairs = new Map(store.pairs);
   const plain = s => parse(s).text.replace(/\s+/g, ' ').trim();
   for (const node of source.querySelectorAll('.lang-en').filter(n => !n.closest('.dg-block'))) assert.ok(pairs.get(plain(node.innerHTML))?.trim(), plain(node.innerHTML));
+  const bylines=source.querySelectorAll('article.entry .byline');
+  assert.equal(packet.bylines.length,5);assert.equal(bylines.length,5);
+  for(let i=0;i<5;i++){
+    assert.equal(packet.bylines[i].en,bylines[i].innerHTML);
+    assert.equal(packet.bylines[i].pt,'Um panorama da CTS · fundamentado em '+packet.bylines[i].en.replace('A CTS survey · anchored in ',''));
+  }
 });
 
 test('all ten standalone readers and masters guidance have fresh complete draft packets', () => {

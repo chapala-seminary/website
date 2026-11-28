@@ -156,3 +156,25 @@ checking out private main does not establish PTanswer acceptance. No private
 main merge or deployment is authorized here. Shared reading-interface fixes
 remain a separate focused branch. Wayne language/Scripture/submission-policy
 decisions and native review remain open. No full-course or live acceptance claim.
+
+### Standalone display correction
+
+A further source comparison found that the five Part I introductory/reflection
+boxes still contained English inside Portuguese wrappers. They now reuse the
+complete Portuguese text from the five already reviewed inline room digests.
+Four standalone quotation blocks likewise reuse complete reviewed inline text.
+Five previously unmarked room bylines now have strict source-paired PTmetadata.
+The builder adds their English/PTspans only to this language build, leaving
+canonical markup and the French dictionary intact. Count/source mismatches fail
+the build. English wording,author names,links and assessment/credit behavior are
+preserved. The corrected complete build and nine source/rendered checks pass,
+including all ten boxes,four quotations and five bylines. Independent technical
+review accepts. The full feature suite and all 66 existing journeys also passed before
+publication. The feature run includes 11,268 language/device renders.
+
+Shared controls in #422 are a separate deployment prerequisite alongside private
+assessment-keys #114: dynamically loaded assessment text must enable its English
+source control, and the selected paper topic must expose its original English.
+Those source-control repairs are independently reviewed; their fresh full checks
+and the combined Portuguese course journey are still running. No deployment or
+faculty approval is claimed.
