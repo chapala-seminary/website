@@ -130,3 +130,29 @@ source comparison: assigned textbook is James Oscar Boyd; the five CTS reading
 surveys draw on other works by Edersheim,Kirkpatrick,Arnot,Robinson and Baron.
 English sources are unchanged; none of these readings is a summary of Boyd's
 assigned textbook. The held companion/source-mapping limits still apply.
+
+## Current technical verification and integration gate
+
+The complete combined course/service build and full feature suite pass,
+including11,268language/browser renders,privacy/credit/activation checks and
+no-public-keys audits. All67existingjourneys and an additional local synthetic
+whole-course journey pass:13units,20textbook+20reading answers,paper,14final
+items,original registration email-link confirmation/token cleanup,certificate/
+PDF,PTpublicverification and phone restore with one MDiv course completion.
+The downloaded PTcourse PDF was rendered/visually inspected with readable
+accents,labels,verification link and draft footer; no clipping. Fake grading,
+log-only mail and synthetic records only; no native or faculty acceptance.
+
+The final repairs add a Portuguese accessible fill label/Reading room label
+and regenerate only four PTcatalog title fields plus eight optional CMS course
+title/description lines. Without the CMS fields,a teacher save could delete
+the new PTmetadata. Source-language data,IDs,order,rules,activation and student
+contracts remain unchanged. Independent technical review accepts these blobs.
+
+Portuguese grading depends on private draft assessment-keys#114,not yet merged.
+Do not deploy these PTassessments until the separately reviewed private change
+is approved and available. Local PTgrading checks use its draft head; public CI
+checking out private main does not establish PTanswer acceptance. No private
+main merge or deployment is authorized here. Shared reading-interface fixes
+remain a separate focused branch. Wayne language/Scripture/submission-policy
+decisions and native review remain open. No full-course or live acceptance claim.

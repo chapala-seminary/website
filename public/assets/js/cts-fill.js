@@ -178,7 +178,7 @@
           });
         } else
         out += '<input type="text" data-cts-fill="' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false"' +
-               ' aria-label="' + (isEs() ? "Respuesta " : window.CTSLanguage && window.CTSLanguage.lang === "fr" ? "Réponse " : "Answer ") + (i + 1) + '"' +
+               ' aria-label="' + (isEs() ? "Respuesta " : window.CTSLanguage && window.CTSLanguage.lang === "fr" ? "Réponse " : window.CTSLanguage && window.CTSLanguage.lang === "pt" ? "Resposta " : "Answer ") + (i + 1) + '"' +
                ((done || lock || working) ? " disabled" : "") + ' value="' + esc(given) + '" />';
         if (working) out += ' <span class="cts-fill-wait small" role="status">' + bi(G.S.checking) + "</span>";
         else if (!done && !lock && !q.options) out += '<button type="button" data-cts-fill-check="' + i + '">' + bi({ en: "Check", es: "Comprobar", fr: "Vérifier" }) + "</button>";
