@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {measure, references} from '../tools/portuguese-coverage.mjs';
 
 test('coverage separates absent, stale, machine and reported human fields', () => {
@@ -32,4 +33,10 @@ test('textbook body provenance detects stale source and unequal option arrays ar
   const fields = measure({body: {en: 'Revised source', pt: 'Texto anterior'}, tr: {body: {pt: {status: 'machine', from: 'old-stamp'}}}, options: {en: ['One', 'Two'], pt: ['Um']}});
   assert.equal(fields[0].state, 'stale');
   assert.equal(fields[1].state, 'missing');
+});
+
+
+test('word counts preserve HTML block boundaries; CLI refuses caller-supplied paths', () => {
+  assert.equal(measure({prompt:{en:'<p>One two</p><p>Three</p>'}})[0].sourceWords,3);
+  assert.throws(()=>execFileSync(process.execPath,['tools/portuguese-coverage.mjs','../../outside.json'],{stdio:'pipe'}),error=>error.status===1&&error.stderr.toString().includes('Use only --built and/or --write'));
 });

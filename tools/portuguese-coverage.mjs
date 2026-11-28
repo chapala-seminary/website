@@ -5,10 +5,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {parse} from 'node-html-parser';
 
 const hash = (text, algorithm = 'sha256') => crypto.createHash(algorithm).update(text).digest('hex');
 const present = value => typeof value === 'string' ? !!value.trim() : Array.isArray(value) && value.length > 0 && value.every(present);
-const words = value => (Array.isArray(value) ? value.join(' ') : value).replace(/<[^>]*>/g, ' ').match(/\S+/g)?.length || 0;
+const words = value => parse(Array.isArray(value) ? value.join(' ') : value).structuredText.match(/\S+/g)?.length || 0;
 
 export function measure(value) {
   const fields = [];
@@ -114,10 +115,11 @@ export function builtInventory(directory, missingDictionaryFile) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const args = process.argv.slice(2);
+  if (args.some(arg => !['--built', '--write'].includes(arg))) throw new Error('Use only --built and/or --write; output and build paths are fixed within this checkout.');
   const report = inventory(root);
-  const output = process.argv[2];
-  const built = process.argv.indexOf('--built');
-  if (built >= 0) report.built = builtInventory(path.resolve(process.argv[built + 1]), path.join(root, '.astro/interface-missing-pt.json'));
-  if (output) fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
-  else process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+  if (args.includes('--built')) report.built = builtInventory(path.join(root, 'dist'), path.join(root, '.astro/interface-missing-pt.json'));
+  const text = JSON.stringify(report, null, 2) + '\n';
+  if (args.includes('--write')) fs.writeFileSync(path.join(root, 'docs/portuguese-coverage.json'), text);
+  else process.stdout.write(text);
 }

@@ -32,7 +32,9 @@ From this checkout:
 
 ```sh
 node --test test/portuguese*coverage.test.mjs
-node tools/portuguese-coverage.mjs /tmp/portuguese-coverage.json --built dist
+node tools/portuguese-coverage.mjs --built > /tmp/portuguese-coverage.json
+# To update only the fixed committed report path:
+node tools/portuguese-coverage.mjs --built --write
 ASSESSMENT_KEYS=/path/to/private/assessment-keys node tools/portuguese-private-coverage.mjs > /tmp/portuguese-private-counts.json
 ```
 
@@ -51,10 +53,10 @@ and verify blank options and exclusion of key/rubric text.
 
 Refreshed against beta e73359d2bb08db0d6d9939970a6c9483d68edf40 (#406),
 merged only into this isolated branch. Manifest source commit
-1028d1336bf5ed704f22fa1d18571f73c265ea60 contains that beta plus inventory
+040c766b578e5751535458bbd5667323efadcf4a contains that beta plus inventory
 tooling/docs; it does not include later #331/#412 changes. At this baseline: 3,152 source/reference files, 86,001 English language fields;
 9,155 missing Portuguese fields, 36,046 machine/unreviewed lesson fields,
-40,800 other present but unreviewed fields. Missing fields contain 976,537
+40,800 other present but unreviewed fields. Missing fields contain 974,795
 English source word occurrences, including repeated navigation/metadata. This
 is not a unique translation-word count, price quote or schedule. HTML scripts,
 linked resources and private keys require additional measured work.
@@ -114,7 +116,7 @@ activation dates in every tranche. Private grading material stays private.
 
 ## Current verification and publication limits
 
-Focused inventory tests pass. The baseline build passed and observed 1,878 Portuguese HTML routes, all declaring
+Six focused inventory tests pass. The baseline build passed and observed 1,878 Portuguese HTML routes, all declaring
 Portuguese, with 157 missing dictionary entries. This is a built-file audit, not
 a live interaction claim. The full feature suite is running; independent
 review remains pending; this baseline is not ready to merge. No beta deployment or live acceptance is claimed. Robert authorized satoshisound
@@ -140,3 +142,16 @@ readers and the complete-books shelf also require coverage and source alignment.
 Do not mark the foundation journey complete from the five inline cards alone.
 Wayne must approve theological terms and Scripture choices. Existing publisher
 Portuguese resources should be linked after availability/rights verification.
+
+## Code-health repair (28 November)
+
+The first hosted scan reported a potentially slow HTML-tag regular expression
+and unrestricted CLI output/build paths. The tool now uses the existing HTML
+parser for word counts and accepts only --built/--write switches: build input is
+this checkout’s dist; write output is docs/portuguese-coverage.json. Use stdout
+redirection for a separate report. No caller-supplied path reaches filesystem I/O.
+
+The parser-based count is974,795missing English word occurrences, replacing
+976,537from the initial regex-based report. The difference reflects decoded
+markup/word boundaries, not completed translation work. Public field and route
+counts are unchanged.
