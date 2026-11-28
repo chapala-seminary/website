@@ -216,7 +216,7 @@
     dip.appendChild(line);
   }
 
-  function say(msg, err) { state.msg = msg ? { en: msg.en, es: msg.es, fr: msg.fr, err: !!err } : null; render(); }
+  function say(msg, err) { state.msg = msg ? { en: msg.en, es: msg.es, fr: msg.fr, pt: msg.pt, err: !!err } : null; render(); }
   function busy(on) { state.busy = on; render(); }
   function errorFor(r) {
     if (!r) return S.offline;

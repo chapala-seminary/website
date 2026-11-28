@@ -56,6 +56,8 @@ node --test test/portuguese-services.test.mjs
 node test/email-language.test.mjs
 node test/welcome-email.test.mjs
 node test/portuguese-pdf.test.mjs
+node test/portuguese-certificate-panel.test.mjs
+node test/portuguese-email-confirm.test.mjs
 node tools/gen-worker-catalog.mjs --check
 node tools/build-cert-names.mjs --check
 npm run build
@@ -72,14 +74,25 @@ checks PT registration, first foundation-unit credit, English source controls
 and restoration on a phone. It does not claim textbook/readings/paper/final or
 full-course acceptance.
 
-Status: focused checks, build and independent exact-head review pass. Hosted PR
-tests at 24c10b9dd9f9811ad2eef26c20e14b60d2e4e766 pass, including full feature
-and journey jobs (run 46115790641). The local full run was interrupted and is
-not claimed as complete. All six final synthetic PDF renders were inspected, including the translation
-notice, accented names and program wording; no clipping or overlap was observed.
-Draft PR #419 is published; no deployment, live acceptance or production readiness
-is claimed. The broader source inventory
-and foundation-content/private-key work remain separate slices.
+Current published head381bab9594fd4c327e7dcb28de16d286007bb762 passes all hosted
+checks, including full features/journeys,SEO and the actual Sonar quality gate.
+Further local repairs retain PT in certificate-panel status messages and fully
+localize the standalone email-confirmation client/title. Actual-client tests
+cover validation,expired/incorrect codes,throttling,unavailable service,network
+failure,success and token cleanup/no recipient sign-in; EN/ES/FR are preserved.
+The complete combined course/service build and full feature suite pass. All67
+existing journeys pass; an additional local synthetic journey passes13OTS units,
+textbook/readings,paper/final,original registration email-link confirmation,
+certificate/PDF,PTverification and phone restore with exactly one MDiv course
+completion. It uses private draft keys,fake grading and log-only mail,not native
+semantic acceptance or a production-like quota-duration test. The original
+hourly grading and email resend limits remain intact. All six synthetic PDF
+kinds and the actual downloaded course PDF were rendered and visually inspected,
+including accents,program wording and draft notice; no clipping/overlap observed.
+
+New repair commits need fresh hosted checks. Draft PR#419 is unmerged; no live
+acceptance,production readiness or entire-site completion is claimed. Public
+course/private-key content and shared reading controls remain separate slices.
 
 ## Review repair
 
@@ -91,13 +104,13 @@ issued, revoked and escaped output. The reviewer independently verified the fix.
 
 Local Wrangler startup initially failed with spawn EBADF. Polling file watching
 (CHOKIDAR_USEPOLLING=true, CHOKIDAR_INTERVAL=2000) starts a healthy local Worker;
-complete suites are running with that environment. No test assertion is disabled.
+the complete combined suite passed with that environment. No test assertion is disabled.
 
 ## Hosted code-health repair
 
 The Sonar workflow completed successfully but its quality gate reported39.9%
 duplication, all224new duplicated lines in the generated certificate-name data.
 The scan already excludes generated required-test data from duplication checks.
-Apply that same narrow data-only duplication exclusion to cts-cert-names.js; its
-generator and all security/other analysis remain in scope. No runtime file is
-changed by this repair. Fresh hosted quality-gate acceptance remains required.
+The same narrow data-only duplication exclusion now covers cts-cert-names.js;
+its generator and all security/other analysis remain in scope. The actual hosted
+quality gate passes for381; later runtime repairs require their own fresh checks.
