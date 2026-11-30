@@ -451,7 +451,7 @@ const papers = defineCollection({
     minNotesWords: z.number().int().positive(),
     maxNotesChars: z.number().int().positive().max(12000),
     formats: z.array(z.enum(['study', 'sermon', 'plan'])).min(1),
-    topics: z.array(z.object({ id: z.string().regex(/^[a-z]{2,20}$/), en: z.string().min(1), es: z.string().min(1) })).min(1),
+    topics: z.array(z.object({ id: z.string().regex(/^[a-z]{2,20}$/), en: z.string().min(1), es: z.string().min(1), pt: z.string().min(1).optional() })).min(1),
     criteria: z.array(z.object({ id: z.string().regex(/^[a-z]{2,20}$/), points: z.number().int().positive(), name: bilingual, look: bilingual }))
       .refine((c) => c.reduce((n, x) => n + x.points, 0) === 100, { message: 'the criteria add up to 100 points' }),
   }).strict(),

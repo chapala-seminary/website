@@ -23,6 +23,7 @@ node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs
 node --test test/release-governance.test.mjs
+node --test test/portuguese-ots*.test.mjs
 # The correspondence console (correspondence/, issue #163): its own Worker
 # and database; these run on Node's SQLite with no server.
 node --test correspondence/test/*.test.mjs
@@ -375,6 +376,9 @@ curl -sf "http://127.0.0.1:$PORT/__scheduled?cron=*%2F15+*+*+*+*" >/dev/null && 
 # A skip is reported loudly and names what went unverified: a quiet skip is how
 # a suite ends up proving nothing.
 if node -e "const p=require('playwright');const o=process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{};p.chromium.launch(o).then(b=>b.close()).catch(()=>process.exit(1))" 2>/dev/null; then
+  # Portuguese OTS clients against synthetic API replies; grading is checked separately.
+  node test/portuguese-ots-assessment.browser.mjs
+  node test/portuguese-ots-room.browser.mjs
   # The live-mode browser (docs/ai-grading.md) against a stubbed grading API:
   # MC, fill-ins, written answers, pending, lockout, retake, offline, appeal,
   # the textbook draw, a visitor who has not registered. dist/ is the live build.
