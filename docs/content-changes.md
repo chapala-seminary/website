@@ -1448,3 +1448,12 @@ Dr. Cook approved fixing the errors in the English that the translators found
   third-person "Wayne" in older question stems, and the Ice-Box Cookie story
   setup in Apologetics unit 1.
 * Content and prose baselines re-recorded.
+
+## 30 November 2026 — Dr. Alex Hennis's revision of History and Development of Pentecostalism (CTSElecPC1)
+
+Approved by Dr. Hennis on 28 November 2026 ("I'm all good with your decision on Course 1").
+
+- **Lesson text, all ten units:** his revised paragraphs replace the old ones (203 lines), with the 14 fact-check corrections from the integrated review draft of 27 November applied in every language. Each unit gains his "Review and Reflection" questions (ungraded) and "Sources and Verification Notes". 98 new blocks in all.
+- **Translations:** Spanish, French, Swahili, Portuguese and Tamil of the changed passages were drafted by DeepSeek (aiba-tasks `ht-jobs`, jobs `pc1-es` … `pc1-ta`); the corrections were then applied in each language by Claude. All are marked `machine`.
+- **Credit:** every unit now reads "Contributing author and primary reviewer: Dr. Alex Hennis, Global University", and the "Interim edition" note becomes "Revised edition". Unit 1 carries his own 196-word biography.
+- **Exams:** the 44 exam edits from Part 3 of the review draft (10 MC stems, 6 MC option sets, 6 fill-in prompts, 16 model answers, 6 keyword sets), applied with `tools/fix-questions.mjs`; answer positions unchanged. Translations by DeepSeek (jobs `pc1x-*`). Keys are in assessment-keys `d072720`.
