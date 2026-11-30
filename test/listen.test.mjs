@@ -12,7 +12,7 @@ const ok = (v, m) => { assert.ok(v, m); checks++; };
 
 const fakeSpeech = () => {
   const said = []; window.__said = said;
-  const voices = [{ name: 'Test English', lang: 'en-US' }, { name: 'Test English Second', lang: 'en-US' }, { name: 'Test Español', lang: 'es-MX' }, { name: 'Test Français', lang: 'fr-FR' }];
+  const voices = [{ name: 'Test English', lang: 'en-US' }, { name: 'Test English Second', lang: 'en-US' }, { name: 'Test Español', lang: 'es-MX' }, { name: 'Test Français', lang: 'fr-FR' }, { name: 'Test Português', lang: 'pt-BR' }];
   let current = null;
   window.SpeechSynthesisUtterance = function (text) { this.text = text; };
   const synth = {
@@ -37,6 +37,7 @@ try {
     ['/CTSUnit1.html?cts_lang=en', 'Listen to this lesson', 'en', /chapter 1, verses 26 to 27/],
     ['/es/CTSUnit1.html', 'Escuchar esta lección', 'es', /capítulo 1, versículos 26 al 27/],
     ['/fr/CTSUnit1.html', 'Écouter cette leçon', 'fr', null],
+    ['/pt/CTSUnit1.html', 'Ouvir esta lição', 'pt', /capítulo 1, versículos 26 a 27/],
   ]) {
     await page.goto(BASE + path);
     await page.evaluate(() => sessionStorage.clear());
@@ -235,6 +236,20 @@ try {
   await esVoice.waitFor({ timeout: 10000 });
   ok((await esVoice.locator('option').allTextContents()).every(x => !x.includes('Test English')), 'Spanish selector excludes English voices');
   ok((await page.locator('#cts-listen .cts-listen-help-title').innerText()).includes('Cómo'), 'Spanish voice setup directions are translated');
+  // Portuguese controls and voice filtering on an actual translated lesson.
+  await page.goto(BASE + '/pt/CTSUnit1.html');
+  const ptVoice = page.locator('#cts-listen [data-act="voice"]');
+  await ptVoice.waitFor({ timeout: 10000 });
+  ok((await page.locator('#cts-listen [data-act="play"]').innerText()).includes('Ouvir esta lição'), 'Portuguese lesson listen label');
+  const ptOptions = await ptVoice.locator('option').allTextContents();
+  ok(ptOptions[0] === 'Automática (escolha do navegador)', 'Portuguese automatic voice label');
+  ok(ptOptions.some(x => x.includes('Test Português')) && ptOptions.every(x => !x.includes('Test English')), 'Portuguese selector offers Portuguese voices only');
+  ok((await page.locator('#cts-listen .cts-listen-help-title').innerText()).includes('Como instalar ou trocar vozes'), 'Portuguese voice setup heading');
+  ok((await page.locator('#cts-listen .cts-listen-help-text').textContent()).includes('Gerenciamento geral'), 'Portuguese setup instructions');
+  await page.evaluate(() => { window.speechSynthesis.getVoices = () => [{ name: 'Only English', lang: 'en-US' }]; window.__said.length = 0; });
+  await page.locator('#cts-listen [data-act="play"]').click();
+  await page.waitForFunction(() => document.querySelector('#cts-listen').innerText.includes('Este aparelho não tem uma voz em português.'));
+  ok((await page.evaluate(() => window.__said.length)) === 0, 'no Portuguese voice: no text is read in an English voice');
   // The three one-page courses (Gabe's report, 1 Nov): a button in every unit; each reads that unit's
   // teaching only -- never its quiz, fill-ins or written-answer prompts -- in the language on screen.
   for (const [path, units] of [['/CTSCounseling.html', 12], ['/CTS_Narrative_Preaching.html', 8], ['/CTS_WiseSpeak_Preaching.html', 10]]) {

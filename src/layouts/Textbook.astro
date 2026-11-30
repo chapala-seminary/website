@@ -10,7 +10,7 @@
 import { version } from '../lib/version';
 import { live } from '../lib/grading-mode';
 
-interface Bi { en: string; es: string; fr?: string }
+interface Bi { en: string; es: string; fr?: string; pt?: string }
 interface Book { slug: string; page: string; course: string; title: Bi; subtitle?: Bi; credits?: Bi; edition: string }
 interface Card { entry: string; title: Bi }
 interface Props {
@@ -58,12 +58,12 @@ const eyebrow = kind === 'final' ? { en: "Master's level · final synthesis exam
           <span class="lang-fr">{kind === 'book' ? 'Manuel de master' : reading ? 'Lectures obligatoires · examen' : 'Manuel de master · examen'}</span>
           </>)}
         </div>
-        <h1 data-cts-chrome>{kind === 'final' ? '🎓' : kind === 'paper' ? '✍️' : reading ? '📖' : '📘'} <span class="lang-en">{book.title.en}</span><span class="lang-es">{book.title.es}</span><span class="lang-fr">{book.title.fr}</span></h1>
+        <h1 data-cts-chrome>{kind === 'final' ? '🎓' : kind === 'paper' ? '✍️' : reading ? '📖' : '📘'} <span class="lang-en">{book.title.en}</span><span class="lang-es">{book.title.es}</span><span class="lang-fr">{book.title.fr}</span>{book.title.pt && <span class="lang-pt">{book.title.pt}</span>}</h1>
         {book.subtitle && (book.subtitle.en || book.subtitle.es) && (
-          <h2><span class="lang-en">{book.subtitle.en}</span><span class="lang-es">{book.subtitle.es}</span>{book.subtitle.fr && <span class="lang-fr">{book.subtitle.fr}</span>}</h2>
+          <h2><span class="lang-en">{book.subtitle.en}</span><span class="lang-es">{book.subtitle.es}</span>{book.subtitle.fr && <span class="lang-fr">{book.subtitle.fr}</span>}{book.subtitle.pt && <span class="lang-pt">{book.subtitle.pt}</span>}</h2>
         )}
         {book.credits && (book.credits.en || book.credits.es) && (
-          <p class="credits"><span class="lang-en">{book.credits.en}</span><span class="lang-es">{book.credits.es}</span>{book.credits.fr && <span class="lang-fr">{book.credits.fr}</span>}</p>
+          <p class="credits"><span class="lang-en">{book.credits.en}</span><span class="lang-es">{book.credits.es}</span>{book.credits.fr && <span class="lang-fr">{book.credits.fr}</span>}{book.credits.pt && <span class="lang-pt">{book.credits.pt}</span>}</p>
         )}
       </div>
     </header>
