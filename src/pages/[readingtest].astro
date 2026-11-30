@@ -64,10 +64,11 @@ const fromText = from ? { en: from.toLocaleDateString('en-US', { year: 'numeric'
    bank (keys: "private") has no answers in its public file: in shadow mode
    they are joined from the assessment-keys checkout, and the build stops
    without it. A public bank is embedded as it is. */
-const shown = live ? liveBank({ slug: reading.slug, kind: 'reading', questions }) : null;
+const scoped = liveBank({ slug: reading.slug, kind: 'reading', keyRevision: reading.keyRevision, questions });
+const shown = live ? scoped : null;
 const shadowBank = live ? null : readingQuestions('.', reading, (m) => console.warn(m)).questions;
 const data = JSON.stringify({ slug: reading.slug, page: reading.page, kind: 'reading', title: reading.title, draw, pass, questions: shown ? [] : shadowBank, completion,
-  ...(shown ? { grading: 'live', scope: shown.scope } : {}),
+  scope: scoped.scope, ...(shown ? { grading: 'live' } : {}),
   ...(reading.test.resetWaitOnRevision ? { resetWaitOnRevision: true } : {}),
   ...(perGroup ? { perGroup } : {}), ...(revision ? { revision } : {}), ...(perReading ? { perReading } : {}), ...('requiredFrom' in reading ? { requiredFrom: reading.requiredFrom ?? null } : {}) }).replace(/</g, '\\u003c');
 ---
