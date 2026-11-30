@@ -40,6 +40,7 @@ node test/grading-mode.test.mjs
 # Synthetic end-to-end submit choreography: receipts, chunked grading and safe retry.
 node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
+node --test test/portuguese-evangelism*.test.mjs
 # Portuguese inventory counts and redaction of private audit diagnostics.
 node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
