@@ -160,8 +160,8 @@ export function overlayQuestions(keysRoot, rel, file, slug, publicQs, warn = () 
   const p = path.join(keysRoot, kind, file);
   if (!fs.existsSync(p)) return null;
   let o;
-  try { o = readJson(p); } catch (e) { warn(`  ${file}: assessment-keys file does not parse (${e.message}); using the public bank`); return null; }
-  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug "${o.slug}" does not match "${slug}"; using the public bank`); return null; }
+  try { o = readJson(p); } catch { warn(`  ${file}: assessment-keys file does not parse; refusing the malformed private bank`); return null; }
+  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug does not match the expected public bank; refusing this private bank`); return null; }
   const qs = o.test?.questions || o.questions;
   if (!Array.isArray(qs)) { warn(`  ${file}: assessment-keys file has no questions; using the public bank`); return null; }
   if (publicQs.length && qs.length !== publicQs.length) {

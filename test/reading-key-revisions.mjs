@@ -21,5 +21,11 @@ try {
  write('reading-releases/wayne-20261130',{...next,reading:2});
  assert.throws(()=>readingQuestions(root,draft,()=>{},keys));
  assert.equal(readingQuestions(root,pub(old),()=>{},keys).questions[0].answer.en,'original');
- console.log('PASS: old/deployed bank preserved; matching draft revision selected; missing, path traversal, equal-length prompt mismatch and reading-order mismatch rejected.');
+ const privateFile=path.join(keys,'reading-releases/wayne-20261130/readings',`${slug}.json`);
+ for(const raw of ['PRIVATE_SENTINEL_INVALID', '{"test":{"questions":[{"answer":{"en":"PRIVATE_SENTINEL_TRUNCATED"', '{"test":{"questions":[{"answer":{"en":"PRIVATE_SENTINEL_NESTED"}},INVALID]}}']){
+  fs.writeFileSync(privateFile,raw);const warnings=[];
+  assert.throws(()=>readingQuestions(root,draft,m=>warnings.push(m),keys),error=>!String(error).includes('PRIVATE_SENTINEL'));
+  assert(warnings.length>0 && warnings.every(m=>!m.includes('PRIVATE_SENTINEL')),'private input leaked in parse diagnostics');
+ }
+ console.log('PASS: old/deployed bank preserved; matching draft revision selected; missing, path traversal, equal-length prompt mismatch reading-order mismatch and private-JSON diagnostic leakage rejected.');
 } finally {fs.rmSync(root,{recursive:true,force:true});}
