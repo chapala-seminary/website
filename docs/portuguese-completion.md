@@ -1,9 +1,10 @@
 # Portuguese completion — source baseline and delivery backlog
 
 Status: implementation in progress; no native theological acceptance claimed.
-Owner: Robert Allen. Executor: Codex. Integration target: beta; the parent
-repair session owns the current #406 → #331 → #412 merge/deployment sequence.
-This task never pushes or merges beta/main or changes those PR branches.
+Owner: Robert Allen. Executor: Codex. Integration target: beta, through focused
+review drafts. Robert/the parent CTS lead owns integration; Wayne retains the
+production gate. This task never pushes or merges beta/main or changes another
+worker's PR branches.
 
 ## Startup receipt (27 November 2026)
 
@@ -51,6 +52,8 @@ unaudited. Compare file hashes before reusing the report; regenerate after beta
 moves. Tests distinguish missing, stale, machine and reported human status,
 and verify blank options and exclusion of key/rubric text.
 
+### Initial 27 November snapshot (historical)
+
 Refreshed against beta e73359d2bb08db0d6d9939970a6c9483d68edf40 (#406),
 merged only into this isolated branch. Manifest source commit
 040c766b578e5751535458bbd5667323efadcf4a contains that beta plus inventory
@@ -74,6 +77,56 @@ linked resources and private keys require additional measured work.
 Source-field gaps may already have dictionary-based display translations;
 rendered output must determine visible fallback. Presence does not certify
 meaning, answer acceptance or alignment.
+
+### 30 November source refresh and Evangelism draft
+
+The committed manifest now records source commit
+7e4f895208fd38ca38f6cd2af6e73ac43695f7bb, tree
+ef0bf6ebaf7eacd5a000020b37ff522f1b95cb40. This is the tested Evangelism
+implementation on beta 2aa37b2b5048ed5435e00506137b462b684fcf4b.
+That beta and the starting beta 0cf2e5ef have the same tree,
+c62bf565295bda4602ba614a593c4b9506fbbd94; updating the own branch's ancestry
+changed no implementation file. The subsequent manifest/backlog commit changes
+documentation only. Per-file hashes identify the measured source precisely.
+
+Current inventory: 3,166 public source/reference files, 86,110 language fields;
+9,035 missing, 36,159 machine/unreviewed and 40,916 other present-unreviewed
+fields. Missing fields contain 964,471 English source word occurrences. These
+are repeated source-field occurrences, not a unique word count or quotation
+for translation services. Separate unmerged course branches are not included.
+
+| Collection | Files | Missing language fields |
+| --- | ---: | ---: |
+| Lessons | 680 | 0 |
+| Public unit banks | 680 | 400 |
+| Textbooks | 66 | 2,890 |
+| Reading tests | 66 | 2,730 |
+| Papers | 66 | 1,105 |
+| Finals | 65 | 960 |
+| Course title/description | 66 | 130 |
+
+Evangelism now has a complete assigned-content draft: five Torrey chapters,
+five inline digests, all ten standalone Part I/II readers, master's guidance,
+reading-room/shelf copy, public assessment prompts and paper topics. All
+measured source fields in its existing 13 lessons/unit banks and its course,
+textbook, reading, paper and final records have Portuguese. English source,
+question positions, storage, scoring and activation remain preserved.
+See [the tranche scope and limits](portuguese-evangelism.md).
+
+The fresh build, full feature suite, all 67 existing journeys and the complete
+local Portuguese Evangelism journey passed. The latter checks 30 routes on
+desktop and phone, all assessment types, honors, email confirmation,
+certificate/PDF, Portuguese verification and phone restore. Synthetic records,
+fake grading and log-only mail were used. This is local draft validation;
+published-beta acceptance and faculty review remain open.
+
+Systematic Theology remains held by #354 pending Wayne's source reconciliation.
+Wayne must approve theological wording, glossary/Brazilian Portuguese
+conventions, Scripture edition/quotation choices and Portuguese written
+submissions. The current source instruction allowing EN/ES/FR/SW submissions
+is retained faithfully. Source presence and technical checks do not provide
+native review, real-model quality evidence or production approval. The broader
+unchecked acceptance items below remain open.
 
 ## Ordered delivery and acceptance
 
