@@ -212,7 +212,7 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
         if(!chosen) throw new Error(`Genesis origin explanation missing in ${lang}`);
         best = chosen;
       }
-      const referenceKey = `${record.slug}${record.keyRevision ? `@${record.keyRevision}` : ''}/${lang}/${i+1}`;
+      const referenceKey = `${record.slug}/${lang}/${i+1}`;
       const questionHash = fingerprint(JSON.stringify({prompt:q.prompt[lang] || q.prompt.en, answer:q.answer[lang] || q.answer.en}));
       const pinned = references[referenceKey];
       let fresh = refresh === true || (refresh === 'missing' && !(pinned && pinned.question === questionHash));
@@ -266,7 +266,7 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
   }
   if (write) for (const p of cache.values()) if(p.changed) fs.writeFileSync(path.join(dist,p.file),p.root.toString());
   if(refresh) {
-    const isPrivate = (key) => privateSlugs.has(key.split('/')[0].split('@')[0]) || privateStoredSlugs.has(key.split('/')[0]);
+    const isPrivate = (key) => privateSlugs.has(key.split('/')[0]) || privateStoredSlugs.has(key.split('/')[0]);
     const pick = (keep) => Object.fromEntries(Object.entries(references).filter(([key]) => keep(key)));
     const publicPins = pick((key) => !isPrivate(key));
     if (Object.keys(publicPins).length) fs.writeFileSync(REFERENCE_FILE,JSON.stringify(publicPins,null,1)+'\n');
