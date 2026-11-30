@@ -369,6 +369,7 @@ const readings = defineCollection({
     source: z.object({ file: z.string(), course: z.string() }),
     // "private": the answers are in the assessment-keys checkout (tools/import-readings.mjs)
     keys: z.literal('private').optional(),
+    keyRevision: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/).optional(),
     test: z.object({
       draw: z.number().int().positive(),
       pass: z.number().int().positive(),

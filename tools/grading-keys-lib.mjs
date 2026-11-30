@@ -130,7 +130,16 @@ export function readingQuestions(root, pubOrSlug, warn = () => {}, keysRoot) {
   const publicQs = pub.test?.questions || [];
   if (!isPrivateReading(pub) && hasAnswers(publicQs)) return { reading: pub, questions: publicQs, fromPrivate: false };
   const keys = keysRoot === undefined ? resolveKeysRoot(root) : keysRoot;
-  const overlay = overlayQuestions(keys, 'src/content/readings', `${pub.slug}.json`, pub.slug, publicQs, warn);
+  // A marked draft can select a versioned private bank without replacing the
+  // active bank used by older deployments. Missing/misaligned revisions fail closed.
+  const revision = pub.keyRevision;
+  if (revision !== undefined && (typeof revision !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(revision)))
+    throw new Error(`${pub.slug}: invalid private reading key revision`);
+  const selected = revision && keys ? path.join(keys, 'reading-releases', revision) : keys;
+  const overlay = overlayQuestions(selected, 'src/content/readings', `${pub.slug}.json`, pub.slug, publicQs, warn);
+  if (revision && overlay && (overlay.length !== publicQs.length || overlay.some((q,i) =>
+    JSON.stringify(q.prompt) !== JSON.stringify(publicQs[i].prompt) || q.reading !== publicQs[i].reading)))
+    throw new Error(`${pub.slug}: private reading revision does not match public prompts/order`);
   if (!overlay || overlay.length !== publicQs.length || !hasAnswers(overlay)) {
     throw new Error(`${pub.slug}.json: reading answers are only in the private assessment-keys checkout (readings/${pub.slug}.json, ${publicQs.length} questions); set ASSESSMENT_KEYS or place ../assessment-keys beside this repo`);
   }
@@ -151,8 +160,8 @@ export function overlayQuestions(keysRoot, rel, file, slug, publicQs, warn = () 
   const p = path.join(keysRoot, kind, file);
   if (!fs.existsSync(p)) return null;
   let o;
-  try { o = readJson(p); } catch (e) { warn(`  ${file}: assessment-keys file does not parse (${e.message}); using the public bank`); return null; }
-  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug "${o.slug}" does not match "${slug}"; using the public bank`); return null; }
+  try { o = readJson(p); } catch { warn(`  ${file}: assessment-keys file does not parse; refusing the malformed private bank`); return null; }
+  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug does not match the expected public bank; refusing this private bank`); return null; }
   const qs = o.test?.questions || o.questions;
   if (!Array.isArray(qs)) { warn(`  ${file}: assessment-keys file has no questions; using the public bank`); return null; }
   if (publicQs.length && qs.length !== publicQs.length) {
