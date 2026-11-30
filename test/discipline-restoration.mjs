@@ -10,4 +10,6 @@ for(const lang of ['en','es','fr','sw','pt','ta']){
 }
 assert.equal(addDisciplineGuidance(parse(canonical),canonical,'CTSExampleTest.html','en'),false);
 assert.equal(addDisciplineGuidance(parse(canonical),'<html><body><script>church discipline</script><main>Arithmetic.</main></body></html>','Example.html','en'),false);
+const indirect='<html><body><main>The church’s doctrine or discipline.</main></body></html>';
+assert(addDisciplineGuidance(parse(indirect),indirect,'CTSElecRef4Unit1.html','en'));
 console.log('PASS: six locales, restoration guidance once per teaching page, historical text retained, tests and script-only false positives excluded.');

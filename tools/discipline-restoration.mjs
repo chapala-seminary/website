@@ -6,7 +6,7 @@ export function addDisciplineGuidance(root, canonical, file, lang) {
  if (/(?:Test|Certificate|Masters|Associate|Honors)\.html$/.test(file)) return false;
  const source=parse(canonical);
  for(const n of source.querySelectorAll('script,style,nav,header.cts-masthead,footer.cts-foot,form,[data-cts-chrome],#cts-register,#greeting'))n.remove();
- if(!/church discipline|discipline of the church|excommunication/i.test(source.text))return false;
+ if(!guidance.lessonPages.includes(file)&&!/church discipline|discipline of the church|excommunication/i.test(source.text))return false;
  const words=guidance.text[lang]||guidance.text.en;
  if(root.querySelector('[data-cts-discipline-guidance]')||root.text.includes(words))return false;
  const target=root.querySelector('#lesson')||root.querySelector('main')||root.querySelector('.container')||root.querySelector('body');
