@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {parse} from 'node-html-parser';
+import {addDraftReleaseNotice} from '../tools/draft-release-notices.mjs';
 const release = JSON.parse(readFileSync('src/data/wayne-draft-release.json', 'utf8'));
 const fallbackPages = Array.from({length:4},(_,i)=>i+2).flatMap(i=>[`CTSElecPC${i}Readings.html`,`CTSElecPC${i}ReadingsTest.html`]);
 assert.deepEqual(release.englishFallbacks, {sw:fallbackPages}, 'English fallback is explicitly bounded to the current four-course draft');
@@ -42,7 +44,7 @@ const knownMissing = [
   // Baptist readings v2 Swahili landed Nov 2026 (launch first, native review after).
 ].sort();
 
-test('all 20 denominational reading manifests: identity, question distribution, four-language blanks', () => {
+test('all 20 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
   const missing = [];
   const errors = [];
   const seen = new Set();
@@ -96,5 +98,24 @@ test('all 20 denominational reading manifests: identity, question distribution, 
     if (missing.length) console.warn(
       `OPEN issue #201: ${missing.length} missing public Swahili prompt(s); native review + strict release gate outstanding`
     );
+  }
+});
+
+
+test('English draft fallback is visible on all eight Swahili routes and absent elsewhere', () => {
+  for (const file of fallbackPages) {
+    const root = parse('<html><head></head><body><main></main></body></html>');
+    addDraftReleaseNotice(root, file, 'sw');
+    const notices = root.querySelectorAll('[data-cts-release-english-fallback]');
+    assert.equal(notices.length, 1);
+    assert.equal(notices[0].textContent, release.englishFallbackNotice.sw);
+    assert.match(notices[0].textContent, /ujibu maswali haya kwa Kiingereza/);
+    addDraftReleaseNotice(root, file, 'sw');
+    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 1);
+  }
+  for (const [file, lang] of [['CTSElecPC2ReadingsTest.html','fr'], ['CTSElecBap2ReadingsTest.html','sw']]) {
+    const root = parse('<html><head></head><body><main></main></body></html>');
+    addDraftReleaseNotice(root, file, lang);
+    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 0);
   }
 });
