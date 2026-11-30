@@ -1,3 +1,4 @@
+import {canonicalReadingScope} from '../src/lib/reading-bank-scope.mjs';
 import { loadThmStudyPlan } from './study-plans.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { canonicalCountry } from '../src/lib/countries.mjs';
@@ -372,7 +373,7 @@ async function sync(request, env) {
     const sat = (await env.DB.prepare(
       `SELECT a.scope, k.data_json FROM attempts a LEFT JOIN grading_keys k ON k.qid = a.scope || '/meta/0'
        WHERE a.student_id = ? AND a.shadow = 0`).bind(id).all()).results ?? [];
-    const scopes = new Set(sat.map((r) => r.scope));
+    const scopes = new Set(sat.map((r) => canonicalReadingScope(r.scope)));
     const singleUnits = new Set();
     for (const r of sat) {
       try { const m = r.data_json ? JSON.parse(r.data_json) : null; if (m && m.course && m.unit != null) singleUnits.add(`${m.course}\u0000${Number(m.unit)}`); } catch { /* not a single-page course */ }

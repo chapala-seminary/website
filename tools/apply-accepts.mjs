@@ -76,6 +76,7 @@ function locate(qid) {
     if (!KEYS) return null;
     return { file: path.join(KEYS, 'textbooks', `${m[1]}.json`), items: (o) => o.test?.questions, i: +m[2] };
   }
+  if (/^rd:[a-z0-9]{2,60}@[a-z0-9][a-z0-9-]{0,63}\/fill\/\d+$/.test(qid)) throw new Error('Published reading revisions are immutable; keep the faculty override or publish a new revision');
   if ((m = /^rd:([a-z0-9]{2,60})\/fill\/(\d+)$/.exec(qid))) {
     const pub = path.join(CONTENT, 'readings', `${m[1]}.json`);
     // a private reading bank keeps its answers and accepts in assessment-keys

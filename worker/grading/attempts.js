@@ -31,9 +31,10 @@ export function parseScope(scope) {
     const slug = slugOfPages.get(m[1]);
     return slug ? { type: 'unit', prefix: `u:${m[1]}/${m[2]}/`, pages: m[1], unit: Number(m[2]), slug } : null;
   }
-  if ((m = /^(tb|rd):([a-z0-9]{2,60})$/.exec(scope))) {
+  if ((m = /^(tb|rd):([a-z0-9]{2,60})(?:@([a-z0-9][a-z0-9-]{0,63}))?$/.exec(scope))) {
+    if (m[3] && m[1] !== 'rd') return null;
     const t = catalog.textbooks[m[2]];
-    return t && (m[1] === 'rd') === (t.kind === 'reading') ? { type: m[1], prefix: `${m[1]}:${m[2]}/`, testSlug: m[2], code: t.code } : null;
+    return t && (m[1] === 'rd') === (t.kind === 'reading') ? { type: m[1], prefix: `${scope}/`, canonicalScope: `${m[1]}:${m[2]}`, revision: m[3] || null, testSlug: m[2], code: t.code } : null;
   }
   if ((m = /^sp:([A-Za-z0-9_-]{1,60})$/.exec(scope))) return { type: 'sp', prefix: `sp:${m[1]}/`, page: m[1] };
   // a final synthesis exam (Dr. Cook, 2 Nov 2026): every fill-in and every essay, in its catalog map of its own
@@ -72,6 +73,7 @@ export async function loadScope(env, scope) {
   }
   for (const k of Object.keys(qids)) qids[k].sort((a, b) => indexOf(a) - indexOf(b));
   if (!qids.mc.length && !qids.fill.length && !qids.sa.length) return null;
+  if (info.revision && meta?.keyRevision !== info.revision) return null;
   return { ...info, scope, qids, meta, groups };
 }
 
@@ -534,11 +536,11 @@ async function reviewPassagesOf(env, attempt, scope, st) {
   let bank = null;
   for (const lang of [attempt.lang, 'en']) {
     try {
-      const res = await env.ASSETS.fetch(new Request(`https://assets.local/assets/exam-review/${scope.testSlug}.${lang}.json`));
+      const res = await env.ASSETS.fetch(new Request(`https://assets.local/assets/exam-review/${scope.testSlug}${scope.revision ? '@' + scope.revision : ''}.${lang}.json`));
       if (res.ok) { bank = await res.json(); break; }
     } catch { /* no passages: the page links to the book instead */ }
   }
-  if (!bank || bank.slug !== scope.testSlug || !Array.isArray(bank.questions)) return undefined;
+  if (!bank || bank.slug !== scope.testSlug || (bank.keyRevision || null) !== (scope.revision || null) || !Array.isArray(bank.questions)) return undefined;
   const out = {};
   for (const q of missed) { const p = bank.questions[indexOf(q)]; if (p) out[q] = p; }
   return Object.keys(out).length ? out : undefined;

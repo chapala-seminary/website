@@ -31,12 +31,13 @@ for(const bank of books) for(const lang of langs) {
   // sends after a pass (answer-disclosure policy, 18 Oct 2026); a shadow build
   // loads them on the page as before.
   const asset=doc.querySelector('script[src^="/assets/exam-review/"]')?.getAttribute('src');
-  const kept=`dist/assets/exam-review/${bank.slug}.${lang}.json`;
+  const kept=`dist/assets/exam-review/${bank.slug}${bank.keyRevision?'@'+bank.keyRevision:''}.${lang}.json`;
   ok(asset || fs.existsSync(kept),`${bank.slug}/${lang} has a review asset`);
   let review;
   if(asset){const window={};vm.runInNewContext(fs.readFileSync(`dist${asset}`,'utf8'),{window});review=window.CTS_EXAM_REVIEW;}
   else review=JSON.parse(fs.readFileSync(kept,'utf8'));
   ok(review.slug===bank.slug && review.questions.length===40,`${bank.slug}/${lang}: all forty questions have explanations`);
+  ok((review.keyRevision||null)===(bank.keyRevision||null),`${bank.slug}/${lang}: source review belongs to the selected bank revision`);
   for(const [index,item] of review.questions.entries()) {
     ok(item.paragraphs.length>=1&&item.paragraphs.length<=2,`${bank.slug}/${lang}/${index}: one or two paragraphs`);
     const url=new URL(item.href,'https://chapalaseminary.org');
