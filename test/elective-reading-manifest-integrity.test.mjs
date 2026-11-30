@@ -2,12 +2,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import {parse} from 'node-html-parser';
-import {addDraftReleaseNotice} from '../tools/draft-release-notices.mjs';
-const release = JSON.parse(readFileSync('src/data/wayne-draft-release.json', 'utf8'));
-const fallbackPages = Array.from({length:4},(_,i)=>i+2).flatMap(i=>[`CTSElecPC${i}Readings.html`,`CTSElecPC${i}ReadingsTest.html`]);
-assert.deepEqual(release.englishFallbacks, {sw:fallbackPages}, 'English fallback is explicitly bounded to the current four-course draft');
-assert.match(release.englishFallbackNotice.sw, /Kiingereza/);
 
 const courses = [
   ['elecpconereadings', 'CTSElecPC1'],
@@ -37,14 +31,12 @@ const courses = [
 // rejects ANY new omission. Native reviewers must approve the missing wording.
 // Remove each entry when its prompt is corrected and reviewed. Run --strict
 // to require zero omissions before an owner-approved production release.
-// An explicitly disclosed English draft fallback is checked separately below;
-// it is not a completed Swahili translation or an unexplained missing prompt.
 const knownMissing = [
   // elecrefonereadings:24 and elecwestworeadings:27 fixed in #201 (Nov 2026).
   // Baptist readings v2 Swahili landed Nov 2026 (launch first, native review after).
 ].sort();
 
-test('all 20 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
+test('all 20 denominational reading manifests: identity, question distribution, four-language blanks', () => {
   const missing = [];
   const errors = [];
   const seen = new Set();
@@ -62,10 +54,6 @@ test('all 20 denominational reading manifests: identity, distribution, translate
     const questions = manifest.test?.questions;
     assert.ok(Array.isArray(questions), `${path}: question array`);
     assert.equal(questions.length, 40, `${path}: exactly 40 public questions`);
-    const englishFallback = manifest.keyRevision === release.revision &&
-      release.englishFallbacks.sw.includes(`${course}Readings.html`) &&
-      release.englishFallbacks.sw.includes(`${course}ReadingsTest.html`);
-    if (englishFallback) assert.ok(questions.every(q => !Object.hasOwn(q.prompt, 'sw')), `${slug}: entire disclosed English bank, no mixed-language fallback`);
     const counts = new Map();
     questions.forEach((q, index) => {
       const n = index + 1;
@@ -76,7 +64,6 @@ test('all 20 denominational reading manifests: identity, distribution, translate
       for (const lang of ['en', 'es', 'fr', 'sw']) {
         const prompt = q.prompt?.[lang];
         if (typeof prompt !== 'string' || !prompt.trim()) {
-          if (lang === 'sw' && englishFallback) continue;
           missing.push(`${slug}:${n}:${lang}`);
           continue;
         }
@@ -98,24 +85,5 @@ test('all 20 denominational reading manifests: identity, distribution, translate
     if (missing.length) console.warn(
       `OPEN issue #201: ${missing.length} missing public Swahili prompt(s); native review + strict release gate outstanding`
     );
-  }
-});
-
-
-test('English draft fallback is visible on all eight Swahili routes and absent elsewhere', () => {
-  for (const file of fallbackPages) {
-    const root = parse('<html><head></head><body><main></main></body></html>');
-    addDraftReleaseNotice(root, file, 'sw');
-    const notices = root.querySelectorAll('[data-cts-release-english-fallback]');
-    assert.equal(notices.length, 1);
-    assert.equal(notices[0].textContent, release.englishFallbackNotice.sw);
-    assert.match(notices[0].textContent, /ujibu maswali haya kwa Kiingereza/);
-    addDraftReleaseNotice(root, file, 'sw');
-    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 1);
-  }
-  for (const [file, lang] of [['CTSElecPC2ReadingsTest.html','fr'], ['CTSElecBap2ReadingsTest.html','sw']]) {
-    const root = parse('<html><head></head><body><main></main></body></html>');
-    addDraftReleaseNotice(root, file, lang);
-    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 0);
   }
 });

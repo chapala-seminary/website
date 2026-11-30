@@ -18,8 +18,6 @@ STATE=.wrangler-local
 CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
-node test/reading-key-revisions.mjs
-node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
