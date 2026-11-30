@@ -23,7 +23,11 @@ import { LANG_NAMES } from './prompt.js';
 import { normalise, fold } from './text.js';
 
 export const PAPER_PROMPT_VERSION = '2026-11-02.paper.1';
-export const PAPER_QUOTE_MIN_WORDS = 5;    // a score above half needs a real quotation, not one word
+/* A score above half needs a real quotation of at least two words, found in the paper.
+   Dr. Cook, 30 Nov 2026: it was five, and a live test paper the model scored 91 was cut
+   to 77 (revise) only because the model quoted 2- and 3-word phrases ("Main point",
+   "faithful, ordinary kindness") that are really in the paper. */
+export const PAPER_QUOTE_MIN_WORDS = 2;
 export const PAPER_TIMEOUT_MS = 45000;      // one call: a long paper and a long reply
 export const PAPER_BUDGET_MS = 50000;       // all calls of one request (the page waits up to 60 s)
 
@@ -41,7 +45,7 @@ Rules that never change:
 - On questions that evangelical Christians debate (for example the days of creation, the millennium, election, the use of the law, the roles of women in ministry, baptism), never lower a score because of the view the student holds. Under "theology", reward stating the main views fairly; lower the score only for teaching that contradicts Scripture's clear teaching or for misrepresenting a view.
 - Reply with one JSON object and nothing else, in exactly the shape requested.
 
-For each criterion in "criteria", give "score": a whole number from 0 to its "max_points", judged against its "standard" and the assignment's topic and format. Give "quote": ONE short phrase (at most 15 words) copied letter for letter from a single place in the paper or the notes that best shows the strongest part of the student's work on that criterion, with its own accents and punctuation; never join passages, never use "...", never translate. If nothing in the paper earns the criterion, give a low score and an empty quote. Give "comment": one or two plain sentences that explain the score and name one concrete way to improve, in the language named in "feedback_language".
+For each criterion in "criteria", give "score": a whole number from 0 to its "max_points", judged against its "standard" and the assignment's topic and format. Give "quote": ONE phrase (5 to 15 words where the paper allows) copied letter for letter from a single place in the paper or the notes that best shows the strongest part of the student's work on that criterion, with its own accents and punctuation; never join passages, never use "...", never translate. If nothing in the paper earns the criterion, give a low score and an empty quote. Give "comment": one or two plain sentences that explain the score and name one concrete way to improve, in the language named in "feedback_language".
 
 Score honestly and consistently. A paper that meets the standard of a criterion well earns most of its points; a paper that only touches it earns about half; a paper that does not attempt it earns few or none. A paper that is off the topic chosen earns little under "interpretation" and "application". Count citations of the course sources (textbooks, readings, course units) with page or section under "sources".
 
