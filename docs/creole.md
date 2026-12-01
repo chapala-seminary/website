@@ -14,7 +14,9 @@ planned in Creole for now.
 - **Code:** `ht` in `src/lib/languages.mjs`, a dictionary language like
   Swahili, Portuguese and Tamil. Toggle name "Kreyòl"; dates use `fr-HT`.
 - **Interface:** `src/data/interface/ht.json`, translated by Claude from the
-  English keys (686 entries).
+  English keys (686 entries). Main pages (home, About, catalog, programs,
+  privacy, certificates): `src/data/interface/static/ht/MainPages.json`
+  (467 passages), also by Claude.
 - **Lessons and exams:** DeepSeek drafts, imported with
   `tools/import-language.mjs --lang ht` and stamped `machine`. Keys are in
   assessment-keys `eb7fd2c`. Fill-in answers are accepted in Creole or English
