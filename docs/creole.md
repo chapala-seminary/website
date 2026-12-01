@@ -10,7 +10,8 @@ planned in Creole for now.
 | CTS (Old Testament Survey), CTSNT, CTSST, CTSEvangelism, CTSPM, CTSCH | 73 | aiba-tasks `ht-jobs`, job `ht-foundation` |
 | CTSActs, CTSBibleCharacters, CTSCE, CTSHermeneutics, CTSLOC | 54 | job `ht-cert` |
 | CTSBible, CTSRomans, CTSPsalms, CTSJohn, CTSApol, CTSMissions, CTSHS, CTSWorship, CTSGenesis, CTSMatt | 110 |
-| CTS1Peter, CTSBibleCharacters2, CTSParables, CTSGalatians, CTSJosh, CTSRev, CTSCults, CTSDeaconFamilyMinistry | 95 | Claude translator agents, 1 Dec 2026 | Claude translator agents, 1 Dec 2026 (beyond the certificate) |
+| CTS1Peter, CTSBibleCharacters2, CTSParables, CTSGalatians, CTSJosh, CTSRev, CTSCults, CTSDeaconFamilyMinistry | 95 | Claude translator agents, 1 Dec 2026 |
+| CTSPent, CTSRE, CTSCG, CTSAL, CTSRadical, CTSEvanPreach, CTSCS, CTSWR | 91 | Claude translator agents, 1 Dec 2026 | Claude translator agents, 1 Dec 2026 (beyond the certificate) |
 | WiseSpeak (single page) | 511 passages | job `ht-cert`, `src/data/interface/static/ht/WiseSpeak.json` |
 
 - **Code:** `ht` in `src/lib/languages.mjs`, a dictionary language like
@@ -29,4 +30,4 @@ planned in Creole for now.
   notes, graded answers, reviews, ministry assignments and the confirmation
   invite are in Creole (`test/creole-services.test.mjs`). Award titles inside
   them stay English.
-- **Not yet in Creole:** the other 35 courses, and textbooks and readings.
+- **Not yet in Creole:** the other 27 courses, and textbooks and readings.
