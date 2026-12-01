@@ -2,6 +2,8 @@
  * old render/prose baselines remain checked against the pre-language build;
  * verify-language-pages checks the final language pages independently. */
 import fs from 'node:fs';
+import {addDisciplineGuidance} from './discipline-restoration.mjs';
+import {addDraftReleaseNotice} from './draft-release-notices.mjs';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { courseReadingsBox, READING_ROOM } from '../src/lib/partials.ts';
@@ -243,6 +245,8 @@ export function buildLanguagePages(dir) {
       if (lang === 'fr' && root.querySelector('script[src*="cts-cert-names"]'))
         b.insertAdjacentHTML('afterbegin', `<script>window.CTS_COURSE_NAMES_FR=${JSON.stringify(frCompletionNames()).replace(/</g, '\\u003c')};</script>`);
       if (lang === 'fr') frenchTypography(root);
+      addDisciplineGuidance(root, canonical, file, lang);
+      addDraftReleaseNotice(root, file, lang);
       const target = path.join(dir, lang === 'en' ? '' : lang, file);
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, root.toString());

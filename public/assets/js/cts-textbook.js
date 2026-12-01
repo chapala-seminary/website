@@ -327,7 +327,7 @@
       if (LIVE) return liveSubmit();
       if (lockRemaining()) { renderStatus(); return; }
       if (passedOn() && !practice) return;
-      var sentAnswers = state.draw.map(function (bi, k) { return { qid: (reading ? "rd:" : "tb:") + slug + "/fill/" + bi, answer: state.fillAnswers[k] }; })
+      var sentAnswers = state.draw.map(function (bi, k) { return { qid: (T.scope || (reading ? "rd:" : "tb:") + slug) + "/fill/" + bi, answer: state.fillAnswers[k] }; })
         .filter(function (a) { return String(a.answer || "").trim(); });
       var submittedAnswers = state.fillAnswers.slice();
       var r = fill.submit();
@@ -338,7 +338,7 @@
       var ok = r.score >= T.pass, completedNow = false;
       /* Shadow mode: cts-shadow.js posts what was submitted to /api/shadow.
          Grades nothing; no listener, no effect. */
-      try { document.dispatchEvent(new CustomEvent("cts:submitted", { detail: { scope: (reading ? "rd:" : "tb:") + slug, answers: sentAnswers,
+      try { document.dispatchEvent(new CustomEvent("cts:submitted", { detail: { scope: T.scope || (reading ? "rd:" : "tb:") + slug, answers: sentAnswers,
         clientResult: { passed: ok, fill: { right: r.score, total: r.n } } } })); } catch (e) {}
       if (ok) {
         if (!practice) {

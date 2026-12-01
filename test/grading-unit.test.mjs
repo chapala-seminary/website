@@ -382,6 +382,10 @@ eq([m2.expected, m2.expected_language], ['Genèse', 'French'], 'fill-in: the exp
   eq(c && c.total, 100, 'paper: a quote from the study notes counts as the student\'s words');
   c = checkPaperReply(def, paper, full('words that are nowhere in the paper at all'));
   eq([c && c.total, c && c.record.capped.length], [49, 5], 'paper: a score above half without the student\'s words is cut to half');
+  c = checkPaperReply(def, paper, full('amor leal'));
+  eq([c && c.total, c && c.record.capped], [100, undefined], 'paper: a short (two-word) quote really in the paper still backs a full score');
+  c = checkPaperReply(def, paper, full('Rut'));
+  eq(c && c.total, 49, 'paper: a one-word quote does not back a score above half');
   eq(checkPaperReply(def, paper, { criteria: full().criteria.slice(1), feedback: '' }), null, 'paper: a missing criterion makes the reply unusable');
   eq(checkPaperReply(def, paper, { criteria: [...full().criteria, full().criteria[0]], feedback: '' }), null, 'paper: a criterion twice makes it unusable');
   eq(checkPaperReply(def, paper, { criteria: full().criteria.map((x, i) => (i ? x : { ...x, score: 31 })), feedback: '' }), null, 'paper: a score above its points makes it unusable');

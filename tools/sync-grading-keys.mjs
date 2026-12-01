@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {planKeySync, keyDataHash} from './grading-key-plan.mjs';
 /* Put the answer keys on the server (docs/ai-grading.md, section 4).
  *
  *   node tools/sync-grading-keys.mjs --env beta|production|local
@@ -33,7 +34,6 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { buildKeyRows, resolveKeysRoot } from './grading-keys-lib.mjs';
@@ -45,11 +45,10 @@ const opt = (n, d) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] :
 const ENV = opt('--env', 'local');
 const DRY = flag('--dry-run');
 const STATE = opt('--state', '.wrangler-local');
-const MANAGED = ['u:', 'tb:', 'rd:', 'sp:', 'fn:'];
 const CHUNK_BYTES = 3 * 1024 * 1024;
 
 const jsonc = (f) => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, ''));
-const hash = (text) => crypto.createHash('sha256').update(text).digest('hex').slice(0, 32);
+const hash = keyDataHash;
 const sql = (v) => (v == null ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
 
 /* ---- the questions -------------------------------------------------------- */
@@ -111,8 +110,7 @@ catch (e) {
   existing = new Map();
 }
 
-const changed = [...rows.values()].filter((r) => existing.get(r.qid) !== hash(r.data));
-const stale = [...existing.keys()].filter((q) => MANAGED.some((p) => q.startsWith(p)) && !rows.has(q));
+const {changed,stale}=planKeySync(rows,existing);
 console.log(`${changed.length} to write, ${rows.size - changed.length} unchanged, ${stale.length} to remove`);
 if (DRY || (!changed.length && !stale.length)) process.exit(0);
 

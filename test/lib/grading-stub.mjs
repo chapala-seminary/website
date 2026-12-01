@@ -1,3 +1,4 @@
+import {legacyReadingBank} from '../../tools/legacy-reading-bank.mjs';
 /* A stand-in for the grading API (docs/ai-grading.md section 7), for browser tests.
  *
  * The real routes are built on another branch; the browser is built against
@@ -27,7 +28,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { textbookQuestions, readingQuestions } from '../../tools/grading-keys-lib.mjs';
+import { textbookQuestions, readingQuestions, resolveKeysRoot } from '../../tools/grading-keys-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const CODE = 'STUBCODE1';
@@ -55,7 +56,13 @@ export function bankOf(scope) {
     return { kind: 'tb', mc: [], fill: questions, sa: [], pass: book.test.pass, draw: book.test.draw };
   }
   // a private reading bank (keys: "private") takes its keys from assessment-keys
-  const { reading: b, questions: rq } = readingQuestions(ROOT, m[2]);
+  const [slug, revision] = m[2].split('@');
+  const { reading: b, questions: rq } = readingQuestions(ROOT, slug);
+  if (revision && revision !== b.keyRevision) throw new Error('Unknown reading revision in test scope');
+  if (!revision && b.keyRevision) {
+    const old = legacyReadingBank(resolveKeysRoot(ROOT), b.keyRevision, slug);
+    return {kind:'rd',mc:[],fill:old.questions,sa:[],pass:old.reading.test.pass,draw:old.reading.test.draw};
+  }
   return { kind: 'rd', mc: [], fill: rq, sa: [], pass: b.test.pass, draw: b.test.draw };
 }
 const qidOf = (scope, kind, i) => `${scope}/${kind}/${i}`;

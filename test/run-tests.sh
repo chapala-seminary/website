@@ -18,6 +18,14 @@ STATE=.wrangler-local
 CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
+node test/reading-key-revisions.mjs
+node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs
+node test/reading-bank-release.test.mjs --built
+node test/discipline-restoration.mjs
+node --test test/portuguese-services.test.mjs
+node test/portuguese-pdf.test.mjs
+node test/portuguese-certificate-panel.test.mjs
+node test/portuguese-email-confirm.test.mjs
 node --test test/release-governance.test.mjs
 # The correspondence console (correspondence/, issue #163): its own Worker
 # and database; these run on Node's SQLite with no server.
@@ -36,6 +44,8 @@ node test/grading-mode.test.mjs
 # Synthetic end-to-end submit choreography: receipts, chunked grading and safe retry.
 node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
+# Portuguese inventory counts and redaction of private audit diagnostics.
+node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
 node --test test/finals-keys.test.mjs
 node test/countries.test.mjs
@@ -510,6 +520,7 @@ node test/published-models.test.mjs
   # "Listen to this lesson": what is read aloud, in which language, and that
   # it stops when the exam opens (the device's voice replaced by a recorder).
   node test/listen.test.mjs "http://127.0.0.1:$PORT"
+  node test/assessment-source-control.browser.mjs
 
   # The page that shows a student what is held about them and deletes it.
   # Driven in a browser against the real Worker, because a privacy page whose

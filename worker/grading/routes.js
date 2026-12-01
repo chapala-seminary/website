@@ -54,6 +54,21 @@ async function ownAttempt(env, h, student, attemptId) {
   return a && a.student_id === student.id ? a : null;
 }
 
+// Only active student writes are held across reading versions. History and
+// already-submitted queue work remain readable/gradable with their own keys.
+async function readingFamilyLock(env, studentId, scope) {
+  if (scope?.type !== 'rd') return null;
+  const canonical=scope.canonicalScope;
+  return await env.DB.prepare(
+    `SELECT scope, locked_until, lock_kind, track FROM attempts
+     WHERE student_id = ? AND shadow = 0 AND scope != ?
+       AND (scope = ? OR (scope >= ? AND scope < ?)) AND locked_until > ?
+     ORDER BY locked_until DESC LIMIT 1`)
+    .bind(studentId,scope.scope,canonical,canonical+'@',canonical+'A',nowIso()).first();
+}
+const familyLockReply=(h,lock)=>h.json({error:'locked after a failed attempt',
+  lock:{until:lock.locked_until,kind:lock.lock_kind},track:lock.track},423);
+
 async function startAttempt(request, env, h) {
   const b = await h.body(request);
   const student = await studentFor(env, h, b.code);
@@ -65,6 +80,8 @@ async function startAttempt(request, env, h) {
   const recent = (await env.DB.prepare(
     'SELECT * FROM attempts WHERE student_id = ? AND scope = ? AND shadow = 0 ORDER BY started_at DESC, rowid DESC LIMIT 5')
     .bind(student.id, scope.scope).all()).results ?? [];
+  const crossVersionLock = await readingFamilyLock(env, student.id, scope);
+  if (crossVersionLock) return familyLockReply(h, crossVersionLock);
   const open = recent.find((a) => a.status === 'open');
   const pending = recent.find((a) => a.status === 'pending');
   const locked = recent.find((a) => a.locked_until && Date.parse(a.locked_until) > Date.now());
@@ -102,6 +119,8 @@ async function answerMC(request, env, h) {
   if (!Number.isInteger(choice) || choice < 0 || choice > 9) throw new h.HttpError(400, 'choice must be a whole number');
   const scope = await loadScope(env, attempt.scope);
   if (!scope) throw new h.HttpError(409, 'the test is no longer on the server');
+  const crossVersionLock = await readingFamilyLock(env, student.id, scope);
+  if (crossVersionLock) return familyLockReply(h, crossVersionLock);
   const banked = await bankedFor(env, student.id, attempt.scope, attempt.id);
   if (banked.mc || !scope.qids.mc.includes(qid)) throw new h.HttpError(400, 'that question is not part of this attempt');
   const key = (await loadKeys(env, [qid])).get(qid);
@@ -134,6 +153,8 @@ async function gradeAnswers(request, env, h) {
   if (!Array.isArray(b.items) || b.items.length < 1 || b.items.length > MAX_ITEMS) throw new h.HttpError(400, `send 1 to ${MAX_ITEMS} items`);
   const scope = await loadScope(env, attempt.scope);
   if (!scope) throw new h.HttpError(409, 'the test is no longer on the server');
+  const crossVersionLock = await readingFamilyLock(env, student.id, scope);
+  if (crossVersionLock) return familyLockReply(h, crossVersionLock);
 
   const rows = await env.DB.prepare('SELECT * FROM answer_grades WHERE attempt_id = ?').bind(attempt.id).all();
   const items = itemsOf(scope, attempt, rows.results ?? []);
@@ -195,6 +216,9 @@ async function submit(request, env, h, attemptId) {
   const attempt = await ownAttempt(env, h, student, attemptId);
   if (!attempt) return h.fail(404, 'no such attempt');
   if (attempt.status !== 'open') return h.json(await view(env, attempt));
+  const scope = await loadScope(env, attempt.scope);
+  const crossVersionLock = await readingFamilyLock(env, student.id, scope);
+  if (crossVersionLock) return familyLockReply(h, crossVersionLock);
   const r = await settle(env, attempt.id, { submitting: true });
   return h.json(r.result);
 }

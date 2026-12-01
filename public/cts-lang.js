@@ -80,8 +80,23 @@
     document.dispatchEvent(new CustomEvent("cts-source", { detail: event.target.checked }));
   });
   enforce();
+  // Private assessment questions arrive after the static page. Offer their
+  // English source once an actual translated/source pair has been rendered.
+  function watchAssessmentSource() {
+    var box = document.getElementById("cts-show-source"), host = document.getElementById("tb-questions");
+    if (!box || !host || current === source || !box.disabled) return;
+    var observer = new MutationObserver(enable);
+    function enable() {
+      if (!host.querySelector('.cts-reading[lang="' + current + '"] + .cts-source[lang="' + source + '"]')) return;
+      box.disabled = false;
+      observer.disconnect();
+    }
+    observer.observe(host, { childList: true, subtree: true });
+    enable();
+  }
   function ready() {
     enforce();
+    watchAssessmentSource();
     // Static certificate/book scripts keep a language in their own state.
     // Let their existing control update that state without URL navigation.
     var legacy = document.querySelector('[data-cts-legacy-control] [data-lang="' + (current === "es" ? "es" : "en") + '"]');

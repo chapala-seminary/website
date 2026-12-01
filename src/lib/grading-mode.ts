@@ -1,3 +1,4 @@
+import {readingBankScope} from './reading-bank-scope.mjs';
 /* The grading mode a page is built for (docs/ai-grading.md section 1).
  *
  *   CTS_GRADING_MODE=live    (the default) the page carries no answer keys:
@@ -49,7 +50,7 @@ export function liveUnit<T extends { mc?: Q[]; fill?: Q[]; sa?: Q[] }>(u: T, sco
    for a caller that still wants it. A live page does not inline it: the
    server sends the prompt for each question it drew
    (worker/grading/attempts.js promptsFor). Shadow pages keep the full bank. */
-export function liveBank(bank: { slug: string; kind?: string; questions: Q[] }): { scope: string; questions: Q[] } {
-  const scope = `${bank.kind === 'reading' ? 'rd' : 'tb'}:${bank.slug}`;
+export function liveBank(bank: { slug: string; kind?: string; keyRevision?: string; questions: Q[] }): { scope: string; questions: Q[] } {
+  const scope = bank.kind === 'reading' ? readingBankScope(bank.slug, bank.keyRevision) : `tb:${bank.slug}`;
   return { scope, questions: bank.questions.map((q, i) => strip(q, `${scope}/fill/${i}`)) };
 }

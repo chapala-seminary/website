@@ -1,3 +1,5 @@
+import {readingBankScope} from '../src/lib/reading-bank-scope.mjs';
+import {legacyReadingBank} from './legacy-reading-bank.mjs';
 // The grading-key rows: one place that turns the content files into the
 // `grading_keys` rows (docs/ai-grading.md, section 4).
 //
@@ -47,9 +49,9 @@ export function resolveKeysRoot(root = '.') {
  *  `warn` receives notes about skipped files. */
 export function buildKeyRows({ root = '.', warn = () => {}, keysRoot } = {}) {
   const rows = new Map();
-  const add = (qid, kind, source, data, rubricVersion = null) => {
+  const add = (qid, kind, source, data, rubricVersion = null, immutable = false) => {
     if (rows.has(qid)) throw new Error(`duplicate question id ${qid}`);
-    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion });
+    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion, ...(immutable ? {immutable:true} : {}) });
   };
   const keys = keysRoot === undefined ? resolveKeysRoot(root) : keysRoot;
   addUnitRows(root, add);
@@ -65,9 +67,9 @@ export function buildKeyRows({ root = '.', warn = () => {}, keysRoot } = {}) {
  *  and the catalog given (worker/catalog.json shape). For the tests. */
 export function readingKeyRows({ root = '.', catalog, keysRoot = null, warn = () => {} }) {
   const rows = new Map();
-  addTestRows(root, catalog, 'src/content/readings', 'rd', 'reading', (qid, kind, source, data, rubricVersion = null) => {
+  addTestRows(root, catalog, 'src/content/readings', 'rd', 'reading', (qid, kind, source, data, rubricVersion = null, immutable = false) => {
     if (rows.has(qid)) throw new Error(`duplicate question id ${qid}`);
-    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion });
+    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion, ...(immutable ? {immutable:true} : {}) });
   }, warn, keysRoot);
   return rows;
 }
@@ -75,9 +77,9 @@ export function readingKeyRows({ root = '.', catalog, keysRoot = null, warn = ()
 /** Only the unit rows (u:<Prefix>/<n>/<kind>/<i>), which is all the eval grades. */
 export function buildUnitKeyRows({ root = '.' } = {}) {
   const rows = new Map();
-  addUnitRows(root, (qid, kind, source, data, rubricVersion = null) => {
+  addUnitRows(root, (qid, kind, source, data, rubricVersion = null, immutable = false) => {
     if (rows.has(qid)) throw new Error(`duplicate question id ${qid}`);
-    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion });
+    rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion, ...(immutable ? {immutable:true} : {}) });
   });
   return rows;
 }
@@ -130,7 +132,16 @@ export function readingQuestions(root, pubOrSlug, warn = () => {}, keysRoot) {
   const publicQs = pub.test?.questions || [];
   if (!isPrivateReading(pub) && hasAnswers(publicQs)) return { reading: pub, questions: publicQs, fromPrivate: false };
   const keys = keysRoot === undefined ? resolveKeysRoot(root) : keysRoot;
-  const overlay = overlayQuestions(keys, 'src/content/readings', `${pub.slug}.json`, pub.slug, publicQs, warn);
+  // A marked draft can select a versioned private bank without replacing the
+  // active bank used by older deployments. Missing/misaligned revisions fail closed.
+  const revision = pub.keyRevision;
+  if (revision !== undefined && (typeof revision !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(revision)))
+    throw new Error(`${pub.slug}: invalid private reading key revision`);
+  const selected = revision && keys ? path.join(keys, 'reading-releases', revision) : keys;
+  const overlay = overlayQuestions(selected, 'src/content/readings', `${pub.slug}.json`, pub.slug, publicQs, warn);
+  if (revision && overlay && (overlay.length !== publicQs.length || overlay.some((q,i) =>
+    JSON.stringify(q.prompt) !== JSON.stringify(publicQs[i].prompt) || q.reading !== publicQs[i].reading)))
+    throw new Error(`${pub.slug}: private reading revision does not match public prompts/order`);
   if (!overlay || overlay.length !== publicQs.length || !hasAnswers(overlay)) {
     throw new Error(`${pub.slug}.json: reading answers are only in the private assessment-keys checkout (readings/${pub.slug}.json, ${publicQs.length} questions); set ASSESSMENT_KEYS or place ../assessment-keys beside this repo`);
   }
@@ -151,8 +162,8 @@ export function overlayQuestions(keysRoot, rel, file, slug, publicQs, warn = () 
   const p = path.join(keysRoot, kind, file);
   if (!fs.existsSync(p)) return null;
   let o;
-  try { o = readJson(p); } catch (e) { warn(`  ${file}: assessment-keys file does not parse (${e.message}); using the public bank`); return null; }
-  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug "${o.slug}" does not match "${slug}"; using the public bank`); return null; }
+  try { o = readJson(p); } catch { warn(`  ${file}: assessment-keys file does not parse; refusing the malformed private bank`); return null; }
+  if (o.slug && o.slug !== slug) { warn(`  ${file}: assessment-keys slug does not match the expected public bank; refusing this private bank`); return null; }
   const qs = o.test?.questions || o.questions;
   if (!Array.isArray(qs)) { warn(`  ${file}: assessment-keys file has no questions; using the public bank`); return null; }
   if (publicQs.length && qs.length !== publicQs.length) {
@@ -176,28 +187,28 @@ export function textbookQuestions(root, slug, warn = () => {}) {
 }
 
 function addTestRows(root, catalog, rel, tag, source, add, warn, keysRoot) {
-  const dir = path.join(root, rel);
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
-    const b = readJson(path.join(dir, f));
-    const t = catalog.textbooks[b.slug];
-    if (!t || !b.test) { warn(`  skipped ${f}: not a test in worker/catalog.json`); continue; }
-    const base = `${tag}:${b.slug}`;
-    const publicQs = b.test.questions || [];
-    const overlay = overlayQuestions(keysRoot, rel, f, b.slug, publicQs, warn);
-    const qs = overlay || publicQs;
-    if (tag === 'tb' && !hasAnswers(qs)) {
-      throw new Error(`${f}: textbook answers are only in the private assessment-keys checkout; set ASSESSMENT_KEYS or place ../assessment-keys beside this repo`);
-    }
-    // a private reading bank (keys: "private") the same way: never graded from an answerless public file
-    if (tag === 'rd' && !hasAnswers(qs)) {
-      throw new Error(`${f}: reading answers are only in the private assessment-keys checkout; set ASSESSMENT_KEYS or place ../assessment-keys beside this repo`);
-    }
+  const emit=(base,b,t,qs,immutable=false)=>{
     add(`${base}/meta/0`, 'meta', source, {
-      draw: b.test.draw ?? null, pass: b.test.pass ?? null, perReading: b.test.perReading ?? null, perChapter: b.test.perChapter ?? null,
-      n: qs.length, code: t.code, kind: t.kind, page: t.page,
-    });
-    qs.forEach((q, i) => add(`${base}/fill/${i}`, 'fill', source,
-      { ...keepOnly(q, ['prompt', 'answer', 'accept']), group: q.reading ?? q.chapter ?? null }));
+      draw:b.test.draw??null,pass:b.test.pass??null,perReading:b.test.perReading??null,perChapter:b.test.perChapter??null,
+      n:qs.length,code:t.code,kind:t.kind,page:t.page,
+      ...(b.keyRevision?{keyRevision:b.keyRevision}:{})
+    },null,immutable);
+    qs.forEach((q,i)=>add(`${base}/fill/${i}`,'fill',source,
+      {...keepOnly(q,['prompt','answer','accept']),group:q.reading??q.chapter??null},null,immutable));
+  };
+  for(const f of fs.readdirSync(path.join(root,rel)).filter(x=>x.endsWith('.json')).sort()){
+    const b=readJson(path.join(root,rel,f)),t=catalog.textbooks[b.slug];
+    if(!t||!b.test){warn(`  skipped ${f}: not a test in worker/catalog.json`);continue;}
+    let qs;
+    if(tag==='rd')qs=readingQuestions(root,b,warn,keysRoot).questions;
+    else qs=overlayQuestions(keysRoot,rel,f,b.slug,b.test.questions||[],warn)||b.test.questions||[];
+    if(!hasAnswers(qs))throw new Error(`${f}: ${tag==='rd'?'reading':'textbook'} answers are only in the private assessment-keys checkout; set ASSESSMENT_KEYS`);
+    if(tag==='rd'&&b.keyRevision){
+      if(b.test.revision!==b.keyRevision)throw new Error(`${b.slug}: public attempt revision must match the selected key revision`);
+      const legacy=legacyReadingBank(keysRoot,b.keyRevision,b.slug);
+      emit(readingBankScope(b.slug),legacy.reading,legacy.catalogRecord,legacy.questions,true);
+      emit(readingBankScope(b.slug,b.keyRevision),b,t,qs,true);
+    }else emit(`${tag}:${b.slug}`,b,t,qs);
   }
 }
 /* The single-page courses (Counseling, Narrative and WiseSpeak Preaching,
