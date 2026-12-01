@@ -155,3 +155,19 @@ The parser-based count is974,795missing English word occurrences, replacing
 976,537from the initial regex-based report. The difference reflects decoded
 markup/word boundaries, not completed translation work. Public field and route
 counts are unchanged.
+
+
+## Church History candidate (1 December)
+
+The isolated CTSCH draft adds the five assigned Hurst excerpts, five reading
+room digests, ten standalone Part I/II readers, master's guidance, assessment
+prompts, paper topics/criteria and Portuguese study controls. This is a candidate
+against beta `6910b7db4544f3f7bf3452b7daa3be01fa04bbe3`; it does not imply
+that separately open course drafts have been integrated. See
+[the course scope and release gates](portuguese-church-history.md).
+
+Wayne's theological, glossary, Scripture and submission-policy review remains
+pending. Draft notices and canonical English controls remain. Whole external
+books and downloads are outside this tranche. Coordinate private grading-bank
+integration separately, preserve the union of course dictionary declarations,
+and retain the separate assignment-email fix and paper-notice consistency gates.

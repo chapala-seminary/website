@@ -82,9 +82,17 @@ const active = (completions = [], now = late) => ({ requiredFrom: { broadus: nul
 ok(JSON.stringify(A.testsFor('WISESPEAK')) === JSON.stringify(['broadus', WS]), 'Preaching lists its textbook (Broadus, 12 Oct 2026, inactive) and then its reading test');
 ok(A.testsFor('CTSNOSUCHCOURSE').length === 0, 'a course with no test still requires none');
 
-// inactive, as staged
+// Inactive reading case, before the separate dated paper requirement.
+// Never let the wall clock turn this fixture into a paper-activation test.
 for (const level of ['cert', 'associate', 'thm', 'mdiv', null])
-  ok(A.textbookShortfall('WISESPEAK', level, []) === null, `inactive test: ${level || 'no'} level needs nothing new`);
+  ok(A.textbookShortfall('WISESPEAK', level, [], { now: late }) === null, `inactive test: ${level || 'no'} level needs nothing new`);
+
+// The paper still activates at its real catalog date even with readings inactive.
+const paper = Object.entries(cat.assessments).find(([, item]) => item.code === 'WISESPEAK' && item.kind === 'paper');
+ok(!!paper?.[1].requiredFrom, 'the separate paper has its recorded activation date');
+for (const level of ['thm', 'mdiv'])
+  ok(A.textbookShortfall('WISESPEAK', level, [], { now: paper[1].requiredFrom }) === `ministry paper not recorded as passed: ${paper[0]}`,
+    `paper activation: ${level} completion held without changing the inactive reading`);
 
 // active (a date Robert would set)
 for (const level of ['cert', 'associate', null])

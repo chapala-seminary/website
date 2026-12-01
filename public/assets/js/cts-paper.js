@@ -85,7 +85,7 @@
       h += '<label><input type="radio" name="pp-format" value="' + f + '"' + (draft.format === f ? " checked" : "") + "> " + t(W[f]) + "</label>";
     });
     h += '</div><label for="pp-topic">' + t(W.topic) + '</label><select id="pp-topic"><option value=""></option>';
-    P.topics.forEach(function (tp) { h += '<option value="' + tp.id + '"' + (draft.topic === tp.id ? " selected" : "") + ">" + esc(lang() === "es" ? tp.es : tp.en) + "</option>"; });
+    P.topics.forEach(function (tp) { h += '<option value="' + tp.id + '"' + (draft.topic === tp.id ? " selected" : "") + ">" + esc(lang() === "pt" && tp.pt ? tp.pt : lang() === "es" ? tp.es : tp.en) + "</option>"; });
     h += "</select>" +
       '<label for="pp-body" id="pp-body-label"></label><textarea id="pp-body" rows="22" maxlength="' + P.maxChars + '">' + esc(draft.body) + "</textarea>" +
       '<div class="pp-count" id="pp-body-count"></div>' +
@@ -94,7 +94,7 @@
       '<div id="pp-msg" role="alert"></div>' +
       '<p><button type="button" class="btn solid" id="pp-submit">' + t(W.submit) + "</button></p></div>";
     host.innerHTML = h;
-    host.querySelector("#pp-topic option").textContent = lang() === "es" ? W.choose.es : lang() === "fr" ? W.choose.fr : W.choose.en;
+    host.querySelector("#pp-topic option").textContent = lang() === "pt" && window.CTSUI ? window.CTSUI.t(W.choose.en, "pt") : lang() === "es" ? W.choose.es : lang() === "fr" ? W.choose.fr : W.choose.en;
     sync();
   }
   function sync() {
