@@ -1,0 +1,222 @@
+---
+/* The page for an address that is not a page (CTS-1). It is built to
+ * dist/404.html, which the Worker serves with status 404.
+ *
+ * Six languages, always all on the page. The reader's language comes first
+ * (the /es|fr|sw|pt|ta/ address, else the saved cts_lang, else English), then
+ * English, then the others in short form. Without JavaScript: English first,
+ * the other five below, no address line.
+ *
+ * It does not load cts-lang.js: that script saves cts_lang and redirects to a
+ * language address. This page only reads cts_lang. The build steps that copy
+ * pages per language or add cts-lang.js skip 404.html (tools/).
+ *
+ * The masthead and footer markup follow src/layouts/Room.astro, which is not
+ * changed. Non-English copy is as approved in the design; a native speaker
+ * reviews it in a separate issue.
+ */
+import { version } from '../lib/version';
+
+const MAIL = 'info@chapalaseminary.org';
+const ORDER = ['en', 'es', 'fr', 'sw', 'pt', 'ta'] as const;
+type L = (typeof ORDER)[number];
+
+const T: Record<L, {
+  name: string; sem: string; h: string; lead: string; addr: string; cat: string; home: string;
+  help: [string, string]; others: string; foot: string; all: string; info: string; sup: string;
+}> = {
+  en: { name: 'English', sem: 'Chapala Theological Seminary', h: 'This page is not here',
+    lead: 'The address may come from an old course link or a printed handout, or it may have a small typing mistake. Your lessons are still here, and nothing in your student record has changed.',
+    addr: 'The address you opened:', cat: 'Course catalog', home: 'Home page',
+    help: ['Still can’t find your course? Write to ', ' and include the address you tried.'],
+    others: 'Other languages',
+    foot: 'Chapala Theological Seminary · Free theological training in six languages.', all: 'All courses', info: 'Your information', sup: 'Support our ministry' },
+  es: { name: 'Español', sem: 'Seminario Teológico de Chapala', h: 'Esta página no está aquí',
+    lead: 'Puede que la dirección venga de un enlace antiguo de un curso o de un material impreso, o que tenga un pequeño error. Sus lecciones siguen aquí y su registro de estudiante no ha cambiado.',
+    addr: 'La dirección que abrió:', cat: 'Catálogo de cursos', home: 'Página de inicio',
+    help: ['¿Aún no encuentra su curso? Escriba a ', ' e incluya la dirección que intentó abrir.'],
+    others: 'Otros idiomas',
+    foot: 'Seminario Teológico de Chapala · Formación teológica gratuita en seis idiomas.', all: 'Todos los cursos', info: 'Su información', sup: 'Apoye nuestro ministerio' },
+  fr: { name: 'Français', sem: 'Séminaire théologique de Chapala', h: 'Cette page n’est pas ici',
+    lead: 'L’adresse vient peut-être d’un ancien lien de cours ou d’un document imprimé, ou elle contient une petite erreur. Vos leçons sont toujours là et votre dossier étudiant n’a pas changé.',
+    addr: 'L’adresse que vous avez ouverte :', cat: 'Catalogue des cours', home: 'Page d’accueil',
+    help: ['Vous ne trouvez toujours pas votre cours ? Écrivez à ', ' en indiquant l’adresse que vous avez essayée.'],
+    others: 'Autres langues',
+    foot: 'Séminaire théologique de Chapala · Formation théologique gratuite en six langues.', all: 'Tous les cours', info: 'Vos informations', sup: 'Soutenez notre ministère' },
+  sw: { name: 'Kiswahili', sem: 'Seminari ya Theolojia ya Chapala', h: 'Ukurasa huu haupo hapa',
+    lead: 'Huenda anwani hii inatoka kwenye kiungo cha zamani cha kozi au karatasi iliyochapishwa, au ina kosa dogo. Masomo yako bado yapo, na kumbukumbu zako za mwanafunzi hazijabadilika.',
+    addr: 'Anwani uliyofungua:', cat: 'Orodha ya kozi', home: 'Ukurasa wa mwanzo',
+    help: ['Bado hujapata kozi yako? Andika kwa ', ' na utaje anwani uliyojaribu kufungua.'],
+    others: 'Lugha nyingine',
+    foot: 'Seminari ya Theolojia ya Chapala · Mafunzo ya theolojia bure kwa lugha sita.', all: 'Kozi zote', info: 'Taarifa zako', sup: 'Saidia huduma yetu' },
+  pt: { name: 'Português', sem: 'Seminário Teológico de Chapala', h: 'Esta página não está aqui',
+    lead: 'O endereço pode ser de um link antigo de curso ou de um material impresso, ou pode ter um pequeno erro de digitação. Suas lições continuam aqui, e seu registro de estudante não foi alterado.',
+    addr: 'O endereço que você abriu:', cat: 'Catálogo de cursos', home: 'Página inicial',
+    help: ['Ainda não encontrou seu curso? Escreva para ', ' e informe o endereço que tentou abrir.'],
+    others: 'Outros idiomas',
+    foot: 'Seminário Teológico de Chapala · Formação teológica gratuita em seis idiomas.', all: 'Todos os cursos', info: 'Suas informações', sup: 'Apoie nosso ministério' },
+  ta: { name: 'தமிழ்', sem: 'சாப்பாலா இறையியல் கல்லூரி', h: 'இந்தப் பக்கம் இங்கே இல்லை',
+    lead: 'இந்த முகவரி பழைய பாடநெறி இணைப்பிலிருந்தோ அச்சிடப்பட்ட பாடப்பொருளிலிருந்தோ வந்திருக்கலாம், அல்லது அதில் சிறிய தவறு இருக்கலாம். உங்கள் பாடங்கள் இன்னும் இங்கே உள்ளன; உங்கள் மாணவர் பதிவில் எதுவும் மாறவில்லை.',
+    addr: 'நீங்கள் திறந்த முகவரி:', cat: 'பாடநெறிப் பட்டியல்', home: 'முகப்புப் பக்கம்',
+    help: ['உங்கள் பாடநெறியை இன்னும் கண்டுபிடிக்க முடியவில்லையா? ', ' என்ற முகவரிக்கு எழுதுங்கள்; நீங்கள் திறக்க முயன்ற முகவரியையும் குறிப்பிடுங்கள்.'],
+    others: 'பிற மொழிகள்',
+    foot: 'சாப்பாலா இறையியல் கல்லூரி · ஆறு மொழிகளில் இலவச இறையியல் பயிற்சி.', all: 'அனைத்துப் பாடநெறிகளும்', info: 'உங்கள் தகவல்', sup: 'எங்கள் ஊழியத்தை ஆதரியுங்கள்' },
+};
+
+// Home of a language: /index.html for English, /{lang}/index.html otherwise.
+const home = (l: L) => (l === 'en' ? '/index.html' : `/${l}/index.html`);
+const cat = (l: L) => `${home(l)}#catalog`;
+const others = ORDER.filter((l) => l !== 'en');
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+// One language's section. The copy is this page's own constants, escaped here.
+const section = (l: L, role: string) => {
+  const t = T[l];
+  const also = (k: 'cat' | 'home') => (l === 'en' ? '' : `<span class="nf-also" lang="en">${esc(T.en[k])}</span>`);
+  return `<section class="nf-lang" lang="${l}" data-lang="${l}" data-role="${role}" aria-label="${esc(t.name)}">` +
+    (l === 'en' ? '<h2 class="nf-second-only">In English</h2>' : '') +
+    `<p class="nf-lead nf-full">${esc(t.lead)}</p>` +
+    `<p class="nf-address nf-first-only" hidden>${esc(t.addr)}<br><code></code></p>` +
+    `<div class="nf-actions nf-first-only">` +
+      `<a class="btn solid" href="${cat(l)}"><span lang="${l}">${esc(t.cat)}</span>${also('cat')}</a>` +
+      `<a class="btn" href="${home(l)}"><span lang="${l}">${esc(t.home)}</span>${also('home')}</a>` +
+    `</div>` +
+    `<p class="nf-help nf-full">${esc(t.help[0])}<a href="mailto:${MAIL}">${MAIL}</a>${esc(t.help[1])}</p>` +
+    `<h3 class="nf-short">${esc(t.name)}</h3>` +
+    `<p class="nf-short">${esc(t.h)}</p>` +
+    `<p class="nf-links nf-short"><a href="${cat(l)}">${esc(t.cat)}</a><span aria-hidden="true">·</span><a href="${home(l)}">${esc(t.home)}</a></p>` +
+  `</section>`;
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Chapala Theological Seminary</title>
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content="This address is not a page at Chapala Theological Seminary." />
+    <link rel="canonical" href="https://chapalaseminary.org/404.html" />
+    <link rel="stylesheet" href={version('/assets/css/cts.css')} />
+    <style is:inline>
+      /* Page-only CSS (CTS-1). The masthead is the home page's oxblood. */
+      body{--accent:#6d2233;--accent-ink:#ffffff}
+      [hidden]{display:none!important}
+      main.nf{max-width:46rem}
+      .nf-lead{font-size:1.14rem;line-height:1.65;max-width:60ch}
+      .nf-address{font-size:.92rem;color:var(--muted);margin:var(--s3) 0 0}
+      .nf-address code{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:.86rem/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--paper);border:1px solid var(--rule-soft);border-radius:6px;padding:2px 7px;margin-top:2px}
+      .nf-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 0}
+      .nf-actions .btn{min-height:48px;padding:11px 20px;font-size:1rem;line-height:1.25;flex-wrap:wrap;gap:2px 10px;text-align:center}
+      .nf-actions .btn:hover{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+      .nf-actions .btn.solid:hover{background:color-mix(in srgb,var(--accent) 86%,#000)}
+      .nf-also{font-weight:400;font-size:.86em;opacity:.85;display:inline-flex;align-items:center;gap:10px}
+      .nf-also::before{content:"";width:1px;height:1.05em;background:currentColor;opacity:.4}
+      .nf-help{font-size:1rem;margin:var(--s4) 0 0;padding-top:var(--s3);border-top:1px solid var(--rule-soft)}
+      .nf-help a{font-weight:600;overflow-wrap:anywhere}
+      /* Each language is one section; data-role says how much of it shows. */
+      .nf-lang[data-role="first"]{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:var(--s4) var(--s5);margin:0 0 var(--s4)}
+      .nf-lang[data-role="first"] > :first-child{margin-top:0}
+      .nf-lang[data-role="first"] > :last-child{margin-bottom:0}
+      .nf-lang[data-role="first"] .nf-short,.nf-lang[data-role="first"] .nf-second-only,
+      .nf-lang[data-role="second"] .nf-short,.nf-lang[data-role="second"] .nf-first-only,
+      .nf-lang[data-role="other"] .nf-full,.nf-lang[data-role="other"] .nf-first-only,.nf-lang[data-role="other"] .nf-second-only{display:none}
+      .nf-lang[data-role="second"]{margin:var(--s5) 0 0}
+      .nf-lang[data-role="second"] h2{font-size:1.18rem;margin-top:0}
+      .nf-lang[data-role="second"] .nf-lead{font-size:1.02rem}
+      .nf-lang[data-role="second"] .nf-help{border-top:0;padding-top:0;margin-top:var(--s2);font-size:.95rem;color:var(--muted)}
+      .nf-others h2{font-size:1.18rem}
+      .nf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:var(--s4) var(--s5);margin:var(--s3) 0 0}
+      .nf-list .nf-lang{min-width:0}
+      .nf-list h3{margin:0;font-size:1.06rem}
+      .nf-list p{margin:2px 0 4px;font-size:.98rem}
+      .nf-list .nf-links{margin:0;font-size:.95rem}
+      .nf-list .nf-links a{display:inline-block;padding:4px 0}
+      .nf-list .nf-links span{color:var(--muted);padding:0 .4em}
+      /* Tamil: a Tamil face, more line height, and no uppercase or tracking. */
+      :lang(ta){font-family:"Noto Serif Tamil","Tamil Sangam MN","Nirmala UI","Latha",var(--body)}
+      .nf-lead:lang(ta),.nf-list p:lang(ta),.nf-help:lang(ta){line-height:1.9}
+      .nf-lead:lang(ta){font-size:1.04rem}
+      .cts-masthead .eyebrow :lang(ta),.cts-masthead .eyebrow:lang(ta){text-transform:none;letter-spacing:0;font-size:.88rem}
+      .cts-masthead h1 :lang(ta),.cts-masthead h1:lang(ta){font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.4}
+      @media (max-width:560px){
+        .nf-lang[data-role="first"]{padding:var(--s3)}
+        .nf-actions .btn{flex:1 1 100%}
+        .cts-masthead .wrap{padding-block:var(--s5) var(--s4)}
+      }
+    </style>
+  </head>
+  <body class="lang-en">
+    <a class="btn skip" href="#content" style="position:absolute;left:-9999px">Skip to the content</a>
+
+    <header class="cts-masthead">
+      <div class="wrap">
+        <div class="eyebrow">{ORDER.map((l) => <span lang={l} data-nf-lang={l} hidden={l !== 'en'}>{T[l].sem}</span>)}</div>
+        <h1>{ORDER.map((l) => <span lang={l} data-nf-lang={l} hidden={l !== 'en'}>{T[l].h}</span>)}</h1>
+        <p lang="en" id="nf-english-heading" hidden>{T.en.h}</p>
+      </div>
+    </header>
+
+    <main class="wrap nf" id="content">
+      <div class="nf-top" id="nf-top">
+        <Fragment set:html={section('en', 'first')} />
+      </div>
+      <section class="nf-others" id="nf-others">
+        <h2>{ORDER.map((l) => <span lang={l} data-nf-lang={l} hidden={l !== 'en'}>{T[l].others}</span>)}</h2>
+        <div class="nf-list" id="nf-list">
+          <Fragment set:html={others.map((l) => section(l, 'other')).join('')} />
+        </div>
+      </section>
+    </main>
+
+    <footer class="cts-foot">
+      <div class="wrap">
+        <span>{ORDER.map((l) => <span lang={l} data-nf-lang={l} hidden={l !== 'en'}>{T[l].foot}</span>)}</span>
+        <span>{ORDER.map((l) => (
+          <span lang={l} data-nf-lang={l} hidden={l !== 'en'}>
+            <a href={cat(l)}>{T[l].all}</a>&nbsp;·&nbsp;<a href="/CTSPrivacy.html">{T[l].info}</a>&nbsp;·&nbsp;<a href="/CTSSupport.html">{T[l].sup}</a>
+          </span>
+        ))}</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      /* Choose the reader's language. Reads only; nothing is saved. Moves the
+         DOM nodes (not CSS order) so reading and tab order match the eye. */
+      (function () {
+        var codes = ['en', 'es', 'fr', 'sw', 'pt', 'ta'];
+        var seg = (location.pathname.split('/')[1] || '').toLowerCase();
+        var saved = null;
+        try { saved = localStorage.getItem('cts_lang'); } catch (e) {}
+        if (saved === 'both') saved = 'es';
+        var lang = (seg !== 'en' && codes.indexOf(seg) > 0) ? seg
+                 : codes.indexOf(saved) > -1 ? saved : 'en';
+        document.documentElement.lang = lang;
+        var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+        each('[data-nf-lang]', function (el) { el.hidden = el.getAttribute('data-nf-lang') !== lang; });
+        document.getElementById('nf-english-heading').hidden = lang === 'en';
+
+        var top = document.getElementById('nf-top');
+        var list = document.getElementById('nf-list');
+        var sec = function (c) { return document.querySelector('.nf-lang[data-lang="' + c + '"]'); };
+        var first = sec(lang), en = sec('en');
+        first.setAttribute('data-role', 'first');
+        top.appendChild(first);
+        if (lang !== 'en') { en.setAttribute('data-role', 'second'); top.appendChild(en); }
+        codes.forEach(function (c) {
+          if (c === lang || c === 'en') return;
+          var s = sec(c);
+          s.setAttribute('data-role', 'other');
+          list.appendChild(s);
+        });
+
+        // The address shown is the path only: a query or hash can carry codes.
+        var path = location.pathname;
+        try { path = decodeURI(path); } catch (e) {}
+        var addr = first.querySelector('.nf-address');
+        addr.querySelector('code').textContent = path;
+        addr.hidden = false;
+      })();
+    </script>
+  </body>
+</html>
