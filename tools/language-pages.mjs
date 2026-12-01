@@ -18,7 +18,7 @@ import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fall
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
 import roomsData from '../src/data/rooms.json' with { type: 'json' };
 import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
+import { dictionary, applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
 
 /* Swahili and any later language: interface words from a dictionary
    (tools/language-dictionary.mjs), not from the layouts. */
@@ -48,10 +48,21 @@ function rewriteLinks(root, file, lang, files) {
 function addLanguageBlocks(root, file, lang) {
   const data = `src/data/interface/rooms/${lang}/${file.replace(/\.html$/, '')}.json`;
   if (!fs.existsSync(data)) return;
-  const { after, blocks, cards } = JSON.parse(fs.readFileSync(data, 'utf8'));
+  const { after, blocks, cards, bylines } = JSON.parse(fs.readFileSync(data, 'utf8'));
   const anchors = root.querySelectorAll(after);
   if (anchors.length !== blocks.length) throw new Error(`${data}: ${blocks.length} blocks, but ${file} has ${anchors.length} "${after}"`);
   anchors.forEach((node, i) => node.insertAdjacentHTML('afterend', blocks[i]));
+  // Legacy room bylines are unmarked source text. Add this language only at
+  // build time so the French dictionary still sees its unchanged source.
+  if (bylines) {
+    const nodes = root.querySelectorAll('article.entry .byline');
+    if (nodes.length !== bylines.length) throw new Error(data + ': byline count changed');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    nodes.forEach((node, i) => {
+      if (node.innerHTML !== bylines[i].en || !bylines[i].pt?.trim()) throw new Error(data + ': byline source changed');
+      node.set_content('<span class="lang-en">' + node.innerHTML + '</span><span class="lang-' + lang + '">' + esc(bylines[i].pt) + '</span>');
+    });
+  }
   // Reading-card metadata belongs beside the English card text, just like the
   // digest translation. Preserve the source's intentional <em> book titles.
   if (cards) {
@@ -229,7 +240,8 @@ export function buildLanguagePages(dir) {
         brandRow.insertAdjacentHTML('beforeend', controls);
       } else if (nav) nav.insertAdjacentHTML('beforeend', controls); else b.insertAdjacentHTML('afterbegin', controls);
       const draftFrench = lang === 'fr' && (file === 'CTS_WiseSpeak_Preaching.html' || staticDraft || frenchStatic || !!lesson?.blocks.some(block => block.tr?.fr?.status === 'machine'));
-      const draftDictionary = fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine');
+      const declaredDraft = fromDictionary(lang) && dictionary(lang).dict['@draftPages']?.includes(file) === true;
+      const draftDictionary = declaredDraft || (fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine'));
       if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
         if (!h.querySelector('meta[name="robots"]')) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
@@ -241,6 +253,8 @@ export function buildLanguagePages(dir) {
       b.insertAdjacentHTML('afterbegin', '<script src="/cts-lang.js"></script>');
       // Before cts-lang.js and the engines: their messages look words up in it.
       if (fromDictionary(lang)) b.insertAdjacentHTML('afterbegin', `<script src="${uiScripts[lang]}"></script>`);
+      if (lang === 'pt' && dictionary(lang).dict['@honorsPages']?.includes(file) && root.querySelector('#cts-attest, .attest #attMsg'))
+        b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-room-honors.js" defer></script>');
       // The degree pages list courses by completion code; give them French names.
       if (lang === 'fr' && root.querySelector('script[src*="cts-cert-names"]'))
         b.insertAdjacentHTML('afterbegin', `<script>window.CTS_COURSE_NAMES_FR=${JSON.stringify(frCompletionNames()).replace(/</g, '\\u003c')};</script>`);
