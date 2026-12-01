@@ -75,7 +75,7 @@ export function inviteEmail({ name, lang }, { link, stopUrl, site }) {
         'Konfime enskripsyon mwen:', `  ${link}`, '',
         `Lyen an mache pandan ${INVITE_DAYS} jou.`, '',
         `Si ou poko kòmanse, kòmanse ak nenpòt nan sèt kou fondasyon yo sou paj akèy la (${home}). Yo gratis, epi ou ka pran yo nan lòd ou vle.`, '',
-        'Se pou Senyè a beni etid ou,', 'Seminè Teyolojik Chapala', '',
+        'Se pou Seyè a beni etid ou,', 'Seminè Teyolojik Chapala', '',
         '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Si se pa ou ki te enskri, pa okipe mesaj sa a. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`,
       ],
     },
