@@ -123,7 +123,8 @@ for (const p of PILOT) {
   ok(undated === 0 || Object.keys(on).length > 0, 'beta activation does activate undated textbook tests (sanity)', { undated });
   ok(!Object.keys(on).some((s) => catalog.assessments[s]), 'beta activation never activates a final or paper: only an explicit date does', Object.keys(on).filter((s) => catalog.assessments[s]));
   const { testContext } = await import('../worker/test-context.js');
-  const ctx = testContext({ MASTER_TESTS_ACTIVE_FROM: '2026-10-01T00:00:00.000Z' }, []);
+  // dated before the papers' own activation (1 Dec 2026): only an explicit date turns a paper on
+  const ctx = { ...testContext({ MASTER_TESTS_ACTIVE_FROM: '2026-10-01T00:00:00.000Z' }, []), now: '2026-11-15T00:00:00.000Z' };
   ok(A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx) === null, 'on beta, OT Survey completes without its paper', A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx));
 }
 
