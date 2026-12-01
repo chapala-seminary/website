@@ -67,6 +67,18 @@ export function inviteEmail({ name, lang }, { link, stopUrl, site }) {
         '--', `Recibe este mensaje porque se registró en ${host}. Si usted no se registró, ignore este mensaje. Para no recibir más mensajes sobre su progreso: ${stopUrl}`,
       ],
     },
+    ht: {
+      subject: 'Tanpri konfime enskripsyon ou — Seminè Teyolojik Chapala',
+      lines: [
+        `Bonjou${n ? ' ' + n : ''},`, '',
+        'Mèsi paske ou enskri nan Seminè Teyolojik Chapala. Tanpri konfime enskripsyon ou lè ou louvri lyen ki anba a epi ou peze "Konfime imèl la". Sa konfime adrès imèl ou, se konsa nou voye sètifika ou yo ba ou, epi se konsa ou ka jwenn kòd etidyan ou ankò si ou ta janm pèdi l.', '',
+        'Konfime enskripsyon mwen:', `  ${link}`, '',
+        `Lyen an mache pandan ${INVITE_DAYS} jou.`, '',
+        `Si ou poko kòmanse, kòmanse ak nenpòt nan sèt kou fondasyon yo sou paj akèy la (${home}). Yo gratis, epi ou ka pran yo nan lòd ou vle.`, '',
+        'Se pou Senyè a beni etid ou,', 'Seminè Teyolojik Chapala', '',
+        '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Si se pa ou ki te enskri, pa okipe mesaj sa a. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`,
+      ],
+    },
     // French typography: a no-break space before « : », a narrow one before « ? ».
     fr: {
       subject: 'Veuillez confirmer votre inscription — Séminaire théologique de Chapala',

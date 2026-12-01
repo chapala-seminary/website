@@ -23,5 +23,8 @@ planned in Creole for now.
   (`worker/grading/text.js`, `public/assets/js/cts-fill.js`).
 - **Status:** draft. Every page carries the draft-translation notice. Dr. Cook
   is reviewing the Creole himself, and a native-speaker review is still to come.
-- **Not yet in Creole:** emails (they fall back to English, as for Swahili and
-  Tamil), the other 53 courses, and textbooks and readings.
+- **Emails:** verification, student code, certificate, welcome, progress
+  notes, graded answers, reviews, ministry assignments and the confirmation
+  invite are in Creole (`test/creole-services.test.mjs`). Award titles inside
+  them stay English.
+- **Not yet in Creole:** the other 53 courses, and textbooks and readings.
