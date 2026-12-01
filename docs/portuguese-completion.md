@@ -1,9 +1,9 @@
 # Portuguese completion — source baseline and delivery backlog
 
 Status: implementation in progress; no native theological acceptance claimed.
-Owner: Robert Allen. Executor: Codex. Integration target: beta; the parent
-repair session owns the current #406 → #331 → #412 merge/deployment sequence.
-This task never pushes or merges beta/main or changes those PR branches.
+Owner: Robert Allen. Executor: Codex. Integration target: beta; the parent CTS
+lead retains integration authority. This tranche never pushes or merges
+beta/main, deploys, or changes another delivery branch.
 
 ## Startup receipt (27 November 2026)
 
@@ -155,3 +155,33 @@ The parser-based count is974,795missing English word occurrences, replacing
 976,537from the initial regex-based report. The difference reflects decoded
 markup/word boundaries, not completed translation work. Public field and route
 counts are unchanged.
+
+
+## Pastoral Ministries draft refresh (30 November)
+
+The inventory now pins implementation commit
+17a436cd620f99fd39cdac9e806971d7babe926e, based on current reviewed beta
+6910b7db4544f3f7bf3452b7daa3be01fa04bbe3. Its 3,165 public source files contain
+86,117 language fields: 9,035 missing, 40,923 present without certified review,
+and 36,159 machine or otherwise unreviewed. Missing English source-word
+occurrences total 969,723. The built observation covers 1,878 Portuguese pages.
+These replace earlier snapshot counts; presence is not native acceptance.
+
+CTSPM now has a machine draft of all five assigned Harvey excerpts, five inline
+digests, ten standalone Part I/II readers, master's guidance, public assessment
+prompts, paper topics/criteria and surrounding room/paper/final interface copy.
+The full synthetic course journey passed all 29 study routes on desktop and
+phone, all twelve units, both tests, paper, optional final, honors, email,
+certificate/verification and restore. Build, full features and all 67 original
+journeys passed. See [the course draft](portuguese-pastoral-ministry.md).
+
+The course remains awaiting Wayne's language/theology, glossary, Scripture and
+written-submission decisions. Two inherited final source references and the
+paper activation-notice wording remain explicitly flagged. External editions,
+rights and unmarked/dynamic interface coverage still need their separate audit.
+The source-only inventory does not read grading banks or certify grading parity.
+
+Other unmerged course drafts are not assumed installed by this report. Keep
+held-source reconciliation and the remaining course/static/interface backlog
+open; do not close a coverage gap solely because a draft PR exists. No merge,
+deployment, production promotion or native/faculty acceptance is included.
