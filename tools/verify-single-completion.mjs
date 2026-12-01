@@ -29,6 +29,8 @@ async function open(c, track, count, textbook=false, existing=false, assoc=false
   await ctx.addInitScript(s=>{if(!sessionStorage.getItem('seeded')) {for(const [k,v] of Object.entries(s))localStorage.setItem(k,v); sessionStorage.setItem('seeded','1');}},seed);
   await ctx.route('**/*', route=> new URL(route.request().url()).origin===new URL(BASE).origin ? route.continue():route.abort());
   const page = await ctx.newPage();
+  // These textbook-only cases predate the separately scheduled ministry papers.
+  await page.clock.setFixedTime(new Date('2026-11-20T12:00:00Z'));
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
   await page.goto(`${BASE}/${c.page}`, {waitUntil:'load'});
   assert.deepEqual(errors,[],`${c.code}: page errors`); checks++;
