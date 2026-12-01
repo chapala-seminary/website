@@ -69,6 +69,7 @@ while private main already contains revised keys. This candidate changes neither
 PC2 public source nor its private keys. Resolve that pairing with its owners;
 do not restamp superseded French or waive the assertions. A separate
 continuation can exercise remaining checks but cannot turn this failed run green.
-The fresh full browser-journey result will be recorded after it completes.
+All 67 browser journeys passed, including the deterministic stale-device
+certificate case. Supplementary checks do not replace the failed official run.
 Integration, deployed-beta acceptance, native review and production promotion
 remain separate gates.

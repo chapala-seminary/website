@@ -171,3 +171,18 @@ pending. Draft notices and canonical English controls remain. Whole external
 books and downloads are outside this tranche. Coordinate private grading-bank
 integration separately, preserve the union of course dictionary declarations,
 and retain the separate assignment-email fix and paper-notice consistency gates.
+
+
+The refreshed manifest is pinned to implementation commit
+`ad716fe26fa162c999d3b251223404574ee3a82d`. It inventories 3,165 source files and
+86,127 language fields: 9,035 missing, 40,933 present without review metadata,
+and 36,159 machine or unreviewed with metadata. The built audit observes 1,878
+Portuguese routes and 131 missing interface entries. These are field/route
+counts, not distinct words, approved translations or a completeness percentage.
+The branch does not include other open Portuguese course drafts.
+
+The official full feature run remains failed on thirteen unchanged PC2 French
+provenance cases: private keys are ahead of beta's public Hennis source.
+Coordinate #439 with its owners rather than restamping superseded material.
+Church History's active-paper journey and focused checks pass; broader technical
+and faculty acceptance remain separate gates.
