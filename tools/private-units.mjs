@@ -57,7 +57,7 @@ export function mergeUnit(pub, keys, where = '') {
          neither fails the build nor shows half-translated. */
       const text = q.stem || q.prompt;
       if (text && typeof text === 'object') for (const [f, v] of Object.entries(extra)) {
-        if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+        if (!['why', 'keywords', 'model', 'answer', 'accept', 'tr'].includes(f) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
         const kept = Object.fromEntries(Object.entries(v).filter(([lang]) => lang === 'en' || lang === 'es' || text[lang] != null));
         extra[f] = kept;
       }
