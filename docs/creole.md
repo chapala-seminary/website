@@ -24,5 +24,4 @@ planned in Creole for now.
 - **Status:** draft. Every page carries the draft-translation notice. Dr. Cook
   is reviewing the Creole himself, and a native-speaker review is still to come.
 - **Not yet in Creole:** emails (they fall back to English, as for Swahili and
-  Tamil), the main static pages (`src/data/interface/static/ht/MainPages.json`),
-  the other 53 courses, and textbooks and readings.
+  Tamil), the other 53 courses, and textbooks and readings.
