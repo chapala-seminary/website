@@ -93,6 +93,8 @@ try {
      // gate. This is synthetic browser state, not a genuine award or credit.
      localStorage.setItem('cts_textbook_studybible_passed','true');
      localStorage.setItem('cts_textbook_hermeneuticsreadings_passed','true');
+     // ...and, from 1 Dec 2026, the course's ministry paper (src/data/required-from.json)
+     localStorage.setItem('cts_textbook_hermeneuticspaper_passed','true');
    },{s:student});
    await page.route('**/api/**',route=>{
      const api=new URL(route.request().url()).pathname;

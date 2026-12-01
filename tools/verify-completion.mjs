@@ -45,7 +45,9 @@ async function ctx(){ const c=await b.newContext({ extraHTTPHeaders: { 'x-test-g
 { const {c,p,posts}=await ctx();
   await p.goto(BASE+'/CTSActsUnit11.html');
   await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('cts_student', JSON.stringify({name:'Ben', email:'b-'+Math.random().toString(36).slice(2)+'@x.org', track:'mdiv'})); localStorage.setItem('cts_track','mdiv');
-    const pr={}; for(let i=1;i<=10;i++) pr['unit'+i]=true; localStorage.setItem('cts_acts_progress', JSON.stringify(pr)); });
+    const pr={}; for(let i=1;i<=10;i++) pr['unit'+i]=true; localStorage.setItem('cts_acts_progress', JSON.stringify(pr));
+    // from 1 Dec 2026 a master's completion also needs the ministry paper (src/data/required-from.json)
+    localStorage.setItem('cts_textbook_actspaper_passed','2026-12-01'); });
   await p.reload(); await p.waitForTimeout(500);
   ok(!(await p.evaluate(()=>localStorage.getItem('cts_done_codes')||'')).includes('CTSACTS'), 'not recorded before the last unit is passed');
   await p.evaluate(()=>{ const U=window.CTS_UNIT;
