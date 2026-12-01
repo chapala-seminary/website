@@ -42,7 +42,7 @@ export function inviteEmail({ name, lang }, { link, stopUrl, site }) {
   const n = firstName(name);
   const host = site.replace(/^https?:\/\//, '');
   const home = lang === 'en' ? `${site}/` : `${site}/${lang}/?cts_lang=${lang}`;
-  const t = {
+  const all = {
     en: {
       subject: 'Please confirm your registration — Chapala Theological Seminary',
       lines: [
@@ -80,7 +80,8 @@ export function inviteEmail({ name, lang }, { link, stopUrl, site }) {
         '--', `Vous recevez ce message parce que vous vous êtes inscrit sur ${host}. Si vous ne vous êtes pas inscrit, ignorez ce message. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`,
       ],
     },
-  }[lang];
+  };
+  const t = all[lang] || all.en;   // Portuguese has no wording here yet; it reads English
   return { subject: t.subject, text: t.lines.join('\n') };
 }
 
