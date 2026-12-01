@@ -88,6 +88,11 @@ async function checkCourse([slug, c]) {
     const t = catalog.textbooks[s];
     return !('requiredFrom' in t) || (t.requiredFrom != null && Date.parse(t.requiredFrom) <= Date.now());
   });
+  // From 1 Dec 2026 a master's completion also needs the course's ministry
+  // paper (src/data/required-from.json): "passed" means everything required is
+  // done, and the textbook hold below is then the textbook's alone.
+  for (const [s, a] of Object.entries(catalog.assessments || {}))
+    if (a.code === c.code && a.kind === 'paper') passed[`cts_textbook_${s}_passed`] = '2026-12-01';
   const held = need.length ? { ...passed } : null;
   for (const s of need) passed[`cts_textbook_${s}_passed`] = '2026-10-04';
   const certTrack = need.length ? { ...held, cts_student: JSON.stringify({ name: 'Prueba Test', track: 'cert' }), cts_track: 'cert' } : null;
