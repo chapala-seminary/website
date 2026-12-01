@@ -232,3 +232,14 @@ The front page lists elective reading tests apart from the 45 core ones
   directly (the three primary texts separately).
 - The Honors Reading Library page (`cts-honors.html`) still describes the
   rooms as "five complete readings", which remains true.
+
+### Swahili Pentecostal C2–5 draft readers
+
+The twenty complete assigned readings and 160 paired questions in
+`sw-pc-20261201` replace the earlier disclosed English fallback. The four room
+stores pair the Swahili text with English passage, whole-block and shelf-card
+source hashes. Source edits, including numeric years, stop the build until the
+translation is updated. Draft notices invite wording reports; native feedback
+is welcome without an indefinite publication hold. See
+[reading-bank revisions](reading-bank-revisions.md) for preserved earlier
+sittings, review assets and safe key publication.
