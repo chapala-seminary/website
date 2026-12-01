@@ -96,6 +96,7 @@ for (const [name, c] of [['production', prod], ['beta', prod.env?.beta]]) {
   /* AI grading (worker/grading/): Workers AI is bound as AI, and the fake model
      the suite uses is for test/wrangler.local.jsonc alone. */
   ok(c.ai?.binding === 'AI', `${name}: the Workers AI binding is called AI, which is what the grader reads`, JSON.stringify(c.ai));
+  ok(!c.vars?.MASTERS_PACE, `${name}: MASTERS_PACE is not set (it turns off the master's test pace rules, for the test suite only)`);
   ok(!c.vars?.AI_FAKE, `${name}: AI_FAKE is not set (it replaces the model with a fake, for the test suite only)`);
   ok(['live', 'shadow'].includes(c.vars?.GRADING_MODE), `${name}: GRADING_MODE is "live" or "shadow" (there is no "off")`, JSON.stringify(c.vars?.GRADING_MODE));
   for (const k of ['GRADER_MODEL', 'GRADER_MODEL_FALLBACK', 'GRADER_PROMPT_VERSION'])

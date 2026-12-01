@@ -13,7 +13,7 @@ import { notifyBatch } from '../notify.js';
 import { exactFill, normAnswer, wordCount, copiedOnly } from './text.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 import { counts, requirements, evaluate, lockKind, lockMinutes, need, looksLikeInstruction,
-  MIN_SA_WORDS, MAX_FILL_CHARS, MAX_SA_CHARS, HOURLY_CAP } from './rules.js';
+  MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, isMasters, MAX_FILL_CHARS, MAX_SA_CHARS, HOURLY_CAP } from './rules.js';
 import { gradeBatch, modelsOf, GRADING_BUDGET_MS, CHUNK } from './model.js';
 import { SINGLES } from './singles.js';
 
@@ -692,7 +692,7 @@ export async function gradeWritten(env, attempt, entries) {
     if (!text.trim()) { out[i] = { verdict: 'not_met', by: 'rule', feedback: canned('blank', lang) }; return; }
     // short answer, in the order the contract sets: cheap rules, then injection, then the model
     const prompt = pick(e.key.prompt, lang);
-    if (wordCount(text) < MIN_SA_WORDS) { out[i] = { verdict: 'needs_expansion', by: 'rule', feedback: canned('short', lang) }; return; }
+    if (wordCount(text) < MIN_SA_WORDS + (env.MASTERS_PACE !== 'off' && isMasters(attempt.track) ? MASTERS_EXTRA_SA_WORDS : 0)) { out[i] = { verdict: 'needs_expansion', by: 'rule', feedback: canned('short', lang) }; return; }
     if (copiedOnly(prompt, text) || copiedOnly(pick(e.key.prompt, 'en'), text)) { out[i] = { verdict: 'not_met', by: 'rule', feedback: canned('copied', lang) }; return; }
     if (looksLikeInstruction(text)) { out[i] = { verdict: 'pending', by: 'rule', feedback: canned('held', lang), held: 'injection' }; return; }
     toModel.sa.push(i);

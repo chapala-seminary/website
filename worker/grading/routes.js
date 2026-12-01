@@ -12,9 +12,9 @@
  * (`h`), so the student code, the failed-lookup throttle and the error shapes
  * are the ones every other route uses.
  */
-import { loadScope, loadKeys, loadStudent, loadAttempt, trackOf, nowIso, itemsOf, standing, bankedFor,
+import { parseScope, loadScope, loadKeys, loadStudent, loadAttempt, trackOf, nowIso, itemsOf, standing, bankedFor,
   attemptView, resultOf, settle, gradeWritten, gradedThisHour, canned, disclosureOf, feedbackFor } from './attempts.js';
-import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS_MAX, MIN_SA_WORDS } from './rules.js';
+import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS_MAX, MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, MASTERS_MIN_TEST_MIN, MASTERS_OPEN_WINDOW_MIN, earliestSubmit, isMasters } from './rules.js';
 
 import { wordCount } from './text.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
@@ -96,6 +96,16 @@ async function startAttempt(request, env, h) {
     // A simultaneous submission may have closed it while the profile loaded.
     attempt = await loadAttempt(env, attempt.id);
     if (!attempt) return h.fail(404, 'no such attempt');
+  }
+  // Master's tracks: one unit, textbook or readings test open at a time. A sitting
+  // left open longer than the window no longer blocks (it was abandoned).
+  if (!attempt && env.MASTERS_PACE !== 'off' && isMasters(track) && MASTERS_MIN_TEST_MIN[scope.type]) {
+    const since = new Date(Date.now() - MASTERS_OPEN_WINDOW_MIN * 60000).toISOString();
+    const other = (await env.DB.prepare(
+      "SELECT scope, started_at FROM attempts WHERE student_id = ? AND shadow = 0 AND status = 'open' AND scope != ? AND started_at > ? ORDER BY started_at DESC LIMIT 20")
+      .bind(student.id, scope.scope, since).all()).results ?? [];
+    const busy = other.find((a) => MASTERS_MIN_TEST_MIN[(parseScope(a.scope) || {}).type]);
+    if (busy) return h.json({ error: 'another test is open: finish and submit it first', otherOpen: busy.scope }, 409);
   }
   if (!attempt) {
     const id = crypto.randomUUID();
@@ -183,7 +193,7 @@ async function gradeAnswers(request, env, h) {
   const fresh = asked.filter((a) => !done.has(a.qid) && !(a.kind === 'sa' && banked.sa.includes(a.qid)) && !(a.kind === 'fill' && bankedFill.has(a.qid)));
   // Validate the whole batch before grading any item. Students may expand and
   // resend in this same open sitting; no failed grade or lockout is written.
-  const short = fresh.filter((a) => a.kind === 'sa' && a.answer.trim() && wordCount(a.answer) < MIN_SA_WORDS);
+  const short = fresh.filter((a) => a.kind === 'sa' && a.answer.trim() && wordCount(a.answer) < MIN_SA_WORDS + (env.MASTERS_PACE !== 'off' && isMasters(attempt.track) ? MASTERS_EXTRA_SA_WORDS : 0));
   if (short.length) return h.json({ error: canned('short', attempt.lang), needsExpansion: short.map((a) => a.qid) }, 422);
   if (fresh.length && (await gradedThisHour(env, student.id)) + fresh.length > HOURLY_CAP)
     return h.json({ error: 'too many answers graded this hour. Wait a while and try again.' }, 429, { 'retry-after': '600' });
@@ -219,6 +229,8 @@ async function submit(request, env, h, attemptId) {
   const scope = await loadScope(env, attempt.scope);
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
   if (crossVersionLock) return familyLockReply(h, crossVersionLock);
+  const earliest = scope && env.MASTERS_PACE !== 'off' ? earliestSubmit(attempt.track, scope.type, attempt.started_at) : null;
+  if (earliest) return h.json({ error: 'too soon to submit this test', earliest }, 425);
   const r = await settle(env, attempt.id, { submitting: true });
   return h.json(r.result);
 }
