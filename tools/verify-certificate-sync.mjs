@@ -60,7 +60,7 @@ try {
  }
  // A course earned at Associate rigor must not appear to be an M.Div award
  // just because the learner later selects M.Div as the CURRENT program.
- // In this **wording-only** browser scenario, synthetic textbook/reading passes
+ // In this **wording-only** browser scenario, synthetic textbook/reading/paper passes
  // satisfy the pre-existing local master's gate so we can inspect the label.
  // The distinct concern that this gate may hide an already earned lower-level
  // certificate after a track switch is tracked separately in issue #185.
@@ -80,7 +80,7 @@ try {
      progress:catalog.courses.hermeneutics.units.map(unit=>({course:'hermeneutics',unit})),
      doneCodes:['CTSHERMENEUTICS'],
      completions:[{code:'CTSHERMENEUTICS',track:'assoc'}],
-     textbooks:[{textbook:'studybible'},{textbook:'hermeneuticsreadings'}],
+     textbooks:[{textbook:'studybible'},{textbook:'hermeneuticsreadings'},{textbook:'hermeneuticspaper'}],
      certificates:[]
    };
    await ctx.addInitScript(({s})=>{
@@ -93,6 +93,7 @@ try {
      // gate. This is synthetic browser state, not a genuine award or credit.
      localStorage.setItem('cts_textbook_studybible_passed','true');
      localStorage.setItem('cts_textbook_hermeneuticsreadings_passed','true');
+     localStorage.setItem('cts_textbook_hermeneuticspaper_passed','true');
    },{s:student});
    await page.route('**/api/**',route=>{
      const api=new URL(route.request().url()).pathname;

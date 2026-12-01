@@ -60,8 +60,9 @@ async function context({ active = false } = {}) {
   }
   return ctx;
 }
-async function openOn(ctx, page, seed) {
+async function openOn(ctx, page, seed, fixedTime = null) {
   const p = await ctx.newPage();
+  if (fixedTime) await p.clock.setFixedTime(new Date(fixedTime));
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`${BASE}/${page}`, { waitUntil: 'load' });
@@ -166,8 +167,11 @@ async function answer(p, right, lang = 'en') {
 async function certFor(seed, active = true) {
   const ctx = await context({ active });
   // the seed on a unit page first, where a student's progress lives (verify-certificate-unlock.mjs says why)
-  await openOn(ctx, LAST, seed);
+  // Isolate the historical two-test requirement from the later ministry paper.
+  const beforePapers = '2026-11-20T12:00:00Z';
+  await openOn(ctx, LAST, seed, beforePapers);
   const p = await ctx.newPage();
+  await p.clock.setFixedTime(new Date(beforePapers));
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`${BASE}/${CERT}`, { waitUntil: 'load' });
