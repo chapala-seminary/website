@@ -14,7 +14,8 @@ const TAG = '<script src="/cts-lang.js"></script>';
 export function injectLang(dir) {
   let added = 0;
   for (const f of fs.readdirSync(dir)) {
-    if (!f.endsWith('.html')) continue;
+    // The 404 page reads cts_lang itself and must not save it or redirect.
+    if (!f.endsWith('.html') || f === '404.html') continue;
     const file = path.join(dir, f);
     const html = fs.readFileSync(file, 'utf8');
     if (html.includes('cts-lang.js')) continue;
