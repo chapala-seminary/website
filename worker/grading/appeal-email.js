@@ -7,9 +7,16 @@ import { emailLanguage, languageLink } from '../email.js';
 
 export function appealEmail({ name, upheld, passed, courseDone, feedback, site, lang }) {
   lang = emailLanguage(lang);
-  const fb = feedback ? { pt: `\n\nComentário da revisão: ${feedback}`, en: `\n\nComment from the review: ${feedback}`, es: `\n\nComentario de la revisión: ${feedback}`, fr: `\n\nCommentaire de la révision : ${feedback}` }[lang] : '';
+  const fb = feedback ? { ht: `\n\nKòmantè revizyon an: ${feedback}`, pt: `\n\nComentário da revisão: ${feedback}`, en: `\n\nComment from the review: ${feedback}`, es: `\n\nComentario de la revisión: ${feedback}`, fr: `\n\nCommentaire de la révision : ${feedback}` }[lang] : '';
   const ptSite = languageLink(site || 'https://chapalaseminary.org', 'index.html', 'pt');
+  const htSite = languageLink(site || 'https://chapalaseminary.org', 'index.html', 'ht');
   const T = {
+    ht: {
+      subject: upheld ? 'Nou revize repons ou ankò' : 'Yo chanje repons ou',
+      text: `Bonjou ${name},\n\nOu te mande Seminè Teyolojik Chapala revize yon repons ekri ankò. ` +
+        (upheld ? 'Yo revize l, epi premye rezilta a rete.' : `Yo revize l, epi kounye a repons ou konte kòm kòrèk.${passed ? ' Kounye a ou reyisi egzamen sa a.' : ''}${courseDone ? ' Kounye a ou fini kou a.' : ''}`) +
+        `${fb}\n\nLouvri ${htSite} epi ale sou paj kote ou te ye a pou wè l.\n\nSeminè Teyolojik Chapala`,
+    },
     pt: {
       subject: upheld ? 'Revisamos sua resposta novamente' : 'Sua resposta foi alterada',
       text: `Olá, ${name},\n\nVocê pediu ao Seminário Teológico de Chapala que revisasse uma resposta escrita. ` +

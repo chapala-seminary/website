@@ -133,9 +133,10 @@ const pageCopy = (title: string, description: string): Copy => ({ title, descrip
 /* The home page's description for the dictionary languages (Swahili,
    Portuguese, Tamil), which PAGE_META does not cover; tools/inject-seo.mjs
    writes it into /sw/, /pt/ and /ta/index.html. */
-export const HOME_DESCRIPTION_MORE: Record<'sw' | 'pt' | 'ta', string> = {
+export const HOME_DESCRIPTION_MORE: Record<'sw' | 'pt' | 'ta' | 'ht', string> = {
   sw: 'Kozi za bure za Biblia na theolojia kwa Kiingereza na Kihispania, zenye tafsiri za Kifaransa, Kiswahili, Kireno na Kitamil. Soma kwa simu yako.',
   pt: 'Cursos gratuitos de Bíblia e teologia em inglês e espanhol, com traduções em francês, suaíli, português e tâmil. Estude no celular e ganhe um certificado.',
+  ht: 'Kou Bib ak teyoloji gratis an anglè ak an panyòl, ak tradiksyon an franse, swahili, pòtigè, tamoul ak kreyòl. Etidye sou telefòn ou epi resevwa yon sètifika.',
   ta: 'ஆங்கிலம், ஸ்பானிய மொழிகளில் இலவச வேதாகம, இறையியல் பாடநெறிகள்; பிரெஞ்சு, சுவாஹிலி, போர்த்துகீசியம், தமிழ் மொழிபெயர்ப்புகளுடன். கைபேசியில் படியுங்கள்.',
 };
 

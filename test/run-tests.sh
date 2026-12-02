@@ -24,6 +24,7 @@ node test/swahili-pentecostal-release.test.mjs --built
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
+node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs

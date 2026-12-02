@@ -46,7 +46,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const KEYS = resolveKeysRoot();
 const PUBLIC_FIELDS = new Set(['stem', 'options', 'prompt']);
 const FIELDS = ['stem', 'prompt', 'options', 'why', 'answer', 'accept', 'keywords', 'model'];
-const LANGS = ['es', 'fr', 'sw', 'pt', 'ta'];
+const LANGS = ['es', 'fr', 'sw', 'pt', 'ta', 'ht'];
 const fixes = JSON.parse(fs.readFileSync(file, 'utf8'));
 const files = new Map();
 const load = p => { if (!files.has(p)) files.set(p, JSON.parse(fs.readFileSync(p, 'utf8'))); return files.get(p); };
