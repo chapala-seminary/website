@@ -235,18 +235,19 @@ export async function passPaperByFaculty(env, id, { by, note }) {
 }
 export function facultyPaperEmail({ name, note, link, lang }) {
   lang = emailLanguage(lang);
-  return {
+  const t = {
     ht: { subject: 'Yo revize devwa ministè ou', text: `Bonjou ${name},\n\nFakilte Seminè Teyolojik Chapala revize devwa ministè ou, epi li satisfè nòm nan.\n\n${note}\n\nPaj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
     en: { subject: 'Your ministry assignment has been reviewed', text: `Dear ${name},\n\nThe faculty of Chapala Theological Seminary has reviewed your ministry assignment, and it meets the standard.\n\n${note}\n\nThe assignment page:\n${link}\n\nChapala Theological Seminary` },
     es: { subject: 'Su tarea ministerial ha sido revisada', text: `Estimado/a ${name}:\n\nLa facultad del Seminario Teológico de Chapala ha revisado su tarea ministerial, y cumple el nivel.\n\n${note}\n\nLa página de la tarea:\n${link}\n\nSeminario Teológico de Chapala` },
     fr: { subject: 'Votre travail pastoral a été revu', text: `Bonjour ${name},\n\nLa faculté du Séminaire théologique de Chapala a revu votre travail pastoral : il atteint le niveau requis.\n\n${note}\n\nLa page du travail :\n${link}\n\nSéminaire théologique de Chapala` },
-  }[lang];
+  };
+  return t[lang] || t.en;   // a language without its own wording (Portuguese, Swahili, Tamil) reads English
 }
 
 /* The result by email, only to a confirmed address. Never fails the request. */
 export function paperEmail({ name, passed, total, pass, link, lang }) {
   lang = emailLanguage(lang);
-  return {
+  const t = {
     ht: { subject: passed ? 'Devwa ministè ou satisfè nòm nan' : 'Yo korije devwa ministè ou',
       text: `Bonjou ${name},\n\nYo korije devwa ministè ou nan Seminè Teyolojik Chapala: ${total} sou 100 (${pass} satisfè nòm nan). ${passed ? 'Li satisfè nòm nan.' : 'Tanpri li kòmantè yo, revize l epi soumèt li ankò.'}\n\nNòt yo ak kòmantè yo sou paj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
     en: { subject: passed ? 'Your ministry assignment meets the standard' : 'Your ministry assignment has been graded',
@@ -255,7 +256,8 @@ export function paperEmail({ name, passed, total, pass, link, lang }) {
       text: `Estimado/a ${name}:\n\nSu tarea ministerial en el Seminario Teológico de Chapala ha sido calificada: ${total} de 100 (${pass} cumple el nivel). ${passed ? 'Cumple el nivel.' : 'Lea los comentarios, revísela y envíela de nuevo.'}\n\nLas puntuaciones y los comentarios están en la página de la tarea:\n${link}\n\nSeminario Teológico de Chapala` },
     fr: { subject: passed ? 'Votre travail pastoral atteint le niveau requis' : 'Votre travail pastoral a été corrigé',
       text: `Bonjour ${name},\n\nVotre travail pastoral au Séminaire théologique de Chapala a été corrigé : ${total} sur 100 (${pass} atteint le niveau requis). ${passed ? 'Il atteint le niveau requis.' : 'Lisez les commentaires, révisez-le et envoyez-le de nouveau.'}\n\nLes notes et les commentaires sont sur la page du travail :\n${link}\n\nSéminaire théologique de Chapala` },
-  }[lang];
+  };
+  return t[lang] || t.en;   // a language without its own wording (Portuguese, Swahili, Tamil) reads English
 }
 async function tellStudent(env, student, row, def) {
   try {

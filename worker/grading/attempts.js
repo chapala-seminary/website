@@ -74,6 +74,8 @@ export async function loadScope(env, scope) {
   for (const k of Object.keys(qids)) qids[k].sort((a, b) => indexOf(a) - indexOf(b));
   if (!qids.mc.length && !qids.fill.length && !qids.sa.length) return null;
   if (info.revision && meta?.keyRevision !== info.revision) return null;
+  if (info.revision && (!Number.isInteger(meta.n) || meta.n < 1 || qids.mc.length || qids.sa.length ||
+      qids.fill.length !== meta.n || qids.fill.some((qid,i)=>qid!==`${info.prefix}fill/${i}`))) return null;
   return { ...info, scope, qids, meta, groups };
 }
 
