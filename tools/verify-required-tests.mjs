@@ -60,9 +60,8 @@ async function context({ active = false } = {}) {
   }
   return ctx;
 }
-async function openOn(ctx, page, seed, fixedTime = null) {
+async function openOn(ctx, page, seed) {
   const p = await ctx.newPage();
-  if (fixedTime) await p.clock.setFixedTime(new Date(fixedTime));
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`${BASE}/${page}`, { waitUntil: 'load' });
@@ -167,11 +166,8 @@ async function answer(p, right, lang = 'en') {
 async function certFor(seed, active = true) {
   const ctx = await context({ active });
   // the seed on a unit page first, where a student's progress lives (verify-certificate-unlock.mjs says why)
-  // Isolate the historical two-test requirement from the later ministry paper.
-  const beforePapers = '2026-11-20T12:00:00Z';
-  await openOn(ctx, LAST, seed, beforePapers);
+  await openOn(ctx, LAST, seed);
   const p = await ctx.newPage();
-  await p.clock.setFixedTime(new Date(beforePapers));
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(`${BASE}/${CERT}`, { waitUntil: 'load' });
@@ -187,6 +183,9 @@ async function certFor(seed, active = true) {
   return { ...r, errs };
 }
 const passBook = { cts_textbook_pentecostal_passed: '2026-10-09' }, passRead = { cts_textbook_pentecostalreadings_passed: '2026-10-09' };
+// From 1 Dec 2026 a master's completion also needs the course's ministry paper
+// (src/data/required-from.json); the cases below that expect the diploma pass it.
+const passPaper = { cts_textbook_pentecostalpaper_passed: '2026-12-01' };
 {
   const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook });
   ok(!r.diploma && /required-reading test/i.test(r.note), 'in force: textbook passed, reading test not -- the M.Div. diploma waits and says for what', r);
@@ -202,11 +201,11 @@ const passBook = { cts_textbook_pentecostal_passed: '2026-10-09' }, passRead = {
   ok(!r.diploma && /two tests/i.test(r.note), 'in force: neither passed -- the note names both tests', r.note);
 }
 {
-  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passRead });
+  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passRead, ...passPaper });
   ok(r.diploma && !r.note && r.done.includes(CODE), 'in force: both passed -- the diploma shows and the course is recorded', r);
 }
 {
-  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, cts_textbook_pentecostalreadings_exempt: 'record' });
+  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passPaper, cts_textbook_pentecostalreadings_exempt: 'record' });
   ok(r.diploma && !r.note, 'in force: a master\'s completion the record held before activation is not held by the reading test', r);
 }
 {
@@ -214,7 +213,7 @@ const passBook = { cts_textbook_pentecostal_passed: '2026-10-09' }, passRead = {
   ok(r.diploma && r.done.includes(CODE), 'in force: a Certificate-track student is held by neither test', r);
 }
 {
-  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook }, false);
+  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passPaper }, false);
   ok(r.diploma && !r.note, 'as shipped: the reading test does not hold a master\'s student who passed the textbook test', r);
 }
 {

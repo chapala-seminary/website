@@ -39,7 +39,7 @@ source correction; activation and credit rules remain unchanged.
 
 The separate [assignment-email fix](https://github.com/chapala-seminary/website/pull/441)
 remains a release dependency for Portuguese students with confirmed email. Its
-proposed English fallback is not a completed Portuguese assignment-email translation.
+English fallback is not a completed Portuguese assignment-email translation.
 The course's synthetic journey uses local email confirmation and certificate
 verification; it must not be described as validation of Portuguese graded-paper mail.
 
@@ -54,22 +54,22 @@ explicit pre-paper clocks and check the recorded paper activation boundary.
 The two-device certificate regression delays the real sync until the stale
 page is visible, preserving its one-refresh assertion without a timing race.
 
-Validation: the Node 24 live build and twelve focused Church History
-source/built checks passed. Private Worker matcher/source/payload and SQLite
-refresh checks passed. The complete synthetic Portuguese journey passed with
-active reading/paper requirements: no completion after units or both tests,
-then exactly one CTSCH M.Div. completion after the paper. It also checks honors,
-optional final, email confirmation, certificate PDF/verification and phone
-restore. Fake grading and log-only mail are used; no native review is implied.
+Validation against the candidate based on beta
+`d7fc869ddb3d2d85465aff8c7a2b4ebbb32d49c7` passed: Node 24 live and fresh shadow
+builds, the complete feature suite (including browser checks), all 67 existing
+journeys and twelve focused Church History source/built checks. The paired
+private Worker matcher/source/payload and SQLite refresh checks also passed.
 
-The official full feature run is **not green**: it stopped on thirteen French
-provenance failures in CTSElecPC2. Public beta still predates the matching
-[Hennis Course 2 revision](https://github.com/chapala-seminary/website/pull/439),
-while private main already contains revised keys. This candidate changes neither
-PC2 public source nor its private keys. Resolve that pairing with its owners;
-do not restamp superseded French or waive the assertions. A separate
-continuation can exercise remaining checks but cannot turn this failed run green.
-All 67 browser journeys passed, including the deterministic stale-device
-certificate case. Supplementary checks do not replace the failed official run.
-Integration, deployed-beta acceptance, native review and production promotion
-remain separate gates.
+The complete synthetic Portuguese journey passed with active reading/paper
+requirements: no completion after units or both tests, then exactly one CTSCH
+M.Div. completion after the paper. It covers 54 desktop/phone study-route visits,
+honors, the optional final, email confirmation, certificate PDF/verification and
+phone restore. The PDF was rendered and visually inspected. Fake grading and
+log-only mail are used; this does not validate Portuguese graded-paper mail or
+establish native/faculty acceptance.
+
+Current beta's reviewed calendar fixtures are retained, with five additional
+checks at actual paper activation boundaries. The source and coverage manifests
+retain exact hashes and commit pins. Paired grading integration, hosted CI,
+deployed-beta acceptance, Wayne's review and production promotion remain
+separate gates. Nothing was merged into beta or main or deployed by this task.

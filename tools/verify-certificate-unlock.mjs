@@ -73,12 +73,6 @@ async function checkCourse([slug, c]) {
   const files = pages(c.pages);
   if (!files.length) { fails.push(`${c.pages}: no certificate page found`); checks++; return; }
   const passed = { cts_student: JSON.stringify({ name: 'Prueba Test', track: 'mdiv' }), cts_track: 'mdiv' };
-  // A fully qualified current student has passed separately dated assessments
-  // too. Keep them satisfied in the textbook-only hold cases below.
-  for (const [assessment, a] of Object.entries(catalog.assessments)) {
-    if (a.code === c.code && a.requiredFrom != null && Date.parse(a.requiredFrom) <= Date.now())
-      passed[`cts_textbook_${assessment}_passed`] = new Date().toISOString().slice(0, 10);
-  }
   const progress = {};
   for (const u of c.units) { progress[`unit${u}`] = true; passed[`cts_${slug}_u${u}_mc_passed`] = '1'; }
   passed[`cts_${slug}_progress`] = JSON.stringify(progress);
@@ -94,6 +88,11 @@ async function checkCourse([slug, c]) {
     const t = catalog.textbooks[s];
     return !('requiredFrom' in t) || (t.requiredFrom != null && Date.parse(t.requiredFrom) <= Date.now());
   });
+  // From 1 Dec 2026 a master's completion also needs the course's ministry
+  // paper (src/data/required-from.json): "passed" means everything required is
+  // done, and the textbook hold below is then the textbook's alone.
+  for (const [s, a] of Object.entries(catalog.assessments || {}))
+    if (a.code === c.code && a.kind === 'paper') passed[`cts_textbook_${s}_passed`] = '2026-12-01';
   const held = need.length ? { ...passed } : null;
   for (const s of need) passed[`cts_textbook_${s}_passed`] = '2026-10-04';
   const certTrack = need.length ? { ...held, cts_student: JSON.stringify({ name: 'Prueba Test', track: 'cert' }), cts_track: 'cert' } : null;

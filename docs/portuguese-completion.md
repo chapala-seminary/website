@@ -114,12 +114,12 @@ No paid translation service is authorized. Preserve English source controls,
 all storage keys/credit, grading rules, stable question IDs/option order and
 activation dates in every tranche. Private grading material stays private.
 
-## Current verification and publication limits
+## Initial verification and publication limits (27 November)
 
 Six focused inventory tests pass. The baseline build passed and observed 1,878 Portuguese HTML routes, all declaring
 Portuguese, with 157 missing dictionary entries. This is a built-file audit, not
-a live interaction claim. The full feature suite is running; independent
-review remains pending; this baseline is not ready to merge. No beta deployment or live acceptance is claimed. Robert authorized satoshisound
+a live interaction claim. At that checkpoint the full feature suite and independent
+review were pending; that initial baseline was not ready to merge. No beta deployment or live acceptance is claimed. Robert authorized satoshisound
 for beta publication; the separate documentation candidate is PR #418. The source manifest PR is the
 first delivery; subsequent tranches stay open until their own acceptance passes.
 
@@ -162,7 +162,7 @@ counts are unchanged.
 The isolated CTSCH draft adds the five assigned Hurst excerpts, five reading
 room digests, ten standalone Part I/II readers, master's guidance, assessment
 prompts, paper topics/criteria and Portuguese study controls. This is a candidate
-against beta `6910b7db4544f3f7bf3452b7daa3be01fa04bbe3`; it does not imply
+against beta `d7fc869ddb3d2d85465aff8c7a2b4ebbb32d49c7`; it does not imply
 that separately open course drafts have been integrated. See
 [the course scope and release gates](portuguese-church-history.md).
 
@@ -173,16 +173,16 @@ integration separately, preserve the union of course dictionary declarations,
 and retain the separate assignment-email fix and paper-notice consistency gates.
 
 
-The refreshed manifest is pinned to implementation commit
-`ad716fe26fa162c999d3b251223404574ee3a82d`. It inventories 3,165 source files and
-86,127 language fields: 9,035 missing, 40,933 present without review metadata,
-and 36,159 machine or unreviewed with metadata. The built audit observes 1,878
+The refreshed manifest records its exact source commit and tree. It inventories
+3,165 source files and 86,219 language fields: 9,035 missing, 40,933 present without review metadata,
+and 36,251 machine or unreviewed with metadata. The built audit observes 1,878
 Portuguese routes and 131 missing interface entries. These are field/route
 counts, not distinct words, approved translations or a completeness percentage.
 The branch does not include other open Portuguese course drafts.
 
-The official full feature run remains failed on thirteen unchanged PC2 French
-provenance cases: private keys are ahead of beta's public Hennis source.
-Coordinate #439 with its owners rather than restamping superseded material.
-Church History's active-paper journey and focused checks pass; broader technical
-and faculty acceptance remain separate gates.
+The candidate incorporates beta `d7fc869d`, including the reviewed PC2 source
+and calendar fixtures. Fresh live/shadow builds, the complete feature suite,
+all 67 browser journeys and the full active-paper Portuguese Church History
+journey passed locally. Paired grading integration, hosted CI, deployed-beta
+acceptance and Wayne's decisions remain separate gates. No beta/main merge or
+deployment is part of this draft delivery.

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {test} from 'node:test';
-const baseline='6910b7db4544f3f7bf3452b7daa3be01fa04bbe3';
+const baseline='d7fc869ddb3d2d85465aff8c7a2b4ebbb32d49c7';
 function originalValues(a,b,at='') {
   if(Array.isArray(a)){assert.equal(b.length,a.length,at);a.forEach((v,i)=>originalValues(v,b[i],at+'/'+i));}
   else if(a&&typeof a==='object')for(const [key,value] of Object.entries(a)){assert.ok(Object.hasOwn(b,key),at+'/'+key);originalValues(value,b[key],at+'/'+key);}
