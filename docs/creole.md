@@ -50,6 +50,11 @@ Answers and accepted forms are in assessment-keys (`tr.ht`, status `machine`).
 `apply` checks every passage keeps the English tags and every question one
 blank; a part that does not pair stays in English. Bible quotations follow
 Bib La where the translator was confident and are otherwise faithful
-translations: they still need a check against a printed Bib La. Part II
-readings and the ministry-paper pages are not in Creole yet.
+translations: they still need a check against a printed Bib La.
+
+**Master's pages and Part II readings** (same day): each course's master's
+page and its five Part II readings, 312 pages, in
+`src/data/interface/static/ht/<Course>Masters.json`, made with
+`tools/language-static-pages.mjs` (extract/apply; same checks). The
+ministry-paper pages are not in Creole yet.
 
