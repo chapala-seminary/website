@@ -180,7 +180,7 @@ being counted as integrated. Held faculty material remains held.
 
 
 Manifest refresh for this tranche pins implementation commit
-`7f4901854f00dbecb0d399dcda5860bd1f7ed69a`: 3,226 public source/reference
+`4b6d406e711de3011b95a8f649aa5465e8dea91b`: 3,227 public source/reference
 files, 86,804 measured English language fields, 9,035 missing Portuguese fields,
 36,250 machine/unreviewed fields and 41,519 other present/unreviewed fields.
 Missing fields contain 969,298 source word occurrences, including repetition.
