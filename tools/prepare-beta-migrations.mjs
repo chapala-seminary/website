@@ -21,3 +21,11 @@ const result = spawnSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'chapa
 });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
+
+// One bounded, counts-only cleanup of the failed Swahili acceptance probe.
+// It uses this existing beta credential only after migrations succeed.
+const cleanup = spawnSync(process.execPath, ['tools/cleanup-swahili-beta-probe.mjs', '--apply'], {
+  stdio: 'inherit', env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: account },
+});
+if (cleanup.error) throw cleanup.error;
+if (cleanup.status !== 0) process.exit(cleanup.status || 1);
