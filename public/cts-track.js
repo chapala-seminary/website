@@ -1,7 +1,7 @@
 /* CTS "Change track" control.
    Appears (bottom-left, screen only) once a student has registered, letting them
    switch between Certificate of Ministry / Associate of Divinity / Master of Divinity
-   / Master of Theology at any time. Writes cts_track using the token this page expects
+   / Master of Theology / JTS Associate Track (2 Dec 2026) at any time. Writes cts_track using the token this page expects
    (handles mth/thm). Associate of Divinity is certificate-level study toward a 25-course
    degree, so it sets the certificate rigor and records the goal (cts_goal); the other
    choices clear that goal. Then reloads so the new rigor and certificate routing take effect. */
@@ -51,10 +51,10 @@
     return l.slice(0, 2);
   }
   var LABELS = {
-    es: { tg: "Cambiar plan", cert: "Certificado de Ministerio", assoc: "Asociado en Divinidad", mdiv: "Maestr\u00eda en Divinidad", thm: "Maestr\u00eda en Teolog\u00eda" },
-    fr: { tg: "Changer de parcours", cert: "Certificat de minist\u00e8re", assoc: "Dipl\u00f4me associ\u00e9 en th\u00e9ologie", mdiv: "Master en th\u00e9ologie pastorale (M.Div.)", thm: "Master en th\u00e9ologie (Th.M.)" },
-    sw: { tg: "Badilisha programu", cert: "Cheti", assoc: "Shahada ya Mshiriki", mdiv: "Shahada ya Uzamili ya Huduma ya Kiungu (M.Div.)", thm: "Shahada ya Uzamili ya Teolojia (Th.M.)" },
-    en: { tg: "Change track", cert: "Certificate of Ministry", assoc: "Associate of Divinity", mdiv: "Master of Divinity", thm: "Master of Theology" }
+    es: { tg: "Cambiar plan", cert: "Certificado de Ministerio", assoc: "Asociado en Divinidad", mdiv: "Maestr\u00eda en Divinidad", thm: "Maestr\u00eda en Teolog\u00eda", jts: "Programa Asociado JTS" },
+    fr: { tg: "Changer de parcours", cert: "Certificat de minist\u00e8re", assoc: "Dipl\u00f4me associ\u00e9 en th\u00e9ologie", mdiv: "Master en th\u00e9ologie pastorale (M.Div.)", thm: "Master en th\u00e9ologie (Th.M.)", jts: "Parcours associ\u00e9 JTS" },
+    sw: { tg: "Badilisha programu", cert: "Cheti", assoc: "Shahada ya Mshiriki", mdiv: "Shahada ya Uzamili ya Huduma ya Kiungu (M.Div.)", thm: "Shahada ya Uzamili ya Teolojia (Th.M.)", jts: "Mpango wa Ushirika wa JTS" },
+    en: { tg: "Change track", cert: "Certificate of Ministry", assoc: "Associate of Divinity", mdiv: "Master of Divinity", thm: "Master of Theology", jts: "JTS Associate Track" }
   };
   function labels() { return LABELS[pageLang()] || LABELS.en; }
   /* The labels follow the page's language switch; they were fixed at load, so
@@ -92,6 +92,7 @@
         '<button data-t="assoc">' + L.assoc + '</button>' +
         '<button data-t="mdiv">' + L.mdiv + '</button>' +
         '<button data-t="thm">' + L.thm + '</button>' +
+        '<button data-t="jts">' + L.jts + '</button>' +
       '</div>';
     document.body.appendChild(wrap);
     if (typeof MutationObserver !== "undefined")

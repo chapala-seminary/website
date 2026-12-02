@@ -119,7 +119,7 @@
     var KEY = { state: "cts_textbook_" + slug + "_state", lock: "cts_textbook_" + slug + "_lock", passed: "cts_textbook_" + slug + "_passed", pending: "cts_textbook_" + slug + "_pending" };
     var LOCK_MASTERS_MIN = 15, LOCK_CERT_MIN = 2;
     function track() { var s = jget("cts_student", null); return String(lsGet("cts_track") || (s && s.track) || "cert").toLowerCase(); }
-    function isMasters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth"; }
+    function isMasters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts"; }
     function lockUntil() { return parseInt(lsGet(KEY.lock) || "0", 10) || 0; }
     function lockRemaining() { var u = lockUntil(); return u > Date.now() ? Math.ceil((u - Date.now()) / 60000) : 0; }
     function passedOn() { return lsGet(KEY.passed); }
