@@ -25,6 +25,8 @@ planned in Creole for now.
   `tools/import-language.mjs --lang ht` and stamped `machine`. Keys are in
   assessment-keys `eb7fd2c`. Fill-in answers are accepted in Creole or English
   (`worker/grading/text.js`, `public/assets/js/cts-fill.js`).
+- **Glossary:** one Kreyòl rendering per recurring term, the variants found and
+  the question-side terms still to align: `docs/creole-glossary.md`.
 - **Status:** draft. Every page carries the draft-translation notice. Dr. Cook
   is reviewing the Creole himself, and a native-speaker review is still to come.
 - **Emails:** verification, student code, certificate, welcome, progress
