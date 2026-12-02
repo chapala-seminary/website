@@ -152,7 +152,7 @@ async function roster(env, asOf = new Date()) {
     let foundation = `${r.foundation_done}/7`, poolNote = '';
     if (level === 'jts') {
       // JTS counts only completions recorded at level jts (worker/awards.js
-      // degreeShortfall): the 13 required and up to 4 electives from the pool.
+      // degreeShortfall): the 13 required and up to JTS_ELECTIVES (7) electives from the pool.
       const have = new Set(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track = 'jts'").bind(r.student_id).all()).results || []).map(c => c.code));
       const required = JTS_REQUIRED.filter(c => have.has(c)).length;
       const electives = JTS_ELECTIVE_POOL.filter(c => !JTS_REQUIRED.includes(c) && have.has(c)).length;

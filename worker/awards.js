@@ -24,7 +24,7 @@
  * track of its own, done to the full master's standard (written answers,
  * readings and textbook tests, the ministry paper, the master's pace). Its
  * completions are stored at level 'jts' and count toward nothing else, and no
- * other level counts toward it: 13 required courses (JTS_REQUIRED) and 4
+ * other level counts toward it: 13 required courses (JTS_REQUIRED) and 7
  * electives from a pool (JTS_ELECTIVE_POOL). While the pool is empty -- until
  * the JTS meeting sets it -- the award cannot be earned.
  */
@@ -43,7 +43,7 @@ export const MDIV_CORE = [
    tools/verify-degrees.mjs holds them equal. */
 export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSHERMENEUTICS', 'CTSST', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP'];
 export const JTS_ELECTIVE_POOL = [];  // set after the JTS meeting; while empty the award cannot be earned
-export const JTS_ELECTIVES = 4;
+export const JTS_ELECTIVES = 7;
 
 /* The levels done to the master's standard: the Th.M., the M.Div. and the JTS
    track. Used where the question is "how hard was it" (the required tests),
