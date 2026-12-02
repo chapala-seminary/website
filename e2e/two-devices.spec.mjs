@@ -95,12 +95,24 @@ test('a device that is behind shows a finished course\'s certificate without a r
   const code = await signUp(laptop.page, { ...person('Behind Cert'), track: 'cert' });
   students.push(code);
   await restoreWithCode(phone.page, code);
+  // Stop the backup page's periodic sync before seeding the other device.
+  await phone.page.goto('about:blank');
+  // Keep the real sync response behind the initial certificate render. A fast
+  // sync on the backup page can otherwise update storage before navigation,
+  // so this supposedly stale-device case actually tests an up-to-date device.
+  let releaseSync;
+  const syncGate = new Promise(resolve => { releaseSync = resolve; });
+  await phone.page.route('**/api/sync', async route => { await syncGate; await route.continue(); });
   // The course is finished elsewhere after the phone was restored.
   priorUnits(code, CH.course, Array.from({ length: CH.units }, (_, i) => i + 1));
   priorCourses(code, [CH.code], 'cert');
 
   const loads = countLoads(phone.page);
-  await phone.page.goto('/CTSCHCertificate.html');
+  try {
+    await phone.page.goto('/CTSCHCertificate.html');
+    await expect(phone.page.locator('#partial-msg'), 'the stale device first holds the certificate').toBeVisible();
+    expect(await lsJson(phone.page, 'cts_ch_progress', {})).not.toMatchObject({ unit1: true, [`unit${CH.units}`]: true });
+  } finally { releaseSync(); }
   await expect(phone.page.locator('#cert-section'), 'the certificate is shown').toBeVisible({ timeout: 15_000 });
   expect(await lsJson(phone.page, 'cts_ch_progress', {}), 'with the record\'s units').toMatchObject({ unit1: true, [`unit${CH.units}`]: true });
   await phone.page.waitForTimeout(4_000);
