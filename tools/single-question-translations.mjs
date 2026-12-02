@@ -5,8 +5,9 @@ import path from 'node:path';
 export const SINGLE_PT_PACKET = 'src/data/interface/questions/pt/WiseSpeak.json';
 const fail = (where, why) => { throw new Error(`${where}: ${why}`); };
 export function exactFields(value, fields, where) {
-  if (!value || typeof value !== 'object' || Array.isArray(value) ||
-      Object.keys(value).sort().join('|') !== [...fields].sort().join('|')) fail(where, 'unexpected or missing fields');
+  const keys = value && typeof value === 'object' && !Array.isArray(value) ? Object.keys(value) : null;
+  if (!keys || keys.length !== fields.length || keys.some(key => !fields.includes(key)))
+    fail(where, 'unexpected or missing fields');
 }
 export function nonempty(value, where) {
   if (typeof value !== 'string' || !value.trim()) fail(where, 'expected nonempty text');

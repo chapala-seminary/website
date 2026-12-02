@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { singleSections, singleRubrics, publicOf, questionScript } from '../tools/single-pages-lib.mjs';
-import { applyQuestionPacket, questionSource, SINGLE_PT_PACKET } from '../tools/single-question-translations.mjs';
+import { applyQuestionPacket, questionSource, SINGLE_PT_PACKET, exactFields } from '../tools/single-question-translations.mjs';
 import { applyPrivateSinglePacket, gradingSourceDigest } from '../tools/private-single-translations.mjs';
 import { livePage, liveFillFile, transformDist } from '../tools/single-pages.mjs';
 
@@ -136,4 +136,9 @@ test('actual nine-unit migration retains answers/credit once; current ten-unit s
   assert.equal(context.migrate(current),current,'Current tenth-unit layout preserved');
   assert.equal(current[7].essays[0],'Rascunho em português');
  }
+});
+
+test('field whitelist ignores key order and rejects delimiter-shaped missing fields',()=>{
+ assert.doesNotThrow(()=>exactFields({status:'draft',course:'sample'},['course','status'],'packet'));
+ assert.throws(()=>exactFields({'course|status':'sample'},['course','status'],'packet'),/unexpected or missing fields/);
 });
