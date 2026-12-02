@@ -155,3 +155,41 @@ The parser-based count is974,795missing English word occurrences, replacing
 976,537from the initial regex-based report. The difference reflects decoded
 markup/word boundaries, not completed translation work. Public field and route
 counts are unchanged.
+
+
+## Preaching/WiseSpeak draft tranche (2 December 2026)
+
+The current source for this tranche is beta
+`812b94879eb2cf10beaabdef054bbdd79e60a77e`; the November counts above are a
+historical receipt. See `portuguese-preaching.md` for scope, checks and the
+source-preserving grading boundary. The draft adds all ten legacy question
+sets, five assigned Broadus excerpts, five required digests, five recommended
+Part II readers, support tests, paper/final wording and master's guidance.
+
+This advances the Preaching foundation tranche; it does not close program-wide
+coverage, external-book translation, deployed-beta acceptance or faculty review.
+Wayne still owns theological/glossary/Scripture decisions and Portuguese paper
+submission permission. The English/Spanish/French/Swahili submission policy and
+all activation, grading, storage and prior-credit rules remain unchanged.
+
+The remaining program work includes the other course tranches, legacy
+Counseling/Ethics/Narrative question paths, linked external resources and static,
+service and policy gaps. Completed local drafts in other focused PRs must be
+checked against current beta and their own review/acceptance evidence before
+being counted as integrated. Held faculty material remains held.
+
+
+Manifest refresh for this tranche pins implementation commit
+`4b6d406e711de3011b95a8f649aa5465e8dea91b`: 3,227 public source/reference
+files, 86,804 measured English language fields, 9,035 missing Portuguese fields,
+36,250 machine/unreviewed fields and 41,519 other present/unreviewed fields.
+Missing fields contain 969,298 source word occurrences, including repetition.
+The built-file observation covers 1,878 Portuguese HTML routes and 131 missing
+interface dictionary entries across the program. These are diagnostics, not a
+claim that every Portuguese route is complete. The legacy WiseSpeak question
+packet contributes 600 public language maps; public reports include no keys.
+
+Beta was rechecked at `42a7c2c3e80625ea8ebb0dfe1048f239d0eac9c7` after the
+separate Creole master's tranche landed. Its delta leaves the English/PT sources
+and grading files used here unchanged. This draft retains its explicit source
+baseline; the CTS integrator must verify the final combined beta candidate.

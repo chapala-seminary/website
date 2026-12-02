@@ -304,7 +304,7 @@
         // server sends them with an attempt that passed (snapshot.passages, by qid).
         // A failed attempt lists what was missed, with the way back to the book.
         var passage = LIVE ? (snapshot.passages && snapshot.passages[q.qid]) || null : bank && bank.slug === slug && bank.questions[index];
-        items += '<article class="tb-review-item"><h3>' + bi({en:"Question " + (position+1),es:"Pregunta " + (position+1),fr:"Question " + (position+1)}) + '</h3><p>' + bi({en:esc(q.prompt.en),es:esc(q.prompt.es),fr:q.prompt.fr ? esc(q.prompt.fr) : undefined,sw:q.prompt.sw ? esc(q.prompt.sw) : undefined}) + '</p>';
+        items += '<article class="tb-review-item"><h3>' + bi({en:"Question " + (position+1),es:"Pregunta " + (position+1),fr:"Question " + (position+1)}) + '</h3><p>' + bi({en:esc(q.prompt.en),es:esc(q.prompt.es),fr:q.prompt.fr ? esc(q.prompt.fr) : undefined,sw:q.prompt.sw ? esc(q.prompt.sw) : undefined,pt:q.prompt.pt ? esc(q.prompt.pt) : undefined}) + '</p>';
         if (passage) {
           items += '<p>' + bi(passage.kind === 'lesson' ? {en:"The course lesson explains this question’s principle or context:",es:"La lección del curso explica el principio o contexto de esta pregunta:",fr:"La leçon du cours explique le principe ou le contexte de cette question :"} : {en:"The assigned reading explains this question’s principle or context:",es:"La lectura asignada explica el principio o contexto de esta pregunta:",fr:"La lecture assignée explique le principe ou le contexte de cette question :"}) + '</p><blockquote lang="' + esc(passage.lang) + '">';
           passage.paragraphs.forEach(function (paragraph) { items += '<p>' + esc(paragraph) + '</p>'; });
@@ -395,7 +395,7 @@
       return i >= 0 && i < n && T.questions[i] && T.questions[i].qid === qid ? i : -1;
     }
     /* Put the server's drawn prompts into the empty page bank, by the index
-       in the qid. Only the three language strings are kept. Saved with the
+       in the qid. Only public language strings are kept. Saved with the
        attempt so a reload during the wait, or after a pass, can show the
        same questions without asking for the whole bank. */
     function installPrompts(list) {
@@ -412,7 +412,8 @@
         if (typeof src.fr === "string" && src.fr) prompt.fr = src.fr;
         // a later language (Swahili first, src/lib/languages.mjs)
         if (typeof src.sw === "string" && src.sw) prompt.sw = src.sw;
-        if (!prompt.en && !prompt.es && !prompt.fr && !prompt.sw) continue;
+        if (typeof src.pt === "string" && src.pt) prompt.pt = src.pt;
+        if (!prompt.en && !prompt.es && !prompt.fr && !prompt.sw && !prompt.pt) continue;
         T.questions[i] = { qid: item.qid, prompt: prompt };
         if (i + 1 > max) max = i + 1;
         kept.push({ qid: item.qid, prompt: prompt });

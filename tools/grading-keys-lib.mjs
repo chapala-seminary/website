@@ -10,6 +10,7 @@ import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { singleSections, singleRubrics } from './single-pages-lib.mjs';
+import { privateSingleTranslations } from './private-single-translations.mjs';
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 /* Legacy or newly imported units may carry one generic sentence as the model
@@ -58,7 +59,7 @@ export function buildKeyRows({ root = '.', warn = () => {}, keysRoot } = {}) {
   const catalog = readJson(path.join(root, 'worker/catalog.json'));
   addTestRows(root, catalog, 'src/content/textbooks', 'tb', 'textbook', add, warn, keys);
   addTestRows(root, catalog, 'src/content/readings', 'rd', 'reading', add, warn, keys);
-  addSingleRows(root, add);
+  addSingleRows(root, add, keys);
   addFinalRows(root, catalog, add, warn, keys);
   return rows;
 }
@@ -218,9 +219,9 @@ function addTestRows(root, catalog, rel, tag, source, add, warn, keysRoot) {
  * `sp:<page>/meta/0` with what a pass records. The questions are read from the
  * pages as they are (tools/single-pages-lib.mjs); the rubrics from
  * src/data/single-rubrics. The key shapes are the unit rows' own. */
-function addSingleRows(root, add) {
+function addSingleRows(root, add, keysRoot) {
   const rubrics = singleRubrics(root);
-  for (const sec of singleSections({ root })) {
+  for (const sec of privateSingleTranslations(singleSections({ root }), rubrics, keysRoot)) {
     const base = sec.scope;
     add(`${base}/meta/0`, 'meta', 'single', {
       code: sec.code, course: sec.courseSlug, unit: sec.unit, units: sec.units, page: sec.page, file: sec.file,

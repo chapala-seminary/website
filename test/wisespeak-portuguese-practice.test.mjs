@@ -1,0 +1,41 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+test('Portuguese ungraded practice accepts its grammar, rejects errors, and cannot award credit',()=>{
+ const html=fs.readFileSync('public/CTS_WiseSpeak_Preaching.html','utf8');
+ const start=html.indexOf('const U7_FILL = '),end=html.indexOf('\nfunction normFill',start);
+ const bank=new Function(html.slice(start,end)+';return U7_FILL;')();
+ const elements=new Map();const node=id=>{if(!elements.has(id))elements.set(id,{value:'',innerHTML:'',className:''});return elements.get(id);};
+ const language={lang:'pt',bi:map=>'<span lang="en">'+map.en+'</span><span lang="pt">'+map.pt+'</span>'};
+ const calls=[];const names=['checkP1Match','checkP2Idea','checkP2PQ','checkP2Keyword','checkP2Subject','checkP2Objective','checkP3Outline','checkU7Fill','checkU7FillAll'];
+ const window={CTSLanguage:language};for(const name of names)window[name]=(...args)=>calls.push([name,args]);
+ const prohibited=()=>{throw Error('Practice must not touch student state or network');};
+ const context=vm.createContext({window,document:{getElementById:node},U7_FILL:bank,localStorage:{getItem:prohibited,setItem:prohibited},fetch:prohibited});
+ vm.runInContext(fs.readFileSync('public/assets/js/cts-wisespeak-portuguese.js','utf8'),context);
+ const set=(id,value)=>node(id).value=value;const result=(id,kind)=>assert.ok(node(id).className.endsWith(kind),id+' '+kind);
+ set('p2_idea','oração');window.checkP2Idea();result('p2_idea_fb','ok');
+ set('p2_pq','Por que a oração é necessária?');window.checkP2PQ();result('p2_pq_fb','ok');
+ set('p2_pq','A oração é necessária');window.checkP2PQ();result('p2_pq_fb','warn');
+ set('p2_kw','coisas');window.checkP2Keyword();result('p2_kw_fb','bad');
+ set('p2_kw','razão');window.checkP2Keyword();result('p2_kw_fb','bad');
+ set('p2_kw','razões');window.checkP2Keyword();result('p2_kw_fb','ok');
+ set('p2_subj','razões para orar');window.checkP2Subject();result('p2_subj_fb','ok');
+ set('p2_subj','caminhos da oração');window.checkP2Subject();result('p2_subj_fb','warn');
+ set('p2_obj','As pessoas vão reservar um horário diário para orar.');window.checkP2Objective();result('p2_obj_fb','ok');
+ set('p2_obj','As pessoas vão compreender a importância da oração.');window.checkP2Objective();result('p2_obj_fb','warn');
+ set('p3_subj','maneiras de Jesus cuidar');set('p3_pt1','Ele cura os doentes');set('p3_pt2','Ele ama as pessoas');set('p3_pt3','Ele alimenta a multidão');
+ window.checkP3Outline();result('p3_outline_fb','ok');
+ set('p3_pt2','Eles foram amados por ele');window.checkP3Outline();result('p3_outline_fb','warn');
+ for(const phrase of ['Ele foi feito rei','Ele foi visto ali','Ele foi dito justo']){set('p3_pt2',phrase);window.checkP3Outline();result('p3_outline_fb','warn');}
+ ['capítulo','livro','palavra','personagem','parábola','tema'].forEach((v,i)=>set('p1_q'+(i+1),v));
+ window.checkP1Match();result('p1_match_fb','ok');
+ ['frases','índice','desenvolve','recupera','localização','pensamento','âncoras','estrutura','preparação','seguinte'].forEach((v,i)=>set('u7_f'+(i+1),v));
+ window.checkU7FillAll();result('u7_fill_fb','ok');assert.match(node('u7_fill_fb').innerHTML,/10 de 10 corretas/);
+ set('u7_f1','sem relação');assert.equal(window.checkU7Fill(1),false);assert.match(node('u7_f1_fb').innerHTML,/Resposta correta/);
+ set('u7_f1',bank[0].en);assert.equal(window.checkU7Fill(1),true,'Existing English practice form still accepted');
+ assert.equal(calls.length,0,'No original language callback used for PT grammar');
+ language.lang='en';window.checkP2PQ();assert.equal(calls.length,1,'Original English callback preserved');
+ assert.match(node('p2_pq_fb').innerHTML,/lang="en"/);assert.match(node('p2_pq_fb').innerHTML,/lang="pt"/);
+});

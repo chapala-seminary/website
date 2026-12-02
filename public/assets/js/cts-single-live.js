@@ -40,7 +40,7 @@
     var b = document.body;
     var l = (window.CTSLanguage && window.CTSLanguage.lang) || (b && b.dataset.pageLang) || document.documentElement.lang || "en";
     l = String(l).toLowerCase().split("-")[0];
-    return l === "es" || l === "fr" ? l : "en";
+    return l === "es" || l === "fr" || l === "pt" ? l : "en";
   }
   function bi(map) {
     if (map == null) return "";
@@ -66,6 +66,16 @@
     submit: { en: "Submit", es: "Enviar", fr: "Envoyer" },
     model: { en: "Model answer — study this:", es: "Respuesta modelo — estúdiela:", fr: "Réponse modèle — étudiez-la :" }
   };
+
+  var PT = {
+    passed: "✓ Aprovado. Esta unidade foi registrada.", notYet: "Ainda não aprovado",
+    locked: "Bloqueado. Revise a lição e tente novamente em ", minutes: " minuto(s).",
+    mcChecked: "Múltipla escolha", written: "Resposta curta", yourAnswer: "Escreva sua resposta…",
+    correct: "&#10003; Correto", incorrect: "&#10007; Incorreto", correctAnswer: " — resposta correta: ",
+    needMc: "múltipla escolha", needFill: "preenchimento de lacunas", needSa: "resposta curta",
+    need: ", necessário ", submit: "Enviar", model: "Resposta modelo — estude-a:"
+  };
+  Object.keys(PT).forEach(function(k) { T[k].pt = PT[k]; });
 
   // ---- a section: one scope, one attempt at a time -------------------------
   /* cfg (supplied by the family below):
@@ -486,11 +496,11 @@
       unit.mcq.forEach(function (q, i) {
         var chosen = c.cfg.getMc(i), res = c.mcRes[c.qid("mc", i)], answered = chosen != null && !!res, busy = !!c.busy[c.qid("mc", i)];
         var cls = answered ? (res.right ? " correct" : " incorrect") : "";
-        h += '<div class="question-card"><div class="question-text">' + (i + 1) + ". " + bi({ en: q.textEn, es: q.textEs, fr: q.textFr }) + '</div><div class="options">';
+        h += '<div class="question-card"><div class="question-text">' + (i + 1) + ". " + bi({ en: q.textEn, es: q.textEs, fr: q.textFr, pt: q.textPt }) + '</div><div class="options">';
         q.options.forEach(function (opt, j) {
           h += '<label class="option' + (chosen === j ? " selected" : "") + '"><input type="radio" name="u' + n + "q" + i + '" value="' + j + '" data-live-mc="' + i + "," + j + '"' +
                (chosen === j ? " checked" : "") + (answered || busy || (closed && !answered) || c.mcBanked ? " disabled" : "") + "><span>" +
-               String.fromCharCode(65 + j) + ". " + bi({ en: opt.en, es: opt.es, fr: opt.fr }) + "</span></label>";
+               String.fromCharCode(65 + j) + ". " + bi({ en: opt.en, es: opt.es, fr: opt.fr, pt: opt.pt }) + "</span></label>";
         });
         h += '</div><div class="feedback' + (answered ? " show" + cls : "") + '" id="fb_' + n + "_" + i + '">' + c.mcFeedback(i, chosen) + "</div></div>";
       });
@@ -504,9 +514,9 @@
         unit[o.saKey].forEach(function (q, i) {
           var res = c.saRes[c.qid("sa", i)], txt = String(c.cfg.getSa(i) || ""), banked = !!(res && res.banked);
           var ro = !!res || closed;
-          sh += '<div class="essay-card"><div class="essay-prompt">' + (i + 1) + ". " + bi({ en: q[o.saText.en], es: q[o.saText.es], fr: q[o.saText.fr] }) + "</div>";
+          sh += '<div class="essay-card"><div class="essay-prompt">' + (i + 1) + ". " + bi({ en: q[o.saText.en], es: q[o.saText.es], fr: q[o.saText.fr], pt: q[o.saText.pt] }) + "</div>";
           if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
-          else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(T.yourAnswer[lang()]) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
+          else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(T.yourAnswer[lang()]) + '" aria-label="' + (lang() === 'pt' ? 'Resposta curta' : 'Short answer') + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
           sh += c.verdict("sa", c.qid("sa", i), res, i);
           if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
           sh += "</div>";
@@ -525,7 +535,7 @@
     window.fillFor = function (n) { return widget(n); };
     window.submitUnit = function (n) {
       if (!UNITS[n]) return;
-      if (!state.registration && !(G && G.registered())) { alert(lang() === "es" ? "Por favor regístrese primero" : lang() === "fr" ? "Veuillez d’abord vous inscrire" : "Please register first"); return; }
+      if (!state.registration && !(G && G.registered())) { alert(lang() === "pt" ? "Registre-se primeiro" : lang() === "es" ? "Por favor regístrese primero" : lang() === "fr" ? "Veuillez d’abord vous inscrire" : "Please register first"); return; }
       sec(n).submit();
     };
     window.resetUnit = function (n) { sec(n).reset(); };
