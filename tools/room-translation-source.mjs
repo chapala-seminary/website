@@ -10,7 +10,7 @@ export function validateRoomTranslationSource(anchors,articles,translation,where
   const actual=anchors.map(anchor=>leaves(anchor).filter(translatable).map(leaf=>leafKey(leaf.innerHTML)));
   if(JSON.stringify(actual)!==JSON.stringify(translation.sourceLeafKeys))
     throw Error(`${where}: reading source changed; update its paired translation`);
-  const selectors=['.num .lang-en','h3 .lang-en','.byline .lang-en','p.lang-en'];
+  const selectors=['.num .lang-en','h3 .lang-en','.byline .lang-en, .meta .lang-en','p.lang-en'];
   const cards=articles.map(article=>selectors.map(selector=>{
     const node=article.querySelector(selector);
     if(!node)throw Error(`${where}: reading card source is missing`);

@@ -59,7 +59,7 @@ node --test test/donation.test.mjs
 node test/review-assets.test.mjs
 node test/single-completion.test.mjs
 node --test test/single-portuguese-packets.test.mjs test/single-portuguese-coverage.test.mjs
-node --test test/wisespeak-portuguese-practice.test.mjs
+node --test test/wisespeak-portuguese-practice.test.mjs test/wisespeak-portuguese-display.test.mjs
 node --test test/portuguese-preaching-source.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs

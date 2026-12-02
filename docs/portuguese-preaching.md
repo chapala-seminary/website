@@ -36,6 +36,11 @@ WiseSpeak uses the completion code `WISESPEAK`, course slug `wisespeak`, and sco
 still moves historical units 7–9 to 8–10 exactly once and retains earned nine-unit
 completion. Portuguese pages use the same student state and scope IDs.
 
+A separate Portuguese display adapter wraps the existing navigation, progress,
+registration and inline certificate display. It preserves original handlers and
+option values, reads no student storage, and retains the saved English-source
+preference. Form examples, accessible names and country labels are localized.
+
 The Unit 7 practice words in the public Portuguese adapter are explicitly
 **ungraded exercises**, separate from the private 100 graded fill keys. Its checks
 provide Portuguese grammar guidance and write no student storage, grades or credit.
@@ -77,7 +82,7 @@ Presence in the coverage manifest is not rendered acceptance or faculty approval
 
 ```sh
 node --test test/single-portuguese-packets.test.mjs test/single-portuguese-coverage.test.mjs
-node --test test/portuguese-preaching-source.test.mjs test/wisespeak-portuguese-practice.test.mjs
+node --test test/portuguese-preaching-source.test.mjs test/wisespeak-portuguese-practice.test.mjs test/wisespeak-portuguese-display.test.mjs
 node tools/verify-cms-config.mjs
 node tools/gen-worker-catalog.mjs --check
 ASSESSMENT_KEYS=/path/to/private-checkout npm run build

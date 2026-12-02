@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {parse} from 'node-html-parser';
+import {validateRoomTranslationSource} from '../tools/room-translation-source.mjs';
 const baseline='812b94879eb2cf10beaabdef054bbdd79e60a77e';
 function original(a,b,at=''){
  if(Array.isArray(a)){assert.ok(Array.isArray(b)&&a.length===b.length,at);a.forEach((v,i)=>original(v,b[i],at+'/'+i));}
@@ -48,4 +49,14 @@ test('all ten digests and master guidance bind to current source; source and quo
  assert.doesNotMatch(masters.text,/Escreva em português/);
  assert.match(masters.text,/tradução preliminar em português/);
  assert.equal(read('src/data/interface/pt.json')['@draftOnlyPages'].includes('CTSPreachingPaper.html'),true);
+});
+
+test('modern reading cards preserve their English source for honors and reject stale titles',()=>{
+ const p=read('src/data/interface/rooms/pt/CTSPreachingReadings.json');
+ const source=parse(fs.readFileSync(p.source.file,'utf8'));
+ assert.equal(p.cards.length,5);assert.ok(p.cards.every(c=>c.label&&c.title&&c.source&&c.caption));
+ const anchors=source.querySelectorAll(p.after),articles=source.querySelectorAll('#cts-readings article.reading');
+ validateRoomTranslationSource(anchors,articles,p.translation,'Portuguese WiseSpeak');
+ articles[0].querySelector('h3 .lang-en').set_content('Changed source title');
+ assert.throws(()=>validateRoomTranslationSource(anchors,articles,p.translation,'Portuguese WiseSpeak'),/card source changed/);
 });

@@ -80,7 +80,7 @@ function addLanguageBlocks(root, file, lang) {
     const fields = [
       ['.num .lang-en', 'label', 'span', false],
       ['h3 .lang-en', 'title', 'span', false],
-      ['.byline .lang-en', 'source', 'span', true],
+      ['.byline .lang-en, .meta .lang-en', 'source', 'span', true],
       ['p.lang-en', 'caption', 'p', false],
     ];
     articles.forEach((article, i) => fields.forEach(([selector, key, tag, markup]) => {
@@ -269,7 +269,7 @@ export function buildLanguagePages(dir) {
       if (lang === 'pt' && dictionary(lang).dict['@honorsPages']?.includes(file) && root.querySelector('#cts-attest, .attest #attMsg'))
         b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-room-honors.js" defer></script>');
       if (lang === 'pt' && file === 'CTS_WiseSpeak_Preaching.html')
-        b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-wisespeak-portuguese.js?v=20261202pt" defer></script>');
+        b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-wisespeak-portuguese.js?v=20261202pt" defer></script><script src="/assets/js/cts-wisespeak-display.js?v=20261202pt" defer></script>');
       // The degree pages list courses by completion code; give them French names.
       if (lang === 'fr' && root.querySelector('script[src*="cts-cert-names"]'))
         b.insertAdjacentHTML('afterbegin', `<script>window.CTS_COURSE_NAMES_FR=${JSON.stringify(frCompletionNames()).replace(/</g, '\\u003c')};</script>`);
