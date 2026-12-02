@@ -236,10 +236,10 @@ export async function passPaperByFaculty(env, id, { by, note }) {
 export function facultyPaperEmail({ name, note, link, lang }) {
   lang = emailLanguage(lang);
   const t = {
-    ht: { subject: 'Yo revize devwa ministè ou', text: `Bonjou ${name},\n\nFakilte Seminè Teyolojik Chapala revize devwa ministè ou, epi li satisfè nòm nan.\n\n${note}\n\nPaj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
-    en: { subject: 'Your ministry assignment has been reviewed', text: `Dear ${name},\n\nThe faculty of Chapala Theological Seminary has reviewed your ministry assignment, and it meets the standard.\n\n${note}\n\nThe assignment page:\n${link}\n\nChapala Theological Seminary` },
-    es: { subject: 'Su tarea ministerial ha sido revisada', text: `Estimado/a ${name}:\n\nLa facultad del Seminario Teológico de Chapala ha revisado su tarea ministerial, y cumple el nivel.\n\n${note}\n\nLa página de la tarea:\n${link}\n\nSeminario Teológico de Chapala` },
-    fr: { subject: 'Votre travail pastoral a été revu', text: `Bonjour ${name},\n\nLa faculté du Séminaire théologique de Chapala a revu votre travail pastoral : il atteint le niveau requis.\n\n${note}\n\nLa page du travail :\n${link}\n\nSéminaire théologique de Chapala` },
+    ht: { subject: 'Yo revize devwa ministè ou', text: `Bonjou ${name},\n\nSeminè Teyolojik Chapala revize devwa ministè ou, epi li satisfè nòm nan.\n\n${note}\n\nPaj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
+    en: { subject: 'Your ministry assignment has been reviewed', text: `Dear ${name},\n\nYour ministry assignment has been reviewed by Chapala Theological Seminary, and it meets the standard.\n\n${note}\n\nThe assignment page:\n${link}\n\nChapala Theological Seminary` },
+    es: { subject: 'Su tarea ministerial ha sido revisada', text: `Estimado/a ${name}:\n\nSu tarea ministerial ha sido revisada por el Seminario Teológico de Chapala, y cumple el nivel.\n\n${note}\n\nLa página de la tarea:\n${link}\n\nSeminario Teológico de Chapala` },
+    fr: { subject: 'Votre travail pastoral a été revu', text: `Bonjour ${name},\n\nVotre travail pastoral a été revu par le Séminaire théologique de Chapala : il atteint le niveau requis.\n\n${note}\n\nLa page du travail :\n${link}\n\nSéminaire théologique de Chapala` },
   };
   return t[lang] || t.en;   // a language without its own wording (Portuguese, Swahili, Tamil) reads English
 }

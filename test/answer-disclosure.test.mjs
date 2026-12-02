@@ -227,7 +227,7 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   // ChatGPT's review of #124: feedback on a met answer can name what another
   // item wants, so it too waits for a pass; the seminary's fixed sentences stay.
   eq([sa.body.items[2].verdict, sa.body.items[2].feedback], ['met', null], '4: the AI\'s feedback on an answer met is also held back while the attempt is open');
-  ok(sa.body.items[1].verdict !== 'pending' || /faculty grader|graded shortly/.test(sa.body.items[1].feedback || ''), '4: a pending answer keeps the fixed sentence saying it is waiting or with a person', sa.body.items[1]);
+  ok(sa.body.items[1].verdict !== 'pending' || /sent for review by CTS|graded shortly/.test(sa.body.items[1].feedback || ''), '4: a pending answer keeps the fixed sentence saying it is waiting or with a person', sa.body.items[1]);
   none(sa.body, S, '4: no model answer in the reply');
   const sub = (await submit(code, a.attemptId)).body;
   eq([sub.status, sub.disclosure], ['pending', 'verdict'], '4: a pending answer leaves the attempt pending, verdicts only');

@@ -633,9 +633,9 @@ const CANNED = {
     fr: 'Cette réponse reprend surtout la question. Expliquez l’idée avec vos propres mots.',
   },
   held: {
-    en: 'This answer has been sent to a faculty grader. You will see the result when it has been reviewed.',
-    es: 'Esta respuesta se ha enviado a un profesor para su revisión. Verá el resultado cuando haya sido revisada.',
-    fr: 'Cette réponse a été transmise à un correcteur de la faculté. Vous verrez le résultat une fois qu’elle aura été examinée.',
+    en: 'This answer has been sent for review by CTS. You will see the result when it has been reviewed.',
+    es: 'Esta respuesta se ha enviado al Seminario para su revisión. Verá el resultado cuando haya sido revisada.',
+    fr: 'Cette réponse a été transmise au Séminaire pour examen. Vous verrez le résultat une fois qu’elle aura été examinée.',
   },
   blank: { en: 'No answer was given.', es: 'No se dio ninguna respuesta.', fr: 'Aucune réponse n’a été donnée.' },
   waiting: {
