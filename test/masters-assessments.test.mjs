@@ -126,6 +126,9 @@ for (const p of PILOT) {
   // dated before the papers' own activation (1 Dec 2026): only an explicit date turns a paper on
   const ctx = { ...testContext({ MASTER_TESTS_ACTIVE_FROM: '2026-10-01T00:00:00.000Z' }, []), now: '2026-11-15T00:00:00.000Z' };
   ok(A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx) === null, 'on beta, OT Survey completes without its paper', A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx));
+  const paperDate = catalog.assessments.otspaper.requiredFrom;
+  ok(!!paperDate, 'the OT paper has its recorded activation date');
+  ok(A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), { ...ctx, now: paperDate }) === 'ministry paper not recorded as passed: otspaper', 'at its explicit date, the OT paper counts independently of beta automatic textbook activation');
 }
 
 /* ---- the student record's exemptions list ------------------------------ */

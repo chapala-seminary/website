@@ -87,6 +87,13 @@ for (const level of ['cert', 'associate', 'thm', 'mdiv', null])
   // dated before any activation, so the ministry paper (required from 1 Dec 2026) does not count here either
   ok(A.textbookShortfall('WISESPEAK', level, [], { now: early }) === null, `inactive test: ${level || 'no'} level needs nothing new`);
 
+// The paper still activates at its real catalog date even with readings inactive.
+const paper = Object.entries(cat.assessments).find(([, item]) => item.code === 'WISESPEAK' && item.kind === 'paper');
+ok(!!paper?.[1].requiredFrom, 'the separate paper has its recorded activation date');
+for (const level of ['thm', 'mdiv'])
+  ok(A.textbookShortfall('WISESPEAK', level, [], { now: paper[1].requiredFrom }) === `ministry paper not recorded as passed: ${paper[0]}`,
+    `paper activation: ${level} completion held without changing the inactive reading`);
+
 // active (a date Robert would set)
 for (const level of ['cert', 'associate', null])
   ok(A.textbookShortfall('WISESPEAK', level, [], active()) === null, `active test: ${level || 'no'} level unchanged`);
