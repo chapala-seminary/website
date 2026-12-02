@@ -109,7 +109,7 @@ export async function cleanupProbe(query, { apply = false, report = () => {} } =
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     assert.ok(process.argv.length === 3 && ['--inspect', '--apply'].includes(process.argv[2]));
-    const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+    const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
     assertBetaConfig(config, process.env);
     assert.ok(process.env.CLOUDFLARE_API_TOKEN, 'Existing CTS beta credential required');
     const query = async sql => {

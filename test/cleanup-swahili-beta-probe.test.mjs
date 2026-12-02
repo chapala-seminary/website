@@ -152,7 +152,7 @@ test('verdict evidence is reported before deletes without leaking identities, an
 });
 
 test('exact beta account/database and CI ref are required', () => {
-  const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
   const env = { GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/beta' };
   assertBetaConfig(cfg, env);
   assert.throws(() => assertBetaConfig(cfg, { ...env, GITHUB_REF: 'refs/heads/main' }));
@@ -185,4 +185,24 @@ test('real beta hook keeps --check read-only, runs cleanup after migrations, and
       assert.equal(fs.existsSync(path.join(dir, 'cleanup.done')), ['cleanup-failure', 'success'].includes(mode));
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   }
+});
+
+test('CLI inspection parses a large blank-line config promptly without remote operations', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-probe-parser-fixture-'));
+  try {
+    const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
+    fs.writeFileSync(path.join(dir, 'wrangler.jsonc'), ' \n'.repeat(100000) + JSON.stringify(cfg));
+    const bin = path.join(dir, 'node_modules/wrangler/bin'); fs.mkdirSync(bin, { recursive: true });
+    fs.writeFileSync(path.join(bin, 'wrangler.js'),
+      "const sql=process.argv[process.argv.indexOf('--command')+1];const tables=" +
+      JSON.stringify(['students', 'attempts', 'answer_grades', 'calibration', 'grade_queue', 'appeals', ...related]) +
+      ";let results;if(sql.includes('sqlite_master'))results=tables.map(name=>({name}));else if(sql.startsWith('SELECT qid'))results=[];else if(sql.includes('COUNT(*) AS n'))results=[{n:0}];else process.exit(97);console.log(JSON.stringify([{success:true,results}]));");
+    for (const [file, mode] of [['tools/cleanup-swahili-beta-probe.mjs', '--inspect'], ['tools/prepare-beta-migrations.mjs', '--check']]) {
+      const run = spawnSync(process.execPath, [path.resolve(file), mode], { cwd: dir, encoding: 'utf8', timeout: 5000,
+        env: { ...process.env, PATH: bin, GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/beta',
+          CLOUDFLARE_ACCOUNT_ID: cfg.account_id, CLOUDFLARE_API_TOKEN: 'fixture-only-not-a-secret' } });
+      assert.equal(run.status, 0, `${file} should finish the local-only parser fixture`);
+      assert.equal(run.signal, null);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
