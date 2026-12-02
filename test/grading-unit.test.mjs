@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalise, fold, bare, exactFill, copiedOnly, wordCount, ownWords } from '../worker/grading/text.js';
+import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS } from '../worker/grading/rules.js';
 import { requirements, evaluate, need, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
 import { validate, deriveVerdict, quoteFound, gradeBatch } from '../worker/grading/model.js';
 import { buildMessages, pickText } from '../worker/grading/prompt.js';
@@ -410,6 +411,19 @@ eq([m2.expected, m2.expected_language], ['Genèse', 'French'], 'fill-in: the exp
   eq([g.ok, g.model], [true, 'm2'], 'paper: the fallback model answers when the primary fails');
   g = await gradePaper(env, fakeDef, { ...paper, body: paper.body + ' [[bad-json]]' });
   eq(g.ok, false, 'paper: a reply that is not JSON is not believed');
+}
+
+// Master's test pace (Dr. Cook, 1 Dec 2026)
+{
+  const t0 = '2026-12-01T12:00:00.000Z', at = (m) => Date.parse(t0) + m * 60000;
+  ok(earliestSubmit('thm', 'unit', t0, at(14.9)) === '2026-12-01T12:15:00.000Z', "Th.M. unit test: no submit before 15 minutes");
+  ok(earliestSubmit('mdiv', 'sp', t0, at(15)) === null, 'M.Div. unit test: submit at 15 minutes');
+  ok(earliestSubmit('mdiv', 'rd', t0, at(9)) === '2026-12-01T12:10:00.000Z', "M.Div. readings test: 10 minutes");
+  ok(earliestSubmit('thm', 'tb', t0, at(10)) === null, 'Th.M. textbook test: submit at 10 minutes');
+  ok(earliestSubmit('cert', 'unit', t0, at(1)) === null, 'Certificate: no minimum');
+  ok(earliestSubmit('assoc', 'unit', t0, at(1)) === null, 'Associate: no minimum');
+  ok(earliestSubmit('thm', 'fn', t0, at(1)) === null, 'finals are not timed');
+  ok(MIN_SA_WORDS + MASTERS_EXTRA_SA_WORDS === 25, "master's short answers need 25 words");
 }
 
 console.log(`${checks} assertions on the grading rules`);
