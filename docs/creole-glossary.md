@@ -143,3 +143,54 @@ the term in question (for example, *Pèsonn → Pèsòn* only in blocks whose
 English says "Person"). Each edited file was checked against `git show HEAD:`
 for unchanged ids, block count, HTML tags and non-Kreyòl fields, and
 `tools/prose-baseline.mjs record` was re-run.
+
+## 5. Answer-key follow-ups from the second-reader review (1 Dec 2026)
+
+The second-reader review fixed the public question text and lessons (commit
+9a183d5). The matching answer keys live in the private `assessment-keys` repo
+(branch `creole-ht-keys-review`), changed with `tools/fix-questions.mjs`. Only
+Kreyòl (`ht`) values of `why`, `model`, `answer`, `accept` and `keywords`
+changed; English and the other languages are untouched, so no translation
+status moved. When a term changed, the old form stays in fill `accept` and
+short-answer `keywords` beside the new one (the grader ignores accents, so
+unaccented copies were not added).
+
+156 questions changed, by group:
+
+- **A — Bib La names** (75): Noye → Noe, Sirus → Siris, Joèl → Jowèl,
+  Abakouk → Abakik, Kantik Salomon → Chante Salomon, Ipop → Ipòn,
+  Obadya → Abdias, Nawoum → Nawoun, Lamentasyon → Plenn (the book, CTS u10
+  only; *lamantasyon* as a kind of psalm stays), Sil la → Sila a, prins →
+  prens, prech → prèch, luil → lwil. The six names were scanned in every
+  course, so CTSGenesis, CTSPent, CTSPT, CTSIslam, CTSLA, CTSRomans, CTSApol and
+  CTSBibleCharacters keys changed too. Fill answers now Siris (CTS u6), Jowèl
+  (CTSCH u1), Abakik (CTSApol u4, CTSLA u9, CTSRomans u1), Noe (CTSPT u2).
+- **B** (19): CTSActs u5 fill 1 → Ene; CTSBibleCharacters u7 fill 1 → pèz
+  rezen (kivèt kept); CTSActs Korey → Kònèy, Joppe → Jope, Agrikas → Agripas,
+  Felis → Feliks, Damak → Damas; CTSHermeneutics u3–u5 sèk → sèkt (cult;
+  *sèk* = dry in u9 left alone); CTSActs u7 sa 6 Mòn Mas, «Dye Moun pa Konnen
+  an»; CTSLOC u4 rezo → rekòt (harvest).
+- **C** (20): CTSRomans u3 fill 5 → Twòn Mizèrikòd la (also mc 5 why and sa 3
+  model/keywords); CTSBible u2 mc 6 lach → Bwat Kontra a; CTSMissions pesonn →
+  pèsonn, ordinè → òdinè, estrawòdinè → ekstraòdinè; CTSApol vòlò → vòlè in
+  u4 sa 3 and u7 mc 9, sa 4, sa 9 (mc 19 was already right).
+- **D** (3): CTSHS u4 Samsonn → Samson (fill 5 answer; samsonn kept).
+- **E** (9): CTSRev u1 -milenyèl → -milenyalis in why/models, added to sa 5
+  keywords and fill 8 accept; CTSGalatians u4 fill 7 → 430 ane; CTSParables
+  u14 fill 4 accepts Jezi Kri.
+- **F** (5): CTSRE u2 MWEN SE, u5 Neyemi; CTSRadical u13 kapstòn → Inite Final;
+  CTSEvanPreach u10 fill 3 accepts atansyon / fè atansyon.
+- **G** (25): CTSCS eksilye → sekilye; pesonn → pèsonn in CTSCS and CTSLA;
+  CTSWR u7 fill 10 accepts travay, sa.
+
+Checked and already right, so skipped: CTS u6 mc 4–5 (dirèktè lalwa), mc 9
+(Edon); CTS u12 fill 6, fill 8, mc 9; CTS u8 mc 9, mc 15, fill 10; CTS u1
+mc 19, fill 5; CTSNT u2 mc 3; CTSCH u3 mc 5, fill 7; CTSCH u9 mc 8, mc 11;
+CTSPM u3 fills; CTSJohn u2 mc 15, u10 mc 10; CTSRomans u6 mc 13; CTSMatt u7
+fill 10 (obeyisans fits); CTSGenesis u6 mc 17; CTSParables u10 fill 1;
+CTSGalatians u10 mc 12; CTSCults u4 mc 12; CTSAL u4 mc 2, fill 2, u6 mc 6;
+CTSRadical u4 mc 13. Nothing to change (old wording not in the keys):
+CTSPent u4 «Li janm anreta», CTSRE u1 ridó and u6 «pa gen menas ankò»,
+CTSActs u10 sèk, CTSHermeneutics u1, CTSLOC u8 Eròd and fill 9 (fills have
+no explanation), CTSActs u7 mc 14 and CTSMissions u3 mc 3 (no explanation
+stored), Josephus/Jozefis in CTSActs and CTSLOC.
