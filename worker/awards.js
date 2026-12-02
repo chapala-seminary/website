@@ -19,6 +19,14 @@
  * degrees only those finished on a master's track. A completion whose track
  * is unknown (recorded before 0003, or from a browser with no master's list)
  * counts as the student's current track, which is the best anyone can do.
+ *
+ * The JTS Associate Track (Dr. Cook, 2 Dec 2026; CTSJTSCertificate.html) is a
+ * track of its own, done to the full master's standard (written answers,
+ * readings and textbook tests, the ministry paper, the master's pace). Its
+ * completions are stored at level 'jts' and count toward nothing else, and no
+ * other level counts toward it: 13 required courses (JTS_REQUIRED) and 4
+ * electives from a pool (JTS_ELECTIVE_POOL). While the pool is empty -- until
+ * the JTS meeting sets it -- the award cannot be earned.
  */
 import catalog from './catalog.json';
 
@@ -30,6 +38,18 @@ export const MDIV_CORE = [
   'CTSAPOL', 'COUNSELING', 'CTSAL', 'CTSWORSHIP', 'CTSCE', 'CTSMISSIONS',
 ];
 
+/* The JTS Associate Track's courses, in one place (Dr. Cook, 2 Dec 2026).
+   public/assets/js/cts-degrees.js holds the same lists for the award page;
+   tools/verify-degrees.mjs holds them equal. */
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSHERMENEUTICS', 'CTSST', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP'];
+export const JTS_ELECTIVE_POOL = [];  // set after the JTS meeting; while empty the award cannot be earned
+export const JTS_ELECTIVES = 4;
+
+/* The levels done to the master's standard: the Th.M., the M.Div. and the JTS
+   track. Used where the question is "how hard was it" (the required tests),
+   never for "what does it count toward" (DEGREES). */
+export const MASTERS_LEVELS = ['thm', 'mdiv', 'jts'];
+
 /* A course counts toward a degree only at the level it was completed on
    (Dr. Cook, 29 Sept 2026): cert < assoc < thm = mdiv. The same table is in
    public/assets/js/cts-degrees.js, for the diploma pages;
@@ -39,6 +59,8 @@ export const DEGREES = {
   associate:   { courses: 25, core: FOUNDATION, levels: ['assoc', 'thm', 'mdiv'] },           // Associate of Divinity
   thm:         { courses: 15, core: FOUNDATION, levels: ['thm', 'mdiv'] },                    // Master of Theology
   mdiv:        { courses: 30, core: MDIV_CORE,  levels: ['thm', 'mdiv'] },                    // Master of Divinity
+  // JTS Associate Track: the 13 required + JTS_ELECTIVES from the pool, all at level jts
+  jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ['jts'] },
 };
 
 /** The level a student's work is done at now: their track, with the
@@ -46,7 +68,7 @@ export const DEGREES = {
  *  counted as 'assoc'. Used for a completion recorded without a level. */
 export function studentLevel(track, goal) {
   const t = String(track || '').toLowerCase();
-  if (t === 'mdiv' || t === 'thm') return t;
+  if (t === 'mdiv' || t === 'thm' || t === 'jts') return t;
   if (t === 'mth') return 'thm';
   if (t === 'assoc' || t === 'associate' || t === 'ad' || String(goal || '').toLowerCase() === 'assoc') return 'assoc';
   return 'cert';
@@ -210,7 +232,7 @@ export function testCounts(slug, code, ctx = {}) {
 export function exemptBefore(code, from, completions) {
   const up = canonicalCode(code) || String(code || '').toUpperCase();
   return (completions || []).some((c) => c && (canonicalCode(c.code) || String(c.code).toUpperCase()) === up
-    && (c.track === 'thm' || c.track === 'mdiv')
+    && MASTERS_LEVELS.includes(c.track)
     && typeof c.completed_at === 'string' && when(c.completed_at) < when(from));
 }
 /* Times compared as times: the record writes ISO strings, and SQLite's own
@@ -237,7 +259,7 @@ export function exemptionsFor(completions, ctx = {}) {
 /** null unless the level is a master's one, the course has a required test
  *  that counts (testCounts), and the record does not hold a pass on it. */
 export function textbookShortfall(code, level, textbooks, ctx) {
-  if (level !== 'thm' && level !== 'mdiv') return null;
+  if (!MASTERS_LEVELS.includes(level)) return null;
   const have = new Set((textbooks || []).map((t) => String(typeof t === 'string' ? t : t.textbook).toLowerCase()));
   for (const slug of testsFor(code)) {
     if (have.has(slug) || !testCounts(slug, code, ctx)) continue;
@@ -259,19 +281,42 @@ export function textbookShortfall(code, level, textbooks, ctx) {
 export function degreeShortfall(level, completions, track, substitutions) {
   const d = DEGREES[level];
   if (!d) return 'unknown award';
-  const own = studentLevel(track);
+  /* A completion with no level never counts as JTS work: JTS counts only what
+     was recorded at level jts. A JTS student's unlevelled completions (from
+     before levels were recorded, so before the track existed) count as
+     Certificate work, the least they can be. */
+  const own = studentLevel(track) === 'jts' ? 'cert' : studentLevel(track);
   const have = new Set();
   for (const c of completions) {
     const code = canonicalCode(typeof c === 'string' ? c : c.code);
     if (!code) continue;                       // not a course: counts toward nothing
-    const earned = studentLevel((typeof c === 'string' ? null : c.track) || own);
+    const recorded = typeof c === 'string' ? null : c.track;
+    if (level === 'jts' && recorded !== 'jts') continue;
+    const earned = studentLevel(recorded || own);
     if (d.levels.includes(earned)) have.add(code);
   }
+  if (level === 'jts') return jtsShortfall(d, have);
   const level_ = level === 'thm' || level === 'mdiv' ? "master's-level " : level === 'associate' ? 'Associate-level ' : '';
   const problems = [];
   if (have.size < d.courses) problems.push(`${have.size} of ${d.courses} ${level_}courses recorded`);
   const core = (level === 'thm' ? thmFoundation(substitutions) : d.core).filter((c) => !have.has(c));
   if (core.length) problems.push(`required ${level_}courses not recorded: ${core.join(', ')}`);
+  return problems.length ? problems.join('; ') : null;
+}
+
+/* The JTS Associate Track: every required course and poolNeeded distinct
+   pool courses, all done at level jts (`have`, from degreeShortfall). A course
+   counts once, as required or as elective; an empty pool can never be met. */
+function jtsShortfall(d, have) {
+  const problems = [];
+  const core = d.core.filter((c) => !have.has(c));
+  if (core.length) problems.push(`required JTS-level courses not recorded: ${core.join(', ')}`);
+  const pool = d.pool.filter((c) => !d.core.includes(c));
+  if (!pool.length) problems.push('the JTS elective list is not set yet');
+  else {
+    const electives = pool.filter((c) => have.has(c)).length;
+    if (electives < d.poolNeeded) problems.push(`${electives} of ${d.poolNeeded} JTS-level electives recorded`);
+  }
   return problems.length ? problems.join('; ') : null;
 }
 
