@@ -76,7 +76,14 @@ try {
   browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
   const page=await browser.newPage();
   await page.goto(BASE+'/CTSThMCertificate.html?cts_lang=en');
-  await page.evaluate(code=>window.CTS_SYNC.restore(code),code);
+  // restore applies the record synchronously inside its promise, which triggers
+  // the degree page's intentional reload. Do not await that promise across the
+  // navigation: its old execution context may be destroyed before it returns.
+  await Promise.all([
+    page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame(),timeout:30_000}),
+    page.evaluate(code=>{void window.CTS_SYNC.restore(code);},code)
+  ]);
+  await page.waitForLoadState('domcontentloaded');
   // The degree page reopens itself once when the record arrives (#310/#314);
   // until the reopened page has drawn, the element is not there yet.
   await page.waitForFunction(()=>document.getElementById('totalNum')?.textContent==='15 / 15');
