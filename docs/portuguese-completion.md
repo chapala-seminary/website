@@ -177,3 +177,19 @@ Counseling/Ethics/Narrative question paths, linked external resources and static
 service and policy gaps. Completed local drafts in other focused PRs must be
 checked against current beta and their own review/acceptance evidence before
 being counted as integrated. Held faculty material remains held.
+
+
+Manifest refresh for this tranche pins implementation commit
+`7f4901854f00dbecb0d399dcda5860bd1f7ed69a`: 3,226 public source/reference
+files, 86,804 measured English language fields, 9,035 missing Portuguese fields,
+36,250 machine/unreviewed fields and 41,519 other present/unreviewed fields.
+Missing fields contain 969,298 source word occurrences, including repetition.
+The built-file observation covers 1,878 Portuguese HTML routes and 131 missing
+interface dictionary entries across the program. These are diagnostics, not a
+claim that every Portuguese route is complete. The legacy WiseSpeak question
+packet contributes 600 public language maps; public reports include no keys.
+
+Beta was rechecked at `42a7c2c3e80625ea8ebb0dfe1048f239d0eac9c7` after the
+separate Creole master's tranche landed. Its delta leaves the English/PT sources
+and grading files used here unchanged. This draft retains its explicit source
+baseline; the CTS integrator must verify the final combined beta candidate.
