@@ -57,7 +57,7 @@ require the separate semantic checks.
 | Evangelism | Public #433 / private #121 | Pair integration, Wayne's review and deployed-beta acceptance |
 | Pastoral Ministry | Public #435 / private #122 | Pair integration, Wayne's review and deployed-beta acceptance |
 | Church History | Public #448 / private #123 | Pair integration, Wayne's review and deployed-beta acceptance |
-| Systematic Theology | This branch and paired private draft; see `portuguese-systematic-theology.md` | Current-base checks, pair integration, held Unit 4 reconciliation, Wayne's review and deployed-beta acceptance |
+| Systematic Theology | This branch and paired private draft; see `portuguese-systematic-theology.md` | Pair integration, held Unit 4 reconciliation, Wayne's review and deployed-beta acceptance |
 | Preaching / WiseSpeak | Next foundation tranche | Verify accepted current source, then full teaching/assessment/journey coverage |
 | Remaining courses | Inventory records identify missing/stale fields | Focused course tranches, legacy/static paths and semantic grading audits |
 | Books, downloads and outside resources | Links inventoried; rights/source/translation states explicit | Check actual assignment, accepted Portuguese editions, rights and every linked reader; inline excerpts do not translate whole books |
