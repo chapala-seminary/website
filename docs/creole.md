@@ -13,6 +13,7 @@ planned in Creole for now.
 | CTS1Peter, CTSBibleCharacters2, CTSParables, CTSGalatians, CTSJosh, CTSRev, CTSCults, CTSDeaconFamilyMinistry | 95 | Claude translator agents, 1 Dec 2026 |
 | CTSPent, CTSRE, CTSCG, CTSAL, CTSRadical, CTSEvanPreach, CTSCS, CTSWR | 91 | Claude translator agents, 1 Dec 2026 |
 | CTSPT, CTSPentecostal, CTSIslam, CTSLA, CTSDP | 55 | Claude translator agents, 1 Dec 2026 | Claude translator agents, 1 Dec 2026 (beyond the certificate) |
+| CTSElecRef1–5 (Presbyterian electives), CTSElecPC1–2 (Pentecostal electives, Dr. Hennis's approved revisions) | 72 | Claude translator agents, 1 Dec 2026, at Dr. Cook's direction |
 | WiseSpeak (single page) | 511 passages | job `ht-cert`, `src/data/interface/static/ht/WiseSpeak.json` |
 
 - **Code:** `ht` in `src/lib/languages.mjs`, a dictionary language like
