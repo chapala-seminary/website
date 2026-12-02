@@ -126,6 +126,12 @@ for (const p of PILOT) {
   // dated before the papers' own activation (1 Dec 2026): only an explicit date turns a paper on
   const ctx = { ...testContext({ MASTER_TESTS_ACTIVE_FROM: '2026-10-01T00:00:00.000Z' }, []), now: '2026-11-15T00:00:00.000Z' };
   ok(A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx) === null, 'on beta, OT Survey completes without its paper', A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), ctx));
+  const datedPaper = catalog.assessments.otspaper.requiredFrom;
+  if (datedPaper) {
+    const datedCtx = { ...ctx, now: new Date(Date.parse(datedPaper) + 1).toISOString() };
+    ok(/ministry paper not recorded as passed/.test(A.textbookShortfall('CTSOTS', 'mdiv', A.testsFor('CTSOTS'), datedCtx) || ''),
+      'beta honors the explicit paper requirement once its recorded date arrives');
+  }
 }
 
 /* ---- the student record's exemptions list ------------------------------ */

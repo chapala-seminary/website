@@ -6,7 +6,8 @@ import {parse} from 'node-html-parser';
 import {addDraftReleaseNotice} from '../tools/draft-release-notices.mjs';
 const release = JSON.parse(readFileSync('src/data/wayne-draft-release.json', 'utf8'));
 const fallbackPages = Array.from({length:4},(_,i)=>i+2).flatMap(i=>[`CTSElecPC${i}Readings.html`,`CTSElecPC${i}ReadingsTest.html`]);
-assert.deepEqual(release.englishFallbacks, {sw:fallbackPages}, 'English fallback is explicitly bounded to the current four-course draft');
+assert.deepEqual(release.englishFallbacks, {sw:[]}, 'All four current Pentecostal reading banks now have Swahili translations');
+assert.deepEqual(release.swahiliFollowup.pages, fallbackPages);
 assert.match(release.englishFallbackNotice.sw, /Kiingereza/);
 
 const courses = [
@@ -102,16 +103,15 @@ test('all 20 denominational reading manifests: identity, distribution, translate
 });
 
 
-test('English draft fallback is visible on all eight Swahili routes and absent elsewhere', () => {
+test('completed Swahili routes retain the draft notice without an English fallback notice', () => {
   for (const file of fallbackPages) {
     const root = parse('<html><head></head><body><main></main></body></html>');
     addDraftReleaseNotice(root, file, 'sw');
     const notices = root.querySelectorAll('[data-cts-release-english-fallback]');
-    assert.equal(notices.length, 1);
-    assert.equal(notices[0].textContent, release.englishFallbackNotice.sw);
-    assert.match(notices[0].textContent, /ujibu maswali haya kwa Kiingereza/);
+    assert.equal(notices.length, 0);
+    assert.equal(root.querySelectorAll('[data-cts-wayne-draft]').length, 1);
     addDraftReleaseNotice(root, file, 'sw');
-    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 1);
+    assert.equal(root.querySelectorAll('[data-cts-release-english-fallback]').length, 0);
   }
   for (const [file, lang] of [['CTSElecPC2ReadingsTest.html','fr'], ['CTSElecBap2ReadingsTest.html','sw']]) {
     const root = parse('<html><head></head><body><main></main></body></html>');
