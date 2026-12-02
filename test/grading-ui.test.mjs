@@ -334,10 +334,10 @@ if (want(7)) {
   await p.locator('input[data-fill="5"]').fill('x'); await p.locator('input[data-fill="5"]').press('Enter'); await p.waitForSelector('.question[data-fill="5"] .feedback-text');
   ok(await p.locator('.question[data-fill="0"] textarea[data-cts-appeal-note]').inputValue() === 'I wrote the Hebrew name.', 'the note survives a redraw');
   await p.locator('.question[data-fill="0"] [data-cts-appeal-send]').click();
-  ok(await waitText(p, 'Human review requested.'), 'the request is confirmed');
+  ok(await waitText(p, 'Review requested.'), 'the request is confirmed');
   const a = stub.calls('/appeal')[0].body;
   ok(a.code === STUB_CODE && a.note === 'I wrote the Hebrew name.' && a.gradeId > 100 && a.qid === `${SCOPE}/fill/0`, 'POST /api/appeal carries code, gradeId and the note', JSON.stringify(a));
-  for (const i of [1, 2]) { await p.locator(`.question[data-fill="${i}"] [data-cts-appeal-open]`).click(); await p.locator(`.question[data-fill="${i}"] [data-cts-appeal-send]`).click(); await waitText(p, 'Human review requested.'); }
+  for (const i of [1, 2]) { await p.locator(`.question[data-fill="${i}"] [data-cts-appeal-open]`).click(); await p.locator(`.question[data-fill="${i}"] [data-cts-appeal-send]`).click(); await waitText(p, 'Review requested.'); }
   await p.locator('.question[data-fill="3"] [data-cts-appeal-open]').click();
   await p.locator('.question[data-fill="3"] [data-cts-appeal-send]').click();
   ok(await waitText(p, 'You already have three reviews waiting.'), 'a fourth request says three are waiting');
@@ -352,7 +352,7 @@ if (want(7)) {
   await w.p.waitForSelector('.question[data-sa="0"] [data-cts-appeal-open]');
   await w.p.locator('.question[data-sa="0"] [data-cts-appeal-open]').click();
   await w.p.locator('.question[data-sa="0"] [data-cts-appeal-send]').click();
-  ok(await waitText(w.p, 'Human review requested.') && s2.calls('/appeal')[0].body.note === '' && s2.calls('/appeal')[0].body.qid === `${SCOPE}/sa/0`, 'a written answer can be appealed without a note');
+  ok(await waitText(w.p, 'Review requested.') && s2.calls('/appeal')[0].body.note === '' && s2.calls('/appeal')[0].body.qid === `${SCOPE}/sa/0`, 'a written answer can be appealed without a note');
   await w.ctx.close();
 }
 

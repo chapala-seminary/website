@@ -266,9 +266,9 @@
     appealCancel: { en: "Cancel", es: "Cancelar", fr: "Annuler" },
     appealSending: { en: "Sending…", es: "Enviando…", fr: "Envoi…" },
     appealSent: {
-      en: "Human review requested. A faculty grader will look at this answer, and their ruling is final.",
-      es: "Revisión humana solicitada. Un calificador del profesorado revisará esta respuesta, y su decisión es definitiva.",
-      fr: "Révision demandée. Un correcteur du corps professoral examinera cette réponse, et sa décision est définitive."
+      en: "Review requested. Your answer will be reviewed by CTS, and the decision is final.",
+      es: "Revisión solicitada. Su respuesta será revisada por el STC, y la decisión es definitiva.",
+      fr: "Révision demandée. Votre réponse sera examinée par le STC, et la décision est définitive."
     },
     appealLimit: {
       en: "You already have three reviews waiting. Wait for a ruling before asking for another.",
