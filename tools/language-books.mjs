@@ -51,7 +51,10 @@ if (!fs.existsSync(roomSrc)) { console.error(`no ${roomSrc}`); process.exit(2); 
 const course = reading?.course || null;
 const books = course ? fs.readdirSync('src/content/textbooks').filter((f) => f.endsWith('.json'))
   .map((f) => readJson(`src/content/textbooks/${f}`)).filter((t) => t.course === course).sort((a, b) => a.number - b.number) : [];
-const privQs = (kind, slug) => { const f = path.join(KEYS, kind, `${slug}.json`); return fs.existsSync(f) ? readJson(f) : null; };
+/* A reading test with a keyRevision is graded from reading-releases/<revision>/ (tools/grading-keys-lib.mjs). */
+const keyFile = (kind, slug) => (kind === 'readings' && reading?.slug === slug && reading.keyRevision)
+  ? path.join(KEYS, 'reading-releases', reading.keyRevision, 'readings', `${slug}.json`) : path.join(KEYS, kind, `${slug}.json`);
+const privQs = (kind, slug) => { const f = keyFile(kind, slug); return fs.existsSync(f) ? readJson(f) : null; };
 const room = parse(fs.readFileSync(roomSrc, 'utf8'), { comment: true });
 const digests = room.querySelectorAll('.lang-en.dg-block');
 const digestLeaves = (d) => leaves(d).filter(translatable);
@@ -120,7 +123,7 @@ if (reading) {
   const priv = privQs('readings', reading.slug);
   test(`reading test ${reading.slug}`, reading, priv, tr.readings?.test);
   writes.push([`src/content/readings/${reading.slug}.json`, reading]);
-  if (priv) writes.push([path.join(KEYS, 'readings', `${reading.slug}.json`), priv]);
+  if (priv) writes.push([keyFile('readings', reading.slug), priv]);
 }
 /* The digests: each the English block's markup with its words in LANG. */
 const out = tr.digests || [];
