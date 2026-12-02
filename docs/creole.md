@@ -2,8 +2,8 @@
 
 Added 1 December 2026 at Dr. Cook's direction. Creole is mainly for lay
 people, so it starts with the **Certificate of Ministry**: the twelve courses
-below, plus the site's interface words. Master's-level materials are not
-planned in Creole for now.
+below, plus the site's interface words. On 2 December 2026 Dr. Cook asked for
+the master's-level books too (see "Textbooks, tests and digests" below).
 
 | Course | Units | Source |
 | --- | ---: | --- |
@@ -35,3 +35,21 @@ planned in Creole for now.
   invite are in Creole (`test/creole-services.test.mjs`). Award titles inside
   them stay English.
 - **Not yet in Creole:** the other 22 courses, and textbooks and readings.
+
+## Textbooks, tests and digests (master's level)
+
+Added 2 December 2026 at Dr. Cook's direction, by Claude translator agents, one
+course at a time: each course's textbook (`body.ht`), textbook test, readings
+test and the five reading-room digests (`src/data/interface/rooms/ht/`).
+Answers and accepted forms are in assessment-keys (`tr.ht`, status `machine`).
+
+    ASSESSMENT_KEYS=../assessment-keys node tools/language-books.mjs extract --lang ht --room CTSNTReadings --out <dir>
+    # translator writes <dir>/CTSNTReadings.ht.json, same shape
+    ASSESSMENT_KEYS=../assessment-keys node tools/language-books.mjs apply --lang ht --room CTSNTReadings --from <dir> --write
+
+`apply` checks every passage keeps the English tags and every question one
+blank; a part that does not pair stays in English. Bible quotations follow
+Bib La where the translator was confident and are otherwise faithful
+translations: they still need a check against a printed Bib La. Part II
+readings and the ministry-paper pages are not in Creole yet.
+
