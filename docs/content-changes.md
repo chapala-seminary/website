@@ -1449,6 +1449,15 @@ Dr. Cook approved fixing the errors in the English that the translators found
   setup in Apologetics unit 1.
 * Content and prose baselines re-recorded.
 
+## 1 December 2026 — Dr. Alex Hennis's revision of Pentecostal and Charismatic Theology (CTSElecPC2)
+
+Approved by Dr. Hennis on 29 November 2026 ("Go ahead with the previous two", covering Courses 1 and 2).
+
+- **Lesson text, all ten units:** his revised text from Part 4 of the integrated review draft of 28 November (with its six fact-check corrections already applied) replaces the old paragraphs: 78 changed paragraphs, 96 new ones (counting the two new headings in each unit), 3 removed. Each unit gains his "Review and Reflection" questions (ungraded) and "Sources and Verification Notes". Those two headings reuse Course 1's translations.
+- **Translations:** Spanish, French, Swahili, Portuguese and Tamil of the changed and new passages were drafted by DeepSeek (aiba-tasks `ht-jobs`, jobs `pc2-es` … `pc2-ta`, about $3.30 in all) and checked by Claude for lost source markers, links and formatting (four repaired). All are marked `machine`.
+- **Credit:** the same as Course 1: every unit reads "Contributing author and primary reviewer: Dr. Alex Hennis, Global University" and "Revised edition". Unit 1 carries his biography.
+- **Exams:** the 25 exam edits from Part 3 of the review draft (MC stems and options, a fill-in prompt, prompts, model answers, keywords and rubrics), applied with `tools/fix-questions.mjs`; answer positions unchanged. Translations by DeepSeek (jobs `pc2x-*`), except Portuguese, written by Claude. Keys are in assessment-keys `074e739`.
+
 ## 30 November 2026 — Dr. Alex Hennis's revision of History and Development of Pentecostalism (CTSElecPC1)
 
 Approved by Dr. Hennis on 28 November 2026 ("I'm all good with your decision on Course 1").

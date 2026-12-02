@@ -92,7 +92,7 @@ const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || '';
  * the explicit choice (?cts_lang=) so a device that remembers another
  * language still opens it in this one (public/cts-lang.js). */
 function siteLink(site, page, lang) {
-  if (lang !== 'es' && lang !== 'fr' && lang !== 'pt') return `${site}/${page}`;
+  if (lang !== 'es' && lang !== 'fr' && lang !== 'pt' && lang !== 'ht') return `${site}/${page}`;
   const [path, hash] = page.split('#');
   return `${site}/${lang}/${path}?cts_lang=${lang}${hash ? '#' + hash : ''}`;
 }
@@ -100,7 +100,7 @@ function siteLink(site, page, lang) {
 /* The notes themselves. Plain text, short, in the student's language; both
  * languages, English first, when the language is not known. */
 export function note(kind, st, { stopUrl, site }) {
-  const lang = ['es', 'fr', 'pt'].includes(st.lang) ? st.lang : 'en';
+  const lang = ['es', 'fr', 'pt', 'ht'].includes(st.lang) ? st.lang : 'en';
   const where = whereTheyWere(st.last_unit, lang);
   const goPage = where && !where.finished ? where.page : 'index.html#catalog';
   const go = siteLink(site, goPage, lang);
@@ -186,17 +186,31 @@ export function note(kind, st, { stopUrl, site }) {
   const sign = { en: ['', 'With warm regards,', 'Wayne Cook', 'Chapala Theological Seminary'],
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
+                 ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
+    ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
     es: ['', '--', `Recibe este mensaje porque se inscribió en ${host}. Para no recibir más mensajes sobre su progreso: ${stopUrl}`],
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
   const subject = kind === 'quiet'
-    ? { pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
-    : { pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
-  const body = { en, es, fr, pt }[lang];
+    ? { ht: 'Kijan etid ou yo ap mache?', pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
+    : { ht: 'Kòmanse nan Seminè Teyolojik Chapala', pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
+  const ht = kind === 'quiet' ? [
+    `Bonjou ${n},`, '',
+    where ? `Kèk semèn pase depi dènye inite ou (${where.course}, Inite ${where.unit}), kidonk mwen te vle konnen kijan ou ye.`
+      : 'Kèk semèn pase depi dènye pwogrè ou nan kou yo, kidonk mwen te vle konnen kijan ou ye.',
+    'Pa gen dat limit ni presyon. Lè ou pare, ou ka kontinye kote ou te rive a:', '', `  ${go}`, '',
+    'Si yon bagay sou sit la te anpeche w avanse — yon paj ki pa t louvri, yon egzamen ki pa t korije, yon kou ki te rete fèmen — tanpri reponn imèl sa a epi di nou sa. Nou li chak repons, epi sa ede nou amelyore sit la pou tout moun.',
+  ] : [
+    `Bonjou ${n},`, '',
+    'Mèsi paske ou enskri nan Seminè Teyolojik Chapala. Mwen te vle asire m ke ou te ka kòmanse.',
+    'Pifò etidyan kòmanse ak Apèsi sou Ansyen Testaman an, youn nan sèt kou fondasyon yo:', '', `  ${first}`, '',
+    'Si yon bagay te anpeche w kòmanse — sit la pa t chaje, yon kou te fèmen, ou pa t konnen ki kote pou kòmanse — tanpri reponn imèl sa a epi di nou sa. Nou li chak repons.',
+  ];
+  const body = { en, es, fr, pt, ht }[lang];
   return { subject: subject[lang], text: [...body, ...sign[lang], ...stop[lang]].join('\n') };
 }
 
@@ -260,11 +274,19 @@ async function contactToken(env, studentId) {
  * Config: WELCOME_MODE "send" sends it; anything else (or unset) sends nothing.
  */
 export function welcomeNote(st, { stopUrl, site }) {
-  const lang = ['es', 'fr', 'pt'].includes(st.lang) ? st.lang : 'en';
+  const lang = ['es', 'fr', 'pt', 'ht'].includes(st.lang) ? st.lang : 'en';
   const first = siteLink(site, 'CTSUnit1.html', lang);
   const catalogLink = siteLink(site, 'index.html#catalog', lang);
   const n = firstName(st.name);
   const body = {
+    ht: [
+      `Bonjou ${n},`, '',
+      'Byenveni nan Seminè Teyolojik Chapala, epi mèsi paske ou enskri. Nou kontan wè w la.', '',
+      'Tout kou yo gratis epi ou etidye nan ritm pa ou: pa gen dat limit ni frè. Pifò etidyan kòmanse ak Apèsi sou Ansyen Testaman an, youn nan sèt kou fondasyon yo:', '',
+      `  ${first}`, '', `Tout kou yo la: ${catalogLink}`, '',
+      'Lè ou te enskri, sit la te montre w yon kòd etidyan. Tanpri ekri l epi kenbe l sekrè, tankou yon modpas: se avè l ou jwenn pwogrè ou ankò sou yon lòt aparèy oswa navigatè. Si ou pèdi l, ou ka mande sit la voye l nan adrès imèl sa a.', '',
+      'Si ou gen yon kesyon, oswa si yon bagay sou sit la bloke w, senpleman reponn imèl sa a. Nou li chak repons.',
+    ],
     pt: [
       `Olá, ${n},`, '',
       'Boas-vindas ao Seminário Teológico de Chapala e obrigado por se inscrever. Ficamos felizes em receber você.', '',
@@ -324,14 +346,16 @@ export function welcomeNote(st, { stopUrl, site }) {
   const sign = { en: ['', 'With warm regards,', 'Wayne Cook', 'Chapala Theological Seminary'],
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
+                 ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
+    ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
     es: ['', '--', `Recibe este mensaje porque se inscribió en ${host}. Para no recibir más mensajes sobre su progreso: ${stopUrl}`],
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
-  const subject = { pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
+  const subject = { ht: 'Byenveni nan Seminè Teyolojik Chapala', pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
   return { subject: subject[lang], text: [...body[lang], ...sign[lang], ...stop[lang]].join('\n') };
 }
 

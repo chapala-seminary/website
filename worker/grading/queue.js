@@ -36,7 +36,9 @@ async function escalate(env, gradeId, why) {
 export function gradedEmail(name, status, lang, origin) {
   const site = origin || 'https://chapalaseminary.org';
   const ptSite = languageLink(site, 'index.html', 'pt');
+  const htSite = languageLink(site, 'index.html', 'ht');
   const m = {
+    ht: { subject: 'Yo korije repons ekri ou yo', text: `Bonjou ${name},\n\nYo korije repons ekri ou yo nan Seminè Teyolojik Chapala. ${status === 'passed' ? 'Ou reyisi.' : 'Ou pa reyisi fwa sa a; ou ka eseye ankò apre tan pou tann lan.'}\n\nLouvri ${htSite} epi ale sou paj kote ou te ye a pou wè chak rezilta.\n\nSeminè Teyolojik Chapala` },
     pt: { subject: 'Suas respostas escritas foram corrigidas', text: `Olá, ${name},\n\nSuas respostas escritas no Seminário Teológico de Chapala foram corrigidas. ${status === 'passed' ? 'Você passou.' : 'Você não passou desta vez; pode tentar novamente após o período de espera.'}\n\nAbra ${ptSite} e vá à página em que estava para ver cada resultado.\n\nSeminário Teológico de Chapala` },
     en: { subject: 'Your written answers have been graded', text: `Dear ${name},\n\nYour written answers at Chapala Theological Seminary have been graded. ${status === 'passed' ? 'You passed.' : 'You did not pass this time; you may try again after the wait.'}\n\nOpen ${site} and go to the page you were on to see each result.\n\nChapala Theological Seminary` },
     es: { subject: 'Sus respuestas escritas han sido calificadas', text: `Estimado/a ${name}:\n\nSus respuestas escritas en el Seminario Teológico de Chapala han sido calificadas. ${status === 'passed' ? 'Usted aprobó.' : 'Esta vez no aprobó; puede intentarlo de nuevo después de la espera.'}\n\nAbra ${site} y vaya a la página en la que estaba para ver cada resultado.\n\nSeminario Teológico de Chapala` },

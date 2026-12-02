@@ -6,6 +6,7 @@ import {addDisciplineGuidance} from './discipline-restoration.mjs';
 import {addDraftReleaseNotice} from './draft-release-notices.mjs';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
+import {validateRoomTranslationSource} from './room-translation-source.mjs';
 import { courseReadingsBox, READING_ROOM } from '../src/lib/partials.ts';
 import { shell } from '../src/lib/shell.ts';
 import { LANGUAGES, NAMES, localeHref, localizeMarkup, renderLanguageLesson, markedLanguage } from '../src/lib/language-content.ts';
@@ -48,9 +49,10 @@ function rewriteLinks(root, file, lang, files) {
 function addLanguageBlocks(root, file, lang) {
   const data = `src/data/interface/rooms/${lang}/${file.replace(/\.html$/, '')}.json`;
   if (!fs.existsSync(data)) return;
-  const { after, blocks, cards } = JSON.parse(fs.readFileSync(data, 'utf8'));
+  const { after, blocks, cards, translation } = JSON.parse(fs.readFileSync(data, 'utf8'));
   const anchors = root.querySelectorAll(after);
   if (anchors.length !== blocks.length) throw new Error(`${data}: ${blocks.length} blocks, but ${file} has ${anchors.length} "${after}"`);
+  validateRoomTranslationSource(anchors,root.querySelectorAll('#cts-readings article.reading'),translation,data);
   anchors.forEach((node, i) => node.insertAdjacentHTML('afterend', blocks[i]));
   // Reading-card metadata belongs beside the English card text, just like the
   // digest translation. Preserve the source's intentional <em> book titles.

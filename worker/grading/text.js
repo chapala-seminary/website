@@ -34,6 +34,7 @@ export function fillCodes(lang) {
   if (lang === 'sw') return ['sw', 'en'];
   if (lang === 'pt') return ['pt', 'en'];
   if (lang === 'ta') return ['ta', 'en'];
+  if (lang === 'ht') return ['ht', 'en'];
   return ['en', 'es'];
 }
 

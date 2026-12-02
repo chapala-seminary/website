@@ -84,7 +84,8 @@ ok(A.testsFor('CTSNOSUCHCOURSE').length === 0, 'a course with no test still requ
 
 // inactive, as staged
 for (const level of ['cert', 'associate', 'thm', 'mdiv', null])
-  ok(A.textbookShortfall('WISESPEAK', level, []) === null, `inactive test: ${level || 'no'} level needs nothing new`);
+  // dated before any activation, so the ministry paper (required from 1 Dec 2026) does not count here either
+  ok(A.textbookShortfall('WISESPEAK', level, [], { now: early }) === null, `inactive test: ${level || 'no'} level needs nothing new`);
 
 // active (a date Robert would set)
 for (const level of ['cert', 'associate', null])

@@ -58,10 +58,15 @@ ok(JSON.stringify(catalog.courses.pentecostal.tests) === JSON.stringify([BOOK, R
 
 /* ---- as shipped: the reading test is not in force ----------------------- */
 
-ok(A.textbookShortfall(CODE, 'mdiv', [BOOK]) === null, 'not yet activated: an M.Div. completion needs the textbook test only');
+/* The ministry papers became required on 1 Dec 2026 (catalog.assessments);
+   these checks are about the textbook and reading tests, so the papers are
+   held out of force here. */
+const noPaper = { requiredFrom: Object.fromEntries(Object.keys(catalog.assessments || {}).map((s) => [s, null])) };
+
+ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], noPaper) === null, 'not yet activated: an M.Div. completion needs the textbook test only');
 ok(/textbook test/.test(A.textbookShortfall(CODE, 'mdiv', [READ]) || ''), 'not yet activated: a reading pass does not stand in for the textbook test');
 ok(A.textbookShortfall('CTSGENESIS', 'thm', []) !== null, 'Genesis is held without its reading test, as before');
-ok(A.textbookShortfall('CTSGENESIS', 'thm', ['genesisreadings']) === null, 'and complete with it');
+ok(A.textbookShortfall('CTSGENESIS', 'thm', ['genesisreadings'], noPaper) === null, 'and complete with it');
 
 /* ---- in force: both tests, each on its own ------------------------------ */
 
