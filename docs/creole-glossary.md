@@ -87,13 +87,36 @@ CTSRev 52 · CTSRomans 25 · CTSST 60 · CTSWR 23 · CTSWorship 24.
 | salvation | **delivrans**; **sali** for the doctrine | — | Brief. |
 | atonement | **ekspiyasyon** (preferred spelling) | ekspyasyon | Not changed. |
 
-## 4. Question-side variants to align later
+## 4. Question-side variants (aligned 1 Dec 2026)
 
-The question files were not edited. These questions (course, unit, question
-type and number, in `src/content/units-public/<Course>/<unit>.json`) still use
-a variant the lessons no longer use. When aligning, **keep the old form in fill
-`accept` lists and short-answer keyword lists**, so earlier answers still pass,
-and update the matching answer keys in assessment-keys.
+**Aligned on 1 Dec 2026.** The Kreyòl (`ht`) text of the exam questions now
+uses the glossary terms, in `src/content/units-public/` (stem, options,
+prompt) and in the answer keys in assessment-keys (why, model, answer, accept,
+keywords). Only `ht` changed; the English and the other languages did not.
+Old spellings were **kept** in fill `accept` lists and short-answer keyword
+groups (the new form was added beside them), so earlier answers still pass. A
+fill whose answer changed keeps the old answer in `accept`.
+
+The list below was the starting point. A full re-scan of every Kreyòl question
+(including short-answer models, which the first scan missed) found more
+questions with the same variants; those were aligned with the same rules.
+Questions changed, by term (listed + found by the re-scan): apòt 144 (74 + 70);
+gadò 142 (73 + 69, plus *soubèje → sou-gadò* in 3); granprèt 39 (22 + 17,
+including *granprètriz* for "high priesthood"); milenyòm/-alis 20 (12 CTSST +
+8 *milenè* in CTSNT u12, CTSLOC u10 mc 18, CTSRomans u8 mc 18; *milenè a →
+milenyòm nan*); Èmenetik 21 (17 + 4); Gran Jou Padon an 16 (12 + 4); prèch 10
+(7 + 3); Hadès 10 (4 + 6); Pannkòt/Pannkotis 4; Pitit Lòm nan 12 (3 + 9, only
+where the English says "Son of Man"); Gran Komisyon 3; Dènye Soupe 3 (2 + 1);
+Twòn Mizèrikòd 3 (1 + 2); Kote ki apa (nèt) pou Bondye a 13 (only where the
+English says Holy Place / Holy of Holies); Pèsòn 50 (only capitalised
+*Pèsonn* where the English says "Person"; *Pèsonn pa…* = "nobody" kept).
+
+Not changed: CTSDeaconFamilyMinistry u3 mc 14 (*siveye … e bèje* is the verb
+"to shepherd") and other verb uses (*pou bèje twoupo a*, *Pyè fè ansyen yo
+bèje*); *milenè* = "a thousand years / millennia" in CTSBible u5 mc 19 and
+CTSWR u6 sa 7; CTSPM u12 mc 10, 15, fill 3 *pakou* (career path / race
+course, not the degree track) — but there *pisin* ("pool") for "track" was
+corrected to *pis*. The original list follows for the record.
 
 - **apot → apòt** (74): CTSAL u1 mc 15, 16, fill 8; u2 fill 1; u6 mc 7, fill 6 · CTSBible u1 mc 7, fill 4; u2 mc 5; u3 mc 3, 4, 10, 18, fill 2, 8; u10 mc 12 · CTSBibleCharacters2 u2 mc 1; u6 mc 1; u8 mc 13, 17; u9 mc 1; u10 mc 2, 16; u11 mc 16, 20 · CTSCG u2 mc 4 · CTSCH u3 mc 8; u10 mc 20 · CTSEvanPreach u1 mc 5; u2 mc 18, fill 4 · CTSEvangelism u5 mc 1 · CTSHS u3 mc 3; u6 mc 11, 17; u8 mc 18; u10 mc 5 · CTSParables u12 mc 17 · CTSRadical u1 mc 11, sa 5, fill 7, 8, 9; u2 mc 17; u5 mc 12; u8 mc 12, fill 8; u10 mc 9, 14; u12 mc 3; u13 fill 9 · CTSRev u1 mc 18; u2 mc 1; u3 mc 2, 4; u4 mc 11; u10 mc 17; u15 mc 9, 10 · CTSRomans u1 mc 1, 12, 19; u5 mc 3; u9 fill 7; u10 mc 3, 6, 10, 11, 12, sa 2, 4, fill 5 · CTSWR u1 mc 18; u8 fill 2.
 - **gran prèt → granprèt** (22): CTS u2 mc 16, 20; u4 mc 16 · CTSActs u2 mc 13; u4 mc 4, fill 1; u9 mc 11, 14, 15, sa 6; u10 fill 1 · CTSBibleCharacters u5 mc 12 · CTSJohn u11 mc 14, sa 10 · CTSLOC u1 mc 15, 20; u8 mc 1, 2, fill 1 · CTSNT u1 mc 17; u5 mc 20 · CTSPM u3 mc 5.
