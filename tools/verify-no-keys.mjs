@@ -181,7 +181,7 @@ let singlePages = 0;
   const decode = (t) => t.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\"/g, '"').replace(/\\'/g, "'");
   for (const c of Object.values(COURSES)) {
     for (const file of c.family === 'ethics' ? c.files : [c.file]) {
-      for (const v of ['', 'es', 'fr']) {
+      for (const v of ['', 'es', 'fr', ...(c.key === 'wisespeak' ? ['pt'] : [])]) {
         const f = path.join(dir, v, file);
         if (!fs.existsSync(f)) continue;
         singlePages++;

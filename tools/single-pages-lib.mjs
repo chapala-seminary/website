@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SINGLES } from '../worker/grading/singles.js';
+import { translatedSingleQuestions } from './single-question-translations.mjs';
 
 /* code, course slug, units and lock minutes come from the Worker's own table */
 const S = (code) => ({ code, course: SINGLES[code].course, units: SINGLES[code].units,
@@ -163,7 +164,7 @@ export function singleSections({ root = '.', only = null } = {}) {
       });
     }
   }
-  return out;
+  return translatedSingleQuestions(out, root);
 }
 
 function frFill(list, fr) {

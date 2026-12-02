@@ -19,7 +19,7 @@ import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fall
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
 import roomsData from '../src/data/rooms.json' with { type: 'json' };
 import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
+import { dictionary, applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
 
 /* Swahili and any later language: interface words from a dictionary
    (tools/language-dictionary.mjs), not from the layouts. */
@@ -49,11 +49,28 @@ function rewriteLinks(root, file, lang, files) {
 function addLanguageBlocks(root, file, lang) {
   const data = `src/data/interface/rooms/${lang}/${file.replace(/\.html$/, '')}.json`;
   if (!fs.existsSync(data)) return;
-  const { after, blocks, cards, translation } = JSON.parse(fs.readFileSync(data, 'utf8'));
+  const { after, blocks, cards, translation, bylines, shelfBylines } = JSON.parse(fs.readFileSync(data, 'utf8'));
   const anchors = root.querySelectorAll(after);
   if (anchors.length !== blocks.length) throw new Error(`${data}: ${blocks.length} blocks, but ${file} has ${anchors.length} "${after}"`);
   validateRoomTranslationSource(anchors,root.querySelectorAll('#cts-readings article.reading'),translation,data);
   anchors.forEach((node, i) => node.insertAdjacentHTML('afterend', blocks[i]));
+  // Legacy rooms mix unmarked and bilingual source bylines. Add this language
+  // at build time so the French dictionary still sees its unchanged source.
+  function addBylines(selector, entries) {
+    if (!entries) return;
+    const nodes = root.querySelectorAll(selector);
+    if (nodes.length !== entries.length) throw new Error(data + ': byline count changed');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    nodes.forEach((node, i) => {
+      const source = entries[i].marked ? node.querySelector('.lang-en') : node;
+      if (!source || source.innerHTML !== entries[i].en || !entries[i].pt?.trim()) throw new Error(data + ': byline source changed');
+      const translated = '<span class="lang-' + lang + '">' + esc(entries[i].pt) + '</span>';
+      if (source === node) node.set_content('<span class="lang-en">' + node.innerHTML + '</span>' + translated);
+      else source.insertAdjacentHTML('afterend', translated);
+    });
+  }
+  addBylines('article.entry .byline', bylines);
+  addBylines('.cts-shelf-byline', shelfBylines);
   // Reading-card metadata belongs beside the English card text, just like the
   // digest translation. Preserve the source's intentional <em> book titles.
   if (cards) {
@@ -217,9 +234,12 @@ export function buildLanguagePages(dir) {
       // assistant's Swahili check, 30 Oct 2026). Empty fallback markers say nothing to a reader. A single-page
       // course still keeps its English exam, so it stays "partly translated".
       const englishLeft = root.querySelectorAll('[data-cts-fallback]').some(el => content(el) && el.textContent.trim());
+      const declaredDraft = fromDictionary(lang) && dictionary(lang).dict['@draftPages']?.includes(file) === true;
+      // An explicitly reviewed draft with no remaining fallback content needs
+      // its draft banner, not a contradictory 'still in English' notice.
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
-        : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
+        : fromDictionary(lang) ? (declaredDraft && !englishLeft ? '' : !translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
           : staticPage ? dictPending(englishLeft || asks ? 'partlyTranslated' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
@@ -231,8 +251,11 @@ export function buildLanguagePages(dir) {
         brandRow.insertAdjacentHTML('beforeend', controls);
       } else if (nav) nav.insertAdjacentHTML('beforeend', controls); else b.insertAdjacentHTML('afterbegin', controls);
       const draftFrench = lang === 'fr' && (file === 'CTS_WiseSpeak_Preaching.html' || staticDraft || frenchStatic || !!lesson?.blocks.some(block => block.tr?.fr?.status === 'machine'));
-      const draftDictionary = fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine');
-      if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
+      const draftDictionary = declaredDraft || (fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine'));
+      // Some source submission policies have not accepted this language yet.
+      // Keep the machine-draft/source notice without claiming answer acceptance.
+      const draftOnly = fromDictionary(lang) && dictionary(lang).dict['@draftOnlyPages']?.includes(file) === true;
+      if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks && !draftOnly ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
         if (!h.querySelector('meta[name="robots"]')) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
         b.insertAdjacentHTML('afterbegin', '<aside class="cts-translation-pending" lang="fr">Traduction provisoire publiée pour relecture. Des corrections peuvent encore être apportées ; cochez « Afficher l’anglais » pour voir le texte de référence. Une traduction à améliorer ? Écrivez-nous à <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a>.' + (asks ? ' Vos réponses sont acceptées en français ou en anglais.' : '') + '</aside>');
@@ -243,6 +266,10 @@ export function buildLanguagePages(dir) {
       b.insertAdjacentHTML('afterbegin', '<script src="/cts-lang.js"></script>');
       // Before cts-lang.js and the engines: their messages look words up in it.
       if (fromDictionary(lang)) b.insertAdjacentHTML('afterbegin', `<script src="${uiScripts[lang]}"></script>`);
+      if (lang === 'pt' && dictionary(lang).dict['@honorsPages']?.includes(file) && root.querySelector('#cts-attest, .attest #attMsg'))
+        b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-room-honors.js" defer></script>');
+      if (lang === 'pt' && file === 'CTS_WiseSpeak_Preaching.html')
+        b.insertAdjacentHTML('beforeend', '<script src="/assets/js/cts-wisespeak-portuguese.js?v=20261202pt" defer></script>');
       // The degree pages list courses by completion code; give them French names.
       if (lang === 'fr' && root.querySelector('script[src*="cts-cert-names"]'))
         b.insertAdjacentHTML('afterbegin', `<script>window.CTS_COURSE_NAMES_FR=${JSON.stringify(frCompletionNames()).replace(/</g, '\\u003c')};</script>`);

@@ -21,9 +21,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { COURSES, fillBank } from './single-pages-lib.mjs';
+import { COURSES, fillBank, singleSections } from './single-pages-lib.mjs';
 
-const LIVE_JS = '/assets/js/cts-single-live.js?v=20261014a';
+const LIVE_JS = '/assets/js/cts-single-live.js?v=20261202pt';
 const GRADING_JS = '/assets/js/cts-grading.js';
 const LEVEL_JS = '/assets/js/cts-level-gate.js';
 
@@ -103,9 +103,12 @@ export function stripFrench(code) {
 export function liveFillFile(root, courseKey) {
   const c = COURSES[courseKey];
   const bank = fillBank(root, c.fill), out = {};
+  const portuguese = courseKey === 'wisespeak' ? singleSections({ root, only: courseKey }) : [];
   for (const [n, list] of Object.entries(bank)) {
     const scope = `sp:${c.page(Number(n))}`;
-    out[n] = list.map((q, i) => ({ qid: `${scope}/fill/${i}`, prompt: q.prompt }));
+    const section = portuguese.find(s => s.scope === scope);
+    out[n] = list.map((q, i) => ({ qid: `${scope}/fill/${i}`, prompt: section?.fill[i]?.prompt.pt
+      ? { ...q.prompt, pt: section.fill[i].prompt.pt } : q.prompt }));
   }
   return `/* Fill-in-the-blank sentences for ${c.folder}, live build (docs/ai-grading.md): the answers are on the server. */\n` +
     `window.CTS_FILL_DATA = window.CTS_FILL_DATA || {};\nwindow.CTS_FILL_DATA[${JSON.stringify(c.fill)}] = ${JSON.stringify(out)};\n`;
@@ -115,11 +118,11 @@ export function liveFillFile(root, courseKey) {
 const UNITS_CFG = {
   counseling: { course: 'counseling', scopePrefix: 'sp:CTSCounseling-u', saKey: 'shortAnswer', saText: { en: 'textEn', es: 'textEs', fr: 'textFr' }, fillKey: 'counseling' },
   narrative: { course: 'storytel', scopePrefix: 'sp:CTS_Narrative_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr' }, fillKey: 'narrative' },
-  wisespeak: { course: 'wisespeak', scopePrefix: 'sp:CTS_WiseSpeak_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr' }, fillKey: 'wisespeak' },
+  wisespeak: { course: 'wisespeak', scopePrefix: 'sp:CTS_WiseSpeak_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr', pt: 'promptPt' }, fillKey: 'wisespeak' },
 };
 const tags = `</script>\n<script src="${GRADING_JS}"></script>\n<script src="${LEVEL_JS}"></script>\n<script src="${LIVE_JS}"></script>\n<script>\n`;
 
-export function livePage(html, courseKey, file) {
+export function livePage(html, courseKey, file, root = '.') {
   const c = COURSES[courseKey];
   const s = mainScript(html, c.family);
   let code = s.code;
@@ -134,7 +137,14 @@ export function livePage(html, courseKey, file) {
     const cfg = { ...UNITS_CFG[courseKey], units: c.units, code: c.code };
     const marker = '// ============= INIT =============';
     if (!code.includes(marker)) throw new Error(`${file}: no INIT marker in the page script`);
-    code = code.replace(marker, () => `${tags}CTSSingleLive.units(${JSON.stringify(cfg)});\n${marker}`);
+    const portuguese = courseKey === 'wisespeak' ? singleSections({ root, only: courseKey }).filter(s => s.mc[0]?.stem.pt).map(s => ({
+      unit: s.unit, mc: s.mc.map(q => ({ stem: q.stem.pt, options: q.options.pt })), sa: s.sa.map(q => q.prompt.pt),
+    })) : [];
+    const ptData = portuguese.length ? `\n${JSON.stringify(portuguese).replaceAll('<', '\\u003c')}.forEach(function(s){
+      s.mc.forEach(function(q,i){UNITS[s.unit].mcq[i].textPt=q.stem;q.options.forEach(function(t,j){UNITS[s.unit].mcq[i].options[j].pt=t;});});
+      s.sa.forEach(function(t,i){UNITS[s.unit].essays[i].promptPt=t;});
+    });\n` : '';
+    code = code.replace(marker, () => `${ptData}${tags}CTSSingleLive.units(${JSON.stringify(cfg)});\n${marker}`);
   }
   code = stripFrench(code);
   let out = splice(html, s.start, s.end, code);
@@ -160,15 +170,15 @@ export function shadowPage(html, courseKey, file) {
 /* ---- the build -------------------------------------------------------------------------- */
 export function transformDist(dir, { live, root = '.' }) {
   let pages = 0;
-  const variants = ['', 'es', 'fr'];
   for (const c of Object.values(COURSES)) {
+    const variants = ['', 'es', 'fr', ...(c.key === 'wisespeak' ? ['pt'] : [])];
     for (const file of c.family === 'ethics' ? c.files : [c.file]) {
       for (const v of variants) {
         const f = path.join(dir, v, file);
         if (!fs.existsSync(f)) continue;
         const html = fs.readFileSync(f, 'utf8');
         if (html.includes('cts-single-live.js') || html.includes('cts-shadow-single.js')) continue;
-        fs.writeFileSync(f, live ? livePage(html, c.key, file) : shadowPage(html, c.key, file));
+        fs.writeFileSync(f, live ? livePage(html, c.key, file, root) : shadowPage(html, c.key, file));
         pages++;
       }
     }

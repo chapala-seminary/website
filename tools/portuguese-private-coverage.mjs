@@ -53,6 +53,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     };
     visit(collection);
   }
+  // Single-page PT grading is a private PT-only overlay, not an EN/PT map.
+  // Report it explicitly; never export its source fingerprints or grading text.
+  const single = path.join(root, 'singles/wisespeak.json');
+  if (fs.existsSync(single)) {
+    const packet = readPrivateJson(single);
+    const pub = JSON.parse(fs.readFileSync(path.join(website,'src/data/interface/questions/pt/WiseSpeak.json'),'utf8'));
+    const fields = {}, parity = {};
+    for (const kind of ['mc','fill','sa']) {
+      const privateQs=packet.sections.flatMap(s=>s[kind]),publicQs=pub.sections.flatMap(s=>s[kind]);
+      parity[kind]=JSON.stringify(privateQs.map(q=>q.qid))===JSON.stringify(publicQs.map(q=>q.qid))?'same-ids-order-not-semantically-verified':'id-or-order-mismatch';
+      for (const key of kind==='mc'?['why']:kind==='fill'?['answer','accept']:['model','keywords']) {
+        const present=q=>typeof q[key]==='string'?!!q[key].trim():Array.isArray(q[key])&&(key==='accept'||q[key].length>0)&&q[key].every(v=>typeof v==='string'&&!!v.trim());
+        const count=privateQs.filter(present).length;
+        fields[key]={total:privateQs.length,portuguesePresent:count,portugueseMissing:privateQs.length-count};
+      }
+    }
+    records.push({publicPath:'src/data/interface/questions/pt/WiseSpeak.json',fields,parity});
+  }
   process.stdout.write(JSON.stringify({schemaVersion: 1,
     privateCommit: execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim(),
     limitations: ['Counts do not certify meaning, option alignment, IDs or grading acceptance.', 'Rubric fallback may be intentional; faculty must decide required language coverage.', 'No private text or key hash is exported.'], records}, null, 2) + '\n');

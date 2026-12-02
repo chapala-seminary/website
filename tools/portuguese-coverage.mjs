@@ -34,6 +34,21 @@ export function measure(value) {
   return fields;
 }
 
+// Legacy course questions store English binding and PT text separately. Count
+// the actual public language maps instead of mistaking this packet for no work.
+export function measureSingleQuestions(packet) {
+  const maps = [];
+  for (const [n, section] of packet.sections.entries()) {
+    for (const kind of ['mc', 'fill', 'sa']) for (const [i, source] of section.source[kind].entries()) {
+      for (const field of kind === 'mc' ? ['stem', 'options'] : ['prompt']) {
+        const measured = measure({en: source[field], pt: section[kind][i]?.[field]});
+        maps.push(...measured.map(m => ({...m,pointer:`/sections/${n}/${kind}/${i}/${field}`})));
+      }
+    }
+  }
+  return maps;
+}
+
 export function references(html, route) {
   const found = new Map();
   for (const match of html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
@@ -64,7 +79,8 @@ export function inventory(root) {
       record.course = value.course || value.code || null;
       const prefix = value.pagePrefix || (file.startsWith('src/content/lessons/') ? value.course : null);
       record.route = value.page ? `/pt/${value.page}.html` : value.entry ? `/pt/${value.entry}` : prefix && Number.isInteger(value.unit) ? `/pt/${prefix}Unit${value.unit}.html` : null;
-      record.fields = file.includes('/french-readings/') ? [] : measure(value);
+      record.fields = file === 'src/data/interface/questions/pt/WiseSpeak.json' ? measureSingleQuestions(value)
+        : file.includes('/french-readings/') ? [] : measure(value);
       if (record.route) record.references = references([value.body?.en || '', ...(value.blocks || []).map(b => b.text?.en || '')].join('\n'), record.route);
       record.state = record.fields.length ? 'measured-source-fields' : 'requires-pair-or-render-audit';
       if (file.includes('/interface/static/pt/')) record.storedPairs = value.pairs?.length || 0;
