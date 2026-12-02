@@ -8,7 +8,10 @@ export function planKeySync(rows, existing) {
     throw new Error(`${qid}: immutable reading bank differs; publish a new revision`);
   const managed=['u:','tb:','rd:','sp:','fn:'];
   return {
-    changed:[...rows.values()].filter(r=>existing.get(r.qid)!==keyDataHash(r.data)),
+    // Old deployed Workers already recognize versioned scopes. Make a new
+    // bank discoverable only after every question has been uploaded.
+    changed:[...rows.values()].filter(r=>existing.get(r.qid)!==keyDataHash(r.data))
+      .sort((a,b)=>Number(a.kind==='meta'&&versionedReadingQid(a.qid))-Number(b.kind==='meta'&&versionedReadingQid(b.qid))),
     stale:[...existing.keys()].filter(q=>managed.some(p=>q.startsWith(p))&&!rows.has(q)&&!versionedReadingQid(q)),
   };
 }

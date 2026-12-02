@@ -1,5 +1,5 @@
 import {readingBankScope} from '../src/lib/reading-bank-scope.mjs';
-import {legacyReadingBank} from './legacy-reading-bank.mjs';
+import {legacyReadingBank,previousReadingBanks} from './legacy-reading-bank.mjs';
 // The grading-key rows: one place that turns the content files into the
 // `grading_keys` rows (docs/ai-grading.md, section 4).
 //
@@ -207,6 +207,8 @@ function addTestRows(root, catalog, rel, tag, source, add, warn, keysRoot) {
       if(b.test.revision!==b.keyRevision)throw new Error(`${b.slug}: public attempt revision must match the selected key revision`);
       const legacy=legacyReadingBank(keysRoot,b.keyRevision,b.slug);
       emit(readingBankScope(b.slug),legacy.reading,legacy.catalogRecord,legacy.questions,true);
+      for(const old of previousReadingBanks(keysRoot,b.keyRevision,b.slug))
+        emit(readingBankScope(b.slug,old.reading.keyRevision),old.reading,old.catalogRecord,old.questions,true);
       emit(readingBankScope(b.slug,b.keyRevision),b,t,qs,true);
     }else emit(`${tag}:${b.slug}`,b,t,qs);
   }

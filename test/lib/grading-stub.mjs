@@ -1,4 +1,4 @@
-import {legacyReadingBank} from '../../tools/legacy-reading-bank.mjs';
+import {legacyReadingBank,previousReadingBanks} from '../../tools/legacy-reading-bank.mjs';
 /* A stand-in for the grading API (docs/ai-grading.md section 7), for browser tests.
  *
  * The real routes are built on another branch; the browser is built against
@@ -58,7 +58,11 @@ export function bankOf(scope) {
   // a private reading bank (keys: "private") takes its keys from assessment-keys
   const [slug, revision] = m[2].split('@');
   const { reading: b, questions: rq } = readingQuestions(ROOT, slug);
-  if (revision && revision !== b.keyRevision) throw new Error('Unknown reading revision in test scope');
+  if (revision && revision !== b.keyRevision) {
+    const old=previousReadingBanks(resolveKeysRoot(ROOT),b.keyRevision,slug).find(p=>p.reading.keyRevision===revision);
+    if(!old)throw new Error('Unknown reading revision in test scope');
+    return {kind:'rd',mc:[],fill:old.questions,sa:[],pass:old.reading.test.pass,draw:old.reading.test.draw};
+  }
   if (!revision && b.keyRevision) {
     const old = legacyReadingBank(resolveKeysRoot(ROOT), b.keyRevision, slug);
     return {kind:'rd',mc:[],fill:old.questions,sa:[],pass:old.reading.test.pass,draw:old.reading.test.draw};
@@ -70,7 +74,7 @@ function publicPrompt(q) {
   const p = q && q.prompt;
   if (!p || typeof p !== 'object') return {};
   const out = {};
-  for (const l of ['en', 'es', 'fr']) if (typeof p[l] === 'string' && p[l]) out[l] = p[l];
+  for (const l of ['en', 'es', 'fr', 'sw']) if (typeof p[l] === 'string' && p[l]) out[l] = p[l];
   return out;
 }
 function promptsFor(a) {

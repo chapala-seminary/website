@@ -9,6 +9,7 @@ import os from 'node:os';
 import { createHash } from 'node:crypto';
 import { parse } from 'node-html-parser';
 import { overlayQuestions, resolveKeysRoot, readingQuestions, isPrivateReading } from './grading-keys-lib.mjs';
+import { previousReadingBanks, readingReviewLanguages } from './legacy-reading-bank.mjs';
 
 export const languages = ['en', 'es', 'fr'];
 const fold = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -27,7 +28,10 @@ const records = () => {
       if (!overlay) throw new Error(`exam-review: textbook ${rec.slug} needs assessment-keys (public files have no answer/accept)`);
       rec.test = { ...rec.test, questions: overlay };
     }
-    if (kind === 'readings' && rec.test?.questions) rec.test = { ...rec.test, questions: readingQuestions('.', rec).questions };
+    if (kind === 'readings' && rec.test?.questions) {
+      rec.test = { ...rec.test, questions: readingQuestions('.', rec).questions };
+      if(rec.keyRevision)rec.reviewLanguages=readingReviewLanguages(keysRoot,rec.keyRevision);
+    }
     return rec;
   }));
 };
@@ -177,7 +181,7 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
     for (const file of extra) list.push(...candidates(file, lang, null));
     return [...new Map(list.map(p => [p.href,p])).values()];
   }
-  for (const record of all) for (const lang of languages) {
+  for (const record of all) for (const lang of record.reviewLanguages || languages) {
     const poolCache = new Map(), reviews = [];
     for (const [i,q] of record.test.questions.entries()) {
       const group = q.reading || q.group || q.chapter || null;
@@ -265,6 +269,23 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
       html = html.replace(/<script\b[^>]*src="\/assets\/exam-review\/[^\"]*"[^>]*><\/script>/g, '');
       html = html.replace(/<script\b[^>]*src="[^\"]*\/assets\/js\/cts-textbook\.js[^\"]*"[^>]*><\/script>/, match => `<script src="/assets/exam-review/${asset}"></script>${match}`);
       fs.writeFileSync(testFile,html);
+    }
+  }
+  // Keep the exact feedback of previous published sittings, including their
+  // source links. A new language must not silently replace an older review.
+  if(write && LIVE)for(const record of all.filter(r=>r.keyRevision)) {
+    for(const prior of previousReadingBanks(resolveKeysRoot('.'),record.keyRevision,record.slug)) {
+      for(const[lang,review]of Object.entries(prior.reviews)) {
+        for(const q of review.data.questions) {
+          const url=new URL(q.href,'https://chapalaseminary.org');
+          const expected=`/${lang==='en'?'':lang+'/'}${prior.reading.page}.html`;
+          if(url.origin!=='https://chapalaseminary.org'||url.pathname!==expected||!/^#cts-review-[a-f0-9]+$/.test(url.hash))throw Error(`${record.slug}: previous review source link differs`);
+          const source=load(url.pathname.slice(1));
+          if(!source?.root.querySelector(`[id="${url.hash.slice(1)}"]`))throw Error(`${record.slug}: previous review source anchor is unavailable`);
+        }
+        const file=path.join(dist,'assets','exam-review',`${record.slug}@${prior.reading.keyRevision}.${lang}.json`);
+        fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,review.bytes);
+      }
     }
   }
   if (write) for (const p of cache.values()) if(p.changed) fs.writeFileSync(path.join(dist,p.file),p.root.toString());
