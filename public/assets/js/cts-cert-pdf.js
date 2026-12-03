@@ -480,7 +480,7 @@
     return null;
   }
   function anchor() {
-    if (DEGREE[file] === 'thm' || DEGREE[file] === 'mdiv') {
+    if (DEGREE[file] === 'thm' || DEGREE[file] === 'mdiv' || DEGREE[file] === 'jts') {
       var pb = printButton();
       return pb ? pb.parentNode : null;
     }

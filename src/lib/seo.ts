@@ -14,7 +14,12 @@ export const MDIV_CORE = [
   'CTSHERMENEUTICS', 'CTSLA', 'CTSGENESIS', 'CTSPSALMS', 'CTSMATT', 'CTSROMANS', 'CTSACTS',
   'CTSAPOL', 'COUNSELING', 'CTSAL', 'CTSWORSHIP', 'CTSCE', 'CTSMISSIONS',
 ];
-const DEGREE_COUNTS = { certificate: 12, associate: 25, thm: 15, mdiv: 30 } as const;
+/* The JTS Associate Track (Dr. Cook, 2 Dec 2026): worker/awards.js JTS_REQUIRED
+   and JTS_ELECTIVES. Its electives are chosen from a pool that is not set yet. */
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSHERMENEUTICS', 'CTSST', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP'];
+export const JTS_ELECTIVE_POOL: string[] = [];
+const JTS_ELECTIVES = 7;
+const DEGREE_COUNTS = { certificate: 12, associate: 25, thm: 15, mdiv: 30, jts: JTS_REQUIRED.length + JTS_ELECTIVES } as const;
 
 export const SITE = 'https://chapalaseminary.org';
 export const SITE_NAME = {
@@ -110,6 +115,8 @@ export function tracksFor(code: string) {
   ];
   if (MDIV_CORE.includes(code) || courseStatus(code) === 'elective' || FOUNDATION.includes(code))
     out.push({ id: 'mdiv', en: 'Master of Divinity (M.Div.)', es: 'Maestría en Divinidad (M.Div.)', fr: 'Master en théologie pastorale (M.Div.)' });
+  if (JTS_REQUIRED.includes(code) || JTS_ELECTIVE_POOL.includes(code))
+    out.push({ id: 'jts', en: 'JTS Associate Track', es: 'Programa Asociado JTS', fr: 'Parcours associé JTS' });
   return out;
 }
 
@@ -323,6 +330,7 @@ export function programsJsonLd(lang: Lang) {
     associate: { en: 'Associate of Divinity', es: 'Asociado en Divinidad', fr: 'Diplôme associé en théologie' },
     thm: { en: 'Master of Theology', es: 'Maestría en Teología', fr: 'Master en théologie' },
     mdiv: { en: 'Master of Divinity', es: 'Maestría en Divinidad', fr: 'Master en théologie pastorale' },
+    jts: { en: 'JTS Associate Track', es: 'Programa Asociado JTS', fr: 'Parcours associé JTS' },
   } as const;
   const note = {
     en: 'Internal ministry recognition of Chapala Theological Seminary. Not an official academic degree. The seminary is not accredited.',
