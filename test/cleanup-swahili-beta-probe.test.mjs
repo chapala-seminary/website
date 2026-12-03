@@ -88,6 +88,31 @@ test('inspection and excess candidate count do not write', async () => {
   }
 });
 
+test('cleanup respects D1’s 50-byte pattern limit without broadening ownership', async () => {
+  const f = fixture(), native = new DatabaseSync(':memory:');
+  try {
+    for (const [i, name] of [
+      fakeName(20) + 'x', fakeName(21).slice(0, -1),
+      fakeName(22).replace('release ', 'releaseX'),
+      fakeName(23).replace('Synthetic', 'synthetic'),
+      fakeName(24).replace('-4000-', '_4000_'),
+    ].entries()) f.seed('near-match-' + i, { name });
+    const controls = f.snapshotControls();
+    // D1 limits LIKE/GLOB patterns to 50 bytes. Delegate matching to native
+    // SQLite so this exercises the real cleanup SQL, including DELETE guards.
+    for (const operator of ['glob', 'like']) {
+      const match = native.prepare(`SELECT ? ${operator} ? AS matched`);
+      f.db.function(operator, (pattern, value) => {
+        assert.ok(Buffer.byteLength(pattern, 'utf8') <= 50, 'D1 pattern limit exceeded');
+        return match.get(value, pattern).matched;
+      });
+    }
+    assert.deepEqual(await cleanupProbe(f.query, { apply: true }),
+      { matched: 6, applied: true, remaining: 0, attempts: 0, grades: 0 });
+    assert.deepEqual(f.snapshotControls(), controls);
+  } finally { f.db.close(); native.close(); }
+});
+
 test('ambiguous orphan rows and merged aliases fail before any delete', async () => {
   for (const kind of ['attempt', 'grade', 'alias']) {
     const f = fixture();
@@ -260,7 +285,7 @@ if(sql.startsWith('DELETE')){
 }else if(mode==='select-missing'){row={meta:{changes:0}};}
 else if(sql.includes('sqlite_master'))row={results:tables.map(name=>({name}))};
 else if(sql.startsWith('SELECT qid'))row={results:[]};
-else {let n=sql.startsWith("SELECT COUNT(*) AS n FROM students WHERE name GLOB")&&!fs.existsSync('parent-deleted')?1:0;row={results:[{n}]};}
+else {let n=sql.startsWith("SELECT COUNT(*) AS n FROM students WHERE substr(name,")&&!fs.existsSync('parent-deleted')?1:0;row={results:[{n}]};}
 console.log(JSON.stringify([row]));`;
     fs.writeFileSync(path.join(bin, 'wrangler.js'), source);
     for (const mode of ['omit', 'rows', 'false', 'null', 'entry-null', 'entry-array', 'select-missing']) {
