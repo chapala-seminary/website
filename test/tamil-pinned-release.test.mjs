@@ -1,6 +1,8 @@
 // Tamil for the eight pinned Baptist/Pentecostal C2-5 reading banks, published
 // as new revisions: ta-bap-20261203 (retains wayne-20261130) and
-// ta-pc-20261203 (retains sw-pc-20261201 and wayne-20261130). Proves that only
+// ta-pc-20261203 (retains sw-pc-20261201 and wayne-20261130). A Tamil revision
+// may since be retained by a later release (the Creole ht-bap-20261203 and
+// ht-pc-20261203); its frozen copy there is what is checked. Proves that only
 // Tamil was added, that every earlier row/review is unchanged, and that the
 // actual grader accepts every Tamil key. Failures name a stage, never a key.
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
@@ -27,7 +29,11 @@ try{
   assert.ok(sha(raw)===snapManifest.files['row-hashes.json']);const pins=JSON.parse(raw);
   for(const[ci,slug]of r.slugs.entries()){
    stage=`${slug} public selection`;
-   const pub=JSON.parse(fs.readFileSync(`src/content/readings/${slug}.json`)),priv=JSON.parse(fs.readFileSync(path.join(dir,'readings',`${slug}.json`)));
+   const page=JSON.parse(fs.readFileSync(`src/content/readings/${slug}.json`)),current=page.keyRevision;
+   const later=current===r.revision?null:previousReadingBanks(keys,current,slug).find(p=>p.reading.keyRevision===r.revision);
+   assert.ok(current===r.revision||later);
+   const pub=later?later.reading:page,priv=JSON.parse(fs.readFileSync(later?path.join(later.root,'keys','readings',`${slug}.json`):path.join(dir,'readings',`${slug}.json`)));
+   if(later)assert.deepEqual(priv,JSON.parse(fs.readFileSync(path.join(dir,'readings',`${slug}.json`))));
    assert.ok(pub.keyRevision===r.revision&&pub.test.revision===r.revision&&priv.keyRevision===r.revision&&pub.source.file===`assessment-keys/reading-releases/${r.revision}/readings/${slug}.json`);
    const olds=previousReadingBanks(keys,r.revision,slug);assert.deepEqual(olds.map(o=>o.reading.keyRevision),r.previous);
    const prev=olds[0];
@@ -55,10 +61,10 @@ try{
    }
    if(built){
     stage=`${slug} built reviews`;
-    for(const lang of r.languages){const file=`dist/assets/exam-review/${slug}@${r.revision}.${lang}.json`,d=JSON.parse(fs.readFileSync(file));assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40&&d.questions.every(q=>q.lang===lang||q.lang==='en'));reviews++;}
+    for(const lang of r.languages){const file=`dist/assets/exam-review/${slug}@${r.revision}.${lang}.json`,d=JSON.parse(fs.readFileSync(file));assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40&&d.questions.every(q=>q.lang===lang||q.lang==='en'));if(later)assert.ok(fs.readFileSync(file).equals(later.reviews[lang].bytes));reviews++;}
     for(const old of olds)for(const[lang,review]of Object.entries(old.reviews)){assert.ok(fs.readFileSync(`dist/assets/exam-review/${slug}@${old.reading.keyRevision}.${lang}.json`).equals(review.bytes));priorReviews++;}
     const html=fs.readFileSync(`dist/ta/${r.page(ci)}Test.html`,'utf8'),m=html.match(/window\.CTS_TEXTBOOK_TEST\s*=\s*(\{[^<]*\})\s*;/);assert.ok(m);const data=JSON.parse(m[1]);
-    assert.ok(data.scope===`rd:${slug}@${r.revision}`&&data.revision===r.revision&&data.questions.length===0);
+    assert.ok(data.scope===`rd:${slug}@${current}`&&data.revision===current&&data.questions.length===0);
    }
    banks++;
   }
