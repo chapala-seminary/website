@@ -99,6 +99,17 @@ from the catalog's code → name table. The master's degrees count only
 completions earned on a master's track; a completion whose track is unknown
 counts as the student's current track.
 
+The JTS Associate Track (2 Dec 2026) is a track of its own: `students.track =
+'jts'`, and its completions are stored at `course_completions.track = 'jts'`,
+from the browser list `cts_jts_done_codes` (a new key; no existing key
+changed). It is held to the master's standard and ranks with the master's
+levels as evidence (a Th.M./M.Div. attempt supports a JTS completion), but a
+`jts` completion is written only for a course the record does not hold -- it
+never replaces a NULL, `cert`, `assoc`, `thm` or `mdiv` row -- and a `jts` row
+never changes (`/api/sync`, `writeCompletion`, the merge SQL). JTS work counts
+only toward the JTS award; a completion with no level never counts toward it,
+and for a JTS student counts as Certificate work.
+
 ## For the student tracker
 
 Wayne keeps a private tracker of every student — courses, track, degree
@@ -118,7 +129,7 @@ tables except the Worker.
 
 | table / view | holds |
 |---|---|
-| `students` | one row per registered student: `id` (the student code), `name`, `email`, `country` (ISO code as the form collects it), `track` (`cert` \| `thm` \| `mdiv`; the Associate is `cert` with `goal = assoc`), `goal`, `heard` (`search` \| `ai` \| `referral` \| `church` \| `social` \| `other`), `created_at`, `updated_at` |
+| `students` | one row per registered student: `id` (the student code), `name`, `email`, `country` (ISO code as the form collects it), `track` (`cert` \| `thm` \| `mdiv` \| `jts`; the Associate is `cert` with `goal = assoc`), `goal`, `heard` (`search` \| `ai` \| `referral` \| `church` \| `social` \| `other`), `created_at`, `updated_at` |
 | `unit_progress` | every unit passed: `course` (storage slug, e.g. `1peter`), `unit`, `completed_at` |
 | `course_completions` | every course finished: `code` (e.g. `CTSOTS`), `track` it was earned on, `completed_at` |
 | `certificates` | every certificate the site has issued a verification code for (course and degree level), with `revoked_at` |

@@ -80,6 +80,43 @@ const submit = (code, a) => post(`/api/attempt/${a.attemptId}/submit`, { code })
   db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${c}', 'CTSCULTS', 'cert', '2026-09-01T00:00:00Z', 'server')`);
   await passTextbook(c);
   eq(levelOf(c), 'thm', 'master\'s-level unit passes and the textbook test raise the completion to master\'s');
+
+  /* The JTS Associate Track (Dr. Cook, 2 Dec 2026): held to the master's
+     standard, stored at level jts, and never written over an existing row. */
+  // 4. JTS units passed live, no completion yet: written at jts
+  const d = await student('jts');
+  liveUnits(d, 'jts');
+  eq((await passTextbook(d))?.status, 'passed', 'JTS: the textbook test passes on the JTS track');
+  eq(levelOf(d), 'jts', 'JTS: units passed live on the JTS track and the textbook test complete the course at level jts');
+
+  // 5. Th.M. attempts are evidence for a JTS completion (same standard)
+  const e = await student('jts');
+  liveUnits(e, 'thm');
+  await passTextbook(e);
+  eq(levelOf(e), 'jts', 'JTS: units passed live on the Th.M. count as evidence for a JTS completion');
+
+  // 6. An existing Certificate completion is never changed to jts
+  const f = await student('jts');
+  liveUnits(f, 'jts');
+  db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${f}', 'CTSCULTS', 'cert', '2026-09-01T00:00:00Z', 'server')`);
+  await passTextbook(f);
+  eq(levelOf(f), 'cert', 'JTS: an existing Certificate completion stays Certificate (never changed to jts)');
+
+  // 7. An existing completion with no level stays without one
+  const g = await student('jts');
+  liveUnits(g, 'jts');
+  db(`INSERT INTO course_completions (student_id, code, track, completed_at) VALUES ('${g}', 'CTSCULTS', NULL, '2026-09-01T00:00:00Z')`);
+  await passTextbook(g);
+  eq(levelOf(g), null, 'JTS: an existing completion with no level is not changed to jts');
+
+  // 8. A jts completion never changes, even with master's work after a move to the Th.M.
+  const h = await student('jts');
+  liveUnits(h, 'thm');
+  db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${h}', 'CTSCULTS', 'jts', '2026-09-01T00:00:00Z', 'server')`);
+  db(`UPDATE students SET track = 'thm' WHERE id = '${h}'`);
+  await passTextbook(h);
+  eq(levelOf(h), 'jts', 'JTS: a jts completion is never changed, even by Th.M. work');
+
 }
 
 

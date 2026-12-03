@@ -44,6 +44,9 @@ assert.equal(whereTheyWere('ots 2','fr').course,catalog.courses.ots.title.fr);ch
 assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — Certificate of Ministry'},'fr'),`${catalog.courses.nt.title.fr} — ${PROGRAM_NAMES.certificate.fr}`);
 assert.equal(awardTitle({level:'course',course:'WISESPEAK',title:'Preaching — Master of Divinity'},'fr'),`${catalog.completions.WISESPEAK.title.fr} — ${PROGRAM_NAMES.mdiv.fr}`);
 assert.equal(awardTitle({level:'thm',title:'Master of Theology'},'fr'),PROGRAM_NAMES.thm.fr);
+// The JTS Associate Track (2 Dec 2026): its own name, in the award and in a course title
+assert.equal(awardTitle({level:'jts',title:'JTS Associate Track'},'fr'),PROGRAM_NAMES.jts.fr);
+assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — JTS Associate Track'},'pt'),`${catalog.courses.nt.title.pt} — ${PROGRAM_NAMES.jts.pt}`);checks+=2;
 assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — Certificate of Ministry'},'es'),'New Testament Survey — Certificate of Ministry');
 assert.equal(awardTitle({level:'course',course:'nope',title:'Kept'},'fr'),'Kept');checks+=5;
 assert.equal(languageLink(site,'fr/x.html','fr'),site+'/fr/x.html?cts_lang=fr');assert.equal(languageLink(site,'x.html','de'),site+'/x.html');checks+=2;

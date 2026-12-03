@@ -187,13 +187,13 @@ async function spanishPage(page, file) {
   await ctx.close();
 }
 
-/* Audit, 30 Sept: the four program progress pages are readable with no
+/* Audit, 30 Sept: the program progress pages (the JTS page since 2 Dec 2026) are readable with no
    courses done -- none is covered by the course lock -- and none offers a
    certificate to print. */
 {
   const ctx = await context({ cts_student: JSON.stringify({ name: 'Ana Prueba', track: 'cert' }), cts_track: 'cert' });
   const p = await ctx.newPage();
-  for (const f of ['CTSCertificateOfMinistry.html', 'CTSAssociateCertificate.html', 'CTSThMCertificate.html', 'CTSMDivCertificate.html']) {
+  for (const f of ['CTSCertificateOfMinistry.html', 'CTSAssociateCertificate.html', 'CTSThMCertificate.html', 'CTSMDivCertificate.html', 'CTSJTSCertificate.html']) {
     await p.goto(`${BASE}/${f}`, { waitUntil: 'load' }); await p.waitForTimeout(300);
     const r = await p.evaluate(() => ({
       lock: !!document.getElementById('cts-lock-overlay'),
