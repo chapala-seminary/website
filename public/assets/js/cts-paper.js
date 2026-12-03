@@ -77,6 +77,8 @@
      words (src/data/interface/static/<lang>/Papers.json): the topic list
      #pp-topic-text and the rubric rows tr[data-criterion]. */
   function pageWords(selector) {
+    // English, Spanish and French carry their own words in CTS_PAPER.
+    if (["en", "es", "fr"].indexOf(lang()) >= 0) return "";
     var el = document.querySelector(selector + ' .cts-reading[lang="' + lang() + '"]');
     return el && !el.hasAttribute("data-cts-fallback") ? el.textContent.trim() : "";
   }
