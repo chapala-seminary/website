@@ -54,6 +54,13 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
   student('B1', 'Ben', 'ben@example.org', 'cert', T('1-01'));
   student('B2', 'Ben', 'ben@example.org', 'cert', T('1-02'), { goal: 'assoc' });
   student('B3', 'Ben', 'ben@example.org', 'cert', T('1-03'), { optOut: T('5-01') });
+  // The JTS Associate Track (2 Dec 2026): ranks with the Th.M. for the program kept,
+  // and a JTS completion never replaces another record's row.
+  student('J1', 'Joy', 'joy@example.org', 'cert', T('1-01'));
+  student('J2', 'Joy', 'joy@example.org', 'jts', T('1-02'));
+  done('J1', 'CTSOTS', 'cert', T('4-01')); done('J2', 'CTSOTS', 'jts', T('4-02'));
+  done('J1', 'CTSNT', null, T('4-01')); done('J2', 'CTSNT', 'jts', T('4-02'));
+  done('J2', 'CTSST', 'jts', T('4-02'));
   // Two people, one address: never merged.
   student('C1', 'Carlos Pérez', 'family@example.org', 'mdiv', T('1-01'));
   student('C2', 'Lucía Pérez', 'family@example.org', 'cert', T('1-02'));
@@ -90,6 +97,9 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
     'two people sharing an address are left exactly as they were');
   ok(!s('T2').merged_into && !s('N2').merged_into && !s('D2').merged_into, 'tester placeholders and records with no email (or "—") are left alone');
 
+  ok(s('J1').track === 'jts' && s('J2').merged_into === 'J1', 'JTS over Certificate: the record that stays takes the JTS track', s('J1').track);
+  const jc = Object.fromEntries(db.prepare("SELECT code, track FROM course_completions WHERE student_id = 'J1'").all().map((r) => [r.code, r.track]));
+  ok(jc.CTSOTS === 'cert' && jc.CTSNT === null && jc.CTSST === 'jts', 'a JTS completion never replaces a Certificate or unlevelled row, and moves where there is none', JSON.stringify(jc));
   const units = db.prepare("SELECT unit, completed_at FROM unit_progress WHERE student_id = 'A1' ORDER BY unit").all();
   ok(units.length === 2 && units[0].completed_at === T('3-01'), 'units: both kept once, the earlier date wins', JSON.stringify(units));
   const comps = db.prepare("SELECT code, track, completed_at FROM course_completions WHERE student_id = 'A1' ORDER BY code").all();

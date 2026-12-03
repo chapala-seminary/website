@@ -58,7 +58,7 @@
     var s = {}; try { s = JSON.parse(get("cts_student") || "null") || {}; } catch (e) {}
     return String(get("cts_track") || s.track || s.program || "").toLowerCase();
   }
-  function masters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth" || /master/.test(t); }
+  function masters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts" || /master/.test(t); }
   function isEs() { return !!(b.classList.contains("lang-es") || b.classList.contains("es") || b.classList.contains("spanish")); }
   /* Every element the certificate scripts take for the diploma (cts-certify.js,
      cts-completion.js, cts-emblem.js use the same list): some pages wrap it in

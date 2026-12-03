@@ -40,6 +40,8 @@ window.CTS_CERT_FR = {
     'Track: M.Div.': 'Parcours : M.Div.',
     'Track: Th.M.': 'Parcours : Th.M.',
     'Track: Associate': 'Parcours : Diplôme associé',
+    'Track: JTS': 'Parcours : JTS',
+    'JTS Associate Track': 'Parcours associé JTS',
     'Certificate of Ministry': 'Certificat de ministère',
     'Associate of Divinity': 'Diplôme associé en théologie',
     'Master of Divinity': 'Master en théologie pastorale (M.Div.)',

@@ -24,7 +24,7 @@ const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
 
 // the certificate pages of a course: <prefix>Certificate.html and its
 // master's variants; the ethics course names its page differently
-const DEGREE = new Set(['CTSMDivCertificate.html', 'CTSThMCertificate.html', 'CTSAssociateCertificate.html', 'CTSCertificateOfMinistry.html']);
+const DEGREE = new Set(['CTSMDivCertificate.html', 'CTSThMCertificate.html', 'CTSAssociateCertificate.html', 'CTSCertificateOfMinistry.html', 'CTSJTSCertificate.html']);
 // Old Testament Survey's unit pages are CTSUnitN.html but its certificates are CTSOTS*
 const pages = (prefix) => (prefix = prefix === 'CTS' ? 'CTSOTS' : prefix, fs.readdirSync('dist'))
   .filter((f) => !DEGREE.has(f))

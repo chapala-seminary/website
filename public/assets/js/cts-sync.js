@@ -96,7 +96,7 @@
       if (l.flag) { var v = get(l.flag(n)); hit = v === '1' || v === 'true' || v === 'passed'; }
       if (!hit && l.state) { var st = parse(get(l.state), {}) || {}; hit = !!(st[n] && st[n].passed); }
       if (!hit && l.completion) {
-        hit = ['', '_cert', '_mdiv', '_thm'].some(function (t) { return !!parse(get('cts_genesis_u' + n + '_completion' + t), null); });
+        hit = ['', '_cert', '_mdiv', '_thm', '_jts'].some(function (t) { return !!parse(get('cts_genesis_u' + n + '_completion' + t), null); });
       }
       if (hit) out.push(n);
     }
@@ -113,7 +113,7 @@
     if (l.flag) set(l.flag(n), l.value);
     if (l.state) { var st = parse(get(l.state), {}) || {}; st[n] = st[n] || {}; st[n].passed = true; set(l.state, JSON.stringify(st)); }
     if (l.completion && !parse(get('cts_genesis_u' + n + '_completion'), null)) {
-      var tr = String(get('cts_track') || 'cert').toLowerCase(); tr = tr === 'mdiv' ? 'mdiv' : (tr === 'thm' || tr === 'mth') ? 'thm' : 'cert';
+      var tr = String(get('cts_track') || 'cert').toLowerCase(); tr = tr === 'mdiv' ? 'mdiv' : (tr === 'thm' || tr === 'mth') ? 'thm' : tr === 'jts' ? 'jts' : 'cert';
       var c = { course: 'genesis', unit: n, completedAt: new Date().toISOString(), track: tr, version: 2 };
       set('cts_genesis_u' + n + '_completion_' + tr, JSON.stringify(c));
       set('cts_genesis_u' + n + '_completion', JSON.stringify(c));
@@ -155,7 +155,10 @@
     done = Array.isArray(done) ? done.slice() : [];
     var inDone = {};
     done.forEach(function (c) { inDone[String(c).toUpperCase()] = 1; });
-    [['cts_assoc_done_codes', 'assoc'], ['cts_thm_done_codes', 'thm'], ['cts_mdiv_done_codes', 'mdiv']].forEach(function (pair) {
+    // The JTS list (cts_jts_done_codes, 2 Dec 2026) first: it is a track of its
+    // own, and a course also on a ranked list keeps that level (the server
+    // never turns an existing completion into a JTS one either).
+    [['cts_jts_done_codes', 'jts'], ['cts_assoc_done_codes', 'assoc'], ['cts_thm_done_codes', 'thm'], ['cts_mdiv_done_codes', 'mdiv']].forEach(function (pair) {
       var list = parse(get(pair[0]), []);
       if (Array.isArray(list)) list.forEach(function (c) {
         var up = String(c).toUpperCase();
@@ -229,6 +232,7 @@
     t = String(t || '').toLowerCase(); g = String(g || '').toLowerCase();
     if (t === 'mdiv') return 'mdiv';
     if (t === 'thm' || t === 'mth') return 'thm';
+    if (t === 'jts') return 'jts';
     if (t === 'ad' || t === 'assoc' || t === 'associate' || g === 'assoc') return 'assoc';
     return 'cert';
   }
@@ -306,7 +310,7 @@
     }
     (state.completions || []).forEach(function (c) {
       if (!c || !c.code) return;
-      var lists = { mdiv: 'cts_mdiv_done_codes', thm: 'cts_thm_done_codes', assoc: 'cts_assoc_done_codes' };
+      var lists = { mdiv: 'cts_mdiv_done_codes', thm: 'cts_thm_done_codes', assoc: 'cts_assoc_done_codes', jts: 'cts_jts_done_codes' };
       if (lists[c.track] && addTo(lists[c.track], c.code)) credit.push(c.track + ':' + c.code);
       if (c.name) addTo('cts_degree_courses', c.name);
     });

@@ -400,7 +400,7 @@
           var lj = function (k) { try { var a = JSON.parse(lsGet(k) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
           var rec; try { rec = JSON.parse(lsGet("cts_record_levels") || "{}"); } catch (e) { rec = {}; }
           ok = LG.covers({ stored: s.level, code: o.code, track: levelNow(), record: rec,
-            lists: { done: lj("cts_done_codes"), assoc: lj("cts_assoc_done_codes"), thm: lj("cts_thm_done_codes"), mdiv: lj("cts_mdiv_done_codes") } });
+            lists: { done: lj("cts_done_codes"), assoc: lj("cts_assoc_done_codes"), thm: lj("cts_thm_done_codes"), mdiv: lj("cts_mdiv_done_codes"), jts: lj("cts_jts_done_codes") } });
         }
         reopened[n] = !ok;
       }

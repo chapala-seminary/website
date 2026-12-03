@@ -455,6 +455,7 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
       <option value="cert">Certificate of Ministry</option>
       <option value="mtheol">Master of Theology</option>
       <option value="mdiv">Master of Divinity</option>
+      <option value="jts">JTS Associate Track</option>
     </select>
     <button id="saveRegBtn">
       <span class="lang-en">Save</span>
@@ -1645,7 +1646,7 @@ Cómo, Dónde y Quién.</em></span></div>
 <script src="assets/js/cts-record.js?v=20261010a"></script>
 <script>
 // ============= COURSE DATA - QUESTION BANKS PER UNIT =============
-const TRACK_NAMES = {cert:{en:"Certificate of Ministry",es:"Certificado de Ministerio"},mtheol:{en:"Master of Theology",es:"Maestría en Teología"},mdiv:{en:"Master of Divinity",es:"Maestría en Divinidad"}};
+const TRACK_NAMES = {cert:{en:"Certificate of Ministry",es:"Certificado de Ministerio"},mtheol:{en:"Master of Theology",es:"Maestría en Teología"},mdiv:{en:"Master of Divinity",es:"Maestría en Divinidad"},jts:{en:"JTS Associate Track",es:"Programa Asociado JTS"}};
 
 // Question banks defined below by inserting into UNITS object.
 // Each unit: { mcq: [...], essays: [...] }
@@ -2072,6 +2073,7 @@ function migrateLayout(parsed){
         const tr = String(localStorage.getItem('cts_track')||'').toLowerCase();
         if(isNew && tr==='mdiv') add('cts_mdiv_done_codes','WISESPEAK');
         if(isNew && (tr==='thm'||tr==='mth')) add('cts_thm_done_codes','WISESPEAK');
+        if(isNew && tr==='jts') add('cts_jts_done_codes','WISESPEAK');
       }
       const moved = {};
       Object.keys(parsed).forEach(k=>{
@@ -2120,6 +2122,7 @@ function loadState(){
         let track = 'cert';
         if(sharedTrack === 'mdiv' || /master of divinity|m\.div/.test(sharedTrack)) track = 'mdiv';
         else if(sharedTrack === 'thm' || sharedTrack === 'mth' || /master of theology|m\.th|th\.m/.test(sharedTrack)) track = 'mtheol';
+        else if(sharedTrack === 'jts') track = 'jts';   // the JTS Associate Track: master's standard (2 Dec 2026)
         state.registration = { name: shared.name, email: shared.email || '', country: shared.country || '', track };
         saveState();
       }
@@ -2341,7 +2344,7 @@ function ctsIsAssociate(){
   }catch(e){ return false; }
 }
 function isMastersLevel(){
-  return state.registration && (state.registration.track === 'mdiv' || state.registration.track === 'mtheol');
+  return state.registration && (state.registration.track === 'mdiv' || state.registration.track === 'mtheol' || state.registration.track === 'jts');
 }
 
 // CTS Q24 fairness fix 2026-05-28: word-boundary keyword matcher.

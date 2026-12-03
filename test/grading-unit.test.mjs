@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalise, fold, bare, exactFill, copiedOnly, wordCount, ownWords } from '../worker/grading/text.js';
-import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS } from '../worker/grading/rules.js';
+import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS, isMasters } from '../worker/grading/rules.js';
 import { requirements, evaluate, need, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
 import { validate, deriveVerdict, quoteFound, gradeBatch } from '../worker/grading/model.js';
 import { buildMessages, pickText } from '../worker/grading/prompt.js';
@@ -114,6 +114,11 @@ eq(requirements('assoc', unit, null).fill.need, 9, 'Associate: multiple choice a
 eq(requirements('assoc', unit, null).sa.need, 0, 'Associate: not short answer');
 for (const t of ['thm', 'mdiv']) eq(requirements(t, unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, `${t}: all three`);
 eq(counts('cert'), { mc: true, fill: false, sa: false }, 'what counts on the Certificate');
+// The JTS Associate Track: the full master's standard (Dr. Cook, 2 Dec 2026)
+eq(['cert', 'assoc', 'thm', 'mdiv', 'jts'].map(isMasters), [false, false, true, true, true], 'isMasters: Th.M., M.Div. and the JTS Associate Track');
+eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, 'jts: all three, as on the master\'s tracks');
+eq(lockMinutes('jts'), 15, 'jts: the master\'s lockout');
+ok(earliestSubmit('jts', 'unit', '2026-01-01T00:00:00Z', Date.parse('2026-01-01T00:01:00Z')) === '2026-01-01T00:15:00.000Z', 'jts: the master\'s pace (15 minutes for a unit)');
 eq(requirements('cert', { mc: 0, fill: 20, sa: 0 }, { pass: 18 }).fill, { total: 20, need: 18 }, 'a textbook test: 18 of 20 on any track');
 eq(requirements('thm', { mc: 10, fill: 0, sa: 10 }, null).fill, { total: 0, need: 0 }, 'a unit with no fill-ins is graded without them');
 eq([lockMinutes('cert'), lockMinutes('assoc'), lockMinutes('thm'), lockMinutes('mdiv')], [2, 2, 15, 15], 'lockout: 15 minutes on master\'s tracks, 2 otherwise');

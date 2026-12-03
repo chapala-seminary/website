@@ -76,3 +76,30 @@ test("the seminary's record wins over a stale master's entry in the browser list
   // no record at all: unchanged behaviour
   assert.equal(LG.covers({ code: 'CTSST', track: 'thm', lists: lists({ thm: ['CTSST'] }) }), true);
 });
+
+/* The JTS Associate Track (2 Dec 2026): the master's standard, but a track of
+   its own. The server never turns a course the record holds into a JTS
+   completion, so a JTS student is never sent back over a course already held. */
+test('JTS: its own level, ranked with the master\'s levels', () => {
+  assert.equal(LG.norm('jts'), 'jts');
+  assert.equal(LG.currentLevel('jts'), 'jts');
+  assert.equal(LG.currentLevel('jts', 'assoc'), 'jts');
+  assert.equal(LG.courseLevel('CTSST', lists({ done: ['CTSST'], jts: ['CTSST'] })), 'jts');
+});
+
+test('JTS: a course already held at any level is covered', () => {
+  assert.equal(LG.covers({ code: 'CTSST', track: 'jts', lists: lists({ done: ['CTSST'] }) }), true);
+  assert.equal(LG.covers({ code: 'CTSST', track: 'jts', lists: lists(), record: { CTSST: 'cert' } }), true);
+  assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists({ done: ['CTSST'] }) }), true);
+});
+
+test('JTS: a unit passed below the master\'s standard, in a course not yet held, opens again', () => {
+  assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists() }), false);
+  assert.equal(LG.covers({ stored: 'assoc', code: 'CTSST', track: 'jts', lists: lists() }), false);
+  assert.equal(LG.covers({ stored: 'thm', code: 'CTSST', track: 'jts', lists: lists() }), true);
+});
+
+test('JTS work covers the master\'s tracks (same standard)', () => {
+  assert.equal(LG.covers({ stored: 'jts', code: 'CTSST', track: 'thm', lists: lists() }), true);
+  assert.equal(LG.covers({ code: 'CTSST', track: 'mdiv', lists: lists({ done: ['CTSST'], jts: ['CTSST'] }) }), true);
+});

@@ -227,7 +227,7 @@ The rules:
   |---|---|
   | Certificate | MC |
   | Associate | MC + fill |
-  | Th.M., M.Div. | MC + fill + SA |
+  | Th.M., M.Div., JTS Associate Track (`jts`) | MC + fill + SA |
 
   The track comes from the stored student record, not from the request.
 - **Lockout** after a failed submit, enforced by the server

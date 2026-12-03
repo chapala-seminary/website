@@ -249,7 +249,9 @@ export async function completeCourseIfDone(env, student, code, level, current) {
      only live attempts: earlier credit never raises a level.
    Returns the level to write: the one asked, or, when that is not earned, the
    best level the units support; null when not even that may be written. */
-const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2 };
+// jts (the JTS Associate Track) is done to the master's standard, so a
+// Th.M. or M.Div. attempt is evidence for a JTS completion and the reverse.
+const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
 async function earnedLevel(env, student, code, level, held, evidence) {
   const want = studentLevel(level);
   if (RANK[want] === 0) return want;
@@ -308,13 +310,16 @@ export async function completeSingleIfDone(env, student, code, level, current) {
 export async function writeCompletion(env, student, code, level, held) {
   held = held || (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results || [];
   const had = held.some((r) => r.code === code);
-  // A completion's level only rises (the same rule as /api/sync).
+  // A completion's level only rises (the same rule as /api/sync). 'jts' is
+  // written only for a course the record does not hold: it never replaces an
+  // existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec 2026).
   await env.DB.prepare(
     `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, 'server')
      ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = 'server'
-     WHERE (course_completions.track IS NULL AND excluded.track IS NOT NULL)
+     WHERE excluded.track IS NOT 'jts' AND (
+           (course_completions.track IS NULL AND excluded.track IS NOT NULL)
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
-        OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv'))`)
+        OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)
     .bind(student.id, code, level, nowIso()).run();
   if (!had) await notifyBatch(env, student, [{ kind: 'course', code, track: level }]);
   return { done: true, newly: !had };
