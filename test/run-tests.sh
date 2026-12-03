@@ -28,6 +28,8 @@ node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
 node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
+# Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
+node test/paper-languages.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs

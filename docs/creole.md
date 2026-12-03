@@ -55,6 +55,12 @@ translations: they still need a check against a printed Bib La.
 **Master's pages and Part II readings** (same day): each course's master's
 page and its five Part II readings, 312 pages, in
 `src/data/interface/static/ht/<Course>Masters.json`, made with
-`tools/language-static-pages.mjs` (extract/apply; same checks). The
-ministry-paper pages are not in Creole yet.
+`tools/language-static-pages.mjs` (extract/apply; same checks).
+
+**Ministry-paper pages** (3 Dec 2026): the 66 `CTS<Course>Paper.html` pages
+in Creole, Swahili, Portuguese and Tamil, from
+`src/data/interface/static/<lang>/Papers.json`, made with
+`tools/language-paper-pages.mjs` (extract/apply). The Creole topics reuse the
+wording already on the Creole master's pages; the form's own words are in
+`public/assets/js/cts-paper.js`. Checked by `test/paper-languages.test.mjs`.
 

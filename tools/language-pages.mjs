@@ -177,7 +177,14 @@ export function buildLanguagePages(dir) {
       // Interface text marked data-cts-chrome is translated with the frame; it
       // does not make the page's own content French.
       const content = (el) => !el.closest('[data-cts-chrome]');
-      const translated = lang === sourceLang || (lesson
+      // A ministry-paper page (CTS<Course>Paper.html) is all interface: its text is
+      // marked data-cts-chrome and its form speaks the language (cts-paper.js). In a
+      // dictionary language with Papers.json it counts as translated when its pairs
+      // were applied, and as complete when no English is left on it.
+      const paperPage = !!root.querySelector('#tb-questions[data-pledge="paper"]');
+      const paperTranslated = paperPage && staticPage && fromDictionary(lang)
+        && root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some((el) => el.closest('main'));
+      const translated = lang === sourceLang || paperTranslated || (lesson
         ? lesson.blocks.some(block => !!block.text[lang])
         : root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some(content));
       const complete = lang === sourceLang || (lesson
@@ -220,6 +227,7 @@ export function buildLanguagePages(dir) {
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
         : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
+          : paperTranslated ? dictPending(root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : 'draftAnswers')
           : staticPage ? dictPending(englishLeft || asks ? 'partlyTranslated' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
