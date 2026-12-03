@@ -72,24 +72,30 @@ async function storedVerdicts(query) {
   return { graded, unexpected };
 }
 
-export async function cleanupProbe(query, { apply = false, report = () => {} } = {}) {
+export async function cleanupProbe(query, { apply = false, report = () => {}, onStage = () => {} } = {}) {
+  onStage('schema');
   const tables = new Set((await query(`SELECT name FROM sqlite_master WHERE type = 'table'
     AND name IN (${[...required, 'honors_readings'].map(quoted).join(',')})`)).map(r => r.name));
   assert.ok(required.every(t => tables.has(t)), 'Cleanup schema is incomplete; no writes');
+  onStage('owned-count');
   const matched = await count(query, `SELECT COUNT(*) AS n FROM students WHERE ${own}`);
   assert.ok(matched <= 6, 'More than six matching records; no writes');
+  onStage('merged-aliases');
   assert.equal(await count(query, `SELECT COUNT(*) AS n FROM students WHERE merged_into IN (${ownIds})`),
     0, 'A merged alias needs review; no writes');
+  onStage('orphan-check');
   const beforeOrphans = await orphanCounts(query);
   assert.deepEqual(beforeOrphans, { attempts: 0, grades: 0 }, 'Unowned orphan rows need review; no writes');
   // Preserve non-identifying evidence before deleting disposable probe grades.
   // Every emitted string is a fixed label; question indexes are public.
+  onStage('verdict-report');
   report(await storedVerdicts(query));
   if (!apply) return { matched, applied: false, ...beforeOrphans };
 
   // Keep the parent records until all dependent deletes succeed. A failed run
   // can safely select those same parents again. No identifiers leave the DB.
   if (matched) {
+    onStage('dependent-delete');
     const gradeIds = `SELECT id FROM answer_grades WHERE student_id IN (${ownIds})`;
     await query(`DELETE FROM calibration WHERE grade_id IN (${gradeIds})`);
     await query(`DELETE FROM grade_queue WHERE grade_id IN (${gradeIds})`);
@@ -98,8 +104,10 @@ export async function cleanupProbe(query, { apply = false, report = () => {} } =
     await query(`DELETE FROM attempts WHERE student_id IN (${ownIds})`);
     for (const table of [...children, ...(tables.has('honors_readings') ? ['honors_readings'] : [])])
       await query(`DELETE FROM ${table} WHERE student_id IN (${ownIds})`);
+    onStage('parent-delete');
     await query(`DELETE FROM students WHERE ${own}`);
   }
+  onStage('verify-cleanup');
   assert.equal(await count(query, `SELECT COUNT(*) AS n FROM students WHERE ${own}`), 0);
   const afterOrphans = await orphanCounts(query);
   assert.deepEqual(afterOrphans, { attempts: 0, grades: 0 }, 'Cleanup left probe-window orphan rows');
@@ -107,10 +115,14 @@ export async function cleanupProbe(query, { apply = false, report = () => {} } =
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  let failureStage = 'arguments', failureKind = 'guard';
   try {
     assert.ok(process.argv.length === 3 && ['--inspect', '--apply'].includes(process.argv[2]));
+    failureStage = 'config';
     const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
+    failureStage = 'beta-identity';
     assertBetaConfig(config, process.env);
+    failureStage = 'credential';
     assert.ok(process.env.CLOUDFLARE_API_TOKEN, 'Existing CTS beta credential required');
     const query = async sql => {
       let raw;
@@ -119,17 +131,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
           'chapala-students-beta', '--remote', '--env', 'beta', '--config', 'wrangler.jsonc', '--json', '--command', sql],
         { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000,
           env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: account, WRANGLER_SEND_METRICS: 'false' } });
-      } catch { throw Error('Pinned beta query failed; captured output withheld'); }
-      const response = JSON.parse(raw);
-      assert.ok(Array.isArray(response) && response.length === 1 && response[0].success);
-      return response[0].results;
+      } catch { failureKind = 'command'; throw Error('Pinned beta query failed; captured output withheld'); }
+      let response;
+      try { response = JSON.parse(raw); }
+      catch { failureKind = 'json'; throw Error('Pinned beta response was not JSON; captured output withheld'); }
+      // The REST query result's success flag is optional. Wrangler already
+      // rejects a failed API envelope; reject any explicit non-true flag here.
+      const row = Array.isArray(response) && response.length === 1 ? response[0] : null;
+      const flagValid = row?.success === undefined || row.success === true;
+      // DELETE can return metadata only; every SELECT must return its rowset.
+      const rowsValid = Array.isArray(row?.results) || (/^DELETE\b/.test(sql) && row?.results === undefined);
+      if (!row || typeof row !== 'object' || Array.isArray(row) || !flagValid || !rowsValid) {
+        failureKind = 'response-shape';
+        throw Error('Pinned beta response shape was invalid; captured output withheld');
+      }
+      return row.results ?? [];
     };
     const result = await cleanupProbe(query, { apply: process.argv[2] === '--apply',
+      onStage: stage => { failureStage = stage; },
       report: counts => console.log('Original probe stored verdicts (no identifiers or answers): ' + JSON.stringify(counts)) });
     console.log('Own Swahili beta probe cleanup (counts only): ' + JSON.stringify(result));
   } catch {
     // Never print a child-process error: it may contain command output.
-    console.error('FAIL: fixed-scope beta cleanup; no private diagnostics emitted.');
+    console.error(`FAIL: fixed-scope beta cleanup at ${failureStage}; ${failureKind}; no private diagnostics emitted.`);
     process.exitCode = 1;
   }
 }
