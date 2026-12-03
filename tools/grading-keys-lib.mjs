@@ -122,6 +122,17 @@ export function privateReadingLeaks(pub, where = pub?.slug || 'reading') {
   return out;
 }
 
+const isLangMap = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+/** Same question in a pinned revision: identical English (and identical text
+ *  in every language both sides carry). A language present on only one side
+ *  is allowed, so a new translation can reach the private keys and the public
+ *  page in separate releases without breaking either build. */
+function samePrompt(a, b) {
+  if (!isLangMap(a) || !isLangMap(b)) return JSON.stringify(a) === JSON.stringify(b);
+  if (typeof a.en !== 'string' || a.en !== b.en) return false;
+  return Object.keys(a).every(k => !(k in b) || JSON.stringify(a[k]) === JSON.stringify(b[k]));
+}
+
 /** A reading test's questions with their keys. A public bank that holds its
  *  answers (the 45 existing tests) is returned as it is. A private one is
  *  joined, question by question, with the private checkout; without it, or
@@ -140,12 +151,16 @@ export function readingQuestions(root, pubOrSlug, warn = () => {}, keysRoot) {
   const selected = revision && keys ? path.join(keys, 'reading-releases', revision) : keys;
   const overlay = overlayQuestions(selected, 'src/content/readings', `${pub.slug}.json`, pub.slug, publicQs, warn);
   if (revision && overlay && (overlay.length !== publicQs.length || overlay.some((q,i) =>
-    JSON.stringify(q.prompt) !== JSON.stringify(publicQs[i].prompt) || q.reading !== publicQs[i].reading)))
+    !samePrompt(q.prompt, publicQs[i].prompt) || q.reading !== publicQs[i].reading)))
     throw new Error(`${pub.slug}: private reading revision does not match public prompts/order`);
   if (!overlay || overlay.length !== publicQs.length || !hasAnswers(overlay)) {
     throw new Error(`${pub.slug}.json: reading answers are only in the private assessment-keys checkout (readings/${pub.slug}.json, ${publicQs.length} questions); set ASSESSMENT_KEYS or place ../assessment-keys beside this repo`);
   }
-  const questions = publicQs.map((q, i) => ({ ...q, ...keepOnly(overlay[i], ['prompt', 'answer', 'accept', 'reading', 'group', 'tr']) }));
+  const questions = publicQs.map((q, i) => {
+    const merged = { ...q, ...keepOnly(overlay[i], ['prompt', 'answer', 'accept', 'reading', 'group', 'tr']) };
+    if (isLangMap(q.prompt) && isLangMap(overlay[i].prompt)) merged.prompt = { ...overlay[i].prompt, ...q.prompt };
+    return merged;
+  });
   return { reading: pub, questions, fromPrivate: true };
 }
 
