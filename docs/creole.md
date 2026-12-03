@@ -14,6 +14,7 @@ the master's-level books too (see "Textbooks, tests and digests" below).
 | CTSPent, CTSRE, CTSCG, CTSAL, CTSRadical, CTSEvanPreach, CTSCS, CTSWR | 91 | Claude translator agents, 1 Dec 2026 |
 | CTSPT, CTSPentecostal, CTSIslam, CTSLA, CTSDP | 55 | Claude translator agents, 1 Dec 2026 | Claude translator agents, 1 Dec 2026 (beyond the certificate) |
 | CTSElecRef1–5 (Presbyterian electives), CTSElecPC1–2 (Pentecostal electives, Dr. Hennis's approved revisions) | 72 | Claude translator agents, 1 Dec 2026, at Dr. Cook's direction |
+| CTSElecBap1–5 (Baptist), CTSElecWes1–5 (Wesleyan), CTSElecPC3–5 (Pentecostal) electives: textbooks, tests, reading digests, master's pages and Part II readings | 13 courses | Claude translator agents, 3 Dec 2026, at Dr. Cook's direction |
 | WiseSpeak (single page) | 511 passages | job `ht-cert`, `src/data/interface/static/ht/WiseSpeak.json` |
 
 - **Code:** `ht` in `src/lib/languages.mjs`, a dictionary language like
@@ -57,4 +58,14 @@ page and its five Part II readings, 312 pages, in
 `src/data/interface/static/ht/<Course>Masters.json`, made with
 `tools/language-static-pages.mjs` (extract/apply; same checks). The
 ministry-paper pages are not in Creole yet.
+
+**Baptist, Wesleyan and Pentecostal C3–5 electives** (3 Dec 2026): Bible
+quotations checked against Bib La (Sosyete Biblik Ayisyen, 1985) and labelled
+"(Bib La)"; quotations kept in faithful wording on purpose (the explanation
+uses the quoted word, or discusses wording, tongues or prophecy) are listed in
+the check report kept with the translation files. Methodist and Baptist terms
+follow `docs/creole-glossary.md` and the brief: fèt fratènèl, vèy priyè,
+reyinyon klas, gras prevenyan, sanktifikasyon konplè, koneksyon, kominyon
+fèmen / pwòch / ouvè, moun nwa. The pinned readings tests are new revisions
+`ht-bap-20261203` and `ht-pc-20261203` (`docs/reading-bank-revisions.md`).
 

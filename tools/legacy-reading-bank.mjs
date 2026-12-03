@@ -41,16 +41,18 @@ export function previousReadingBanks(keysRoot,revision,slug){
   const read=rel=>{try{return JSON.parse(raw(rel));}catch(error){if(/checksum|unavailable/.test(error.message))throw error;throw Error(`${slug}: previous reading archive is malformed`);}};
   const reading=read(`public/readings/${slug}.json`),bank=read(`keys/readings/${slug}.json`),catalog=read('catalog.json'),questions=bank.test?.questions,t=catalog.textbooks?.[slug];
   if(reading.slug!==slug||bank.slug!==slug||reading.keyRevision!==prior||bank.keyRevision!==prior||reading.test?.revision!==prior||!t||t.kind!=='reading'||t.page!==reading.page||!Array.isArray(questions)||questions.length!==reading.test.questions?.length||!questions.every((q,i)=>q.answer?.en&&JSON.stringify(q.prompt)===JSON.stringify(reading.test.questions[i].prompt)&&q.reading===reading.test.questions[i].reading))throw Error(`${slug}: previous reading identity, metadata or questions differ`);
+  // A passage may still be English text on the language page (3 of the 160
+  // Tamil Baptist passages were); that is what was served, so it is kept.
   const reviews=Object.fromEntries(manifest.reviewLanguages.map(lang=>{
    const bytes=raw(`review/${slug}.${lang}.json`);let data;try{data=JSON.parse(bytes);}catch{throw Error(`${slug}: previous review archive is malformed`);}
-   if(data.slug!==slug||data.keyRevision!==prior||!Array.isArray(data.questions)||data.questions.length!==questions.length||data.questions.some(q=>q.lang!==lang||!Array.isArray(q.paragraphs)||!q.paragraphs.length||typeof q.href!=='string'))throw Error(`${slug}: previous review identity differs`);
+   if(data.slug!==slug||data.keyRevision!==prior||!Array.isArray(data.questions)||data.questions.length!==questions.length||data.questions.some(q=>(q.lang!==lang&&q.lang!=='en')||!Array.isArray(q.paragraphs)||!q.paragraphs.length||typeof q.href!=='string'))throw Error(`${slug}: previous review identity differs`);
    return [lang,{bytes,data}];
   }));
   return {root,manifest,reading,questions,catalogRecord:t,reviews};
  });
 }
 
-const REVIEW_LANGUAGES=['en','es','fr','sw','ta'];
+const REVIEW_LANGUAGES=['en','es','fr','sw','ta','ht'];
 const validReviewLanguages=languages=>Array.isArray(languages)&&new Set(languages).size===languages.length&&['en','es','fr'].every(l=>languages.includes(l))&&languages.every(l=>REVIEW_LANGUAGES.includes(l));
 export function readingReviewLanguages(keysRoot,revision){
  const languages=releaseManifest(keysRoot,revision).reviewLanguages??['en','es','fr'];
