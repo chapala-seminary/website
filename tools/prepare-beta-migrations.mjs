@@ -4,7 +4,7 @@
 // to confirm the pinned database and account without applying anything.
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+const config = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
 const account = '119b0919229edb3185b69f1c6bd04b66';
 const beta = config.env?.beta;
 const db = beta?.d1_databases?.[0];
@@ -21,3 +21,11 @@ const result = spawnSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'chapa
 });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status || 1);
+
+// One bounded, counts-only cleanup of the failed Swahili acceptance probe.
+// It uses this existing beta credential only after migrations succeed.
+const cleanup = spawnSync(process.execPath, ['tools/cleanup-swahili-beta-probe.mjs', '--apply'], {
+  stdio: 'inherit', env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: account },
+});
+if (cleanup.error) throw cleanup.error;
+if (cleanup.status !== 0) process.exit(cleanup.status || 1);
