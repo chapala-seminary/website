@@ -79,3 +79,12 @@ wording, Dr. Cook decides.
 - **Passover:** a quotation from Scripture uses Bib La's wording (*fèt Delivrans*). CTS's own prose keeps the ordinary word *Pak* (*fèt Pak*, *ti mouton Pak la*), which Creole readers use for the feast.
 - **Smyrna:** *Esmen* everywhere, as in Bib La (Rev 2:8). English titles such as "Polycarp of Smyrna" stay English.
 - **Matt 7:20 (Apologetics readings test 37):** follows Bib La, "n'a rekonèt fo pwofèt yo sou sa y'ap ____", answer *fè*; *fwi* is still accepted.
+
+## Elective decisions (Dr. Cook, 3 Dec 2026)
+
+- Tongues and prophecy: the Pentecostal teaching text keeps the neutral wording, so Bib La's renderings ("pale lang lòt peyi", "bay mesaj ki soti nan Bondye") don't settle a debated point. A test prompt that quotes Acts 2:17 directly uses Bib La.
+- "Sanktifye" stays the term for entire sanctification.
+- Wesley's bands are "gwoup" ("bann mouton" for a flock is unchanged).
+- Strict / restricted communion: "kominyon strik" / "kominyon limite".
+- Old place names in Carey ("Negroland") stay as historical names.
+- Two readings-test items whose answer would change under Bib La's wording stay as they are (Baptist 4 Q36, Baptist 5 Q6).
