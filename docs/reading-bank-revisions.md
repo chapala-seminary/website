@@ -33,11 +33,42 @@ are archived privately; they are not replaced with new-source passages. Old
 passed attempts retain their original prompts, individual answer feedback,
 recorded outcome and credit. Their historical teaching excerpt may be absent.
 
+For a later release, declare `legacySourceRevision`, `previousRevisions` and
+`reviewLanguages` in its private manifest. The first resolves the original
+canonical archive without modifying it. Each previous version lives in
+`reading-releases/<revision>/history/<previous>/`, with checked public/private
+banks, catalog metadata and byte-exact review assets. The compiler emits all
+retained question scopes, not merely rows that happen to remain in an existing
+database. Previous versioned teaching assets and source anchors remain usable;
+old unqualified excerpts follow the historical policy above.
+
+The Pentecostal C2–5 Swahili draft (`sw-pc-20261201`) retains
+`wayne-20261130`, adds 164 rows and generates English, Spanish, French and
+Swahili reviews for its four banks. Other banks keep their declared languages.
+Key synchronization uploads new versioned metadata after all questions: the
+previously deployed Worker cannot select the new revision until its metadata
+exists. The new Worker also rejects a count or noncontiguous indices that differ
+from metadata. The regression exercises every prefix of a fresh upload.
+
+The Tamil release (3 Dec 2026) adds only Tamil prompts, answers and accepted
+answers to the eight Baptist and Pentecostal C2–5 banks. A pinned revision
+cannot change in place, so it is published as two new revisions, one per
+previous revision: `ta-bap-20261203` retains `wayne-20261130` and
+`ta-pc-20261203` retains both `sw-pc-20261201` and `wayne-20261130`
+(previous revisions are not inherited; a release lists every version it keeps).
+Each frozen version keeps the review languages its own release declared
+(`wayne-20261130`: English, Spanish, French; `sw-pc-20261201`: plus Swahili).
+The new revisions generate Tamil reviews as well. The sync adds 328 rows and
+changes none. `test/tamil-pinned-release.test.mjs` proves that only Tamil was
+added, against the frozen copies in each release's `history/`.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
-node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs
+node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs
 ASSESSMENT_KEYS=/path/to/private/keys node test/reading-bank-release.test.mjs
+ASSESSMENT_KEYS=/path/to/private/keys node test/swahili-pentecostal-release.test.mjs --built
+ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-pinned-release.test.mjs --built
 ```
 
 These exercise the actual importer, sync plan, production API handlers and queue

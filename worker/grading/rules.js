@@ -14,6 +14,21 @@ export const HOURLY_CAP = 150;        // graded written items per student per ho
 export const OPEN_APPEALS_MAX = 3;
 
 export const isMasters = (track) => track === 'thm' || track === 'mdiv';
+/* Master's tests (Dr. Cook, 1 Dec 2026): a Th.M. or M.Div. must mean the work
+   was done. A unit test cannot be submitted sooner than 15 minutes after it
+   opened (a textbook or readings test, 10), only one such test is open at a
+   time, and a short answer needs 10 more words than on the other tracks.
+   Certificate and Associate tests are unchanged. */
+export const MASTERS_EXTRA_SA_WORDS = 10;
+export const MASTERS_MIN_TEST_MIN = { unit: 15, sp: 15, tb: 10, rd: 10 };
+export const MASTERS_OPEN_WINDOW_MIN = 30;
+/** When a master's attempt of this type may first be submitted (ISO), or null when it may be now. */
+export function earliestSubmit(track, type, startedAt, now = Date.now()) {
+  const min = isMasters(track) ? MASTERS_MIN_TEST_MIN[type] : 0;
+  if (!min) return null;
+  const t = Date.parse(startedAt) + min * 60000;
+  return Number.isFinite(t) && t > now ? new Date(t).toISOString() : null;
+}
 export const lockMinutes = (track) => (isMasters(track) ? LOCK_MASTERS_MIN : LOCK_OTHER_MIN);
 export const need = (total) => Math.ceil(total * PASS_RATIO);
 

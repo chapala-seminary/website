@@ -181,7 +181,7 @@ for (let i = 3; i < john1.fill.length; i++) await fillOne(p, i, john1.fill[i].an
 await p.locator('.question[data-fill="2"] [data-cts-appeal-open]').click();
 await p.locator('.question[data-fill="2"] textarea[data-cts-appeal-note]').fill('I wrote the other accepted name.');
 await p.locator('.question[data-fill="2"] [data-cts-appeal-send]').click();
-ok(await waitText(p, 'Human review requested.'), 'the appeal is confirmed on the page');
+ok(await waitText(p, 'Review requested.'), 'the appeal is confirmed on the page');
 
 // short answers do not count on this track: no model answer before Submit, then only beside what was written
 ok(await has(p, '.cts-ai-note', 'written answers do not count on your track'), 'the page says the written answers are for reflection on this track');
@@ -345,7 +345,7 @@ ok(!(await has(m, '.question[data-sa="5"]', 'This does not yet make the main poi
 ok(!(await body(m)).includes(john1.sa[0].model.en.slice(0, 30)), "a failed master's attempt shows no model answer (it would be copied into the retake)");
 await m.locator('.question[data-sa="5"] [data-cts-appeal-open]').click();
 await m.locator('.question[data-sa="5"] [data-cts-appeal-send]').click();
-ok(await waitText(m, 'Human review requested.'), 'a short answer that did not meet the standard can be appealed from the page');
+ok(await waitText(m, 'Review requested.'), 'a short answer that did not meet the standard can be appealed from the page');
 {
   const ap = q1(`SELECT g.qid, g.kind FROM appeals a JOIN answer_grades g ON g.id = a.grade_id WHERE a.student_id = '${codeM}'`);
   ok(ap.length === 1 && ap[0].qid === 'u:CTSJohn/1/sa/5' && ap[0].kind === 'sa', 'D1: the appeal is against that short answer', ap);

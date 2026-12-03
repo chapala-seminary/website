@@ -34,7 +34,7 @@ test('a short answer appealed by the student and overturned by staff passes the 
     const note = q.locator('textarea[data-cts-appeal-note]');
     if (await note.count()) await note.fill('I think my answer does make the main point.');
     await q.locator('[data-cts-appeal-send]').click();
-    await expect(student.page.locator('body')).toContainText('Human review requested.');
+    await expect(student.page.locator('body')).toContainText('Review requested.');
   });
 
   await test.step('staff take the appeal and overturn it, on the staff grading screen', async () => {

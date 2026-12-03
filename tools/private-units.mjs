@@ -51,6 +51,16 @@ export function mergeUnit(pub, keys, where = '') {
     out[kind] = p.map((q, i) => {
       for (const f of KEY_FIELDS) if (q[f] !== undefined) throw new Error(`${where}: public ${kind} ${i + 1} carries "${f}"; keys belong only in assessment-keys`);
       const extra = Object.fromEntries(Object.entries(k[i]).filter(([f]) => KEY_FIELDS.includes(f)));
+      /* Keys may arrive for a language before this checkout publishes its
+         wording (assessment-keys is shared by every branch). A language with
+         no public stem or prompt here is left out of the merged keys, so it
+         neither fails the build nor shows half-translated. */
+      const text = q.stem || q.prompt;
+      if (text && typeof text === 'object') for (const [f, v] of Object.entries(extra)) {
+        if (!['why', 'keywords', 'model', 'answer', 'accept', 'tr'].includes(f) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+        const kept = Object.fromEntries(Object.entries(v).filter(([lang]) => lang === 'en' || lang === 'es' || text[lang] != null));
+        extra[f] = kept;
+      }
       return { ...q, ...extra };
     });
   }

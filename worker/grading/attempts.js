@@ -13,7 +13,7 @@ import { notifyBatch } from '../notify.js';
 import { exactFill, normAnswer, wordCount, copiedOnly } from './text.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 import { counts, requirements, evaluate, lockKind, lockMinutes, need, looksLikeInstruction,
-  MIN_SA_WORDS, MAX_FILL_CHARS, MAX_SA_CHARS, HOURLY_CAP } from './rules.js';
+  MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, isMasters, MAX_FILL_CHARS, MAX_SA_CHARS, HOURLY_CAP } from './rules.js';
 import { gradeBatch, modelsOf, GRADING_BUDGET_MS, CHUNK } from './model.js';
 import { SINGLES } from './singles.js';
 
@@ -74,6 +74,8 @@ export async function loadScope(env, scope) {
   for (const k of Object.keys(qids)) qids[k].sort((a, b) => indexOf(a) - indexOf(b));
   if (!qids.mc.length && !qids.fill.length && !qids.sa.length) return null;
   if (info.revision && meta?.keyRevision !== info.revision) return null;
+  if (info.revision && (!Number.isInteger(meta.n) || meta.n < 1 || qids.mc.length || qids.sa.length ||
+      qids.fill.length !== meta.n || qids.fill.some((qid,i)=>qid!==`${info.prefix}fill/${i}`))) return null;
   return { ...info, scope, qids, meta, groups };
 }
 
@@ -631,9 +633,9 @@ const CANNED = {
     fr: 'Cette réponse reprend surtout la question. Expliquez l’idée avec vos propres mots.',
   },
   held: {
-    en: 'This answer has been sent to a faculty grader. You will see the result when it has been reviewed.',
-    es: 'Esta respuesta se ha enviado a un profesor para su revisión. Verá el resultado cuando haya sido revisada.',
-    fr: 'Cette réponse a été transmise à un correcteur de la faculté. Vous verrez le résultat une fois qu’elle aura été examinée.',
+    en: 'This answer has been sent for review by CTS. You will see the result when it has been reviewed.',
+    es: 'Esta respuesta se ha enviado al Seminario para su revisión. Verá el resultado cuando haya sido revisada.',
+    fr: 'Cette réponse a été transmise au Séminaire pour examen. Vous verrez le résultat une fois qu’elle aura été examinée.',
   },
   blank: { en: 'No answer was given.', es: 'No se dio ninguna respuesta.', fr: 'Aucune réponse n’a été donnée.' },
   waiting: {
@@ -692,7 +694,7 @@ export async function gradeWritten(env, attempt, entries) {
     if (!text.trim()) { out[i] = { verdict: 'not_met', by: 'rule', feedback: canned('blank', lang) }; return; }
     // short answer, in the order the contract sets: cheap rules, then injection, then the model
     const prompt = pick(e.key.prompt, lang);
-    if (wordCount(text) < MIN_SA_WORDS) { out[i] = { verdict: 'needs_expansion', by: 'rule', feedback: canned('short', lang) }; return; }
+    if (wordCount(text) < MIN_SA_WORDS + (env.MASTERS_PACE !== 'off' && isMasters(attempt.track) ? MASTERS_EXTRA_SA_WORDS : 0)) { out[i] = { verdict: 'needs_expansion', by: 'rule', feedback: canned('short', lang) }; return; }
     if (copiedOnly(prompt, text) || copiedOnly(pick(e.key.prompt, 'en'), text)) { out[i] = { verdict: 'not_met', by: 'rule', feedback: canned('copied', lang) }; return; }
     if (looksLikeInstruction(text)) { out[i] = { verdict: 'pending', by: 'rule', feedback: canned('held', lang), held: 'injection' }; return; }
     toModel.sa.push(i);

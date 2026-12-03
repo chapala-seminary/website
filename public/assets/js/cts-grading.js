@@ -214,6 +214,16 @@
       es: "No pudimos confirmar el resultado de la calificación. Revise su conexión e inténtelo de nuevo. Sus respuestas están guardadas.",
       fr: "Nous n’avons pas pu confirmer le résultat de la correction. Vérifiez votre connexion et réessayez. Vos réponses sont conservées."
     },
+    tooSoon: {
+      en: "On the master's tracks a unit test cannot be submitted until 15 minutes after it opened (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
+      es: "En los programas de maestría un examen de unidad no puede enviarse hasta 15 minutos después de abrirlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
+      fr: "Dans les programmes de master, un examen d’unité ne peut être envoyé que 15 minutes après son ouverture (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton."
+    },
+    otherOpen: {
+      en: "On the master's tracks only one test may be open at a time. Finish and submit the test you already started, then come back to this one.",
+      es: "En los programas de maestría solo puede haber un examen abierto a la vez. Termine y envíe el examen que ya comenzó y luego vuelva a este.",
+      fr: "Dans les programmes de master, un seul examen peut être ouvert à la fois. Terminez et envoyez l’examen déjà commencé, puis revenez à celui-ci."
+    },
     serverError: {
       en: "The grading service had a problem. Your answers are saved; please try again to check the result.",
       es: "El servicio de calificación tuvo un problema. Sus respuestas están guardadas; inténtelo de nuevo para comprobar el resultado.",
@@ -266,9 +276,9 @@
     appealCancel: { en: "Cancel", es: "Cancelar", fr: "Annuler" },
     appealSending: { en: "Sending…", es: "Enviando…", fr: "Envoi…" },
     appealSent: {
-      en: "Human review requested. A faculty grader will look at this answer, and their ruling is final.",
-      es: "Revisión humana solicitada. Un calificador del profesorado revisará esta respuesta, y su decisión es definitiva.",
-      fr: "Révision demandée. Un correcteur du corps professoral examinera cette réponse, et sa décision est définitive."
+      en: "Review requested. Your answer will be reviewed by CTS, and the decision is final.",
+      es: "Revisión solicitada. Su respuesta será revisada por el STC, y la decisión es definitiva.",
+      fr: "Révision demandée. Votre réponse sera examinée par le STC, et la décision est définitive."
     },
     appealLimit: {
       en: "You already have three reviews waiting. Wait for a ruling before asking for another.",
@@ -291,6 +301,8 @@
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
     if (r.status === 429) return "throttled";
+    if (r.status === 425 && r.data && r.data.earliest) return "tooSoon";
+    if (r.status === 409 && r.data && r.data.otherOpen) return "otherOpen";
     if (r.status === 404 || r.status === 401 || r.status === 403) return "unknownStudent";
     return "serverError";
   }
