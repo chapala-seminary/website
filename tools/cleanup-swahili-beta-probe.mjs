@@ -12,7 +12,10 @@ export const end = '2026-12-02T22:00:00.000Z';
 const slugs = ['elecpctworeadings', 'elecpcthreereadings', 'elecpcfourreadings', 'elecpcfivereadings'];
 const scopes = slugs.flatMap(s => ['wayne-20261130', 'sw-pc-20261201'].map(r => `rd:${s}@${r}`));
 const quoted = s => `'${s.replaceAll("'", "''")}'`;
-const own = `name GLOB 'Synthetic CTS Swahili release ????????-????-????-????-????????????'
+const namePrefix = 'Synthetic CTS Swahili release ';
+// D1 limits GLOB patterns to 50 bytes; match the same literal prefix separately.
+const own = `substr(name, 1, ${namePrefix.length}) = ${quoted(namePrefix)}
+  AND substr(name, ${namePrefix.length + 1}) GLOB '????????-????-????-????-????????????'
   AND email IS NULL AND track = 'mdiv' AND merged_into IS NULL
   AND created_at >= ${quoted(start)} AND created_at < ${quoted(end)}`;
 const ownIds = `SELECT id FROM students WHERE ${own}`;
