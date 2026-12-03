@@ -1,4 +1,6 @@
 // Check paired source coverage, stale-source rejection and private revision preservation.
+// sw-pc-20261201 may be the selected revision or a version retained by a later
+// release (ta-pc-20261203 adds Tamil); its prompts, rows and reviews stay exact.
 // Diagnostics name stages only; answer text must never reach CI logs.
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {parse} from 'node-html-parser';
 import {validateRoomTranslationSource} from '../tools/room-translation-source.mjs';
@@ -30,10 +32,10 @@ try {
   const first=leaves(anchors[0]).filter(translatable)[0],original=first.innerHTML;first.set_content(original+' changed');assert.throws(()=>validateRoomTranslationSource(anchors,articles,store.translation,page),/source changed/);first.set_content(original);
   const numeric=anchors.flatMap(a=>leaves(a)).find(l=>/^\s*\d{4}(?:–\d{4})?\s*$/.test(l.textContent));if(numeric){numericChecks++;const before=numeric.innerHTML;numeric.set_content('2099');assert.throws(()=>validateRoomTranslationSource(anchors,articles,store.translation,page),/source changed/);numeric.set_content(before);}
   const card=articles[0].querySelector('h3 .lang-en'),title=card.innerHTML;card.set_content(title+' changed');assert.throws(()=>validateRoomTranslationSource(anchors,articles,store.translation,page),/card source changed/);card.set_content(title);
-  stage=slug+' current and historical identity';assert.ok(pub.keyRevision===revision&&pub.test.revision===revision);const[old]=previousReadingBanks(keys,revision,slug);assert.ok(old.reading.test.questions.length===40);for(let i=0;i<40;i++){const q=pub.test.questions[i],before=old.reading.test.questions[i];questions++;assert.ok(q.reading===before.reading);for(const l of ['en','es','fr'])assert.ok(q.prompt[l]===before.prompt[l]);assert.ok(typeof q.prompt.sw==='string'&&(q.prompt.sw.match(/____/g)||[]).length===1);assert.ok(!('answer'in q)&&!('accept'in q)&&!('tr'in q));}
+  stage=slug+' current and historical identity';const current=pub.keyRevision;assert.ok(pub.test.revision===current);const later=current===revision?null:previousReadingBanks(keys,current,slug).find(p=>p.reading.keyRevision===revision);assert.ok(current===revision||later);const[old]=previousReadingBanks(keys,revision,slug);assert.ok(old.reading.test.questions.length===40);for(let i=0;i<40;i++){const q=pub.test.questions[i],before=old.reading.test.questions[i];questions++;assert.ok(q.reading===before.reading);for(const l of ['en','es','fr'])assert.ok(q.prompt[l]===before.prompt[l]);assert.ok(typeof q.prompt.sw==='string'&&(q.prompt.sw.match(/____/g)||[]).length===1);assert.ok(!('answer'in q)&&!('accept'in q)&&!('tr'in q));}
   if(process.argv.includes('--built')){
    stage=page+' built Swahili';const html=fs.readFileSync(`dist/sw/${page}.html`,'utf8');assert.ok(!html.includes('data-cts-release-english-fallback'));assert.ok(html.includes('data-cts-wayne-draft'));for(const card of store.cards)assert.ok(html.includes(card.title));
-   for(const lang of ['en','es','fr','sw']){const file=`dist/assets/exam-review/${slug}@${revision}.${lang}.json`,r=JSON.parse(fs.readFileSync(file));assert.ok(r.keyRevision===revision&&r.questions.length===40&&r.questions.every(q=>q.lang===lang&&q.paragraphs.length));}
+   for(const lang of ['en','es','fr','sw']){const file=`dist/assets/exam-review/${slug}@${revision}.${lang}.json`,r=JSON.parse(fs.readFileSync(file));assert.ok(r.keyRevision===revision&&r.questions.length===40&&r.questions.every(q=>q.lang===lang&&q.paragraphs.length));if(later)assert.ok(fs.readFileSync(file).equals(later.reviews[lang].bytes));}
    for(const lang of ['en','es','fr'])assert.ok(fs.readFileSync(`dist/assets/exam-review/${slug}@${prior}.${lang}.json`).equals(old.reviews[lang].bytes));
   }
  }

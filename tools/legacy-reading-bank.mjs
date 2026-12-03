@@ -32,7 +32,10 @@ export function previousReadingBanks(keysRoot,revision,slug){
  return previous.map(prior=>{
   const root=path.join(keysRoot,'reading-releases',revision,'history',prior);
   let manifest;try{manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));}catch{throw Error(`${slug}: previous reading manifest is unavailable or malformed`);}
-  if(manifest.revision!==prior||!Array.isArray(manifest.reviewLanguages)||JSON.stringify(manifest.reviewLanguages)!==JSON.stringify(['en','es','fr']))throw Error(`${slug}: previous reading identity or review languages differ`);
+  // A frozen version keeps exactly the review languages its own release
+  // declared: English/Spanish/French for wayne-20261130, plus Swahili for
+  // sw-pc-20261201. A later language never rewrites an older sitting's review.
+  if(manifest.revision!==prior||!validReviewLanguages(manifest.reviewLanguages)||JSON.stringify(manifest.reviewLanguages)!==JSON.stringify(readingReviewLanguages(keysRoot,prior)))throw Error(`${slug}: previous reading identity or review languages differ`);
   const raw=rel=>{let bytes;try{bytes=fs.readFileSync(path.join(root,rel));}catch{throw Error(`${slug}: previous reading archive is unavailable`);}
    if(createHash('sha256').update(bytes).digest('hex')!==manifest.files?.[rel])throw Error(`${slug}: previous reading archive checksum differs`);return bytes;};
   const read=rel=>{try{return JSON.parse(raw(rel));}catch(error){if(/checksum|unavailable/.test(error.message))throw error;throw Error(`${slug}: previous reading archive is malformed`);}};
@@ -47,8 +50,10 @@ export function previousReadingBanks(keysRoot,revision,slug){
  });
 }
 
+const REVIEW_LANGUAGES=['en','es','fr','sw','ta'];
+const validReviewLanguages=languages=>Array.isArray(languages)&&new Set(languages).size===languages.length&&['en','es','fr'].every(l=>languages.includes(l))&&languages.every(l=>REVIEW_LANGUAGES.includes(l));
 export function readingReviewLanguages(keysRoot,revision){
  const languages=releaseManifest(keysRoot,revision).reviewLanguages??['en','es','fr'];
- if(!Array.isArray(languages)||new Set(languages).size!==languages.length||!['en','es','fr'].every(l=>languages.includes(l))||languages.some(l=>!['en','es','fr','sw'].includes(l)))throw Error('Invalid reading review languages');
+ if(!validReviewLanguages(languages))throw Error('Invalid reading review languages');
  return languages;
 }
