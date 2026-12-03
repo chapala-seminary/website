@@ -72,3 +72,10 @@ wording, Dr. Cook decides.
 | Worship | Eza 6:3, Jan 4:24, Wom 12:1, Eb 4:16, 10:25, Jan 1:29, Ef 2:18, Rev 5:12 |
 | Pentecostal electives 1–2 | Jowèl 2:23, 1 Kor 13:8, 12:30; Durham's loose KJV quotations |
 | Presbyterian electives 1–5 | Calvin's and Baxter's quotations (translated from the English editions): Sòm 19, 91, 130; Wom 4, 7, 10; Trav 13:48, 20:28; Wom 2:21–23, 6:16; 2 Pyè 2:19; Eb 5:12; 1 Pyè 2:9; 2 Tim 4:7–8 |
+
+## Decisions (Dr. Cook delegated, 3 Dec 2026)
+
+- **Label:** Creole Bible quotations are labelled "(Bib La)", not "(NKJV)". Source notes say the quotations follow Bib La (Sosyete Biblik Ayisyen, 1985). Sentences that discuss how the English NKJV renders a word keep "NKJV".
+- **Passover:** a quotation from Scripture uses Bib La's wording (*fèt Delivrans*). CTS's own prose keeps the ordinary word *Pak* (*fèt Pak*, *ti mouton Pak la*), which Creole readers use for the feast.
+- **Smyrna:** *Esmen* everywhere, as in Bib La (Rev 2:8). English titles such as "Polycarp of Smyrna" stay English.
+- **Matt 7:20 (Apologetics readings test 37):** follows Bib La, "n'a rekonèt fo pwofèt yo sou sa y'ap ____", answer *fè*; *fwi* is still accepted.
