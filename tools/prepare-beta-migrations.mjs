@@ -27,5 +27,8 @@ if (result.status !== 0) process.exit(result.status || 1);
 const cleanup = spawnSync(process.execPath, ['tools/cleanup-swahili-beta-probe.mjs', '--apply'], {
   stdio: 'inherit', env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: account },
 });
-if (cleanup.error) throw cleanup.error;
-if (cleanup.status !== 0) process.exit(cleanup.status || 1);
+// The cleanup is a one-off tidy-up of synthetic probe rows. It deletes only
+// after all its safety checks pass, and a failed run is safe to repeat, so a
+// failure is reported but does not block the beta release.
+if (cleanup.error || cleanup.status !== 0)
+  console.warn('WARNING: Swahili beta probe cleanup did not complete; release continues. It will retry on the next beta deploy.');

@@ -165,7 +165,7 @@ test('exact beta account/database and CI ref are required', () => {
   }
 });
 
-test('real beta hook keeps --check read-only, runs cleanup after migrations, and propagates failures', () => {
+test('real beta hook keeps --check read-only, runs cleanup after migrations, propagates migration failures and only warns on cleanup failure', () => {
   for (const mode of ['check', 'migration-failure', 'cleanup-failure', 'success']) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-probe-hook-fixture-'));
     try {
@@ -180,7 +180,8 @@ test('real beta hook keeps --check read-only, runs cleanup after migrations, and
         env: { ...process.env, PATH: path.join(dir, 'bin'), CLOUDFLARE_API_TOKEN: '',
           FIXTURE_MIGRATION_EXIT: mode === 'migration-failure' ? '91' : '0',
           FIXTURE_CLEANUP_EXIT: mode === 'cleanup-failure' ? '94' : '0' } });
-      assert.equal(run.status, mode === 'migration-failure' ? 91 : mode === 'cleanup-failure' ? 94 : 0);
+      assert.equal(run.status, mode === 'migration-failure' ? 91 : 0);
+      if (mode === 'cleanup-failure') assert.match(run.stderr, /cleanup did not complete; release continues/);
       assert.equal(fs.existsSync(path.join(dir, 'migrations.done')), mode !== 'check');
       assert.equal(fs.existsSync(path.join(dir, 'cleanup.done')), ['cleanup-failure', 'success'].includes(mode));
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
