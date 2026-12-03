@@ -188,7 +188,7 @@ test('real beta hook keeps --check read-only, runs cleanup after migrations, pro
   }
 });
 
-test('CLI inspection parses a large blank-line config promptly without remote operations', () => {
+test('CLI inspection parses large configs and accepts the documented optional D1 success field', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-probe-parser-fixture-'));
   try {
     const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
@@ -197,13 +197,113 @@ test('CLI inspection parses a large blank-line config promptly without remote op
     fs.writeFileSync(path.join(bin, 'wrangler.js'),
       "const sql=process.argv[process.argv.indexOf('--command')+1];const tables=" +
       JSON.stringify(['students', 'attempts', 'answer_grades', 'calibration', 'grade_queue', 'appeals', ...related]) +
-      ";let results;if(sql.includes('sqlite_master'))results=tables.map(name=>({name}));else if(sql.startsWith('SELECT qid'))results=[];else if(sql.includes('COUNT(*) AS n'))results=[{n:0}];else process.exit(97);console.log(JSON.stringify([{success:true,results}]));");
-    for (const [file, mode] of [['tools/cleanup-swahili-beta-probe.mjs', '--inspect'], ['tools/prepare-beta-migrations.mjs', '--check']]) {
+      ";let results;if(sql.includes('sqlite_master'))results=tables.map(name=>({name}));else if(sql.startsWith('SELECT qid'))results=[];else if(sql.includes('COUNT(*) AS n'))results=[{n:0}];else process.exit(97);const row={results};if(process.env.FIXTURE_SUCCESS!=='omit')row.success=process.env.FIXTURE_SUCCESS==='invalid'?'true':process.env.FIXTURE_SUCCESS!=='false';console.log(JSON.stringify([row]));");
+    for (const [file, mode, success, expected] of [
+      ['tools/cleanup-swahili-beta-probe.mjs', '--inspect', 'true', 0],
+      ['tools/cleanup-swahili-beta-probe.mjs', '--inspect', 'omit', 0],
+      ['tools/cleanup-swahili-beta-probe.mjs', '--inspect', 'false', 1],
+      ['tools/cleanup-swahili-beta-probe.mjs', '--inspect', 'invalid', 1],
+      ['tools/prepare-beta-migrations.mjs', '--check', 'true', 0],
+    ]) {
       const run = spawnSync(process.execPath, [path.resolve(file), mode], { cwd: dir, encoding: 'utf8', timeout: 5000,
         env: { ...process.env, PATH: bin, GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/beta',
-          CLOUDFLARE_ACCOUNT_ID: cfg.account_id, CLOUDFLARE_API_TOKEN: 'fixture-only-not-a-secret' } });
-      assert.equal(run.status, 0, `${file} should finish the local-only parser fixture`);
+          CLOUDFLARE_ACCOUNT_ID: cfg.account_id, CLOUDFLARE_API_TOKEN: 'fixture-only-not-a-secret', FIXTURE_SUCCESS: success } });
+      assert.equal(run.status, expected, `${file}: documented success=${success}`);
+      if (expected !== 0) assert.match(run.stderr, /response-shape/);
       assert.equal(run.signal, null);
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('actual CLI identifies safe failure stages while withholding all child output', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-probe-diagnostics-fixture-'));
+  try {
+    const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
+    fs.writeFileSync(path.join(dir, 'wrangler.jsonc'), JSON.stringify(cfg));
+    const bin = path.join(dir, 'node_modules/wrangler/bin'); fs.mkdirSync(bin, { recursive: true });
+    for (const [kind, source] of [
+      ['command', "console.error('PRIVATE_CHILD_DIAGNOSTIC');process.exit(7)"],
+      ['json', "console.log('PRIVATE_CHILD_DIAGNOSTIC')"],
+      ['response-shape', "console.log(JSON.stringify({private:'PRIVATE_CHILD_DIAGNOSTIC'}))"],
+      ['guard', "console.log(JSON.stringify([{success:true,results:[]}]))"],
+    ]) {
+      fs.writeFileSync(path.join(bin, 'wrangler.js'), source);
+      const run = spawnSync(process.execPath, [path.resolve('tools/cleanup-swahili-beta-probe.mjs'), '--inspect'], {
+        cwd: dir, encoding: 'utf8', timeout: 5000,
+        env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/beta',
+          CLOUDFLARE_ACCOUNT_ID: cfg.account_id, CLOUDFLARE_API_TOKEN: 'fixture-only-not-a-secret' },
+      });
+      assert.equal(run.status, 1);
+      assert.match(run.stderr, new RegExp('at schema; ' + kind + ';'));
+      assert.equal((run.stdout + run.stderr).includes('PRIVATE_CHILD_DIAGNOSTIC'), false);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('CLI apply accepts metadata-only DELETE responses but rejects absent SELECT rows and explicit failures', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-probe-delete-response-fixture-'));
+  try {
+    const cfg = JSON.parse(fs.readFileSync('wrangler.jsonc', 'utf8').replace(/^[ \t]*\/\/.*$/gm, ''));
+    fs.writeFileSync(path.join(dir, 'wrangler.jsonc'), JSON.stringify(cfg));
+    const bin = path.join(dir, 'node_modules/wrangler/bin'); fs.mkdirSync(bin, { recursive: true });
+    const source = `const fs=require('node:fs');const sql=process.argv[process.argv.indexOf('--command')+1];
+const tables=${JSON.stringify(['students', 'attempts', 'answer_grades', 'calibration', 'grade_queue', 'appeals', ...related])};
+const mode=process.env.FIXTURE_RESPONSE;let row;
+if(sql.startsWith('DELETE')){
+ row={meta:{changes:1}};
+ if(mode==='false')row.success=false;
+ if(mode==='null')row.results=null;
+ if(mode==='rows')row.results=[];
+ if(mode==='entry-null')row=null;
+ if(mode==='entry-array')row=[];
+ if(sql.startsWith('DELETE FROM students')&&['omit','rows'].includes(mode))fs.writeFileSync('parent-deleted','fixture');
+}else if(mode==='select-missing'){row={meta:{changes:0}};}
+else if(sql.includes('sqlite_master'))row={results:tables.map(name=>({name}))};
+else if(sql.startsWith('SELECT qid'))row={results:[]};
+else {let n=sql.startsWith("SELECT COUNT(*) AS n FROM students WHERE name GLOB")&&!fs.existsSync('parent-deleted')?1:0;row={results:[{n}]};}
+console.log(JSON.stringify([row]));`;
+    fs.writeFileSync(path.join(bin, 'wrangler.js'), source);
+    for (const mode of ['omit', 'rows', 'false', 'null', 'entry-null', 'entry-array', 'select-missing']) {
+      fs.rmSync(path.join(dir, 'parent-deleted'), { force: true });
+      const run = spawnSync(process.execPath, [path.resolve('tools/cleanup-swahili-beta-probe.mjs'), '--apply'], {
+        cwd: dir, encoding: 'utf8', timeout: 5000,
+        env: { ...process.env, GITHUB_ACTIONS: 'true', GITHUB_REF: 'refs/heads/beta',
+          CLOUDFLARE_ACCOUNT_ID: cfg.account_id, CLOUDFLARE_API_TOKEN: 'fixture-only-not-a-secret', FIXTURE_RESPONSE: mode },
+      });
+      const valid = ['omit', 'rows'].includes(mode);
+      assert.equal(run.status, valid ? 0 : 1, `DELETE response ${mode}`);
+      assert.equal(fs.existsSync(path.join(dir, 'parent-deleted')), valid);
+      if (!valid) assert.match(run.stderr, /response-shape/);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('cleanup operates against the actual complete migration schema and preserves a control', async () => {
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const file of fs.readdirSync('migrations').filter(f => f.endsWith('.sql')).sort())
+      db.exec(fs.readFileSync(path.join('migrations', file), 'utf8'));
+    const created = '2026-12-02T21:53:00.000Z';
+    for (let i = 0; i < 7; i++) {
+      const id = 'schema-fixture-' + i;
+      db.prepare('INSERT INTO students(id,name,track,created_at,updated_at) VALUES(?,?,?,?,?)')
+        .run(id, i < 6 ? fakeName(i) : 'Fixture control', 'mdiv', created, created);
+      db.prepare('INSERT INTO attempts(id,student_id,scope,track,lang,started_at) VALUES(?,?,?,?,?,?)')
+        .run('attempt-' + i, id, 'rd:elecpctworeadings@sw-pc-20261201', 'mdiv', 'sw', created);
+      db.prepare('INSERT INTO answer_grades(attempt_id,student_id,qid,kind,lang,answer_text,verdict,graded_by,created_at) VALUES(?,?,?,?,?,?,?,?,?)')
+        .run('attempt-' + i, id, 'rd:elecpctworeadings@sw-pc-20261201/fill/0', 'fill', 'sw', 'PRIVATE_FIXTURE_ANSWER', 'right', 'exact', created);
+      db.prepare('INSERT INTO unit_progress(student_id,course,unit,completed_at) VALUES(?,?,?,?)')
+        .run(id, 'fixture-course', 1, created);
+    }
+    const query = async sql => {
+      const statement = db.prepare(sql);
+      if (/^\s*SELECT/.test(sql)) return statement.all();
+      statement.run(); return [];
+    };
+    assert.deepEqual(await cleanupProbe(query, { apply: true }),
+      { matched: 6, applied: true, remaining: 0, attempts: 0, grades: 0 });
+    for (const table of ['students', 'attempts', 'answer_grades', 'unit_progress'])
+      assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n, 1);
+    assert.equal((await cleanupProbe(query, { apply: true })).matched, 0);
+  } finally { db.close(); }
 });
