@@ -19,7 +19,7 @@ CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
 node test/reading-key-revisions.mjs
-node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs
+node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/reading-bank-release.test.mjs --built
