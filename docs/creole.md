@@ -36,6 +36,14 @@ the master's-level books too (see "Textbooks, tests and digests" below).
   invite are in Creole (`test/creole-services.test.mjs`). Award titles inside
   them stay English.
 - **Not yet in Creole:** the other 22 courses, and textbooks and readings.
+- **Elective units (4 Dec 2026):** the lesson units and unit exams of Baptist 1–5,
+  Wesleyan 1–5 and Pentecostal 3–5 (CTSElecBap1–5, CTSElecWes1–5, CTSElecPC3–5;
+  130 units, 9,675 blocks, 5,200 questions), by Claude translator agents at
+  Dr. Cook's direction, imported with `tools/import-language.mjs --lang ht` and
+  stamped `machine`. Packets and the translators' notes on the English are in
+  assessment-keys `review/creole/elective-units/`. Holy Spirit is "Sentespri a"
+  (glossary); Bible quotations are labelled "(Bib La)" but most are faithful
+  renderings of the English, not yet checked against Bib La.
 
 ## Textbooks, tests and digests (master's level)
 
