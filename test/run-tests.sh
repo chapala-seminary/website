@@ -26,6 +26,8 @@ node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
+node --test test/reading-audit-core.test.mjs
+node --test test/portuguese-christian-education-source.test.mjs test/portuguese-christian-education-built.test.mjs
 node --test test/portuguese-services.test.mjs
 node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs

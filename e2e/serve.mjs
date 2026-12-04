@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 process.chdir(ROOT);
 const PORT = Number(process.env.E2E_PORT || 8808);
 const STATE = process.env.E2E_STATE || '.wrangler-e2e';
-const CONFIG = 'test/wrangler.local.jsonc';
+const CONFIG = process.env.E2E_CONFIG || 'test/wrangler.local.jsonc';
 
 if (!fs.existsSync('dist/index.html')) { console.error("e2e: no dist/ -- run 'npm run build' first"); process.exit(2); }
 // Never serve a build that carries answer keys: the journeys test the live site.

@@ -155,3 +155,15 @@ The parser-based count is974,795missing English word occurrences, replacing
 976,537from the initial regex-based report. The difference reflects decoded
 markup/word boundaries, not completed translation work. Public field and route
 counts are unchanged.
+
+## Christian Education draft tranche (3 December 2026)
+
+Christian Education continues the course-level support work after the seven
+foundation drafts. Source beta 139a00d87a5bba1a1e89f67ba4a68eacb5901c6a.
+See `portuguese-christian-education.md`: five assigned Trumbull excerpts, five
+inline digests, ten standalone readers, support/final prompts, paper/master's
+wording and coordinated private grading. Existing ten Portuguese unit drafts
+and Andi Cook authorship remain. The full program, external complete books,
+Wayne's review and deployed-beta acceptance remain open. Current English source
+now explicitly permits Portuguese papers; earlier submission-policy holds above
+are historical and must not override that newer source policy.
