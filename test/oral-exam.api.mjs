@@ -60,7 +60,7 @@ ok(a.status === 200 && items.length === 5 && a.body.items.mc.length === 0 && a.b
 ok(new Set(items.map((x) => x.split('/')[1])).size === 5, 'each from a different unit', items);
 ok(a.body?.needs?.sa === 4, 'four must meet the standard', a.body?.needs);
 ok(a.body?.prompts?.length === 5 && a.body.prompts.every((p) => p.prompt?.en && p.unit >= 1) && !JSON.stringify(a.body.prompts).includes('model'), 'the prompts and their units, and nothing of the keys', a.body?.prompts);
-ok(a.body?.oral && Date.parse(a.body.oral.endsAt) - Date.now() > 29 * 60000 && a.body.oral.takes === 3, 'the sitting closes in 30 minutes; three recordings a question', a.body?.oral);
+ok(a.body?.oral && Date.parse(a.body.oral.endsAt) - Date.now() > 119 * 60000 && a.body.oral.takes === 3, 'the sitting closes in two hours; three recordings a question', a.body?.oral);
 const id = a.body.attemptId;
 
 let g = await post('/api/grade', { code, attemptId: id, items: [{ qid: items[0], answer: answer(0, 'met') }] });
@@ -120,9 +120,9 @@ ok(a.status === 200 && a.body.attemptId !== id2 && !(a.body.banked?.sa || []).le
 
 // The 30 minutes
 const id3 = a.body.attemptId, items3 = a.body.items.sa;
-q(`UPDATE attempts SET started_at = '${new Date(Date.now() - 31 * 60000).toISOString()}' WHERE id = '${id3}'`);
+q(`UPDATE attempts SET started_at = '${new Date(Date.now() - 121 * 60000).toISOString()}' WHERE id = '${id3}'`);
 t = await say(c2, id3, items3[0], answer(0, 'met'));
-ok(t.status === 409 && t.body?.timeUp, 'after 30 minutes nothing more is recorded', t);
+ok(t.status === 409 && t.body?.timeUp, 'after two hours nothing more is recorded', t);
 g = await post('/api/grade', { code: c2, attemptId: id3, items: [{ qid: items3[0], answer: answer(0, 'met'), typed: true }] });
 ok(g.status === 409 && g.body?.timeUp, 'or graded', g);
 s = await post(`/api/attempt/${id3}/submit`, { code: c2 });
@@ -144,4 +144,4 @@ if (fails.length) {
   console.error(`FAIL — ${fails.length} of ${checks} oral-exam checks:\n  ${fails.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`PASS — ${checks} oral-exam checks: master's only, five units, four to pass, spoken or typed, three takes, 30 minutes, a day's wait, no claim, deleted with the record.`);
+console.log(`PASS — ${checks} oral-exam checks: master's only, five units, four to pass, spoken or typed, three takes, two hours, a day's wait, no claim, deleted with the record.`);

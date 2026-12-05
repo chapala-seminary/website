@@ -1088,8 +1088,8 @@ For the M.Div. and Th.M. tracks (and the JTS track once it exists). Page:
 - An answer must be the server's own transcript for that question, word for
   word. A student without a microphone may type (`typed: true`); the answer is
   kept as typed in `oral_takes` so the faculty can see it.
-- Three recordings a question, three minutes an answer (the page), 30 minutes
-  for the sitting (the server). A fail waits 24 hours.
+- Three recordings a question, up to ten minutes an answer (a technical cap,
+  not a race: slower speakers are not penalized), two hours for the sitting. A fail waits 24 hours.
 - A pass is written to `textbook_results` as `oral-<pages>`. Not yet a
   requirement of any credential: `worker/awards.js` does not list it until
   Dr. Cook sets a date.

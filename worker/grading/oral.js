@@ -38,8 +38,8 @@ import { addUsage } from './model.js';
 export const ORAL = {
   questions: 5,
   pass: 4,
-  answerSeconds: 180,
-  minutes: 30,
+  answerSeconds: 600,   // a technical cap on one recording, not a race: slower speakers are not penalized (Dr. Cook, 5 Dec)
+  minutes: 120,
   takes: 3,
   lockHours: 24,
   maxAudioBytes: 4 * 1024 * 1024,
