@@ -10,7 +10,8 @@ import { loadThmStudyPlan } from './study-plans.js';
  *
  * Once a day (wrangler.jsonc, triggers.crons) the Worker looks for:
  *
- *   quiet        no unit passed and no course completed for 21 days, program
+ *   quiet        no unit passed and no course completed for 21 days (7 days for
+ *                a student with only one or two units passed), program
  *                not finished. One note per quiet spell: a student who stays
  *                quiet after it is not written to again until they have made
  *                some progress and gone quiet a second time. The weekly
@@ -54,6 +55,8 @@ import catalog from './catalog.json';
 
 export const QUIET_DAYS = 21;
 export const NOT_STARTED_DAYS = 7;
+export const EARLY_UNITS = 2;               // passed this many units or fewer, and no course done...
+export const EARLY_QUIET_DAYS = 7;          // ...a quiet spell this long is enough for the check-in note (Dr. Cook, 5 Dec 2026)
 export const FOLLOW_UP_DAYS = 42;          // still quiet this long after a note: listed for Wayne
 const DAILY_CAP = 40;
 const DAY = 86400000;
@@ -110,8 +113,8 @@ export function note(kind, st, { stopUrl, site }) {
     `Dear ${n},`,
     '',
     where
-      ? `It has been a few weeks since your last unit (${where.course}, Unit ${where.unit}), so I wanted to check in with you.`
-      : 'It has been a few weeks since you last made progress in your courses, so I wanted to check in with you.',
+      ? `It has been a little while since your last unit (${where.course}, Unit ${where.unit}), so I wanted to check in with you.`
+      : 'It has been a little while since you last made progress in your courses, so I wanted to check in with you.',
     'There is no deadline and no pressure. Whenever you are ready, you can pick up exactly where you left off:',
     '',
     `  ${go}`,
@@ -131,8 +134,8 @@ export function note(kind, st, { stopUrl, site }) {
     `Estimado/a ${n}:`,
     '',
     where
-      ? `Han pasado algunas semanas desde su última unidad (${where.course}, Unidad ${where.unit}), y quería saber cómo está.`
-      : 'Han pasado algunas semanas desde su último avance en los cursos, y quería saber cómo está.',
+      ? `Ha pasado un tiempo desde su última unidad (${where.course}, Unidad ${where.unit}), y quería saber cómo está.`
+      : 'Ha pasado un tiempo desde su último avance en los cursos, y quería saber cómo está.',
     'No hay fecha límite ni prisa. Cuando esté listo/a, puede continuar exactamente donde se quedó:',
     '',
     `  ${go}`,
@@ -153,8 +156,8 @@ export function note(kind, st, { stopUrl, site }) {
     `Bonjour ${n},`,
     '',
     where
-      ? `Quelques semaines se sont écoulées depuis votre dernière unité (${where.course}, unité ${where.unit}). Je voulais prendre de vos nouvelles.`
-      : 'Quelques semaines se sont écoulées depuis vos derniers progrès dans les cours. Je voulais prendre de vos nouvelles.',
+      ? `Un peu de temps s’est écoulé depuis votre dernière unité (${where.course}, unité ${where.unit}). Je voulais prendre de vos nouvelles.`
+      : 'Un peu de temps s’est écoulé depuis vos derniers progrès dans les cours. Je voulais prendre de vos nouvelles.',
     'Il n’y a ni date limite ni pression. Quand vous le souhaiterez, vous pourrez reprendre là où vous en étiez :',
     '',
     `  ${go}`,
@@ -172,8 +175,8 @@ export function note(kind, st, { stopUrl, site }) {
   ];
   const pt = kind === 'quiet' ? [
     `Olá, ${n},`, '',
-    where ? `Faz algumas semanas desde sua última unidade (${where.course}, Unidade ${where.unit}), por isso gostaria de saber como você está.`
-      : 'Faz algumas semanas desde seu último progresso nos cursos, por isso gostaria de saber como você está.',
+    where ? `Faz algum tempo desde sua última unidade (${where.course}, Unidade ${where.unit}), por isso gostaria de saber como você está.`
+      : 'Faz algum tempo desde seu último progresso nos cursos, por isso gostaria de saber como você está.',
     'Não há prazo nem pressão. Quando estiver pronto, você pode continuar de onde parou:', '', `  ${go}`, '',
     'Se algo no site dificultou seus estudos — uma página que não abria, um exame que não era corrigido, um curso que continuava bloqueado — responda a este e-mail e conte-nos. Lemos todas as respostas, e isso nos ajuda a melhorar o site para todos.',
   ] : [
@@ -200,8 +203,8 @@ export function note(kind, st, { stopUrl, site }) {
     : { ht: 'Kòmanse nan Seminè Teyolojik Chapala', pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
   const ht = kind === 'quiet' ? [
     `Bonjou ${n},`, '',
-    where ? `Kèk semèn pase depi dènye inite ou (${where.course}, Inite ${where.unit}), kidonk mwen te vle konnen kijan ou ye.`
-      : 'Kèk semèn pase depi dènye pwogrè ou nan kou yo, kidonk mwen te vle konnen kijan ou ye.',
+    where ? `Kèk tan pase depi dènye inite ou (${where.course}, Inite ${where.unit}), kidonk mwen te vle konnen kijan ou ye.`
+      : 'Kèk tan pase depi dènye pwogrè ou nan kou yo, kidonk mwen te vle konnen kijan ou ye.',
     'Pa gen dat limit ni presyon. Lè ou pare, ou ka kontinye kote ou te rive a:', '', `  ${go}`, '',
     'Si yon bagay sou sit la te anpeche w avanse — yon paj ki pa t louvri, yon egzamen ki pa t korije, yon kou ki te rete fèmen — tanpri reponn imèl sa a epi di nou sa. Nou li chak repons, epi sa ede nou amelyore sit la pou tout moun.',
   ] : [
@@ -236,7 +239,10 @@ export async function candidates(env, asOf = new Date()) {
       if (st.not_started_notes === 0 && st.created_at <= iso(t - NOT_STARTED_DAYS * DAY)) out.push({ kind: 'not_started', st });
       continue;
     }
-    if (st.last_progress_at > iso(t - QUIET_DAYS * DAY)) continue;
+    // Students who stop after their first unit or two are the ones most likely to drop out; past Units 2-3
+    // most finish the course (retention check, 19 Nov 2026). They hear from us after a week, not three.
+    const early = st.units_passed <= EARLY_UNITS && !(st.courses_done > 0);
+    if (st.last_progress_at > iso(t - (early ? EARLY_QUIET_DAYS : QUIET_DAYS) * DAY)) continue;
     if (st.last_quiet_note && st.last_quiet_note >= st.last_progress_at) continue;      // already written to this spell
     const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?')
       .bind(st.student_id).all()).results ?? [];
