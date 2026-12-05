@@ -17,6 +17,7 @@ import { parseScope, loadScope, loadKeys, loadStudent, loadAttempt, trackOf, now
 import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS_MAX, MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, MASTERS_MIN_TEST_MIN, MASTERS_OPEN_WINDOW_MIN, earliestSubmit, isMasters } from './rules.js';
 
 import { wordCount } from './text.js';
+import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped } from './oral.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 
 const LANGS = SITE_LANGUAGES;
@@ -32,6 +33,8 @@ export async function gradingRoute(path, method, request, env, ctx, h) {
   if (path === '/api/grade' && method === 'POST') return await guard(() => gradeAnswers(request, env, h));
   if (path === '/api/appeal' && method === 'POST') return await guard(() => appeal(request, env, h));
   if (path === '/api/shadow' && method === 'POST') return await guard(() => shadow(request, env, ctx, h));
+  if (path === '/api/oral/transcribe' && method === 'POST')
+    return await guard(() => transcribeRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf }));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/submit$/.exec(path)) && method === 'POST')
     return await guard(() => submit(request, env, h, m[1]));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})$/.exec(path)) && method === 'GET')
@@ -76,6 +79,9 @@ async function startAttempt(request, env, h) {
   const scope = await loadScope(env, String(b.scope || ''));
   if (!scope) throw new h.HttpError(400, 'unknown test: its answer keys may not be on the server yet');
   const lang = LANGS.includes(b.lang) ? b.lang : LANGS.includes(student.lang) ? student.lang : 'en';
+  // The oral exam is for the master's tracks (and the JTS track): worker/grading/oral.js.
+  if (scope.type === 'or' && !oralAllowed(trackOf(student)))
+    return h.json({ error: "the oral exam is for students on a master's track", track: trackOf(student) }, 403);
 
   const recent = (await env.DB.prepare(
     'SELECT * FROM attempts WHERE student_id = ? AND scope = ? AND shadow = 0 ORDER BY started_at DESC, rowid DESC LIMIT 5')
@@ -166,6 +172,8 @@ async function gradeAnswers(request, env, h) {
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
   if (crossVersionLock) return familyLockReply(h, crossVersionLock);
 
+  if (scope.type === 'or' && oralTimeUp(attempt)) return h.json({ error: 'time is up', timeUp: true }, 409);
+
   const rows = await env.DB.prepare('SELECT * FROM answer_grades WHERE attempt_id = ?').bind(attempt.id).all();
   const items = itemsOf(scope, attempt, rows.results ?? []);
   const banked = await bankedFor(env, student.id, attempt.scope, attempt.id);
@@ -193,11 +201,21 @@ async function gradeAnswers(request, env, h) {
   const fresh = asked.filter((a) => !done.has(a.qid) && !(a.kind === 'sa' && banked.sa.includes(a.qid)) && !(a.kind === 'fill' && bankedFill.has(a.qid)));
   // Validate the whole batch before grading any item. Students may expand and
   // resend in this same open sitting; no failed grade or lockout is written.
+  // An oral answer is what this server wrote down from the recording, or one the page marks typed.
+  const typedNow = [];
+  if (scope.type === 'or') {
+    for (const a of fresh) {
+      const mode = modeOf(await takesOf(env, attempt.id, a.qid), a.answer, (b.items.find((x) => x.qid === a.qid) || {}).typed);
+      if (!mode) return h.json({ error: 'an oral answer must be the transcript of its recording, or marked typed', notSpoken: a.qid }, 422);
+      if (mode === 'typed') typedNow.push(a);
+    }
+  }
   const short = fresh.filter((a) => a.kind === 'sa' && a.answer.trim() && wordCount(a.answer) < MIN_SA_WORDS + (env.MASTERS_PACE !== 'off' && isMasters(attempt.track) ? MASTERS_EXTRA_SA_WORDS : 0));
   if (short.length) return h.json({ error: canned('short', attempt.lang), needsExpansion: short.map((a) => a.qid) }, 422);
   if (fresh.length && (await gradedThisHour(env, student.id)) + fresh.length > HOURLY_CAP)
     return h.json({ error: 'too many answers graded this hour. Wait a while and try again.' }, 429, { 'retry-after': '600' });
 
+  for (const a of typedNow) await recordTyped(env, attempt, a.qid, a.answer);
   let graded = [];
   if (fresh.length) {
     const keys = await loadKeys(env, fresh.map((a) => a.qid));

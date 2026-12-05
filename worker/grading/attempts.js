@@ -19,6 +19,7 @@ import { SINGLES } from './singles.js';
 
 export const nowIso = () => new Date().toISOString();
 import { pickText } from './prompt.js';
+import { ORAL, drawOral, oralSlug, oralDeadline } from './oral.js';
 const pick = (obj, lang) => pickText(obj, lang).text;
 const slugOfPages = new Map(Object.entries(catalog.courses).map(([slug, c]) => [c.pages, slug]));
 
@@ -35,6 +36,13 @@ export function parseScope(scope) {
     if (m[3] && m[1] !== 'rd') return null;
     const t = catalog.textbooks[m[2]];
     return t && (m[1] === 'rd') === (t.kind === 'reading') ? { type: m[1], prefix: `${scope}/`, canonicalScope: `${m[1]}:${m[2]}`, revision: m[3] || null, testSlug: m[2], code: t.code } : null;
+  }
+  // the oral exam at the end of a course (worker/grading/oral.js): short answers drawn from every unit
+  if ((m = /^or:([A-Za-z0-9_]{1,40})$/.exec(scope))) {
+    const slug = slugOfPages.get(m[1]);
+    const course = slug ? catalog.courses[slug] : null;
+    return course && course.units && course.units.length
+      ? { type: 'or', prefix: `u:${m[1]}/`, pages: m[1], slug, testSlug: oralSlug(m[1]), code: course.code } : null;
   }
   if ((m = /^sp:([A-Za-z0-9_-]{1,60})$/.exec(scope))) return { type: 'sp', prefix: `sp:${m[1]}/`, page: m[1] };
   // a final synthesis exam (Dr. Cook, 2 Nov 2026): every fill-in and every essay, in its catalog map of its own
@@ -58,8 +66,9 @@ export async function loadScope(env, scope) {
   if (!info) return null;
   // Only the test's meta row and a textbook's fill rows (for their group) need their JSON read here;
   // a unit's 40 keys are most of its weight and are fetched one at a time when a question is answered.
-  const rows = (await env.DB.prepare(
-    `SELECT qid, kind, CASE WHEN kind = 'meta' OR (kind = 'fill' AND source != 'unit') THEN data_json END AS data_json
+  const rows = (await env.DB.prepare(info.type === 'or'
+    ? `SELECT qid, kind, NULL AS data_json FROM grading_keys WHERE qid >= ? AND qid < ? AND kind = 'sa'`
+    : `SELECT qid, kind, CASE WHEN kind = 'meta' OR (kind = 'fill' AND source != 'unit') THEN data_json END AS data_json
      FROM grading_keys WHERE qid >= ? AND qid < ?`).bind(info.prefix, upper(info.prefix)).all()).results ?? [];
   const qids = { mc: [], fill: [], sa: [] };
   let meta = null;
@@ -71,7 +80,8 @@ export async function loadScope(env, scope) {
       if (r.kind === 'fill' && r.data_json) groups[r.qid] = JSON.parse(r.data_json).group ?? null;
     }
   }
-  for (const k of Object.keys(qids)) qids[k].sort((a, b) => indexOf(a) - indexOf(b));
+  const unitNo = (q) => Number((/^u:[^/]+\/(\d+)\//.exec(q) || [0, 0])[1]);
+  for (const k of Object.keys(qids)) qids[k].sort((a, b) => unitNo(a) - unitNo(b) || indexOf(a) - indexOf(b));
   if (!qids.mc.length && !qids.fill.length && !qids.sa.length) return null;
   if (info.revision && meta?.keyRevision !== info.revision) return null;
   if (info.revision && (!Number.isInteger(meta.n) || meta.n < 1 || qids.mc.length || qids.sa.length ||
@@ -143,6 +153,7 @@ export async function loadAttempt(env, id) {
 export function itemsOf(scope, attempt, rows) {
   if (attempt.shadow && (scope.type === 'tb' || scope.type === 'rd'))
     return { mc: [], fill: [...new Set(rows.filter((r) => r.kind === 'fill').map((r) => r.qid))], sa: [] };
+  if (scope.type === 'or') return { mc: [], fill: [], sa: drawOral(scope.qids.sa, attempt.id, scope.scope) };
   // A final asks everything it holds: no draw.
   return { mc: scope.qids.mc, fill: scope.type === 'tb' || scope.type === 'rd' ? drawFor(scope, attempt.id) : scope.qids.fill, sa: scope.qids.sa };
 }
@@ -160,6 +171,8 @@ async function gradesOf(env, attemptId) {
  *  and only attempts before this one and after the last pass: once a unit is
  *  passed, another attempt at it is practice and starts from nothing. */
 export async function bankedFor(env, studentId, scope, attemptId) {
+  // An oral draws new questions and banks nothing: a retake is a new oral.
+  if (/^or:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
   const prior = (await env.DB.prepare(
     `SELECT id, status, mc_right, mc_total FROM attempts
      WHERE student_id = ? AND scope = ? AND shadow = 0 AND rowid < COALESCE((SELECT rowid FROM attempts WHERE id = ?), 9223372036854775807)
@@ -195,7 +208,8 @@ export async function standing(env, attempt, scope) {
   const banked = attempt.shadow ? { mc: false, sa: [], saText: {}, fill: [], fillText: {} } : await bankedFor(env, attempt.student_id, attempt.scope, attempt.id);
   banked.fill = (banked.fill || []).filter((q) => items.fill.includes(q));
   const meta = scope.type === 'tb' || scope.type === 'rd' ? (scope.meta || { pass: items.fill.length })
-    : scope.type === 'fn' ? { kind: 'final', pass: (scope.meta && scope.meta.pass) || { fill: items.fill.length, sa: items.sa.length } } : null;
+    : scope.type === 'fn' ? { kind: 'final', pass: (scope.meta && scope.meta.pass) || { fill: items.fill.length, sa: items.sa.length } }
+    : scope.type === 'or' ? { kind: 'final', pass: { fill: 0, sa: ORAL.pass } } : null;
   const totals = { mc: isTest(scope) ? 0 : items.mc.length, fill: items.fill.length, sa: items.sa.length };
   const req = requirements(attempt.track, totals, meta);
   const mine = (kind, v) => rows.filter((r) => r.kind === kind && r.verdict === v).length;
@@ -212,7 +226,7 @@ export async function standing(env, attempt, scope) {
 
 /* A test recorded in textbook_results under its own slug: a textbook test, a
    reading test, or a final. */
-const isTest = (scope) => scope.type === 'tb' || scope.type === 'rd' || scope.type === 'fn';
+const isTest = (scope) => scope.type === 'tb' || scope.type === 'rd' || scope.type === 'fn' || scope.type === 'or';
 
 /* ---- credit ------------------------------------------------------------------- */
 
@@ -421,7 +435,8 @@ export async function settle(env, attemptId, { submitting = false } = {}) {
       if (!(await alreadyCredited(env, attempt, scope))) {
         const from = submitting ? Date.parse(t) : Date.parse(attempt.submitted_at || t);
         // a single-page course may set its own wait (Narrative and WiseSpeak Preaching: 15 minutes on every track)
-        const wait = scope.type === 'sp' && scope.meta?.lockMinutes ? scope.meta.lockMinutes : lockMinutes(attempt.track);
+        const wait = scope.type === 'sp' && scope.meta?.lockMinutes ? scope.meta.lockMinutes
+          : scope.type === 'or' ? ORAL.lockHours * 60 : lockMinutes(attempt.track);
         lockedUntil = new Date(from + wait * 60000).toISOString();
         lockK = scope.type === 'unit' || scope.type === 'sp' ? lockKind(st.verdict.mcOK) : 'full';
       }
@@ -558,9 +573,11 @@ function promptLanguages(prompt) {
   return out;
 }
 export async function promptsFor(env, scope, qids) {
-  if (!scope || (scope.type !== 'tb' && scope.type !== 'rd') || !qids?.length) return undefined;
+  if (!scope || (scope.type !== 'tb' && scope.type !== 'rd' && scope.type !== 'or') || !qids?.length) return undefined;
   const keys = await loadKeys(env, qids);
-  return qids.map((qid) => ({ qid, prompt: promptLanguages(keys.get(qid)?.key?.prompt) }));
+  // an oral's questions come from the units: the page says which unit each is from
+  return qids.map((qid) => ({ qid, prompt: promptLanguages(keys.get(qid)?.key?.prompt),
+    ...(scope.type === 'or' ? { unit: Number((/^u:[^/]+\/(\d+)\//.exec(qid) || [0, 0])[1]) } : {}) }));
 }
 
 export async function resultOf(env, attempt, scope, st) {
@@ -573,7 +590,7 @@ export async function resultOf(env, attempt, scope, st) {
   if (code) courseDone = !!(await env.DB.prepare('SELECT 1 FROM course_completions WHERE student_id = ? AND code = ?').bind(attempt.student_id, code).first());
   const models = await modelAnswersOf(env, attempt, scope, st);
   const reviews = await reviewPassagesOf(env, attempt, scope, st);
-  const prompts = await promptsFor(env, scope, st.items.fill);
+  const prompts = await promptsFor(env, scope, scope.type === 'or' ? st.items.sa : st.items.fill);
   return {
     attemptId: attempt.id, scope: attempt.scope, status: attempt.status, disclosure,
     scores: { mc: { ...part('mc', st.state.mcRight), banked: st.banked.mc }, fill: part('fill', st.state.fillRight), sa: part('sa', st.state.saMet) },
@@ -594,7 +611,7 @@ export async function attemptView(env, attempt, scope, keys) {
   const whys = new Map();
   for (const q of mcAsked) if (answered[q] && answered[q].why) whys.set(q, answered[q].why);
   const models = await modelAnswersOf(env, attempt, scope, st);
-  const prompts = await promptsFor(env, scope, st.items.fill);
+  const prompts = await promptsFor(env, scope, scope.type === 'or' ? st.items.sa : st.items.fill);
   return {
     attemptId: attempt.id, scope: attempt.scope, status: attempt.status, track: attempt.track, lang: attempt.lang, disclosure,
     needs: { mc: st.req.mc.need, fill: st.req.fill.need, sa: st.req.sa.need },
@@ -604,6 +621,7 @@ export async function attemptView(env, attempt, scope, keys) {
     lock: lockOf(attempt),
     ...(prompts ? { prompts } : {}),
     ...(models ? { models } : {}),
+    ...(scope.type === 'or' ? { oral: { endsAt: new Date(oralDeadline(attempt)).toISOString(), answerSeconds: ORAL.answerSeconds, takes: ORAL.takes, pass: ORAL.pass } } : {}),
     items: {
       mc: mcAsked.map((q) => (whys.get(q) ? { qid: q, why: whys.get(q) } : { qid: q })),
       fill: st.items.fill,

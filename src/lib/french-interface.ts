@@ -13,6 +13,7 @@ export const FRENCH_INTERFACE: Record<string, string> = {
 /* The frame's accessible names (aria-label on its navigation). */
 export const FRENCH_LABELS: Record<string, string> = {
   'Textbook': 'Manuel',
+  'Oral exam': 'Examen oral',
   'Reading room': 'Salle de lecture',
   'Reading With Honors': 'Lecture avec mention',
   'Course units': 'Unités du cours',

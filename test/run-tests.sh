@@ -353,6 +353,7 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/coor
 # graded by the server alone, credited once, and required of no one. After the grading and
 # calibration suites, so its AI-graded essays are not in their samples.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/assessments.api.mjs
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/oral-exam.api.mjs
 
 # Returning students from the old site (Dr. Cook's review, 29 Sept 2026):
 # three browsers as the old site left them, each opening the new site -- the

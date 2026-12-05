@@ -807,6 +807,8 @@ async function deleteStudent(env, rawCode) {
       env.DB.prepare('DELETE FROM attempts WHERE student_id = ?').bind(g),
       // Ministry papers (migrations/0019_assignments.sql): the student's own text and its grades.
       env.DB.prepare('DELETE FROM assignments WHERE student_id = ?').bind(g),
+      // Oral exam transcripts (migrations/0021_oral_takes.sql).
+      env.DB.prepare('DELETE FROM oral_takes WHERE student_id = ?').bind(g),
     ]),
   ]);
   // apart, like the sync's: before migration 0020 there is nothing to delete
@@ -1104,7 +1106,7 @@ export async function handle(request, env, ctx) {
 
     // AI grading: attempts, multiple choice, written answers, appeals, the shadow trial.
     if (path === '/api/attempt' || path.startsWith('/api/attempt/') || path === '/api/mc' || path === '/api/grade'
-        || path === '/api/appeal' || path === '/api/shadow') {
+        || path === '/api/appeal' || path === '/api/shadow' || path === '/api/oral/transcribe') {
       const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
       if (res) return res;
       return fail(405, 'method not allowed');
