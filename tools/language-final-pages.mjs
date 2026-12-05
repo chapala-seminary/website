@@ -40,9 +40,9 @@ function fixedPassages(fin) {
   if (spans.some((s) => /\{[^}]+\}/.test(s))) throw new Error('language-final-pages: the final template changed; update fixedPassages()');
   const layout = fs.readFileSync('src/layouts/Textbook.astro', 'utf8');
   const eyebrow = /kind === 'final' \? \{ en: "([^"]+)"/.exec(layout)?.[1];
-  const back = /back=\{\{[\s\S]*?\ben: "([^"]+)"/.exec(src)?.[1];
-  if (!eyebrow || !back) throw new Error('language-final-pages: the final layout changed; update fixedPassages()');
-  return [eyebrow, back, ...spans].map(plain);
+  const back = [...src.matchAll(/\ben: (?:"([^"]+)"|'([^']+)')/g)].map((m) => m[1] || m[2]);
+  if (!eyebrow || back.length !== 2) throw new Error('language-final-pages: the final layout changed; update fixedPassages()');
+  return [eyebrow, ...back, ...spans].map(plain);
 }
 
 const chrome = JSON.parse(fs.readFileSync(CHROME, 'utf8'));

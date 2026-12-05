@@ -9,6 +9,7 @@
  * The pledge and the note for AI assistants come with the layout
  * (cts-integrity.js, mounted on #tb-questions). The page's script is
  * public/assets/js/cts-final.js. Not a requirement of any track yet. */
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Textbook from '../layouts/Textbook.astro';
 import catalog from '../../worker/catalog.json';
@@ -29,6 +30,10 @@ const { final, course, accent } = Astro.props;
 const entry = (catalog as any).assessments?.[final.slug];
 if (!entry || entry.kind !== 'final') throw new Error(`worker/catalog.json does not carry the final ${final.slug}: run node tools/gen-worker-catalog.mjs`);
 const masters = final.page.replace(/Final$/, 'Masters');
+// A course without a master's page yet (Islam) links back to its first unit, as its paper page does.
+const back = existsSync(`public/${masters}.html`)
+  ? { href: `/${masters}.html`, en: "Master's requirements", es: 'Requisitos de maestría', fr: 'Exigences du master' }
+  : { href: `/${final.page.replace(/Final$/, 'Unit1')}.html`, en: 'The course', es: 'El curso', fr: 'Le cours' };
 const scope = `fn:${final.slug}`;
 /* Wording only: never an answer, a model answer or a rubric (tools/verify-no-keys.mjs). */
 const data = JSON.stringify({
@@ -40,7 +45,7 @@ const book = { slug: final.slug, page: final.page, course: final.course, title: 
 const nf = final.fill.length, ns = final.sa.length;
 ---
 <Textbook kind="final" book={book} course={course} accent={accent} sync={true} scripts={['/assets/js/cts-final.js']}
-  back={{ href: `/${masters}.html`, en: "Master's requirements", es: 'Requisitos de maestría', fr: 'Exigences du master' }}>
+  back={back}>
   <section class="card tb-about" data-cts-chrome>
     <h2><span class="lang-en">Optional review exam</span><span class="lang-es">Examen de repaso opcional</span><span class="lang-fr">Examen de révision facultatif</span></h2>
     <p>
