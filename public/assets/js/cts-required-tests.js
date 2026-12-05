@@ -550,13 +550,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "islamtext",
    "page": "CTSTextbookIslam",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-08T06:00:00Z"
   },
   {
    "slug": "islamreadings",
    "page": "CTSIslamReadings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-08T06:00:00Z"
   }
  ],
  "CTSJOHN": [
