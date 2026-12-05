@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/** Read-only quality screen for the 20 denominational electives.
- * Usage: node tools/audit-elective-readings.mjs [--root PATH] [--course D-C4|CTSElecRef4] [--json] [--strict] [--beta]
+/** Read-only quality screen for the 20 denominational electives, or an explicitly selected core course.
+ * Usage: node tools/audit-elective-readings.mjs [--root PATH] [--course D-C4|CTSElecRef4|CTSCE] [--json] [--strict] [--beta]
  *
  * Two layouts:
  *  - packages (handoff/book-sources): books/<A-C1..D-C5>/textbook.md and reading-1..5.md;
@@ -30,8 +30,8 @@ const BETA = flag('--beta') || (!fs.existsSync(path.join(root, 'books')) && fs.e
 const SITE = BETA ? (() => {
   const dir = (d) => path.join(root, 'src/content', d);
   const load = (d) => fs.readdirSync(dir(d)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir(d), f), 'utf8')));
-  const books = load('textbooks').filter(t => /^CTSElec/.test(t.course || ''));
-  const rooms = new Map(load('readings').filter(r => /^CTSElec/.test(r.course || '')).map(r => [r.course, r]));
+  const books = load('textbooks').filter(t => /^CTSElec/.test(t.course || '') || t.course === only);
+  const rooms = new Map(load('readings').filter(r => /^CTSElec/.test(r.course || '') || r.course === only).map(r => [r.course, r]));
   return new Map(books.map(t => [t.course, { textbook: t, readings: rooms.get(t.course) }]).sort(([a], [b]) => a.localeCompare(b)));
 })() : null;
 if (BETA) CODES.splice(0, CODES.length, ...SITE.keys());
