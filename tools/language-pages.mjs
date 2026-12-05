@@ -177,11 +177,12 @@ export function buildLanguagePages(dir) {
       // Interface text marked data-cts-chrome is translated with the frame; it
       // does not make the page's own content French.
       const content = (el) => !el.closest('[data-cts-chrome]');
-      // A ministry-paper page (CTS<Course>Paper.html) is all interface: its text is
+      // A ministry-paper page (CTS<Course>Paper.html), and likewise an optional review exam
+      // (CTS<Course>Final.html, Finals.json; its questions come from the final's file), is all interface: its text is
       // marked data-cts-chrome and its form speaks the language (cts-paper.js). In a
       // dictionary language with Papers.json it counts as translated when its pairs
       // were applied, and as complete when no English is left on it.
-      const paperPage = !!root.querySelector('#tb-questions[data-pledge="paper"]');
+      const paperPage = !!root.querySelector('#tb-questions[data-pledge="paper"], script[src*="cts-final.js"]');
       const paperTranslated = paperPage && staticPage && fromDictionary(lang)
         && root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some((el) => el.closest('main'));
       const translated = lang === sourceLang || paperTranslated || (lesson
