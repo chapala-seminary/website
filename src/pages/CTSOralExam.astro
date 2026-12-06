@@ -1,0 +1,63 @@
+---
+/* The oral exam at the end of a course (Dr. Cook, 5 Dec 2026), for the
+ * master's tracks: /CTSOralExam.html?course=<slug>. One page for every
+ * course: the server draws the questions (scope or:<pages>, worker/grading/oral.js)
+ * and the page carries only the course names. The student answers aloud;
+ * the server writes down what was said and grades it like a short answer.
+ * Everything the student sees is drawn by public/assets/js/cts-oral.js in
+ * all seven languages. Not yet a requirement of any credential. */
+import { version } from '../lib/version';
+import catalog from '../../worker/catalog.json';
+
+const courses = Object.fromEntries(Object.entries((catalog as any).courses)
+  .filter(([, c]: [string, any]) => Array.isArray(c.units) && c.units.length)
+  .map(([slug, c]: [string, any]) => [slug, { pages: c.pages, code: c.code, title: c.title, entry: `${c.pages}Unit1.html` }]));
+const data = JSON.stringify({ courses }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>CTS Oral Exam</title>
+    <link rel="stylesheet" href={version('/assets/css/cts.css')} />
+  </head>
+  <body class="lang-en" data-oral-exam>
+    <script is:inline src={version('/cts-lang.js')}></script>
+    <header class="cts-masthead">
+      <div class="wrap">
+        <div class="eyebrow" id="or-eyebrow"></div>
+        <h1 id="or-title">🎙️</h1>
+      </div>
+    </header>
+    <nav class="cts-nav" aria-label="Oral exam">
+      <div class="wrap">
+        <div class="cts-navmain"><div class="cts-steps" id="or-nav"></div></div>
+        <div class="cts-seg" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="es">Español</button>
+          <button type="button" data-lang="both"><span class="lang-en">Both</span><span class="lang-es">Ambos</span></button>
+        </div>
+      </div>
+    </nav>
+    <main class="wrap" id="content">
+      <section class="card" id="or-about"></section>
+      <section class="card" id="or-exam">
+        <div id="or-status" role="status"></div>
+        <div id="or-question"></div>
+        <div id="or-result" role="status"></div>
+      </section>
+    </main>
+    <footer class="cts-foot">
+      <div class="wrap">
+        <span>Chapala Theological Seminary</span>
+        <span><a href="/index.html#catalog">CTS</a> · <a href="/CTSPrivacy.html">Privacy</a></span>
+      </div>
+    </footer>
+    <script is:inline set:html={`window.CTS_ORAL = ${data};`} />
+    <script is:inline src={version('/assets/js/cts-grading.js')}></script>
+    <script is:inline src={version('/assets/js/cts-oral.js')}></script>
+    <script is:inline src={version('/assets/js/cts-sync.js')} defer></script>
+  </body>
+</html>

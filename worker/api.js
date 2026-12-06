@@ -29,6 +29,7 @@ import { activationEnvironment } from './test-activation.js';
 import { testContext, browserRequiredFrom } from './test-context.js';
 import { gradingRoute } from './grading/routes.js';
 import { assignmentRoute } from './assignments.js';
+import { DEGREES_WITH_ORAL, degreeOralSlug, watchStatus } from './grading/oral.js';
 import { isLive, legacySyncOpen, legacyCohortMember } from './grading/mode.js';
 import { completeCourseIfDone, completeSingleIfDone, loadStudent } from './grading/attempts.js';
 import { SINGLES } from './grading/singles.js';
@@ -564,6 +565,17 @@ async function issueCertificate(request, env) {
     const plan = level === 'thm' ? await loadThmStudyPlan(env, id) : null;
     const why = degreeShortfall(level, rows.results ?? [], own, plan?.substitutions);
     if (why) return fail(409, why);
+    // The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates). It applies when the degree is
+    // awarded, whenever the courses were finished; a watched student's diploma also waits for staff
+    // to read the transcripts (worker/grading/oral.js). The test suite may skip it for a test that is
+    // about something else (AI_FAKE only).
+    const skipOral = env.AI_FAKE && request.headers.get('x-test-degree-oral') === 'off';
+    if (DEGREES_WITH_ORAL.includes(level) && !skipOral) {
+      const passed = await env.DB.prepare('SELECT 1 FROM textbook_results WHERE student_id = ? AND textbook = ?').bind(id, degreeOralSlug(level)).first();
+      if (!passed) return json({ error: 'degree oral exam not passed', needs: 'degree-oral', degree: level }, 409);
+      const watch = await watchStatus(env, id);
+      if (watch.watched && !watch.approved) return json({ error: 'the degree is being reviewed before it is issued', needs: 'review', degree: level }, 409);
+    }
   }
 
   const title = officialTitle(level, course, awardLevel);
@@ -807,6 +819,11 @@ async function deleteStudent(env, rawCode) {
       env.DB.prepare('DELETE FROM attempts WHERE student_id = ?').bind(g),
       // Ministry papers (migrations/0019_assignments.sql): the student's own text and its grades.
       env.DB.prepare('DELETE FROM assignments WHERE student_id = ?').bind(g),
+      // Oral exam transcripts (migrations/0021_oral_takes.sql).
+      env.DB.prepare('DELETE FROM oral_takes WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_followups WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_exemptions WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_watch WHERE student_id = ?').bind(g),
     ]),
   ]);
   // apart, like the sync's: before migration 0020 there is nothing to delete
@@ -1104,7 +1121,7 @@ export async function handle(request, env, ctx) {
 
     // AI grading: attempts, multiple choice, written answers, appeals, the shadow trial.
     if (path === '/api/attempt' || path.startsWith('/api/attempt/') || path === '/api/mc' || path === '/api/grade'
-        || path === '/api/appeal' || path === '/api/shadow') {
+        || path === '/api/appeal' || path === '/api/shadow' || path.startsWith('/api/oral/')) {
       const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
       if (res) return res;
       return fail(405, 'method not allowed');

@@ -20,7 +20,8 @@ function ok(cond, label, detail) {
 const post = (p, b, init = {}) => fetch(BASE + p, {
   // This file tests the records API under the rules it had before AI grading;
   // the server grades in live mode (test/grading-api.test.mjs), the old rules are asked for.
-  method: 'POST', headers: { 'content-type': 'application/json', 'x-test-grading-mode': 'shadow' }, body: JSON.stringify(b), ...init });
+  // The degree oral (worker/grading/oral.js) has its own test (test/oral-exam.api.mjs); here it is skipped.
+  method: 'POST', headers: { 'content-type': 'application/json', 'x-test-grading-mode': 'shadow', 'x-test-degree-oral': 'off' }, body: JSON.stringify(b), ...init });
 const get = p => fetch(BASE + p);
 
 async function jget(p) { const r = await get(p); return { status: r.status, body: await r.json().catch(() => null) }; }
