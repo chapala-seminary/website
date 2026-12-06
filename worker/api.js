@@ -110,6 +110,9 @@ function str(v, max, { required = false, field = 'field' } = {}) {
   if (t.length > max) throw new HttpError(400, `${field} is longer than ${max} characters`);
   return t || null;
 }
+/* Whether the student holds a bachelor's degree (migrations/0022): asked, never required. */
+const bachelorOf = (v) => (v === 'yes' || v === 'no' ? v : null);
+
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -127,7 +130,7 @@ async function body(request) {
 
 async function loadState(env, id) {
   const student = await env.DB.prepare(
-    'SELECT id, name, email, email_verified_at, country, track, goal, heard, lang, created_at, updated_at FROM students WHERE id = ?')
+    'SELECT id, name, email, email_verified_at, country, track, goal, heard, bachelor, lang, created_at, updated_at FROM students WHERE id = ?')
     .bind(id).first();
   if (!student) return null;
   const [progress, completions, certs, textbooks, honors] = await Promise.all([
@@ -293,10 +296,10 @@ async function register(request, env, ctx) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const id = studentCode();
     const res = await env.DB.prepare(
-      `INSERT INTO students (id, name, email, country, track, goal, heard, lang, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`)
+      `INSERT INTO students (id, name, email, country, track, goal, heard, bachelor, lang, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`)
       .bind(id, name, email, canonicalCountry(str(b.country, MAX.country, { field: 'country' })),
-        track, str(b.goal, MAX.goal, { field: 'goal' }), str(b.heard, MAX.heard, { field: 'heard' }), lang(b.lang), t, t).run();
+        track, str(b.goal, MAX.goal, { field: 'goal' }), str(b.heard, MAX.heard, { field: 'heard' }), bachelorOf(b.bachelor), lang(b.lang), t, t).run();
     if (res.meta?.changes) {
       /* The welcome note (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026):
          after the response, so registering never waits on the mail service
@@ -345,9 +348,9 @@ async function sync(request, env) {
       `UPDATE students SET name = COALESCE(?, name),
          email = CASE WHEN email_verified_at IS NULL THEN COALESCE(?, email) ELSE email END,
          country = COALESCE(?, country), track = COALESCE(?, track),
-         goal = CASE WHEN ? THEN ? ELSE goal END, heard = COALESCE(?, heard), lang = COALESCE(?, lang), updated_at = ? WHERE id = ?`)
+         goal = CASE WHEN ? THEN ? ELSE goal END, heard = COALESCE(?, heard), bachelor = COALESCE(?, bachelor), lang = COALESCE(?, lang), updated_at = ? WHERE id = ?`)
       .bind(name, str(s.email, MAX.email, { field: 'email' }), canonicalCountry(str(s.country, MAX.country, { field: 'country' })),
-        chosen ? track : null, chosen && Object.hasOwn(s, 'goal') ? 1 : 0, str(s.goal, MAX.goal, { field: 'goal' }) || '', str(s.heard, MAX.heard, { field: 'heard' }), lang(b.lang), now(), id));
+        chosen ? track : null, chosen && Object.hasOwn(s, 'goal') ? 1 : 0, str(s.goal, MAX.goal, { field: 'goal' }) || '', str(s.heard, MAX.heard, { field: 'heard' }), bachelorOf(s.bachelor), lang(b.lang), now(), id));
   }
 
   // Browsers resend their full record. D1 counts an UPDATE as a write even

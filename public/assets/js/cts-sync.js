@@ -179,7 +179,7 @@
         track: (student.track || track || '').toLowerCase() || undefined,
         // The goal can live only in cts_goal (Change track writes it there);
         // without it an Associate record would be created as Certificate.
-        goal: student.goal != null ? student.goal : (get('cts_goal') || undefined), heard: student.heard,
+        goal: student.goal != null ? student.goal : (get('cts_goal') || undefined), heard: student.heard, bachelor: student.bachelor,
         // Only a deliberate choice (Change track, the sign-up form) may change the
         // track on the record; a routine save from an old device must not (#298).
         trackChange: get('cts_track_change') === '1' || undefined,
@@ -199,7 +199,7 @@
 
   function digest(s) {
     return JSON.stringify([
-      s.student && [s.student.name, s.student.track, s.student.email, s.student.country, s.student.heard, s.student.goal, !!s.student.trackChange],
+      s.student && [s.student.name, s.student.track, s.student.email, s.student.country, s.student.heard, s.student.bachelor, s.student.goal, !!s.student.trackChange],
       s.doneCodes.slice().sort(),
       Object.keys(s.completionTracks).sort().map(function (k) { return k + ':' + s.completionTracks[k]; }),
       s.progress.map(function (p) { return p.course + ':' + p.unit; }).sort(),
@@ -266,7 +266,7 @@
     var local = parse(get('cts_student'), {}) || {};
     // The server's copy fills gaps; it does not overwrite what this browser
     // has, because this browser is where the student is typing right now.
-    ['name', 'email', 'country', 'track', 'goal', 'heard'].forEach(function (f) {
+    ['name', 'email', 'country', 'track', 'goal', 'heard', 'bachelor'].forEach(function (f) {
       if ((f === 'goal' ? local[f] == null : !local[f]) && state.student[f]) local[f] = state.student[f];
     });
     // Confirmation is recorded only by the email challenge. Copy it when the
@@ -450,7 +450,7 @@
         body: JSON.stringify({
           name: snap.student.name, email: snap.student.email,
           country: snap.student.country, track: snap.student.track || 'cert', goal: snap.student.goal,
-          heard: snap.student.heard, lang: snap.lang, separate: separate || undefined,
+          heard: snap.student.heard, bachelor: snap.student.bachelor, lang: snap.lang, separate: separate || undefined,
         }),
       }).then(function (r) {
         if (r.status === 409) { set(EXISTING_KEY, who(snap.student)); showExisting(); return null; }
