@@ -52,7 +52,7 @@ export function previousReadingBanks(keysRoot,revision,slug){
  });
 }
 
-const REVIEW_LANGUAGES=['en','es','fr','sw','ta','ht'];
+const REVIEW_LANGUAGES=['en','es','fr','sw','ta','ht','pt'];
 const validReviewLanguages=languages=>Array.isArray(languages)&&new Set(languages).size===languages.length&&['en','es','fr'].every(l=>languages.includes(l))&&languages.every(l=>REVIEW_LANGUAGES.includes(l));
 export function readingReviewLanguages(keysRoot,revision){
  const languages=releaseManifest(keysRoot,revision).reviewLanguages??['en','es','fr'];
