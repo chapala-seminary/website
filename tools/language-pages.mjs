@@ -119,7 +119,9 @@ function control(file, lang, sourceLang, translated) {
   return `<div class="cts-language-controls"><div class="cts-language-choices" role="group" aria-label="${fromDictionary(lang) ? languageGroupLabel(lang) : lang === 'fr' ? 'Langue' : lang === 'es' ? 'Idioma' : 'Language'}">${choices}</div>${lang !== sourceLang ? `<label class="cts-source-control"><input type="checkbox" id="cts-show-source"${translated ? '' : ' disabled'}> ${label}</label>` : ''}</div>`;
 }
 export function buildLanguagePages(dir) {
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_'));
+  // 404.html is one page for all six languages, served at whatever address was
+  // missed (src/pages/404.astro, CTS-1): no copy per language, no language controls.
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_') && f !== '404.html');
   const fileSet = new Set(files);
   fs.rmSync(REFERENCE, { recursive: true, force: true });
   const uiScripts = Object.fromEntries(DICTIONARY_LANGUAGES.map((l) => [l, writeBrowserScript(dir, l)]));
