@@ -45,6 +45,15 @@ for (const [payload, why] of [
 const noMail = await jpost('/api/register', { name: 'No Email', track: 'cert' });
 ok(noMail.status === 201 && noMail.body?.code && noMail.body?.student?.email == null, 'a registration with no email enrolls', JSON.stringify(noMail.body?.student));
 const blankMail = await jpost('/api/register', { name: 'Blank Email', track: 'cert', email: '   ', separate: true });
+// Whether the student holds a bachelor's degree (migrations/0022): asked, never required.
+{
+  const yes = await jpost('/api/register', { name: 'Has Bachelor', track: 'thm', bachelor: 'yes', separate: true });
+  const odd = await jpost('/api/register', { name: 'Odd Bachelor', track: 'thm', bachelor: 'maybe', separate: true });
+  ok(yes.status === 201 && (await jget(`/api/student/${yes.body.code}`)).body?.student?.bachelor === 'yes', 'the bachelor\'s answer is kept');
+  ok(odd.status === 201 && (await jget(`/api/student/${odd.body.code}`)).body?.student?.bachelor == null, 'anything but yes or no is not stored');
+  await jpost('/api/sync', { code: odd.body.code, student: { name: 'Odd Bachelor', bachelor: 'no' } });
+  ok((await jget(`/api/student/${odd.body.code}`)).body?.student?.bachelor === 'no', 'and it can be given later');
+}
 ok(blankMail.status === 201 && blankMail.body?.student?.email == null, 'a blank email is stored as none', JSON.stringify(blankMail.body));
 const againNoMail = await jpost('/api/register', { name: 'No Email', track: 'cert' });
 ok(againNoMail.status === 201 && againNoMail.body?.code !== noMail.body?.code, 'the same name without an email is a new student, not a blocked duplicate');
