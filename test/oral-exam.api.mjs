@@ -90,7 +90,7 @@ ok((await say(code, id, items[0], answer(0, 'met'))).status === 409, 'an answere
 let fw = await follow(code, id, items[0], 'met');
 ok(fw.f.status === 200 && /Fake follow-up/.test(fw.f.body.question), 'the AI asks a follow-up on what was said', fw.f);
 ok(fw.g?.status === 200 && fw.g.body.verdict === 'met', 'and grades the spoken answer to it', fw.g);
-ok((await post('/api/oral/followup', { code, attemptId: id, qid: items[0] })).body?.question === fw.f.body.question, 'the same follow-up comes back on a reload');
+ok((await post('/api/oral/followup', { code, attemptId: id, qid: items[0] })).body?.done === true, 'a met follow-up finishes the question');
 ok((await say(code, id, items[0], 'again [[met]] more words here for the length', 'followup')).status === 409, 'an answered follow-up cannot be recorded again');
 
 for (const k of [1, 2]) ok((await say(code, id, items[1], answer(1, 'not_met'))).status === 200, `take ${k}`);
@@ -162,6 +162,89 @@ g = await post('/api/grade', { code: c2, attemptId: id3, items: [{ qid: items3[0
 ok(g.status === 409 && g.body?.timeUp, 'or graded', g);
 s = await post(`/api/attempt/${id3}/submit`, { code: c2 });
 ok(s.body?.status === 'failed', 'and Submit settles what was answered', s.body);
+
+// The degree oral: before a Th.M. or M.Div. is awarded (Dr. Cook, 5 Dec 2026)
+const confirm = async (c, tag) => {
+  const st0 = await post('/api/email/start', { code: c, email: `${tag}-${RUN}@example.test` });
+  await post('/api/email/confirm', { code: c, verification: st0.body?.devCode });
+};
+const THM = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSEVANGELISM', 'CTSPM', 'CTSCH', 'WISESPEAK', 'CTSJOHN', 'CTSHS', 'CTSGALATIANS', 'CTSAPOL', 'CTSACTS', 'CTSBIBLE', 'CTSCG', 'CTSCE'];
+const sidByCode = async (c) => (await call('GET', `/api/student/${c}`)).body?.student?.id;
+const giveThm = (sid) => q(`INSERT INTO course_completions (student_id, code, track, completed_at) VALUES ${THM.map((k, i) => `('${sid}', '${k}', 'thm', '2026-11-${String(10 + (i % 15)).padStart(2, '0')}T12:00:00.000Z')`).join(', ')} ON CONFLICT DO NOTHING`);
+const sitAll = async (c, id, its, fu) => {
+  for (const [k, qid] of its.entries()) {
+    const tt = await say(c, id, qid, answer(k, 'met'));
+    await post('/api/grade', { code: c, attemptId: id, items: [{ qid, answer: tt.body?.transcript }] });
+    for (const hint of fu) {
+      const f = await post('/api/oral/followup', { code: c, attemptId: id, qid });
+      if (!f.body?.question) break;
+      const said = `Because the course showed it from Scripture, and I have seen it lived out in my church. [[${hint}]]`;
+      const ft = await say(c, id, qid, said, 'followup');
+      await post('/api/oral/followup/answer', { code: c, attemptId: id, qid, answer: ft.body?.transcript });
+    }
+  }
+};
+const dCode = await student('thm');
+await confirm(dCode, 'degree');
+const dSid = await sidByCode(dCode);
+a = await post('/api/attempt', { code: dCode, scope: 'od:thm', lang: 'en' });
+ok(a.status === 409 && a.body?.shortfall, 'the degree oral waits until the degree courses are done', a);
+giveThm(dSid);
+let dcert = await post('/api/certificate', { code: dCode, level: 'thm', title: 'Master of Theology' });
+ok(dcert.status === 409 && dcert.body?.needs === 'degree-oral', 'courses done, but no Th.M. without the degree oral', dcert);
+a = await post('/api/attempt', { code: dCode, scope: 'od:thm', lang: 'en' });
+const dItems = a.body?.items?.sa || [];
+ok(a.status === 200 && dItems.length === 10 && new Set(dItems.map((x) => x.split('/')[0])).size === 10, 'ten questions, each from a different completed course', dItems);
+ok(a.body?.needs?.sa === 8 && a.body.prompts?.every((p) => p.course?.en), 'eight to pass; each prompt names its course', a.body?.needs);
+ok(!q(`SELECT 1 FROM oral_watch WHERE student_id = '${dSid}'`).length, 'an ordinary record is not watched');
+const dId = a.body.attemptId;
+// one question: the first follow-up falls short, the second chance is met
+{
+  const qid = dItems[0];
+  const tt = await say(dCode, dId, qid, answer(0, 'met'));
+  await post('/api/grade', { code: dCode, attemptId: dId, items: [{ qid, answer: tt.body.transcript }] });
+  for (const [r, hint] of [[1, 'not_met'], [2, 'met']]) {
+    const f = await post('/api/oral/followup', { code: dCode, attemptId: dId, qid });
+    ok(f.body?.round === r, `follow-up round ${r} is asked`, f.body);
+    const ft = await say(dCode, dId, qid, `Because the course showed it from Scripture, and I have seen it in my church. [[${hint}]]`, 'followup');
+    await post('/api/oral/followup/answer', { code: dCode, attemptId: dId, qid, answer: ft.body?.transcript });
+  }
+  ok((await post('/api/oral/followup', { code: dCode, attemptId: dId, qid })).body?.done === true, 'then the question is finished');
+}
+await sitAll(dCode, dId, dItems.slice(1), ['met']);
+let ds = await post(`/api/attempt/${dId}/submit`, { code: dCode });
+ok(ds.body?.status === 'passed' && ds.body.scores?.sa?.right === 10, 'all ten met (one on its second chance): the degree oral passes', ds.body);
+dcert = await post('/api/certificate', { code: dCode, level: 'thm', title: 'Master of Theology' });
+ok(dcert.status === 201 && dcert.body?.verifyCode, 'and the Th.M. is issued', dcert);
+
+// a watched record: the closer degree oral, and the diploma waits for a person
+const wCode = await student('thm');
+await confirm(wCode, 'watched');
+const wSid = await sidByCode(wCode);
+giveThm(wSid);
+q(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((u) => `('${wSid}', 'st', ${u}, '2026-11-20T0${u % 10}:00:00.000Z', 'server')`).join(', ')}`);
+a = await post('/api/attempt', { code: wCode, scope: 'od:thm', lang: 'en' });
+const wItems = a.body?.items?.sa || [];
+ok(a.status === 200 && wItems.length === 15 && a.body.needs?.sa === 12, 'a record with 12 units in one day gets fifteen questions, twelve to pass', { n: wItems.length, needs: a.body?.needs });
+ok(/12 units recorded/.test(q(`SELECT reason FROM oral_watch WHERE student_id = '${wSid}'`)[0]?.reason || ''), 'and the rules record why');
+ok(!JSON.stringify(a.body).includes('watch'), 'nothing in the reply says the student is watched');
+const wId = a.body.attemptId;
+await sitAll(wCode, wId, wItems.slice(0, 1), ['met']);
+ok((await post('/api/oral/followup', { code: wCode, attemptId: wId, qid: wItems[0] })).body?.round === 2, 'a watched student always gets a second follow-up');
+await post(`/api/attempt/${wId}/submit`, { code: wCode });
+q(`UPDATE attempts SET locked_until = '2000-01-01T00:00:00.000Z' WHERE id = '${wId}'`);
+a = await post('/api/attempt', { code: wCode, scope: 'od:thm', lang: 'en' });
+const w2 = a.body.attemptId, w2Items = a.body.items.sa;
+await sitAll(wCode, w2, w2Items, ['met', 'met']);
+ds = await post(`/api/attempt/${w2}/submit`, { code: wCode });
+ok(ds.body?.status === 'passed' && ds.body.scores?.sa?.right === 15, 'with both follow-ups met on all fifteen it passes', ds.body);
+dcert = await post('/api/certificate', { code: wCode, level: 'thm', title: 'Master of Theology' });
+ok(dcert.status === 409 && dcert.body?.needs === 'review', 'but the diploma waits for a person to read the transcripts', dcert);
+q(`UPDATE oral_watch SET approved_at = '${new Date().toISOString()}', approved_by = 'test' WHERE student_id = '${wSid}'`);
+dcert = await post('/api/certificate', { code: wCode, level: 'thm', title: 'Master of Theology' });
+ok(dcert.status === 201, 'once released, it is issued', dcert);
+// a certificate-track student cannot open one
+ok((await post('/api/attempt', { code: await student('cert'), scope: 'od:thm', lang: 'en' })).status === 403, 'not open to the Certificate track');
 
 // No claim from a browser
 await post('/api/sync', { code: cert, textbooks: [{ slug: 'oral-ctsst', passedAt: new Date().toISOString() }, { slug: 'oralctsst', passedAt: new Date().toISOString() }] }, { 'x-test-grading-mode': 'shadow' });

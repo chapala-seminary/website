@@ -76,16 +76,27 @@
     startsIn: { en: "Recording starts by itself in ", es: "La grabación comienza sola en ", fr: "L’enregistrement commence tout seul dans ", sw: "Kurekodi kutaanza chenyewe baada ya ", pt: "A gravação começa sozinha em ", ta: "பதிவு தானாகத் தொடங்கும்: ", ht: "Anrejistreman an ap kòmanse pou kont li nan " },
     askTyped: { en: "If you cannot speak or use a microphone (for example, if you are deaf or have a speech impairment), email the seminary to ask to type your answers instead.", es: "Si no puede hablar ni usar un micrófono (por ejemplo, si es sordo o tiene un impedimento del habla), escriba al seminario para pedir que se le permita escribir sus respuestas.", fr: "Si vous ne pouvez pas parler ou utiliser un micro (par exemple si vous êtes sourd ou avez un trouble de la parole), écrivez au séminaire pour demander à taper vos réponses.", sw: "Kama huwezi kuzungumza au kutumia kipaza sauti (kwa mfano, kama wewe ni kiziwi au una tatizo la kuzungumza), tuma barua pepe kwa seminari kuomba kuandika majibu yako badala yake.", pt: "Se você não pode falar ou usar um microfone (por exemplo, se é surdo ou tem um distúrbio da fala), escreva ao seminário pedindo para digitar suas respostas.", ta: "நீங்கள் பேசவோ ஒலிவாங்கியைப் பயன்படுத்தவோ முடியாவிட்டால் (உதாரணமாக செவித்திறன் அல்லது பேச்சுக் குறைபாடு), பதில்களைத் தட்டச்சு செய்ய அனுமதி கேட்டு செமினரிக்கு மின்னஞ்சல் அனுப்புங்கள்.", ht: "Si ou pa ka pale oswa sèvi ak yon mikwo (pa egzanp, si ou soud oswa ou gen yon pwoblèm pou pale), voye yon imèl bay seminè a pou mande pou tape repons ou yo." },
     watch: { en: "During the exam the page notes if you leave it while a question is open. Stay on this page until you finish.", es: "Durante el examen la página registra si usted la abandona mientras una pregunta está abierta. Permanezca en esta página hasta terminar.", fr: "Pendant l’examen, la page note si vous la quittez pendant qu’une question est ouverte. Restez sur cette page jusqu’à la fin.", sw: "Wakati wa mtihani ukurasa unaandika kama utauacha swali likiwa wazi. Baki kwenye ukurasa huu hadi umalize.", pt: "Durante o exame a página registra se você sair dela com uma pergunta aberta. Fique nesta página até terminar.", ta: "தேர்வின்போது ஒரு கேள்வி திறந்திருக்கும் நேரத்தில் நீங்கள் இந்தப் பக்கத்தை விட்டு வெளியேறினால் அது குறிக்கப்படும். முடியும் வரை இந்தப் பக்கத்திலேயே இருங்கள்.", ht: "Pandan egzamen an paj la note si ou kite l pandan yon kesyon louvri. Rete sou paj sa a jiskaske ou fini." },
+    degreeTitle: { en: "Degree oral exam", es: "Examen oral de grado", fr: "Examen oral de diplôme", sw: "Mtihani wa mdomo wa shahada", pt: "Exame oral de grau", ta: "பட்டத்துக்கான வாய்மொழித் தேர்வு", ht: "Egzamen oral pou diplòm" },
+    degreeIntro: { en: "Before your degree is awarded, this oral exam asks 10 to 15 questions drawn from across the courses you completed. Answer each aloud, in your own words. After each answer the examiner asks one or two follow-up questions about what you said.", es: "Antes de otorgarse su título, este examen oral hace de 10 a 15 preguntas tomadas de los cursos que usted completó. Responda cada una en voz alta, con sus propias palabras. Después de cada respuesta el examinador hace una o dos preguntas de seguimiento sobre lo que dijo.", fr: "Avant la remise de votre diplôme, cet examen oral pose de 10 à 15 questions tirées des cours que vous avez terminés. Répondez à chacune à voix haute, avec vos propres mots. Après chaque réponse, l’examinateur pose une ou deux questions de suivi sur ce que vous avez dit.", sw: "Kabla shahada yako haijatolewa, mtihani huu wa mdomo unauliza maswali 10 hadi 15 kutoka kozi ulizomaliza. Jibu kila moja kwa sauti, kwa maneno yako mwenyewe. Baada ya kila jibu mtahini anauliza swali moja au mawili ya ufuatiliaji kuhusu ulichosema.", pt: "Antes de seu grau ser concedido, este exame oral faz de 10 a 15 perguntas dos cursos que você concluiu. Responda a cada uma em voz alta, com suas próprias palavras. Depois de cada resposta o examinador faz uma ou duas perguntas de acompanhamento sobre o que você disse.", ta: "உங்கள் பட்டம் வழங்கப்படும் முன், நீங்கள் முடித்த பாடநெறிகளிலிருந்து 10 முதல் 15 கேள்விகளை இந்த வாய்மொழித் தேர்வு கேட்கிறது. ஒவ்வொன்றுக்கும் உங்கள் சொந்த வார்த்தைகளில் உரக்கப் பதில் சொல்லுங்கள். ஒவ்வொரு பதிலுக்குப் பின்னும் நீங்கள் சொன்னதைப் பற்றி ஒன்று அல்லது இரண்டு தொடர் கேள்விகள் கேட்கப்படும்.", ht: "Anvan yo ba ou diplòm ou, egzamen oral sa a poze 10 a 15 kesyon ki soti nan kou ou fini yo. Reponn chak kesyon awotvwa, ak pwòp mo pa w. Apre chak repons egzaminatè a poze youn oswa de kesyon swivi sou sa w di." },
+    degreeRules: { en: "You need 80% of the questions to meet the standard, answer and follow-ups together. You have a minute to begin each answer, up to 10 minutes to give it, and 3 hours in all. If you do not pass, you may try again after 24 hours, with new questions.", es: "Necesita que el 80% de las preguntas cumplan el nivel, respuesta y seguimiento juntos. Tiene un minuto para empezar cada respuesta, hasta 10 minutos para darla y 3 horas en total. Si no aprueba, puede intentarlo de nuevo después de 24 horas, con preguntas nuevas.", fr: "Il faut que 80 % des questions atteignent le niveau requis, réponse et suivi ensemble. Vous avez une minute pour commencer chaque réponse, jusqu’à 10 minutes pour la donner, et 3 heures en tout. Si vous ne réussissez pas, vous pourrez réessayer après 24 heures, avec de nouvelles questions.", sw: "Unahitaji asilimia 80 ya maswali kufikia kiwango, jibu na ufuatiliaji pamoja. Una dakika moja kuanza kila jibu, hadi dakika 10 kulitoa, na saa 3 kwa jumla. Usipofaulu, unaweza kujaribu tena baada ya saa 24, kwa maswali mapya.", pt: "Você precisa que 80% das perguntas atinjam o padrão, resposta e acompanhamento juntos. Tem um minuto para começar cada resposta, até 10 minutos para dá-la e 3 horas no total. Se não for aprovado, pode tentar de novo depois de 24 horas, com perguntas novas.", ta: "80% கேள்விகள் — பதிலும் தொடர் கேள்விகளும் சேர்ந்து — தரத்தை எட்ட வேண்டும். ஒவ்வொரு பதிலையும் தொடங்க ஒரு நிமிடம், சொல்ல 10 நிமிடங்கள் வரை, மொத்தம் 3 மணி நேரம் உண்டு. தேர்ச்சி பெறாவிட்டால், 24 மணி நேரத்துக்குப் பின் புதிய கேள்விகளுடன் மீண்டும் முயலலாம்.", ht: "Ou bezwen 80% nan kesyon yo rive nan nivo a, repons ak swivi ansanm. Ou gen yon minit pou kòmanse chak repons, jiska 10 minit pou bay li, ak 3 èdtan an tout. Si ou pa pase, ou ka eseye ankò apre 24 èdtan, ak lòt kesyon." },
+    reviewed: { en: "Degrees may be reviewed by the seminary before they are issued.", es: "El seminario puede revisar los títulos antes de otorgarlos.", fr: "Le séminaire peut examiner les diplômes avant de les délivrer.", sw: "Seminari inaweza kupitia shahada kabla ya kuzitoa.", pt: "O seminário pode revisar os graus antes de concedê-los.", ta: "பட்டங்கள் வழங்கப்படும் முன் செமினரி அவற்றை மீளாய்வு செய்யலாம்.", ht: "Seminè a ka revize diplòm yo anvan li bay yo." },
+    notYetDegree: { en: "The degree oral opens once every course of the degree is on your record.", es: "El examen oral de grado se abre cuando todos los cursos del título están en su registro.", fr: "L’examen oral de diplôme s’ouvre quand tous les cours du diplôme figurent dans votre dossier.", sw: "Mtihani wa mdomo wa shahada unafunguliwa kozi zote za shahada zikiwa kwenye rekodi yako.", pt: "O exame oral de grau abre quando todos os cursos do grau estiverem no seu registro.", ta: "பட்டத்தின் எல்லாப் பாடநெறிகளும் உங்கள் பதிவில் வந்த பின் இந்தத் தேர்வு திறக்கும்.", ht: "Egzamen oral pou diplòm nan louvri lè tout kou diplòm nan nan dosye w." },
+    done: { en: "Question finished.", es: "Pregunta terminada.", fr: "Question terminée.", sw: "Swali limekamilika.", pt: "Pergunta concluída.", ta: "கேள்வி முடிந்தது.", ht: "Kesyon an fini." },
     back: { en: "Master's requirements", es: "Requisitos de maestría", fr: "Exigences du master", sw: "Mahitaji ya uzamili", pt: "Requisitos do mestrado", ta: "முதுநிலைத் தேவைகள்", ht: "Kondisyon metriz" }
   };
 
   var slug = (location.search.match(/[?&]course=([a-z0-9]+)/i) || [])[1];
-  var C = slug && D.courses[slug.toLowerCase()];
+  var degree = ((location.search.match(/[?&]degree=(thm|mdiv)\b/i) || [])[1] || "").toLowerCase();
+  var DEG = { thm: { en: "Master of Theology (Th.M.)", es: "Maestría en Teología (Th.M.)", fr: "Maîtrise en théologie (Th.M.)", pt: "Mestrado em Teologia (Th.M.)", sw: "Shahada ya Uzamili ya Theolojia (Th.M.)", ta: "இறையியல் முதுநிலை (Th.M.)", ht: "Metriz nan Teyoloji (Th.M.)" },
+    mdiv: { en: "Master of Divinity (M.Div.)", es: "Maestría en Divinidad (M.Div.)", fr: "Maîtrise en divinité (M.Div.)", pt: "Mestrado em Divindade (M.Div.)", sw: "Shahada ya Uzamili ya Uungu (M.Div.)", ta: "தெய்வீகத்தில் முதுநிலை (M.Div.)", ht: "Metriz nan Divinite (M.Div.)" } };
+  var C = degree ? { title: DEG[degree], scope: "od:" + degree } : slug && D.courses[slug.toLowerCase()];
+  if (C && !degree) C.scope = "or:" + C.pages;
   say(document.getElementById("or-eyebrow"), t(W.eyebrow));
   if (!C) { say(about, "<p>" + t(W.noCourse) + "</p>"); return; }
-  say(document.getElementById("or-title"), "🎙️ " + t(W.title) + " · " + t(C.title));
+  say(document.getElementById("or-title"), "🎙️ " + t(degree ? W.degreeTitle : W.title) + " · " + t(C.title));
   document.title = "CTS Oral Exam: " + C.title.en;
-  say(document.getElementById("or-nav"), '<a class="btn" href="/' + esc(C.entry) + '">← ' + t(W.course) + ": " + t(C.title) + "</a>" +
+  say(document.getElementById("or-nav"), degree ? '<a class="btn" href="/index.html#catalog">← CTS</a>'
+    : '<a class="btn" href="/' + esc(C.entry) + '">← ' + t(W.course) + ": " + t(C.title) + "</a>" +
     ' <a class="btn solid" href="/' + esc(C.pages) + 'Masters.html">← ' + t(W.back) + "</a>");
 
   var css = document.createElement("style");
@@ -98,7 +109,8 @@
     i: 0, takesLeft: {}, transcript: null, typed: false, part: "main", followups: {}, typedAllowed: false, startSeconds: 60, shownAt: 0, away: 0, startTimer: null, busy: false, rec: null, timer: null, clock: null, done: false };
 
   function intro() {
-    say(about, "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>");
+    say(about, degree ? "<p>" + t(W.degreeIntro) + "</p><p>" + t(W.degreeRules) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>" + "<p class=\"small muted\">" + t(W.reviewed) + "</p>"
+      : "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>");
     say(qEl, '<button type="button" class="btn solid" id="or-begin">' + t(W.begin) + "</button>");
   }
 
@@ -123,10 +135,11 @@
   function begin() {
     if (!G) { say(statusEl, '<p class="tb-bad">' + t(W.noServer) + "</p>"); return; }
     say(statusEl, '<span class="tb-wait">…</span>');
-    G.calls.attempt("or:" + C.pages, lang()).then(function (r) {
+    G.calls.attempt(C.scope, lang()).then(function (r) {
       say(statusEl, "");
       if (r.unregistered) { say(statusEl, G.registerHtml(t, true)); return; }
       if (r.status === 403) { say(statusEl, '<p class="tb-bad">' + t(W.notMasters) + "</p>"); return; }
+      if (r.status === 409 && r.data && r.data.shortfall) { say(statusEl, '<p class="tb-bad">' + t(W.notYetDegree) + "</p>"); return; }
       if (r.status === 423 && r.data) { lockedResult(r.data.lock); return; }
       if (r.status === 400) { say(statusEl, '<p class="tb-bad">' + t(W.notReady) + "</p>"); return; }
       if (!r.ok || !r.data) { say(statusEl, '<p class="tb-bad">' + t(W.noServer) + "</p>"); return; }
@@ -140,7 +153,7 @@
   function next() {
     S.transcript = null; S.typed = false; S.typedText = "";
     S.i = 0;
-    while (S.i < S.items.length && S.answered[S.items[S.i]] && S.followups[S.items[S.i]] && S.followups[S.items[S.i]].answered) S.i++;
+    while (S.i < S.items.length && S.answered[S.items[S.i]] && S.followups[S.items[S.i]] && S.followups[S.items[S.i]].done) S.i++;
     if (S.i >= S.items.length) { say(qEl, '<button type="button" class="btn solid" id="or-finish">' + t(W.finish) + "</button>"); return; }
     var qid = S.items[S.i];
     if (S.answered[qid]) { askFollowup(qid); return; }
@@ -159,12 +172,20 @@
     }).then(function (r) {
       S.busy = false;
       if (r.data && r.data.timeUp) return timeUp();
+      if (r.ok && r.data && r.data.done) { S.followups[qid] = S.followups[qid] || {}; S.followups[qid].answered = true; S.followups[qid].done = true; return finishQuestion(qid); }
       if (!r.ok || !r.data || !r.data.question) { say(qEl, '<p class="tb-bad">' + t(W.noServer) + '</p><button type="button" class="btn solid" id="or-next">' + t(W.toFollow) + "</button>"); return; }
       S.followups[qid] = S.followups[qid] || {};
       S.followups[qid].question = r.data.question;
       S.part = "followup"; S.transcript = null; S.typed = false; S.typedText = "";
       fresh(); draw();
     });
+  }
+
+  /* the question and its follow-ups are done: say how it went, without saying which part fell short */
+  function finishQuestion(qid) {
+    S.busy = false;
+    // no verdict mid-exam: the result comes at the end
+    say(qEl, '<p class="tb-ok">' + t(W.done) + '</p><button type="button" class="btn solid" id="or-next">' + t(W.next) + "</button>");
   }
 
   function startCountdown() {
@@ -309,11 +330,8 @@
         askFollowup(qid);
         return;
       }
-      S.followups[qid].answered = true; S.followups[qid].verdict = r.data.verdict;
-      var main = S.answered[qid] && S.answered[qid].verdict;
-      var both = main === "met" && r.data.verdict === "met" ? "met" : main === "pending" && r.data.verdict === "met" ? "pending" : "no";
-      var v = both === "met" ? '<span class="tb-ok">&#10003; ' + t(W.met) + "</span>" : both === "pending" ? '<span class="tb-wait">' + t(W.pending) + "</span>" : '<span class="tb-bad">&#10007; ' + t(W.notMet) + "</span>";
-      say(qEl, "<p>" + v + '</p><button type="button" class="btn solid" id="or-next">' + t(W.next) + "</button>");
+      S.followups[qid].verdicts = (S.followups[qid].verdicts || []).concat([r.data.verdict]);
+      askFollowup(qid);   // the server says whether another follow-up comes, or the question is finished
     });
   }
 

@@ -17,7 +17,10 @@ import { parseScope, loadScope, loadKeys, loadStudent, loadAttempt, trackOf, now
 import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS_MAX, MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, MASTERS_MIN_TEST_MIN, MASTERS_OPEN_WINDOW_MIN, earliestSubmit, isMasters } from './rules.js';
 
 import { wordCount } from './text.js';
-import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped, isExempt, followupRoute, followupAnswerRoute } from './oral.js';
+import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped, isExempt, followupRoute, followupAnswerRoute, isOralScope, watchStatus } from './oral.js';
+import { degreeDraw } from './attempts.js';
+import { degreeShortfall } from '../awards.js';
+import { loadThmStudyPlan } from '../study-plans.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 
 const LANGS = SITE_LANGUAGES;
@@ -84,8 +87,15 @@ async function startAttempt(request, env, h) {
   if (!scope) throw new h.HttpError(400, 'unknown test: its answer keys may not be on the server yet');
   const lang = LANGS.includes(b.lang) ? b.lang : LANGS.includes(student.lang) ? student.lang : 'en';
   // The oral exam is for the master's tracks (and the JTS track): worker/grading/oral.js.
-  if (scope.type === 'or' && !oralAllowed(trackOf(student)))
+  if (isOralScope(scope) && !oralAllowed(trackOf(student)))
     return h.json({ error: "the oral exam is for students on a master's track", track: trackOf(student) }, 403);
+  // The degree oral opens once the degree's courses are on the record.
+  if (scope.type === 'od') {
+    const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+    const plan = scope.degree === 'thm' ? await loadThmStudyPlan(env, student.id) : null;
+    const why = degreeShortfall(scope.degree, done, trackOf(student), plan?.substitutions);
+    if (why) return h.json({ error: "finish the degree's courses first", shortfall: why }, 409);
+  }
 
   const recent = (await env.DB.prepare(
     'SELECT * FROM attempts WHERE student_id = ? AND scope = ? AND shadow = 0 ORDER BY started_at DESC, rowid DESC LIMIT 5')
@@ -119,9 +129,12 @@ async function startAttempt(request, env, h) {
   }
   if (!attempt) {
     const id = crypto.randomUUID();
+    // the degree oral's questions come from this student's own courses, and are kept with the attempt
+    const draw = scope.type === 'od' ? await degreeDraw(env, student.id, id, (await watchStatus(env, student.id)).watched) : null;
+    if (draw && !draw.qids.length) throw new h.HttpError(400, "unknown test: its answer keys may not be on the server yet");
     await env.DB.prepare(
-      `INSERT INTO attempts (id, student_id, scope, track, lang, shadow, status, started_at) VALUES (?, ?, ?, ?, ?, 0, 'open', ?)`)
-      .bind(id, student.id, scope.scope, trackOf(student), lang, nowIso()).run();
+      `INSERT INTO attempts (id, student_id, scope, track, lang, shadow, status, started_at${draw ? ', draw_json' : ''}) VALUES (?, ?, ?, ?, ?, 0, 'open', ?${draw ? ', ?' : ''})`)
+      .bind(id, student.id, scope.scope, trackOf(student), lang, nowIso(), ...(draw ? [JSON.stringify(draw)] : [])).run();
     attempt = await loadAttempt(env, id);
   }
   return h.json(await attemptView(env, attempt, scope));
@@ -176,7 +189,7 @@ async function gradeAnswers(request, env, h) {
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
   if (crossVersionLock) return familyLockReply(h, crossVersionLock);
 
-  if (scope.type === 'or' && oralTimeUp(attempt)) return h.json({ error: 'time is up', timeUp: true }, 409);
+  if (isOralScope(scope) && oralTimeUp(attempt)) return h.json({ error: 'time is up', timeUp: true }, 409);
 
   const rows = await env.DB.prepare('SELECT * FROM answer_grades WHERE attempt_id = ?').bind(attempt.id).all();
   const items = itemsOf(scope, attempt, rows.results ?? []);
@@ -207,7 +220,7 @@ async function gradeAnswers(request, env, h) {
   // resend in this same open sitting; no failed grade or lockout is written.
   // An oral answer is what this server wrote down from the recording, or one the page marks typed.
   const typedNow = [];
-  if (scope.type === 'or') {
+  if (isOralScope(scope)) {
     for (const a of fresh) {
       const mode = modeOf(await takesOf(env, attempt.id, a.qid), a.answer, (b.items.find((x) => x.qid === a.qid) || {}).typed, await isExempt(env, student.id));
       if (!mode) return h.json({ error: 'an oral answer must be the transcript of its recording', notSpoken: a.qid }, 422);

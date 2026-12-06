@@ -1105,3 +1105,25 @@ learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
   requirement of any credential: `worker/awards.js` does not list it until
   Dr. Cook sets a date. No camera.
 - Only this page may use the microphone (`worker/index.js` permissions-policy).
+
+### The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates)
+
+- Scope `od:thm` / `od:mdiv`. Opens once the degree's courses are on the
+  record. Ten questions, one from each of ten courses the student completed at
+  a master's level, with the same follow-ups; 80% must meet the standard. The
+  draw is kept on the attempt (`attempts.draw_json`). Three hours.
+- `POST /api/certificate` refuses a Th.M. or M.Div. (409, `needs:
+  'degree-oral'`) until `oral-degree-<degree>` is in `textbook_results`. This
+  applies when the degree is awarded, however long ago the courses were done.
+  The diploma page links to `/CTSOralExam.html?degree=<degree>`.
+- Follow-ups: one for most students, with a second chance if the first falls
+  short. The page tells everyone "10 to 15 questions" and "one or two
+  follow-ups", and that degrees may be reviewed.
+- Closer review (`oral_watch`): a student the rules flag (more than 10 units in
+  one day; most units imported from the old site; two or more spoken answers
+  short where the written answer met the standard) or staff flag gets 15
+  questions from the courses finished fastest, must meet both follow-ups on
+  every answer, and their diploma waits (`needs: 'review'`) until staff release
+  it on `/staff/grading/oral`. Staff may also clear a student. Nothing the
+  student sees says they are flagged.
+- Tests skip the degree oral with `x-test-degree-oral: off` (AI_FAKE only).

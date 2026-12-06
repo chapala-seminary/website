@@ -10,7 +10,8 @@
 --   speech-impaired), granted by staff on /staff/grading/oral.
 -- The recording itself is never stored. Purely additive; Delete My Record
 -- removes every row (worker/api.js deleteStudent).
--- Rollback: DROP TABLE oral_takes; DROP TABLE oral_followups; DROP TABLE oral_exemptions;
+-- Rollback: DROP TABLE oral_takes; DROP TABLE oral_followups; DROP TABLE oral_exemptions; DROP TABLE oral_watch;
+--   (attempts.draw_json is left in place; nothing else reads it)
 CREATE TABLE IF NOT EXISTS oral_takes (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   attempt_id  TEXT NOT NULL,
@@ -36,9 +37,10 @@ CREATE TABLE IF NOT EXISTS oral_followups (
   verdict     TEXT CHECK (verdict IS NULL OR verdict IN ('met', 'not_met')),
   feedback    TEXT,
   graded_by   TEXT,
+  round       INTEGER NOT NULL DEFAULT 1,
   created_at  TEXT NOT NULL,
   answered_at TEXT,
-  UNIQUE (attempt_id, qid)
+  UNIQUE (attempt_id, qid, round)
 );
 CREATE INDEX IF NOT EXISTS oral_followups_student ON oral_followups (student_id);
 CREATE TABLE IF NOT EXISTS oral_exemptions (
@@ -47,3 +49,21 @@ CREATE TABLE IF NOT EXISTS oral_exemptions (
   note        TEXT,
   granted_at  TEXT NOT NULL
 );
+-- oral_watch: students given the closer degree oral (more questions, two
+--   follow-ups each, a person's review before the diploma), set by the rules in
+--   worker/grading/oral.js (source 'auto') or by staff; cleared = 1 means staff
+--   cleared the student and the rules no longer apply. approved_at: staff read
+--   the transcripts and released the degree.
+CREATE TABLE IF NOT EXISTS oral_watch (
+  student_id  TEXT PRIMARY KEY REFERENCES students(id) ON DELETE CASCADE,
+  reason      TEXT NOT NULL,
+  source      TEXT NOT NULL CHECK (source IN ('auto', 'staff')),
+  set_by      TEXT,
+  set_at      TEXT NOT NULL,
+  cleared     INTEGER NOT NULL DEFAULT 0,
+  approved_at TEXT,
+  approved_by TEXT
+);
+-- The degree oral (scope od:<degree>) draws its questions from the courses the
+-- student completed, so the draw is kept with the attempt.
+ALTER TABLE attempts ADD COLUMN draw_json TEXT;
