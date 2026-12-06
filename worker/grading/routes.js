@@ -17,7 +17,7 @@ import { parseScope, loadScope, loadKeys, loadStudent, loadAttempt, trackOf, now
 import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS_MAX, MIN_SA_WORDS, MASTERS_EXTRA_SA_WORDS, MASTERS_MIN_TEST_MIN, MASTERS_OPEN_WINDOW_MIN, earliestSubmit, isMasters } from './rules.js';
 
 import { wordCount } from './text.js';
-import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped } from './oral.js';
+import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped, isExempt, followupRoute, followupAnswerRoute } from './oral.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 
 const LANGS = SITE_LANGUAGES;
@@ -35,6 +35,10 @@ export async function gradingRoute(path, method, request, env, ctx, h) {
   if (path === '/api/shadow' && method === 'POST') return await guard(() => shadow(request, env, ctx, h));
   if (path === '/api/oral/transcribe' && method === 'POST')
     return await guard(() => transcribeRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf }));
+  if (path === '/api/oral/followup' && method === 'POST')
+    return await guard(() => followupRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf, loadKeys }));
+  if (path === '/api/oral/followup/answer' && method === 'POST')
+    return await guard(() => followupAnswerRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf, loadKeys }));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/submit$/.exec(path)) && method === 'POST')
     return await guard(() => submit(request, env, h, m[1]));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})$/.exec(path)) && method === 'GET')
@@ -205,8 +209,8 @@ async function gradeAnswers(request, env, h) {
   const typedNow = [];
   if (scope.type === 'or') {
     for (const a of fresh) {
-      const mode = modeOf(await takesOf(env, attempt.id, a.qid), a.answer, (b.items.find((x) => x.qid === a.qid) || {}).typed);
-      if (!mode) return h.json({ error: 'an oral answer must be the transcript of its recording, or marked typed', notSpoken: a.qid }, 422);
+      const mode = modeOf(await takesOf(env, attempt.id, a.qid), a.answer, (b.items.find((x) => x.qid === a.qid) || {}).typed, await isExempt(env, student.id));
+      if (!mode) return h.json({ error: 'an oral answer must be the transcript of its recording', notSpoken: a.qid }, 422);
       if (mode === 'typed') typedNow.push(a);
     }
   }

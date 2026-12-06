@@ -10,8 +10,14 @@
  *        body: the recording itself (audio/webm, audio/mp4, audio/ogg, audio/wav)
  *        -> { transcript, takesLeft }
  *   the answer is then sent to POST /api/grade like any short answer, with
- *   { qid, answer: <the transcript> } -- or { qid, answer, typed: true } when
- *   the student cannot use a microphone (kept, and marked "typed").
+ *   { qid, answer: <the transcript> } -- or { qid, answer, typed: true } for a
+ *   student CTS has excused from speaking (oral_exemptions; kept as "typed").
+ *   POST /api/oral/followup { code, attemptId, qid } -> { question }
+ *        after the answer is graded, the AI asks one follow-up question built
+ *        on what the student said (the strongest check that it is their own)
+ *   POST /api/oral/transcribe?...&part=followup, then
+ *   POST /api/oral/followup/answer { code, attemptId, qid, answer, typed? } -> { verdict }
+ *   A question counts only when the answer AND its follow-up meet the standard.
  *
  * The rules:
  *   - ORAL.questions questions, each from a different unit where the course
@@ -33,7 +39,9 @@
  * list it): Dr. Cook sets the date once he has tried it.
  */
 import { isMasters } from './rules.js';
-import { addUsage } from './model.js';
+import { addUsage, runModel, modelsOf, aiAvailable, parseJson, replyText, maxTokensFor } from './model.js';
+import { LANG_NAMES } from './prompt.js';
+import { wordCount } from './text.js';
 
 export const ORAL = {
   questions: 5,
@@ -41,6 +49,8 @@ export const ORAL = {
   answerSeconds: 600,   // a technical cap on one recording, not a race: slower speakers are not penalized (Dr. Cook, 5 Dec)
   minutes: 120,
   takes: 3,
+  startSeconds: 60,      // to begin speaking once a question shows; then no race (Dr. Cook, 5 Dec)
+  followupMinWords: 8,
   lockHours: 24,
   maxAudioBytes: 4 * 1024 * 1024,
 };
@@ -110,22 +120,36 @@ export async function transcribe(env, bytes, lang) {
   return String(text || '').replace(/\s+/g, ' ').trim();
 }
 
-export async function takesOf(env, attemptId, qid) {
-  return (await env.DB.prepare("SELECT id, transcript, mode FROM oral_takes WHERE attempt_id = ? AND qid = ? ORDER BY id")
-    .bind(attemptId, qid).all()).results ?? [];
+export async function takesOf(env, attemptId, qid, part = 'main') {
+  return (await env.DB.prepare("SELECT id, transcript, mode FROM oral_takes WHERE attempt_id = ? AND qid = ? AND part = ? ORDER BY id")
+    .bind(attemptId, qid, part).all()).results ?? [];
+}
+
+/** Whether CTS has excused this student from speaking (oral_exemptions). */
+export async function isExempt(env, studentId) {
+  try { return !!(await env.DB.prepare('SELECT 1 FROM oral_exemptions WHERE student_id = ?').bind(studentId).first()); }
+  catch { return false; }
 }
 
 /** How a sent answer was given: 'spoken' when it is one of this server's
- *  transcripts for that question, 'typed' when the page says so, else null. */
-export function modeOf(takes, answer, typed) {
+ *  transcripts for that question, 'typed' when the page says so and CTS has
+ *  excused the student from speaking, else null (refused). */
+export function modeOf(takes, answer, typed, exempt = false) {
   const a = String(answer ?? '').trim();
   if (takes.some((t) => t.mode === 'spoken' && t.transcript === a)) return 'spoken';
-  return typed === true ? 'typed' : null;
+  return typed === true && exempt ? 'typed' : null;
 }
 
-export async function recordTyped(env, attempt, qid, answer) {
-  await env.DB.prepare("INSERT INTO oral_takes (attempt_id, student_id, qid, mode, transcript, created_at) VALUES (?, ?, ?, 'typed', ?, ?)")
-    .bind(attempt.id, attempt.student_id, qid, String(answer).trim(), new Date().toISOString()).run();
+export async function recordTyped(env, attempt, qid, answer, part = 'main') {
+  await env.DB.prepare("INSERT INTO oral_takes (attempt_id, student_id, qid, part, mode, transcript, created_at) VALUES (?, ?, ?, ?, 'typed', ?, ?)")
+    .bind(attempt.id, attempt.student_id, qid, part, String(answer).trim(), new Date().toISOString()).run();
+}
+
+/** The follow-ups of an attempt, by qid. */
+export async function followupsOf(env, attemptId) {
+  const rows = (await env.DB.prepare('SELECT qid, question, answer, mode, verdict, feedback, graded_by FROM oral_followups WHERE attempt_id = ?')
+    .bind(attemptId).all()).results ?? [];
+  return new Map(rows.map((r) => [r.qid, r]));
 }
 
 /** POST /api/oral/transcribe. `deps` are the helpers routes.js already has. */
@@ -143,10 +167,16 @@ export async function transcribeRoute(request, env, h, deps) {
   if (!scope || scope.type !== 'or') throw new h.HttpError(400, 'not an oral exam');
   if (oralTimeUp(attempt)) return h.json({ error: 'time is up', timeUp: true }, 409);
   const qid = String(url.searchParams.get('qid') || '');
+  const part = url.searchParams.get('part') === 'followup' ? 'followup' : 'main';
   const rows = (await env.DB.prepare('SELECT qid FROM answer_grades WHERE attempt_id = ?').bind(attempt.id).all()).results ?? [];
   if (!itemsOf(scope, attempt, rows).sa.includes(qid)) throw new h.HttpError(400, 'that question is not part of this attempt');
-  if (rows.some((r) => r.qid === qid)) throw new h.HttpError(409, 'this question is already answered');
-  const takes = await takesOf(env, attempt.id, qid);
+  if (part === 'main' && rows.some((r) => r.qid === qid)) throw new h.HttpError(409, 'this question is already answered');
+  if (part === 'followup') {
+    const fu = (await followupsOf(env, attempt.id)).get(qid);
+    if (!fu) throw new h.HttpError(409, 'there is no follow-up question yet');
+    if (fu.answer != null) throw new h.HttpError(409, 'the follow-up is already answered');
+  }
+  const takes = await takesOf(env, attempt.id, qid, part);
   if (takes.length >= ORAL.takes) return h.json({ error: 'no recordings left for this question', takesLeft: 0 }, 429);
 
   const bytes = new Uint8Array(await request.arrayBuffer());
@@ -159,7 +189,137 @@ export async function transcribeRoute(request, env, h, deps) {
     return h.json({ error: 'the recording could not be written down. Try again.', retry: true }, 503);
   }
   if (!transcript) return h.json({ error: 'no words were heard in the recording', takesLeft: ORAL.takes - takes.length }, 422);
-  await env.DB.prepare("INSERT INTO oral_takes (attempt_id, student_id, qid, mode, transcript, created_at) VALUES (?, ?, ?, 'spoken', ?, ?)")
-    .bind(attempt.id, student.id, qid, transcript, new Date().toISOString()).run();
+  // What the page saw (it says so itself, so these are flags for a person to weigh, never a verdict).
+  const num = (v, max) => { const n = Number.parseInt(v, 10); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : null; };
+  await env.DB.prepare("INSERT INTO oral_takes (attempt_id, student_id, qid, part, mode, transcript, away, wait_s, created_at) VALUES (?, ?, ?, ?, 'spoken', ?, ?, ?, ?)")
+    .bind(attempt.id, student.id, qid, part, transcript, num(request.headers.get('x-cts-away'), 999) ?? 0, num(request.headers.get('x-cts-wait'), 86400), new Date().toISOString()).run();
   return h.json({ transcript, takesLeft: ORAL.takes - takes.length - 1 });
+}
+
+/* ---- the follow-up question ------------------------------------------------- */
+
+const FALLBACK = {
+  en: 'Explain in your own words why this matters, and give one example from a church or a life you know.',
+  es: 'Explique con sus propias palabras por qué esto importa y dé un ejemplo de una iglesia o una vida que usted conozca.',
+  fr: 'Expliquez avec vos propres mots pourquoi cela compte, et donnez un exemple tiré d’une Église ou d’une vie que vous connaissez.',
+  sw: 'Eleza kwa maneno yako mwenyewe kwa nini jambo hili ni muhimu, na utoe mfano mmoja kutoka kanisa au maisha unayoyajua.',
+  pt: 'Explique com suas próprias palavras por que isso importa e dê um exemplo de uma igreja ou de uma vida que você conhece.',
+  ta: 'இது ஏன் முக்கியம் என்பதை உங்கள் சொந்த வார்த்தைகளில் விளக்கி, உங்களுக்குத் தெரிந்த ஒரு சபை அல்லது வாழ்க்கையிலிருந்து ஒரு உதாரணம் கொடுங்கள்.',
+  ht: 'Eksplike ak pwòp mo pa w poukisa sa enpòtan, epi bay yon egzanp nan yon legliz oswa yon lavi ou konnen.',
+};
+export const FOLLOWUP_ASK = `You are an oral examiner for Chapala Theological Seminary, a Christian seminary. A master's student has just answered an exam question aloud; you have the question, the faculty's notes on a good answer, and what the student said (written down by speech recognition, so expect small errors).
+Ask ONE short follow-up question (at most 30 words) that shows whether the student truly understands what they said: ask why, ask for an example or an application, or ask them to connect a point THEY made to Scripture or to the course. Build on their own words. Never reveal or hint at the faculty's notes. Never take a side on a doctrine Christians debate; if the topic is debated, ask them to explain a view fairly. Write the question in the language named in the request.
+Reply with JSON only: {"question": "..."}`;
+export const FOLLOWUP_GRADE = `You grade a follow-up answer in an oral exam at Chapala Theological Seminary, a Christian seminary. You have the original question, the faculty's notes, the student's first answer, the follow-up question, and the student's spoken answer to it (written down by speech recognition, so expect small errors).
+Decide whether the follow-up answer shows that the student understands what they said. Be generous with accent, grammar, simple wording, transcription errors and short answers that are to the point; do not reward length. Answer "met" when it addresses the follow-up and shows understanding. Answer "not_met" only when it does not address the follow-up, is clearly wrong, or shows the student does not understand their own first answer. Never judge which side of a doctrine Christians debate the student holds.
+Reply with JSON only: {"verdict": "met" | "not_met", "feedback": "one sentence to the student, in the language named in the request"}`;
+
+async function askModel(env, system, payload, maxTokens) {
+  if (!aiAvailable(env)) return null;
+  const { primary, fallback } = modelsOf(env);
+  for (const model of [primary, fallback]) {
+    try {
+      const res = await runModel(env, model, { messages: [{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(payload) }],
+        max_tokens: maxTokensFor(model, maxTokens), temperature: 0.2 }, { timeoutMs: 20000 });
+      const usage = (res && res.usage) || {};
+      await addUsage(env, model, { calls: 1, input: Number(usage.prompt_tokens) || 0, output: Number(usage.completion_tokens) || 0 });
+      const parsed = parseJson(replyText(res));
+      if (parsed) return { parsed, model };
+    } catch (e) {
+      await addUsage(env, model, { calls: 1, errors: 1 });
+      console.error('oral follow-up model error', e && e.message);
+    }
+  }
+  return null;
+}
+
+async function ownOpenOral(request, env, h, deps, b) {
+  const id = await h.resolveCode(env, b.code);
+  if (!id) throw new h.HttpError(400, 'a student code is required');
+  const student = await deps.loadStudent(env, id);
+  if (!student) return { reply: h.fail(404, 'no record for that student code') };
+  const attempt = await deps.loadAttempt(env, String(b.attemptId || ''));
+  if (!attempt || attempt.student_id !== student.id) return { reply: h.fail(404, 'no such attempt') };
+  if (attempt.status !== 'open') throw new h.HttpError(409, 'this attempt is already submitted');
+  const scope = await deps.loadScope(env, attempt.scope);
+  if (!scope || scope.type !== 'or') throw new h.HttpError(400, 'not an oral exam');
+  if (oralTimeUp(attempt)) return { reply: h.json({ error: 'time is up', timeUp: true }, 409) };
+  const qid = String(b.qid || '');
+  const main = await env.DB.prepare('SELECT answer_text, verdict FROM answer_grades WHERE attempt_id = ? AND qid = ?').bind(attempt.id, qid).first();
+  const rows = (await env.DB.prepare('SELECT qid FROM answer_grades WHERE attempt_id = ?').bind(attempt.id).all()).results ?? [];
+  if (!deps.itemsOf(scope, attempt, rows).sa.includes(qid)) throw new h.HttpError(400, 'that question is not part of this attempt');
+  if (!main) throw new h.HttpError(409, 'answer the question first');
+  return { student, attempt, scope, qid, main };
+}
+
+/** POST /api/oral/followup: the follow-up question for an answered question (made once). */
+export async function followupRoute(request, env, h, deps) {
+  const b = await h.body(request);
+  const o = await ownOpenOral(request, env, h, deps, b);
+  if (o.reply) return o.reply;
+  const have = (await followupsOf(env, o.attempt.id)).get(o.qid);
+  if (have) return h.json({ question: have.question, answered: have.answer != null });
+  const lang = o.attempt.lang || 'en';
+  const key = (await deps.loadKeys(env, [o.qid])).get(o.qid)?.key || {};
+  const pickL = (obj) => (obj && (obj[lang] || obj.en)) || '';
+  const asked = await askModel(env, FOLLOWUP_ASK, { kind: 'oral-followup', language: LANG_NAMES?.[lang] || lang,
+    question: pickL(key.prompt), faculty_notes: pickL(key.model), student_answer: o.main.answer_text }, 200);
+  let question = asked && typeof asked.parsed.question === 'string' ? asked.parsed.question.trim().slice(0, 400) : '';
+  if (!question) question = FALLBACK[lang] || FALLBACK.en;
+  await env.DB.prepare('INSERT INTO oral_followups (attempt_id, student_id, qid, question, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(attempt_id, qid) DO NOTHING')
+    .bind(o.attempt.id, o.student.id, o.qid, question, new Date().toISOString()).run();
+  const stored = (await followupsOf(env, o.attempt.id)).get(o.qid);
+  return h.json({ question: stored.question, answered: false });
+}
+
+/** Grade one follow-up answer. A model that cannot answer gives the student the
+ *  benefit of the doubt ("met", graded_by "ungraded"), shown to staff as a flag. */
+export async function gradeFollowup(env, deps, attempt, qid, fu, mainText) {
+  const lang = attempt.lang || 'en';
+  const key = (await deps.loadKeys(env, [qid])).get(qid)?.key || {};
+  const pickL = (obj) => (obj && (obj[lang] || obj.en)) || '';
+  const r = await askModel(env, FOLLOWUP_GRADE, { kind: 'oral-followup-grade', language: LANG_NAMES?.[lang] || lang,
+    question: pickL(key.prompt), faculty_notes: pickL(key.model), first_answer: mainText, followup_question: fu.question, followup_answer: fu.answer }, 200);
+  const v = r && (r.parsed.verdict === 'met' || r.parsed.verdict === 'not_met') ? r.parsed.verdict : null;
+  const verdict = v || 'met', by = v ? r.model : 'ungraded';
+  const feedback = v && typeof r.parsed.feedback === 'string' ? r.parsed.feedback.slice(0, 400) : null;
+  await env.DB.prepare('UPDATE oral_followups SET verdict = ?, feedback = ?, graded_by = ? WHERE attempt_id = ? AND qid = ?')
+    .bind(verdict, feedback, by, attempt.id, qid).run();
+  return { verdict, feedback };
+}
+
+/** POST /api/oral/followup/answer */
+export async function followupAnswerRoute(request, env, h, deps) {
+  const b = await h.body(request);
+  const o = await ownOpenOral(request, env, h, deps, b);
+  if (o.reply) return o.reply;
+  const fu = (await followupsOf(env, o.attempt.id)).get(o.qid);
+  if (!fu) throw new h.HttpError(409, 'there is no follow-up question yet');
+  if (fu.answer != null) return h.json({ verdict: fu.verdict, already: true });
+  const answer = String(b.answer ?? '').trim();
+  const mode = modeOf(await takesOf(env, o.attempt.id, o.qid, 'followup'), answer, b.typed, await isExempt(env, o.student.id));
+  if (!mode) return h.json({ error: 'an oral answer must be the transcript of its recording', notSpoken: o.qid }, 422);
+  if (wordCount(answer) < ORAL.followupMinWords) return h.json({ error: 'too short', needsExpansion: [o.qid] }, 422);
+  if (mode === 'typed') await recordTyped(env, o.attempt, o.qid, answer, 'followup');
+  const t = new Date().toISOString();
+  const upd = await env.DB.prepare('UPDATE oral_followups SET answer = ?, mode = ?, answered_at = ? WHERE attempt_id = ? AND qid = ? AND answer IS NULL')
+    .bind(answer, mode, t, o.attempt.id, o.qid).run();
+  if (!upd.meta?.changes) { const again = (await followupsOf(env, o.attempt.id)).get(o.qid); return h.json({ verdict: again?.verdict, already: true }); }
+  const g = await gradeFollowup(env, deps, o.attempt, o.qid, { ...fu, answer }, o.main.answer_text);
+  return h.json({ verdict: g.verdict });
+}
+
+/** Where an oral stands, question by question: met only when the answer and
+ *  its follow-up both meet the standard. Used by attempts.js standing(). */
+export function oralCounts(items, rows, followups) {
+  let met = 0, pending = 0;
+  const metSet = new Set();
+  for (const q of items.sa) {
+    const main = rows.find((r) => r.qid === q && r.kind === 'sa');
+    const fu = followups.get(q);
+    const mv = main?.verdict, fv = fu?.verdict ?? (fu?.answer != null ? 'pending' : null);
+    if (mv === 'met' && fv === 'met') { met++; metSet.add(q); }
+    else if ((mv === 'pending' && fv !== 'not_met') || (mv === 'met' && fv === 'pending')) pending++;
+  }
+  return { met, pending, metSet };
 }

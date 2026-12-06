@@ -39,11 +39,11 @@ import { passPaperByFaculty } from './assignments.js';
 const DAY = 86400000;
 const WRITTEN = { sa: ['met', 'partly', 'not_met'], fill: ['right', 'wrong'] };
 const LABEL = { met: 'met', partly: 'partly', not_met: 'not met', right: 'right', wrong: 'wrong', pending: 'pending' };
-const TABS = [['appeals', 'Appeals'], ['pending', 'Pending'], ['calibration', 'Calibration'], ['rulings', 'Fill-in rulings'], ['copying', 'Possible copying'], ['papers', 'Papers'], ['usage', 'Usage']];
+const TABS = [['appeals', 'Appeals'], ['pending', 'Pending'], ['calibration', 'Calibration'], ['rulings', 'Fill-in rulings'], ['copying', 'Possible copying'], ['papers', 'Papers'], ['oral', 'Oral exams'], ['usage', 'Usage']];
 const FLASH = {
   claimed: 'You have taken this appeal.', released: 'Released.', upheld: 'The first result stands.', overturned: 'Changed.',
   passed: 'The student now passes this test.', course: 'The course is now complete.', emailed: 'The student has been emailed.',
-  graded: 'Graded.', paperpassed: 'The paper now passes; the student has the credit.', marked: 'Your mark is saved.', kept: 'Kept: this answer is now always right.', rejected: 'Rejected: this answer is now always wrong.',
+  graded: 'Graded.', exempted: 'This student may now type the oral exam.', unexempted: 'This student must speak the oral exam again.', nostudent: 'No student with that number.', paperpassed: 'The paper now passes; the student has the credit.', marked: 'Your mark is saved.', kept: 'Kept: this answer is now always right.', rejected: 'Rejected: this answer is now always wrong.',
 };
 
 const one = async (env, sql, ...b) => await env.DB.prepare(sql).bind(...b).first();
@@ -491,6 +491,70 @@ async function papersTab(env, kit, user, flash) {
 <h2>Recently graded</h2>${recent.map(card).join('\n') || '<p>No papers graded yet.</p>'}`, flash);
 }
 
+/* ---- Oral exams (worker/grading/oral.js): read the transcripts and the flags ------------------- */
+
+async function oralTab(env, kit, user, flash) {
+  const { esc } = kit;
+  const attempts = await all(env, `SELECT a.id, a.scope, a.status, a.lang, a.track, a.started_at, a.submitted_at, a.sa_met, a.sa_total, s.rowid AS n, s.name, s.id AS sid
+    FROM attempts a LEFT JOIN students s ON s.id = a.student_id WHERE a.scope LIKE 'or:%' AND a.shadow = 0 ORDER BY a.started_at DESC LIMIT 30`);
+  const exempt = await all(env, `SELECT e.granted_by, e.note, e.granted_at, s.rowid AS n, s.name FROM oral_exemptions e LEFT JOIN students s ON s.id = e.student_id ORDER BY e.granted_at DESC`);
+  const cards = [];
+  for (const a of attempts) {
+    const answers = await all(env, `SELECT qid, answer_text, verdict FROM answer_grades WHERE attempt_id = ? AND kind = 'sa' ORDER BY id`, a.id);
+    const fus = new Map((await all(env, `SELECT qid, question, answer, mode, verdict, graded_by FROM oral_followups WHERE attempt_id = ?`, a.id)).map((r) => [r.qid, r]));
+    const takes = await all(env, `SELECT qid, part, mode, away, wait_s FROM oral_takes WHERE attempt_id = ?`, a.id);
+    const keys = await loadKeys(env, answers.map((r) => r.qid));
+    const flags = [];
+    const rows = [];
+    for (const r of answers) {
+      const fu = fus.get(r.qid);
+      const mine = takes.filter((t) => t.qid === r.qid);
+      const away = mine.reduce((n, t) => n + (t.away || 0), 0);
+      const slow = mine.some((t) => t.wait_s != null && t.wait_s > 90);
+      const typed = mine.some((t) => t.mode === 'typed');
+      // the student's own written answer to the same question in the unit test, and how it was graded
+      const written = await one(env, `SELECT g.answer_text, g.verdict FROM answer_grades g JOIN attempts t ON t.id = g.attempt_id
+        WHERE g.student_id = ? AND g.qid = ? AND t.scope NOT LIKE 'or:%' ORDER BY g.id DESC LIMIT 1`, a.sid, r.qid);
+      const gap = written && written.verdict === 'met' && (r.verdict !== 'met' || (fu && fu.verdict === 'not_met'));
+      const qflags = [away ? `left the page ${away}×` : '', slow ? 'slow to start speaking' : '', typed ? 'typed (excused)' : '',
+        fu && fu.graded_by === 'ungraded' ? 'follow-up could not be graded (counted as met)' : '', gap ? 'written answer met, spoken answer did not' : ''].filter(Boolean);
+      flags.push(...qflags);
+      const prompt = pickText(keys.get(r.qid)?.key?.prompt, a.lang || 'en').text;
+      rows.push(`<li><strong>${esc(prompt)}</strong> <span class="meta">${esc(r.qid)}</span>
+<div class="ans">${esc(r.answer_text)}</div><div class="meta">Answer: ${esc(r.verdict)}</div>
+${fu ? `<div class="meta">Follow-up: <em>${esc(fu.question)}</em></div>${fu.answer != null ? `<div class="ans">${esc(fu.answer)}</div><div class="meta">Follow-up: ${esc(fu.verdict || 'not graded yet')}</div>` : '<div class="meta">Follow-up not answered.</div>'}` : '<div class="meta">No follow-up asked.</div>'}
+${written ? `<details><summary>Their written answer in the unit test (${esc(written.verdict)})</summary><div class="ans">${esc(written.answer_text)}</div></details>` : ''}
+${qflags.length ? `<div class="meta bad">Flags: ${esc(qflags.join(' · '))}</div>` : ''}</li>`);
+    }
+    cards.push(`<div class="card"><h3>${esc(a.scope.slice(3))} · ${esc(a.status)}${a.sa_total ? ` · ${esc(a.sa_met)} of ${esc(a.sa_total)}` : ''}</h3>
+<p class="meta">student ${esc(a.n ?? '?')}${a.name ? ' (' + esc(a.name) + ')' : ''} · ${esc(a.track)} · ${esc(a.lang)} · started ${esc(short(a.started_at))}${flags.length ? ` · <strong class="bad">${flags.length} flag(s)</strong>` : ''}</p>
+<ol>${rows.join('\n')}</ol></div>`);
+  }
+  return frame(kit, 'oral', user, await tabCounts(env), `
+<p>The oral exam at the end of a course (master's tracks). Each answer and its follow-up question are written down by speech recognition and graded by the AI. Flags are for a person to weigh, never a verdict on their own: leaving the page while a question was open, a slow start, a typed answer, a follow-up the AI could not grade, and a student whose written answer to the same question met the standard but whose spoken answer did not. A student who disputes a result may email the seminary.</p>
+<h2>Students who may type instead of speak</h2>
+<form method="post" action="/staff/grading/oral/exempt"><div class="row">Student number <input name="n" inputmode="numeric" required size="6"> Reason (kept with the record) <input name="note" maxlength="200" size="30">
+<select name="action"><option value="grant">May type</option><option value="revoke">Must speak again</option></select> <button>Save</button></div></form>
+${exempt.length ? `<ul>${exempt.map((e) => `<li>student ${esc(e.n ?? '?')}${e.name ? ' (' + esc(e.name) + ')' : ''}${e.note ? ' — ' + esc(e.note) : ''} · ${esc(e.granted_by)} · ${esc(short(e.granted_at))}</li>`).join('')}</ul>` : '<p>None.</p>'}
+<h2>Recent oral exams</h2>${cards.join('\n') || '<p>No oral exams yet.</p>'}`, flash);
+}
+
+async function oralExempt(env, kit, user, request) {
+  const form = await request.formData().catch(() => null);
+  if (!form) return refuse(kit, 400, 'Send the form.');
+  const n = Number.parseInt(text(form, 'n', 12), 10);
+  const st = Number.isFinite(n) ? await one(env, 'SELECT id FROM students WHERE rowid = ?', n) : null;
+  if (!st) return back('oral', 'nostudent');
+  if (text(form, 'action', 10) === 'revoke') {
+    await env.DB.prepare('DELETE FROM oral_exemptions WHERE student_id = ?').bind(st.id).run();
+    return back('oral', 'unexempted');
+  }
+  await env.DB.prepare(`INSERT INTO oral_exemptions (student_id, granted_by, note, granted_at) VALUES (?, ?, ?, ?)
+    ON CONFLICT(student_id) DO UPDATE SET granted_by = excluded.granted_by, note = excluded.note, granted_at = excluded.granted_at`)
+    .bind(st.id, user, text(form, 'note', 200) || null, nowIso()).run();
+  return back('oral', 'exempted');
+}
+
 /* ---- Usage -------------------------------------------------------------------------------------- */
 
 async function usageTab(env, kit, user, flash) {
@@ -542,12 +606,14 @@ export async function handleGrading(request, env, user, url, path, kit) {
     if (path === '/staff/grading/copying') return await copyingTab(env, kit, user, flash);
     if (path === '/staff/grading/usage') return await usageTab(env, kit, user, flash);
     if (path === '/staff/grading/papers') return await papersTab(env, kit, user, flash);
+    if (path === '/staff/grading/oral') return await oralTab(env, kit, user, flash);
   }
   if (method === 'POST') {
     if ((m = /^\/staff\/grading\/appeals\/(\d+)\/(claim|release|decide)$/.exec(path))) return await appealAction(env, kit, user, +m[1], m[2], request);
     if ((m = /^\/staff\/grading\/pending\/(\d+)\/grade$/.exec(path))) return await pendingAction(env, kit, user, +m[1], request);
     if (path === '/staff/grading/calibration/mark') return await calibrationMark(env, kit, user, request);
     if (path === '/staff/grading/rulings/decide') return await rulingDecide(env, kit, user, request);
+    if (path === '/staff/grading/oral/exempt') return await oralExempt(env, kit, user, request);
     if ((m = /^\/staff\/grading\/papers\/([^/]+)\/pass$/.exec(path))) {
       const form = await request.formData().catch(() => null);
       const note = form ? text(form, 'note', 500) : '';

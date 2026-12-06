@@ -36,7 +36,7 @@
     course: { en: "Course", es: "Curso", fr: "Cours", sw: "Kozi", pt: "Curso", ta: "பாடநெறி", ht: "Kou" },
     noCourse: { en: "This page needs a course. Open the oral exam from the course's master's page.", es: "Esta página necesita un curso. Abra el examen oral desde la página de maestría del curso.", fr: "Cette page a besoin d’un cours. Ouvrez l’examen oral depuis la page master du cours.", sw: "Ukurasa huu unahitaji kozi. Fungua mtihani wa mdomo kutoka ukurasa wa uzamili wa kozi.", pt: "Esta página precisa de um curso. Abra o exame oral pela página de mestrado do curso.", ta: "இந்தப் பக்கத்துக்கு ஒரு பாடநெறி தேவை. பாடநெறியின் முதுநிலைப் பக்கத்திலிருந்து வாய்மொழித் தேர்வைத் திறக்கவும்.", ht: "Paj sa a bezwen yon kou. Louvri egzamen oral la nan paj metriz kou a." },
     intro: { en: "You will be asked {n} questions drawn from different units of this course. Answer each one aloud, in your own words, as you would to a professor. The seminary's server writes down what you say and grades it against the same standard as the unit tests.", es: "Se le harán {n} preguntas tomadas de distintas unidades de este curso. Responda cada una en voz alta, con sus propias palabras, como lo haría ante un profesor. El servidor del seminario escribe lo que usted dice y lo califica con el mismo nivel que los exámenes de las unidades.", fr: "On vous posera {n} questions tirées de différentes unités de ce cours. Répondez à chacune à voix haute, avec vos propres mots, comme devant un professeur. Le serveur du séminaire transcrit ce que vous dites et le corrige selon le même niveau que les examens des unités.", sw: "Utaulizwa maswali {n} kutoka vipindi mbalimbali vya kozi hii. Jibu kila swali kwa sauti, kwa maneno yako mwenyewe, kama ungemjibu profesa. Seva ya seminari huandika unachosema na kukisahihisha kwa kiwango kilekile cha mitihani ya vipindi.", pt: "Serão feitas {n} perguntas de diferentes unidades deste curso. Responda a cada uma em voz alta, com suas próprias palavras, como faria diante de um professor. O servidor do seminário escreve o que você diz e o corrige pelo mesmo padrão das provas das unidades.", ta: "இந்தப் பாடநெறியின் வெவ்வேறு அலகுகளிலிருந்து {n} கேள்விகள் கேட்கப்படும். ஒவ்வொன்றுக்கும் ஒரு பேராசிரியரிடம் சொல்வதுபோல் உங்கள் சொந்த வார்த்தைகளில் உரக்கப் பதில் சொல்லுங்கள். செமினரியின் சேவையகம் நீங்கள் சொல்வதை எழுதி, அலகுத் தேர்வுகளின் அதே தரத்தில் மதிப்பிடுகிறது.", ht: "Y ap poze w {n} kesyon ki soti nan diferan inite kou sa a. Reponn chak kesyon awotvwa, ak pwòp mo pa w, tankou w t ap reponn yon pwofesè. Sèvè seminè a ekri sa w di epi li korije l menm jan ak egzamen inite yo." },
-    rules: { en: "You need {n} answers that meet the standard. You have up to 10 minutes for each answer and 120 minutes in all, so take the time you need, and you may record each answer up to 3 times before you send it. Find a quiet place. If you do not pass, you may try again after 24 hours, with new questions.", es: "Necesita {n} respuestas que cumplan el nivel. Tiene hasta 10 minutos por respuesta y 120 minutos en total, así que tómese el tiempo que necesite, y puede grabar cada respuesta hasta 3 veces antes de enviarla. Busque un lugar tranquilo. Si no aprueba, puede intentarlo de nuevo después de 24 horas, con preguntas nuevas.", fr: "Il faut {n} réponses au niveau requis. Vous avez jusqu’à 10 minutes par réponse et 120 minutes en tout : prenez le temps qu’il vous faut, et vous pouvez enregistrer chaque réponse jusqu’à 3 fois avant de l’envoyer. Trouvez un endroit calme. Si vous ne réussissez pas, vous pourrez réessayer après 24 heures, avec de nouvelles questions.", sw: "Unahitaji majibu {n} yanayofikia kiwango. Una hadi dakika 10 kwa kila jibu na dakika 120 kwa jumla, kwa hiyo chukua muda unaohitaji, na unaweza kurekodi kila jibu hadi mara 3 kabla ya kulituma. Tafuta mahali patulivu. Usipofaulu, unaweza kujaribu tena baada ya saa 24, kwa maswali mapya.", pt: "Você precisa de {n} respostas que atinjam o padrão. Tem até 10 minutos por resposta e 120 minutos no total, então use o tempo de que precisar, e pode gravar cada resposta até 3 vezes antes de enviá-la. Procure um lugar tranquilo. Se não for aprovado, pode tentar de novo depois de 24 horas, com perguntas novas.", ta: "தரத்தை எட்டும் {n} பதில்கள் தேவை. ஒவ்வொரு பதிலுக்கும் 10 நிமிடங்கள் வரை, மொத்தம் 120 நிமிடங்கள் உண்டு; தேவையான நேரத்தை எடுத்துக்கொள்ளுங்கள்; அனுப்புவதற்கு முன் ஒவ்வொரு பதிலையும் 3 முறை வரை பதிவு செய்யலாம். அமைதியான இடத்தைத் தேர்ந்தெடுங்கள். தேர்ச்சி பெறாவிட்டால், 24 மணி நேரத்துக்குப் பின் புதிய கேள்விகளுடன் மீண்டும் முயலலாம்.", ht: "Ou bezwen {n} repons ki rive nan nivo a. Ou gen jiska 10 minit pou chak repons ak 120 minit an tout, kidonk pran tan ou bezwen, epi ou ka anrejistre chak repons jiska 3 fwa anvan ou voye l. Chèche yon kote ki trankil. Si ou pa pase, ou ka eseye ankò apre 24 èdtan, ak lòt kesyon." },
+    rules: { en: "After each answer you will hear one follow-up question about what you said; a question counts when both meet the standard. You need {n} of them. You have up to 10 minutes for each answer and 120 minutes in all, so take the time you need, and you may record each answer up to 3 times before you send it. Find a quiet place. If you do not pass, you may try again after 24 hours, with new questions.", es: "Después de cada respuesta recibirá una pregunta de seguimiento sobre lo que dijo; una pregunta cuenta cuando ambas cumplen el nivel. Necesita {n}. Tiene hasta 10 minutos por respuesta y 120 minutos en total, así que tómese el tiempo que necesite, y puede grabar cada respuesta hasta 3 veces antes de enviarla. Busque un lugar tranquilo. Si no aprueba, puede intentarlo de nuevo después de 24 horas, con preguntas nuevas.", fr: "Après chaque réponse viendra une question de suivi sur ce que vous avez dit ; une question compte quand les deux atteignent le niveau requis. Il en faut {n}. Vous avez jusqu’à 10 minutes par réponse et 120 minutes en tout : prenez le temps qu’il vous faut, et vous pouvez enregistrer chaque réponse jusqu’à 3 fois avant de l’envoyer. Trouvez un endroit calme. Si vous ne réussissez pas, vous pourrez réessayer après 24 heures, avec de nouvelles questions.", sw: "Baada ya kila jibu utapata swali moja la ufuatiliaji kuhusu ulichosema; swali linahesabiwa yote mawili yakifikia kiwango. Unahitaji {n}. Una hadi dakika 10 kwa kila jibu na dakika 120 kwa jumla, kwa hiyo chukua muda unaohitaji, na unaweza kurekodi kila jibu hadi mara 3 kabla ya kulituma. Tafuta mahali patulivu. Usipofaulu, unaweza kujaribu tena baada ya saa 24, kwa maswali mapya.", pt: "Depois de cada resposta virá uma pergunta de acompanhamento sobre o que você disse; uma pergunta conta quando as duas atingem o padrão. Você precisa de {n}. Tem até 10 minutos por resposta e 120 minutos no total, então use o tempo de que precisar, e pode gravar cada resposta até 3 vezes antes de enviá-la. Procure um lugar tranquilo. Se não for aprovado, pode tentar de novo depois de 24 horas, com perguntas novas.", ta: "ஒவ்வொரு பதிலுக்குப் பின்னும் நீங்கள் சொன்னதைப் பற்றி ஒரு தொடர் கேள்வி வரும்; இரண்டும் தரத்தை எட்டினால் அந்தக் கேள்வி கணக்கில் வரும். {n} தேவை. ஒவ்வொரு பதிலுக்கும் 10 நிமிடங்கள் வரை, மொத்தம் 120 நிமிடங்கள் உண்டு; தேவையான நேரத்தை எடுத்துக்கொள்ளுங்கள்; அனுப்புவதற்கு முன் ஒவ்வொரு பதிலையும் 3 முறை வரை பதிவு செய்யலாம். அமைதியான இடத்தைத் தேர்ந்தெடுங்கள். தேர்ச்சி பெறாவிட்டால், 24 மணி நேரத்துக்குப் பின் புதிய கேள்விகளுடன் மீண்டும் முயலலாம்.", ht: "Apre chak repons w ap tande yon kesyon swivi sou sa w di; yon kesyon konte lè tou de rive nan nivo a. Ou bezwen {n}. Ou gen jiska 10 minit pou chak repons ak 120 minit an tout, kidonk pran tan ou bezwen, epi ou ka anrejistre chak repons jiska 3 fwa anvan ou voye l. Chèche yon kote ki trankil. Si ou pa pase, ou ka eseye ankò apre 24 èdtan, ak lòt kesyon." },
     honest: { en: "Answer from what you have learned: no notes, books or other help. This is a master's examination.", es: "Responda con lo que ha aprendido: sin apuntes, libros ni otra ayuda. Es un examen de maestría.", fr: "Répondez avec ce que vous avez appris : sans notes, livres ni autre aide. C’est un examen de master.", sw: "Jibu kutokana na ulichojifunza: bila maandishi, vitabu wala msaada mwingine. Huu ni mtihani wa uzamili.", pt: "Responda com o que aprendeu: sem anotações, livros ou outra ajuda. Este é um exame de mestrado.", ta: "நீங்கள் கற்றதிலிருந்து பதில் சொல்லுங்கள்: குறிப்புகள், நூல்கள் அல்லது வேறு உதவி வேண்டாம். இது ஒரு முதுநிலைத் தேர்வு.", ht: "Reponn ak sa ou aprann: san nòt, san liv, san okenn lòt èd. Sa a se yon egzamen metriz." },
     begin: { en: "Begin the oral exam", es: "Comenzar el examen oral", fr: "Commencer l’examen oral", sw: "Anza mtihani wa mdomo", pt: "Começar o exame oral", ta: "வாய்மொழித் தேர்வைத் தொடங்கு", ht: "Kòmanse egzamen oral la" },
     question: { en: "Question {n}", es: "Pregunta {n}", fr: "Question {n}", sw: "Swali {n}", pt: "Pergunta {n}", ta: "கேள்வி {n}", ht: "Kesyon {n}" },
@@ -71,6 +71,11 @@
     noServer: { en: "The seminary's server could not be reached. Check your connection and reload the page.", es: "No se pudo contactar con el servidor del seminario. Revise su conexión y recargue la página.", fr: "Le serveur du séminaire n’a pas pu être joint. Vérifiez votre connexion et rechargez la page.", sw: "Seva ya seminari haikupatikana. Angalia muunganisho wako kisha upakie ukurasa upya.", pt: "Não foi possível contatar o servidor do seminário. Verifique sua conexão e recarregue a página.", ta: "செமினரியின் சேவையகத்தை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து பக்கத்தை மீண்டும் ஏற்றவும்.", ht: "Sèvè seminè a pa reponn. Verifye koneksyon ou epi rechaje paj la." },
     notReady: { en: "This oral exam is not open yet. Please try again later.", es: "Este examen oral aún no está abierto. Inténtelo más tarde.", fr: "Cet examen oral n’est pas encore ouvert. Réessayez plus tard.", sw: "Mtihani huu wa mdomo bado haujafunguliwa. Tafadhali jaribu tena baadaye.", pt: "Este exame oral ainda não está aberto. Tente mais tarde.", ta: "இந்த வாய்மொழித் தேர்வு இன்னும் திறக்கப்படவில்லை. பின்னர் முயலுங்கள்.", ht: "Egzamen oral sa a poko louvri. Tanpri eseye ankò pita." },
     tryAgain: { en: "The recording could not be written down. Try again.", es: "No se pudo transcribir la grabación. Inténtelo de nuevo.", fr: "L’enregistrement n’a pas pu être transcrit. Réessayez.", sw: "Rekodi haikuweza kuandikwa. Jaribu tena.", pt: "Não foi possível transcrever a gravação. Tente de novo.", ta: "பதிவை எழுத முடியவில்லை. மீண்டும் முயலுங்கள்.", ht: "Yo pa t ka ekri anrejistreman an. Eseye ankò." },
+    followIntro: { en: "A follow-up question about what you just said:", es: "Una pregunta de seguimiento sobre lo que acaba de decir:", fr: "Une question de suivi sur ce que vous venez de dire :", sw: "Swali la ufuatiliaji kuhusu ulichosema sasa hivi:", pt: "Uma pergunta de acompanhamento sobre o que você acabou de dizer:", ta: "நீங்கள் இப்போது சொன்னதைப் பற்றிய தொடர் கேள்வி:", ht: "Yon kesyon swivi sou sa w fèk di a:" },
+    toFollow: { en: "Continue to the follow-up question", es: "Continuar con la pregunta de seguimiento", fr: "Passer à la question de suivi", sw: "Endelea kwenye swali la ufuatiliaji", pt: "Continuar para a pergunta de acompanhamento", ta: "தொடர் கேள்விக்குச் செல்", ht: "Kontinye ak kesyon swivi a" },
+    startsIn: { en: "Recording starts by itself in ", es: "La grabación comienza sola en ", fr: "L’enregistrement commence tout seul dans ", sw: "Kurekodi kutaanza chenyewe baada ya ", pt: "A gravação começa sozinha em ", ta: "பதிவு தானாகத் தொடங்கும்: ", ht: "Anrejistreman an ap kòmanse pou kont li nan " },
+    askTyped: { en: "If you cannot speak or use a microphone (for example, if you are deaf or have a speech impairment), email the seminary to ask to type your answers instead.", es: "Si no puede hablar ni usar un micrófono (por ejemplo, si es sordo o tiene un impedimento del habla), escriba al seminario para pedir que se le permita escribir sus respuestas.", fr: "Si vous ne pouvez pas parler ou utiliser un micro (par exemple si vous êtes sourd ou avez un trouble de la parole), écrivez au séminaire pour demander à taper vos réponses.", sw: "Kama huwezi kuzungumza au kutumia kipaza sauti (kwa mfano, kama wewe ni kiziwi au una tatizo la kuzungumza), tuma barua pepe kwa seminari kuomba kuandika majibu yako badala yake.", pt: "Se você não pode falar ou usar um microfone (por exemplo, se é surdo ou tem um distúrbio da fala), escreva ao seminário pedindo para digitar suas respostas.", ta: "நீங்கள் பேசவோ ஒலிவாங்கியைப் பயன்படுத்தவோ முடியாவிட்டால் (உதாரணமாக செவித்திறன் அல்லது பேச்சுக் குறைபாடு), பதில்களைத் தட்டச்சு செய்ய அனுமதி கேட்டு செமினரிக்கு மின்னஞ்சல் அனுப்புங்கள்.", ht: "Si ou pa ka pale oswa sèvi ak yon mikwo (pa egzanp, si ou soud oswa ou gen yon pwoblèm pou pale), voye yon imèl bay seminè a pou mande pou tape repons ou yo." },
+    watch: { en: "During the exam the page notes if you leave it while a question is open. Stay on this page until you finish.", es: "Durante el examen la página registra si usted la abandona mientras una pregunta está abierta. Permanezca en esta página hasta terminar.", fr: "Pendant l’examen, la page note si vous la quittez pendant qu’une question est ouverte. Restez sur cette page jusqu’à la fin.", sw: "Wakati wa mtihani ukurasa unaandika kama utauacha swali likiwa wazi. Baki kwenye ukurasa huu hadi umalize.", pt: "Durante o exame a página registra se você sair dela com uma pergunta aberta. Fique nesta página até terminar.", ta: "தேர்வின்போது ஒரு கேள்வி திறந்திருக்கும் நேரத்தில் நீங்கள் இந்தப் பக்கத்தை விட்டு வெளியேறினால் அது குறிக்கப்படும். முடியும் வரை இந்தப் பக்கத்திலேயே இருங்கள்.", ht: "Pandan egzamen an paj la note si ou kite l pandan yon kesyon louvri. Rete sou paj sa a jiskaske ou fini." },
     back: { en: "Master's requirements", es: "Requisitos de maestría", fr: "Exigences du master", sw: "Mahitaji ya uzamili", pt: "Requisitos do mestrado", ta: "முதுநிலைத் தேவைகள்", ht: "Kondisyon metriz" }
   };
 
@@ -90,10 +95,10 @@
   document.head.appendChild(css);
 
   var S = { attemptId: null, items: [], prompts: {}, answered: {}, endsAt: 0, answerSeconds: 600, takes: 3, pass: 4,
-    i: 0, takesLeft: {}, transcript: null, typed: false, busy: false, rec: null, timer: null, clock: null, done: false };
+    i: 0, takesLeft: {}, transcript: null, typed: false, part: "main", followups: {}, typedAllowed: false, startSeconds: 60, shownAt: 0, away: 0, startTimer: null, busy: false, rec: null, timer: null, clock: null, done: false };
 
   function intro() {
-    say(about, "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(W.honest) + "</strong></p>");
+    say(about, "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>");
     say(qEl, '<button type="button" class="btn solid" id="or-begin">' + t(W.begin) + "</button>");
   }
 
@@ -111,7 +116,8 @@
     S.items = (view.items && view.items.sa) || [];
     (view.prompts || []).forEach(function (p) { S.prompts[p.qid] = p; });
     S.answered = (G.verdictsOf && G.verdictsOf(view)) || view.answered || {};
-    if (view.oral) { S.endsAt = Date.parse(view.oral.endsAt); S.answerSeconds = view.oral.answerSeconds; S.takes = view.oral.takes; S.pass = view.oral.pass; }
+    if (view.oral) { S.endsAt = Date.parse(view.oral.endsAt); S.answerSeconds = view.oral.answerSeconds; S.takes = view.oral.takes; S.pass = view.oral.pass;
+      S.typedAllowed = !!view.oral.typedAllowed; S.startSeconds = view.oral.startSeconds || 60; S.followups = view.oral.followups || {}; }
   }
 
   function begin() {
@@ -134,17 +140,52 @@
   function next() {
     S.transcript = null; S.typed = false; S.typedText = "";
     S.i = 0;
-    while (S.i < S.items.length && S.answered[S.items[S.i]]) S.i++;
+    while (S.i < S.items.length && S.answered[S.items[S.i]] && S.followups[S.items[S.i]] && S.followups[S.items[S.i]].answered) S.i++;
     if (S.i >= S.items.length) { say(qEl, '<button type="button" class="btn solid" id="or-finish">' + t(W.finish) + "</button>"); return; }
-    draw();
+    var qid = S.items[S.i];
+    if (S.answered[qid]) { askFollowup(qid); return; }
+    S.part = "main"; fresh(); draw();
+  }
+
+  /* a question (or follow-up) has just appeared: start the clocks that watch it */
+  function fresh() { S.shownAt = Date.now(); S.away = 0; }
+  document.addEventListener("visibilitychange", function () { if (document.hidden && S.shownAt && !S.done) S.away++; });
+
+  function askFollowup(qid) {
+    S.busy = true;
+    say(qEl, '<p class="tb-wait">…</p>');
+    G.ensureCode().then(function (code) {
+      return G.call("POST", "/oral/followup", { code: code, attemptId: S.attemptId, qid: qid });
+    }).then(function (r) {
+      S.busy = false;
+      if (r.data && r.data.timeUp) return timeUp();
+      if (!r.ok || !r.data || !r.data.question) { say(qEl, '<p class="tb-bad">' + t(W.noServer) + '</p><button type="button" class="btn solid" id="or-next">' + t(W.toFollow) + "</button>"); return; }
+      S.followups[qid] = S.followups[qid] || {};
+      S.followups[qid].question = r.data.question;
+      S.part = "followup"; S.transcript = null; S.typed = false; S.typedText = "";
+      fresh(); draw();
+    });
+  }
+
+  function startCountdown() {
+    clearInterval(S.startTimer);
+    if (S.typed || S.transcript != null || S.rec) return;
+    var el = document.getElementById("or-start-in");
+    S.startTimer = setInterval(function () {
+      var left = S.startSeconds * 1000 - (Date.now() - S.shownAt);
+      if (el) el.innerHTML = t(W.startsIn) + mmss(left);
+      if (left <= 0) { clearInterval(S.startTimer); if (!S.rec && !S.busy && S.transcript == null && !S.typed) startRec(); }
+    }, 250);
   }
 
   function draw(note) {
-    var qid = S.items[S.i], p = S.prompts[qid] || {};
-    if (S.takesLeft[qid] == null) S.takesLeft[qid] = S.takes;
+    var qid = S.items[S.i], p = S.prompts[qid] || {}, fu = S.part === "followup";
+    var tk = qid + (fu ? "#f" : "");
+    if (S.takesLeft[tk] == null) S.takesLeft[tk] = S.takes;
     var h = '<p class="small muted">' + t(W.timeLeft) + '<span class="or-clock" id="or-clock">' + mmss(S.endsAt - Date.now()) + "</span></p>" +
       "<h3>" + t(n(W.question, S.i + 1)) + " / " + S.items.length + (p.unit ? ' <span class="small muted">· ' + t(n(W.fromUnit, p.unit)) + "</span>" : "") + "</h3>" +
-      '<p class="or-q">' + (p.prompt ? t(p.prompt) : esc(qid)) + "</p>";
+      '<p class="or-q"' + (fu ? ' style="opacity:.7"' : "") + ">" + (p.prompt ? t(p.prompt) : esc(qid)) + "</p>" +
+      (fu ? "<p><strong>" + t(W.followIntro) + '</strong></p><p class="or-q">' + esc(S.followups[qid].question) + "</p>" : "");
     if (S.typed) {
       h += '<p class="small muted">' + t(W.typedNote) + "</p>" +
         '<textarea class="or-text" id="or-typed" rows="8" maxlength="4000">' + esc(S.typedText || "") + "</textarea>" +
@@ -153,16 +194,17 @@
     } else if (S.transcript != null) {
       h += "<p>" + t(W.heard) + '</p><div class="or-heard">' + esc(S.transcript) + "</div>" +
         '<button type="button" class="btn solid" id="or-send">' + t(W.send) + "</button> " +
-        (S.takesLeft[qid] > 0 ? '<button type="button" class="btn secondary" id="or-record">' + t(n(W.again, S.takesLeft[qid])) + "</button>" : '<span class="small muted">' + t(W.noTakes) + "</span>");
+        (S.takesLeft[tk] > 0 ? '<button type="button" class="btn secondary" id="or-record">' + t(n(W.again, S.takesLeft[tk])) + "</button>" : '<span class="small muted">' + t(W.noTakes) + "</span>");
     } else {
       h += '<button type="button" class="btn solid" id="or-record">' + t(W.record) + "</button>" +
         ' <button type="button" class="btn secondary" id="or-stop" hidden>' + t(W.stop) + "</button>" +
-        ' <span id="or-rec-state"></span>' +
-        '<p class="small" style="margin-top:14px"><a href="#" id="or-type">' + t(W.noMic) + "</a></p>";
+        ' <span id="or-rec-state"></span> <span class="small muted" id="or-start-in"></span>' +
+        (S.typedAllowed ? '<p class="small" style="margin-top:14px"><a href="#" id="or-type">' + t(W.noMic) + "</a></p>"
+          : '<p class="small muted" style="margin-top:14px">' + t(W.askTyped) + "</p>");
     }
     h += '<div id="or-v" role="status">' + (note || "") + "</div>";
     say(qEl, h);
-    if (S.typed) startTypedClock();
+    if (S.typed) startTypedClock(); else startCountdown();
   }
 
   /* ---- recording ---- */
@@ -180,6 +222,8 @@
       var type = pickType(), chunks = [];
       var mr = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined);
       S.rec = { mr: mr, stream: stream, started: Date.now() };
+      clearInterval(S.startTimer); S.wait = Math.round((Date.now() - S.shownAt) / 1000);
+      var si = document.getElementById("or-start-in"); if (si) si.innerHTML = "";
       mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
       mr.onstop = function () {
         stream.getTracks().forEach(function (tr) { tr.stop(); });
@@ -206,19 +250,19 @@
     try { S.rec.mr.stop(); } catch (e) {}
   }
   function upload(blob) {
-    var qid = S.items[S.i];
+    var qid = S.items[S.i], tk = qid + (S.part === "followup" ? "#f" : "");
     S.busy = true;
     say(qEl, '<p class="tb-wait">' + t(W.writing) + "</p>");
     G.ensureCode().then(function (code) {
-      return fetch(G.api + "/oral/transcribe?attempt=" + encodeURIComponent(S.attemptId) + "&qid=" + encodeURIComponent(qid), {
-        method: "POST", headers: { "x-cts-code": code, "content-type": blob.type || "application/octet-stream" }, body: blob, credentials: "omit"
+      return fetch(G.api + "/oral/transcribe?attempt=" + encodeURIComponent(S.attemptId) + "&qid=" + encodeURIComponent(qid) + "&part=" + S.part, {
+        method: "POST", headers: { "x-cts-code": code, "content-type": blob.type || "application/octet-stream", "x-cts-away": String(S.away), "x-cts-wait": String(S.wait || 0) }, body: blob, credentials: "omit"
       }).then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; }); });
     }).then(function (r) {
       S.busy = false;
       if (r.data && r.data.timeUp) return timeUp();
-      if (r.ok && r.data) { S.transcript = r.data.transcript; S.takesLeft[qid] = r.data.takesLeft; draw(); return; }
-      if (r.status === 422) { if (r.data && r.data.takesLeft != null) S.takesLeft[qid] = r.data.takesLeft; draw('<p class="tb-bad">' + t(W.noHeard) + "</p>"); return; }
-      if (r.status === 429) { S.takesLeft[qid] = 0; draw('<p class="tb-bad">' + t(W.noTakes) + "</p>"); return; }
+      if (r.ok && r.data) { S.transcript = r.data.transcript; S.takesLeft[tk] = r.data.takesLeft; draw(); return; }
+      if (r.status === 422) { if (r.data && r.data.takesLeft != null) S.takesLeft[tk] = r.data.takesLeft; draw('<p class="tb-bad">' + t(W.noHeard) + "</p>"); return; }
+      if (r.status === 429) { S.takesLeft[tk] = 0; draw('<p class="tb-bad">' + t(W.noTakes) + "</p>"); return; }
       draw('<p class="tb-bad">' + t(r.status === 503 ? W.tryAgain : W.noServer) + "</p>");
     }, function () { S.busy = false; draw('<p class="tb-bad">' + t(W.noServer) + "</p>"); });
   }
@@ -240,25 +284,35 @@
 
   /* ---- grading ---- */
   function send(answer, typed) {
-    var qid = S.items[S.i];
+    var qid = S.items[S.i], fu = S.part === "followup", tk = qid + (fu ? "#f" : "");
     if (S.busy || !answer || !answer.trim()) return;
-    S.busy = true; clearInterval(S.timer);
+    S.busy = true; clearInterval(S.timer); clearInterval(S.startTimer);
     say(document.getElementById("or-v"), '<p class="tb-wait">' + t(W.wait) + "</p>");
     var btns = qEl.querySelectorAll("button"); for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
     var item = { qid: qid, answer: answer }; if (typed) item.typed = true;
-    G.calls.grade(S.attemptId, [item]).then(function (r) {
+    var go = fu
+      ? G.ensureCode().then(function (code) { return G.call("POST", "/oral/followup/answer", { code: code, attemptId: S.attemptId, qid: qid, answer: answer, typed: !!typed }); })
+      : G.calls.grade(S.attemptId, [item]);
+    go.then(function (r) {
       S.busy = false;
       if (r.data && r.data.timeUp) return timeUp();
       if (r.status === 422) {
         S.transcript = null;
         if (typed) { S.typed = true; S.typedText = answer; draw('<p class="tb-bad">' + t(W.short) + "</p>"); return; }
-        draw('<p class="tb-bad">' + t(S.takesLeft[qid] > 0 ? W.short : W.noTakes) + "</p>");
+        draw('<p class="tb-bad">' + t(S.takesLeft[tk] > 0 ? W.short : W.noTakes) + "</p>");
         return;
       }
-      if (!r.ok || !r.data || !r.data.items) { draw('<p class="tb-bad">' + t(W.noServer) + "</p>"); return; }
-      var it = r.data.items[0];
-      S.answered[qid] = { verdict: it.verdict };
-      var v = it.verdict === "met" ? '<span class="tb-ok">&#10003; ' + t(W.met) + "</span>" : it.verdict === "pending" ? '<span class="tb-wait">' + t(W.pending) + "</span>" : '<span class="tb-bad">&#10007; ' + t(W.notMet) + "</span>";
+      if (!r.ok || !r.data) { draw('<p class="tb-bad">' + t(W.noServer) + "</p>"); return; }
+      if (!fu) {
+        if (!r.data.items) { draw('<p class="tb-bad">' + t(W.noServer) + "</p>"); return; }
+        S.answered[qid] = { verdict: r.data.items[0].verdict };
+        askFollowup(qid);
+        return;
+      }
+      S.followups[qid].answered = true; S.followups[qid].verdict = r.data.verdict;
+      var main = S.answered[qid] && S.answered[qid].verdict;
+      var both = main === "met" && r.data.verdict === "met" ? "met" : main === "pending" && r.data.verdict === "met" ? "pending" : "no";
+      var v = both === "met" ? '<span class="tb-ok">&#10003; ' + t(W.met) + "</span>" : both === "pending" ? '<span class="tb-wait">' + t(W.pending) + "</span>" : '<span class="tb-bad">&#10007; ' + t(W.notMet) + "</span>";
       say(qEl, "<p>" + v + '</p><button type="button" class="btn solid" id="or-next">' + t(W.next) + "</button>");
     });
   }

@@ -19,7 +19,7 @@ import { SINGLES } from './singles.js';
 
 export const nowIso = () => new Date().toISOString();
 import { pickText } from './prompt.js';
-import { ORAL, drawOral, oralSlug, oralDeadline } from './oral.js';
+import { ORAL, drawOral, oralSlug, oralDeadline, followupsOf, oralCounts, gradeFollowup, isExempt } from './oral.js';
 const pick = (obj, lang) => pickText(obj, lang).text;
 const slugOfPages = new Map(Object.entries(catalog.courses).map(([slug, c]) => [c.pages, slug]));
 
@@ -213,8 +213,10 @@ export async function standing(env, attempt, scope) {
   const totals = { mc: isTest(scope) ? 0 : items.mc.length, fill: items.fill.length, sa: items.sa.length };
   const req = requirements(attempt.track, totals, meta);
   const mine = (kind, v) => rows.filter((r) => r.kind === kind && r.verdict === v).length;
-  const saMetSet = new Set([...banked.sa, ...rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid)]);
-  const saPending = rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !saMetSet.has(r.qid)).length;
+  let saMetSet = new Set([...banked.sa, ...rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid)]);
+  let saPending = rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !saMetSet.has(r.qid)).length;
+  // An oral question counts only when the answer and its follow-up both meet the standard (worker/grading/oral.js).
+  if (scope.type === 'or') { const oc = oralCounts(items, rows, await followupsOf(env, attempt.id)); saMetSet = oc.metSet; saPending = oc.pending; }
   const state = {
     mcRight: mine('mc', 'right'), mcBanked: banked.mc, mcPending: 0,
     fillRight: new Set([...banked.fill, ...rows.filter((r) => r.kind === 'fill' && r.verdict === 'right').map((r) => r.qid)]).size,
@@ -412,6 +414,14 @@ export async function settle(env, attemptId, { submitting = false } = {}) {
   const scope = await loadScope(env, attempt.scope);
   if (!scope) return null;
   const was = attempt.status;
+  if (scope.type === 'or') {
+    // a follow-up answered but not graded (an interrupted request) is graded now
+    for (const [qid, fu] of await followupsOf(env, attempt.id)) {
+      if (fu.answer == null || fu.verdict) continue;
+      const main = await env.DB.prepare('SELECT answer_text FROM answer_grades WHERE attempt_id = ? AND qid = ?').bind(attempt.id, qid).first();
+      await gradeFollowup(env, { loadKeys }, attempt, qid, fu, main?.answer_text || '');
+    }
+  }
   const st = await standing(env, attempt, scope);
   const t = nowIso();
   let status = st.verdict.status;
@@ -621,7 +631,9 @@ export async function attemptView(env, attempt, scope, keys) {
     lock: lockOf(attempt),
     ...(prompts ? { prompts } : {}),
     ...(models ? { models } : {}),
-    ...(scope.type === 'or' ? { oral: { endsAt: new Date(oralDeadline(attempt)).toISOString(), answerSeconds: ORAL.answerSeconds, takes: ORAL.takes, pass: ORAL.pass } } : {}),
+    ...(scope.type === 'or' ? { oral: { endsAt: new Date(oralDeadline(attempt)).toISOString(), answerSeconds: ORAL.answerSeconds, startSeconds: ORAL.startSeconds,
+      takes: ORAL.takes, pass: ORAL.pass, typedAllowed: await isExempt(env, attempt.student_id),
+      followups: Object.fromEntries([...(await followupsOf(env, attempt.id))].map(([q, f]) => [q, { question: f.question, answered: f.answer != null, verdict: f.verdict }])) } } : {}),
     items: {
       mc: mcAsked.map((q) => (whys.get(q) ? { qid: q, why: whys.get(q) } : { qid: q })),
       fill: st.items.fill,

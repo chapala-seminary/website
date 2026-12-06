@@ -1074,23 +1074,34 @@ Delete My Record removes `assignments` rows (section 10).
 
 ## 17. The oral exam (Dr. Cook, 5 Dec 2026)
 
-For the M.Div. and Th.M. tracks (and the JTS track once it exists). Page:
-`/CTSOralExam.html?course=<slug>`; code: `worker/grading/oral.js`,
-`public/assets/js/cts-oral.js`; test: `test/oral-exam.api.mjs`.
+For the M.Div. and Th.M. tracks (and the JTS track once it exists). Purpose:
+make it hard to pass with AI-written answers, and show the student has
+learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
+`worker/grading/oral.js`, `public/assets/js/cts-oral.js`; staff:
+`/staff/grading/oral`; test: `test/oral-exam.api.mjs`.
 
 - Scope `or:<pages>`. Five short-answer questions, each from a different
-  unit, drawn from the course's own unit keys, new for every attempt. Four
-  must meet the standard. Nothing is banked.
-- The student speaks. The recording goes to `POST /api/oral/transcribe`,
+  unit, drawn from the course's own unit keys, new for every attempt.
+- The student speaks. `POST /api/oral/transcribe` sends the recording to
   Workers AI Whisper (`@cf/openai/whisper-large-v3-turbo`, about $0.0005 a
-  minute) writes it down, and the recording is dropped. The words are then
-  graded through `/api/grade` like any short answer.
-- An answer must be the server's own transcript for that question, word for
-  word. A student without a microphone may type (`typed: true`); the answer is
-  kept as typed in `oral_takes` so the faculty can see it.
-- Three recordings a question, up to ten minutes an answer (a technical cap,
-  not a race: slower speakers are not penalized), two hours for the sitting. A fail waits 24 hours.
+  minute), and the recording is dropped. The words go through `/api/grade`
+  like any short answer, and must be the server's own transcript, word for word.
+- After each answer the AI asks one follow-up question built on what the
+  student said (`POST /api/oral/followup`), and grades the spoken answer to
+  it (`/api/oral/followup/answer`). A question counts only when the answer
+  and the follow-up both meet the standard. Four of five pass. If the model
+  cannot ask, a fixed question is used; if it cannot grade, the follow-up
+  counts as met and staff see "ungraded".
+- Speaking is required. Staff may excuse a student (deaf, speech-impaired)
+  on `/staff/grading/oral` (`oral_exemptions`); that student may type, with
+  pasting blocked, and the answers are kept as typed.
+- No race: a minute to begin speaking (recording then starts by itself), up
+  to ten minutes an answer, two hours for the sitting. A fail waits 24 hours.
+- Flags for a person, never a verdict: leaving the page while a question is
+  open, a slow start, a typed answer, an ungraded follow-up, and a written
+  unit answer to the same question that met the standard when the spoken one
+  did not. All on `/staff/grading/oral` with the transcripts.
 - A pass is written to `textbook_results` as `oral-<pages>`. Not yet a
   requirement of any credential: `worker/awards.js` does not list it until
-  Dr. Cook sets a date.
+  Dr. Cook sets a date. No camera.
 - Only this page may use the microphone (`worker/index.js` permissions-policy).
