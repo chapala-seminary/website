@@ -154,7 +154,9 @@ export async function degreeDraw(env, studentId, attemptId, watched) {
   if (watched) {
     const speed = new Map(((await env.DB.prepare('SELECT course, COUNT(*) AS n, MIN(completed_at) AS a, MAX(completed_at) AS b FROM unit_progress WHERE student_id = ? GROUP BY course').bind(studentId).all()).results ?? [])
       .map((r) => [r.course, (Date.parse(r.b) - Date.parse(r.a)) / Math.max(1, r.n)]));
-    pick = courses.slice().sort(([a], [b]) => (speed.get(a) ?? Infinity) - (speed.get(b) ?? Infinity)).slice(0, n);
+    // a course with no unit rows (imported, or never synced) sorts last, without a NaN comparison
+    const pace = (slug) => (speed.has(slug) && Number.isFinite(speed.get(slug)) ? speed.get(slug) : Number.MAX_SAFE_INTEGER);
+    pick = courses.slice().sort(([a], [b]) => pace(a) - pace(b) || (a < b ? -1 : a > b ? 1 : 0)).slice(0, n);
   }
   const qids = [];
   for (const [, c] of pick) {
