@@ -277,7 +277,21 @@ export function buildLanguagePages(dir) {
     // The French home page is the one French page meant to be found: it is
     // indexable, and says which courses have a French draft.
     const french = `<url>\n    <loc>${SITE}/fr/index.html</loc>\n    <priority>0.9</priority>\n  </url>`;
-    xml = xml.replace('</urlset>', additions + '\n' + french + '\n</urlset>');
+    /* Portuguese (Dr. Cook, 5 Dec 2026: Brazilian students arrive, but no search engine
+       found CTS in Portuguese). Every Portuguese page that is open to search engines is
+       listed, beside the English page it translates; a page marked noindex stays out. */
+    const SITEMAP_LANGUAGES = ['pt'];
+    const extra = [];
+    for (const l of SITEMAP_LANGUAGES) {
+      for (const m of xml.matchAll(/<url>\s*<loc>https:\/\/chapalaseminary\.org\/([^<]*)<\/loc>\s*<priority>([0-9.]+)<\/priority>/g)) {
+        const page = m[1] || 'index.html';
+        if (page.includes('/')) continue;
+        const file = path.join(dir, l, page);
+        if (!fs.existsSync(file) || /<meta name="robots" content="noindex/i.test(fs.readFileSync(file, 'utf8'))) continue;
+        extra.push(`<url>\n    <loc>${SITE}/${l}/${page}</loc>\n    <priority>${m[2]}</priority>\n  </url>`);
+      }
+    }
+    xml = xml.replace('</urlset>', additions + '\n' + french + '\n' + extra.join('\n') + '\n</urlset>');
     fs.writeFileSync(map, xml);
   }
   return files.length;
