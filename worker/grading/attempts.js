@@ -19,6 +19,7 @@ import { SINGLES } from './singles.js';
 
 export const nowIso = () => new Date().toISOString();
 import { pickText } from './prompt.js';
+import { ORAL, DEGREE_ORAL, DEGREES_WITH_ORAL, drawOral, oralSlug, degreeOralSlug, oralDeadline, followupsOf, oralCounts, gradeFollowup, isExempt, isOralScope, watchedAttempt } from './oral.js';
 const pick = (obj, lang) => pickText(obj, lang).text;
 const slugOfPages = new Map(Object.entries(catalog.courses).map(([slug, c]) => [c.pages, slug]));
 
@@ -36,6 +37,16 @@ export function parseScope(scope) {
     const t = catalog.textbooks[m[2]];
     return t && (m[1] === 'rd') === (t.kind === 'reading') ? { type: m[1], prefix: `${scope}/`, canonicalScope: `${m[1]}:${m[2]}`, revision: m[3] || null, testSlug: m[2], code: t.code } : null;
   }
+  // the oral exam at the end of a course (worker/grading/oral.js): short answers drawn from every unit
+  if ((m = /^or:([A-Za-z0-9_]{1,40})$/.exec(scope))) {
+    const slug = slugOfPages.get(m[1]);
+    const course = slug ? catalog.courses[slug] : null;
+    return course && course.units && course.units.length
+      ? { type: 'or', prefix: `u:${m[1]}/`, pages: m[1], slug, testSlug: oralSlug(m[1]), code: course.code } : null;
+  }
+  // the degree oral (worker/grading/oral.js): questions from the student's own completed courses, kept on the attempt
+  if ((m = /^od:([a-z]{2,8})$/.exec(scope)))
+    return DEGREES_WITH_ORAL.includes(m[1]) ? { type: 'od', degree: m[1], prefix: null, testSlug: degreeOralSlug(m[1]), code: null } : null;
   if ((m = /^sp:([A-Za-z0-9_-]{1,60})$/.exec(scope))) return { type: 'sp', prefix: `sp:${m[1]}/`, page: m[1] };
   // a final synthesis exam (Dr. Cook, 2 Nov 2026): every fill-in and every essay, in its catalog map of its own
   if ((m = /^fn:([a-z0-9]{2,40})$/.exec(scope))) {
@@ -56,10 +67,12 @@ const indexOf = (qid) => Number(qid.slice(qid.lastIndexOf('/') + 1));
 export async function loadScope(env, scope) {
   const info = parseScope(scope);
   if (!info) return null;
+  if (info.type === 'od') return { ...info, scope, qids: { mc: [], fill: [], sa: [] }, meta: null, groups: {} };
   // Only the test's meta row and a textbook's fill rows (for their group) need their JSON read here;
   // a unit's 40 keys are most of its weight and are fetched one at a time when a question is answered.
-  const rows = (await env.DB.prepare(
-    `SELECT qid, kind, CASE WHEN kind = 'meta' OR (kind = 'fill' AND source != 'unit') THEN data_json END AS data_json
+  const rows = (await env.DB.prepare(info.type === 'or'
+    ? `SELECT qid, kind, NULL AS data_json FROM grading_keys WHERE qid >= ? AND qid < ? AND kind = 'sa'`
+    : `SELECT qid, kind, CASE WHEN kind = 'meta' OR (kind = 'fill' AND source != 'unit') THEN data_json END AS data_json
      FROM grading_keys WHERE qid >= ? AND qid < ?`).bind(info.prefix, upper(info.prefix)).all()).results ?? [];
   const qids = { mc: [], fill: [], sa: [] };
   let meta = null;
@@ -71,7 +84,8 @@ export async function loadScope(env, scope) {
       if (r.kind === 'fill' && r.data_json) groups[r.qid] = JSON.parse(r.data_json).group ?? null;
     }
   }
-  for (const k of Object.keys(qids)) qids[k].sort((a, b) => indexOf(a) - indexOf(b));
+  const unitNo = (q) => Number((/^u:[^/]+\/(\d+)\//.exec(q) || [0, 0])[1]);
+  for (const k of Object.keys(qids)) qids[k].sort((a, b) => unitNo(a) - unitNo(b) || indexOf(a) - indexOf(b));
   if (!qids.mc.length && !qids.fill.length && !qids.sa.length) return null;
   if (info.revision && meta?.keyRevision !== info.revision) return null;
   if (info.revision && (!Number.isInteger(meta.n) || meta.n < 1 || qids.mc.length || qids.sa.length ||
@@ -127,6 +141,32 @@ export function drawFor(scope, attemptId) {
   return shuffled(all, rnd).slice(0, take);
 }
 
+/* ---- the degree oral's draw ----------------------------------------------------
+   Questions from the units of the courses the student completed at a master's
+   level, one per course. A watched student (worker/grading/oral.js) gets more
+   questions, from the courses finished fastest. */
+export async function degreeDraw(env, studentId, attemptId, watched) {
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv')").bind(studentId).all()).results ?? [];
+  const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
+  const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
+  let pick = courses;
+  const n = watched ? Math.round(DEGREE_ORAL.questions * 1.5) : DEGREE_ORAL.questions;
+  if (watched) {
+    const speed = new Map(((await env.DB.prepare('SELECT course, COUNT(*) AS n, MIN(completed_at) AS a, MAX(completed_at) AS b FROM unit_progress WHERE student_id = ? GROUP BY course').bind(studentId).all()).results ?? [])
+      .map((r) => [r.course, (Date.parse(r.b) - Date.parse(r.a)) / Math.max(1, r.n)]));
+    // a course with no unit rows (imported, or never synced) sorts last, without a NaN comparison
+    const pace = (slug) => (speed.has(slug) && Number.isFinite(speed.get(slug)) ? speed.get(slug) : Number.MAX_SAFE_INTEGER);
+    pick = courses.slice().sort(([a], [b]) => pace(a) - pace(b) || (a < b ? -1 : a > b ? 1 : 0)).slice(0, n);
+  }
+  const qids = [];
+  for (const [, c] of pick) {
+    const prefix = `u:${c.pages}/`;
+    const rows = (await env.DB.prepare("SELECT qid FROM grading_keys WHERE qid >= ? AND qid < ? AND kind = 'sa'").bind(prefix, upper(prefix)).all()).results ?? [];
+    for (const r of rows) qids.push(r.qid);
+  }
+  return { qids: drawOral(qids, attemptId, 'od', n, (q) => (/^u:([^/]+)\//.exec(q) || [])[1]), watched: !!watched };
+}
+
 /* ---- students and attempts --------------------------------------------------- */
 
 export async function loadStudent(env, id) {
@@ -143,6 +183,8 @@ export async function loadAttempt(env, id) {
 export function itemsOf(scope, attempt, rows) {
   if (attempt.shadow && (scope.type === 'tb' || scope.type === 'rd'))
     return { mc: [], fill: [...new Set(rows.filter((r) => r.kind === 'fill').map((r) => r.qid))], sa: [] };
+  if (scope.type === 'or') return { mc: [], fill: [], sa: drawOral(scope.qids.sa, attempt.id, scope.scope) };
+  if (scope.type === 'od') { let d = null; try { d = JSON.parse(attempt.draw_json || 'null'); } catch { d = null; } return { mc: [], fill: [], sa: Array.isArray(d) ? d : (d && d.qids) || [] }; }
   // A final asks everything it holds: no draw.
   return { mc: scope.qids.mc, fill: scope.type === 'tb' || scope.type === 'rd' ? drawFor(scope, attempt.id) : scope.qids.fill, sa: scope.qids.sa };
 }
@@ -160,6 +202,8 @@ async function gradesOf(env, attemptId) {
  *  and only attempts before this one and after the last pass: once a unit is
  *  passed, another attempt at it is practice and starts from nothing. */
 export async function bankedFor(env, studentId, scope, attemptId) {
+  // An oral draws new questions and banks nothing: a retake is a new oral.
+  if (/^o[rd]:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
   const prior = (await env.DB.prepare(
     `SELECT id, status, mc_right, mc_total FROM attempts
      WHERE student_id = ? AND scope = ? AND shadow = 0 AND rowid < COALESCE((SELECT rowid FROM attempts WHERE id = ?), 9223372036854775807)
@@ -195,12 +239,16 @@ export async function standing(env, attempt, scope) {
   const banked = attempt.shadow ? { mc: false, sa: [], saText: {}, fill: [], fillText: {} } : await bankedFor(env, attempt.student_id, attempt.scope, attempt.id);
   banked.fill = (banked.fill || []).filter((q) => items.fill.includes(q));
   const meta = scope.type === 'tb' || scope.type === 'rd' ? (scope.meta || { pass: items.fill.length })
-    : scope.type === 'fn' ? { kind: 'final', pass: (scope.meta && scope.meta.pass) || { fill: items.fill.length, sa: items.sa.length } } : null;
+    : scope.type === 'fn' ? { kind: 'final', pass: (scope.meta && scope.meta.pass) || { fill: items.fill.length, sa: items.sa.length } }
+    : scope.type === 'or' ? { kind: 'final', pass: { fill: 0, sa: ORAL.pass } }
+    : scope.type === 'od' ? { kind: 'final', pass: { fill: 0, sa: Math.ceil(items.sa.length * DEGREE_ORAL.pass / DEGREE_ORAL.questions) } } : null;
   const totals = { mc: isTest(scope) ? 0 : items.mc.length, fill: items.fill.length, sa: items.sa.length };
   const req = requirements(attempt.track, totals, meta);
   const mine = (kind, v) => rows.filter((r) => r.kind === kind && r.verdict === v).length;
-  const saMetSet = new Set([...banked.sa, ...rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid)]);
-  const saPending = rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !saMetSet.has(r.qid)).length;
+  let saMetSet = new Set([...banked.sa, ...rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid)]);
+  let saPending = rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !saMetSet.has(r.qid)).length;
+  // An oral question counts only when the answer and its follow-up both meet the standard (worker/grading/oral.js).
+  if (isOralScope(scope)) { const oc = oralCounts(items, rows, await followupsOf(env, attempt.id), watchedAttempt(attempt)); saMetSet = oc.metSet; saPending = oc.pending; }
   const state = {
     mcRight: mine('mc', 'right'), mcBanked: banked.mc, mcPending: 0,
     fillRight: new Set([...banked.fill, ...rows.filter((r) => r.kind === 'fill' && r.verdict === 'right').map((r) => r.qid)]).size,
@@ -212,7 +260,7 @@ export async function standing(env, attempt, scope) {
 
 /* A test recorded in textbook_results under its own slug: a textbook test, a
    reading test, or a final. */
-const isTest = (scope) => scope.type === 'tb' || scope.type === 'rd' || scope.type === 'fn';
+const isTest = (scope) => scope.type === 'tb' || scope.type === 'rd' || scope.type === 'fn' || scope.type === 'or';
 
 /* ---- credit ------------------------------------------------------------------- */
 
@@ -333,6 +381,13 @@ async function creditPass(env, attempt, scope) {
     const c = await completeCourseIfDone(env, student, scope.slug, attempt.track, { scope: attempt.scope, track: attempt.track });
     return { unitDone: true, courseDone: c.done, courseNew: c.newly };
   }
+  if (scope.type === 'od') {
+    // the degree oral: recorded for the degree check (worker/api.js); it completes no course
+    await env.DB.prepare(
+      `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
+       ON CONFLICT(student_id, textbook) DO NOTHING`).bind(student.id, scope.testSlug, t).run();
+    return { unitDone: false, courseDone: false };
+  }
   if (isTest(scope)) {
     await env.DB.prepare(
       `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
@@ -373,6 +428,8 @@ async function reconcileCourse(env, attempt, scope) {
 }
 
 async function alreadyCredited(env, attempt, scope) {
+  if (scope.type === 'od')
+    return !!(await env.DB.prepare('SELECT 1 FROM textbook_results WHERE student_id = ? AND textbook = ?').bind(attempt.student_id, scope.testSlug).first());
   if (scope.type === 'unit')
     return !!(await env.DB.prepare('SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?').bind(attempt.student_id, scope.slug, scope.unit).first());
   if (isTest(scope))
@@ -398,6 +455,14 @@ export async function settle(env, attemptId, { submitting = false } = {}) {
   const scope = await loadScope(env, attempt.scope);
   if (!scope) return null;
   const was = attempt.status;
+  if (isOralScope(scope)) {
+    // a follow-up answered but not graded (an interrupted request) is graded now
+    for (const [qid, fus] of await followupsOf(env, attempt.id)) for (const fu of fus) {
+      if (fu.answer == null || fu.verdict) continue;
+      const main = await env.DB.prepare('SELECT answer_text FROM answer_grades WHERE attempt_id = ? AND qid = ?').bind(attempt.id, qid).first();
+      await gradeFollowup(env, { loadKeys }, attempt, qid, fu, main?.answer_text || '');
+    }
+  }
   const st = await standing(env, attempt, scope);
   const t = nowIso();
   let status = st.verdict.status;
@@ -421,7 +486,8 @@ export async function settle(env, attemptId, { submitting = false } = {}) {
       if (!(await alreadyCredited(env, attempt, scope))) {
         const from = submitting ? Date.parse(t) : Date.parse(attempt.submitted_at || t);
         // a single-page course may set its own wait (Narrative and WiseSpeak Preaching: 15 minutes on every track)
-        const wait = scope.type === 'sp' && scope.meta?.lockMinutes ? scope.meta.lockMinutes : lockMinutes(attempt.track);
+        const wait = scope.type === 'sp' && scope.meta?.lockMinutes ? scope.meta.lockMinutes
+          : isOralScope(scope) ? ORAL.lockHours * 60 : lockMinutes(attempt.track);
         lockedUntil = new Date(from + wait * 60000).toISOString();
         lockK = scope.type === 'unit' || scope.type === 'sp' ? lockKind(st.verdict.mcOK) : 'full';
       }
@@ -558,9 +624,12 @@ function promptLanguages(prompt) {
   return out;
 }
 export async function promptsFor(env, scope, qids) {
-  if (!scope || (scope.type !== 'tb' && scope.type !== 'rd') || !qids?.length) return undefined;
+  if (!scope || (scope.type !== 'tb' && scope.type !== 'rd' && !isOralScope(scope)) || !qids?.length) return undefined;
   const keys = await loadKeys(env, qids);
-  return qids.map((qid) => ({ qid, prompt: promptLanguages(keys.get(qid)?.key?.prompt) }));
+  // an oral's questions come from the units: the page says which unit each is from
+  return qids.map((qid) => ({ qid, prompt: promptLanguages(keys.get(qid)?.key?.prompt),
+    ...(isOralScope(scope) ? { unit: Number((/^u:[^/]+\/(\d+)\//.exec(qid) || [0, 0])[1]) } : {}),
+    ...(scope.type === 'od' ? { course: catalog.courses[slugOfPages.get((/^u:([^/]+)\//.exec(qid) || [])[1])]?.title || null } : {}) }));
 }
 
 export async function resultOf(env, attempt, scope, st) {
@@ -573,7 +642,7 @@ export async function resultOf(env, attempt, scope, st) {
   if (code) courseDone = !!(await env.DB.prepare('SELECT 1 FROM course_completions WHERE student_id = ? AND code = ?').bind(attempt.student_id, code).first());
   const models = await modelAnswersOf(env, attempt, scope, st);
   const reviews = await reviewPassagesOf(env, attempt, scope, st);
-  const prompts = await promptsFor(env, scope, st.items.fill);
+  const prompts = await promptsFor(env, scope, isOralScope(scope) ? st.items.sa : st.items.fill);
   return {
     attemptId: attempt.id, scope: attempt.scope, status: attempt.status, disclosure,
     scores: { mc: { ...part('mc', st.state.mcRight), banked: st.banked.mc }, fill: part('fill', st.state.fillRight), sa: part('sa', st.state.saMet) },
@@ -594,7 +663,7 @@ export async function attemptView(env, attempt, scope, keys) {
   const whys = new Map();
   for (const q of mcAsked) if (answered[q] && answered[q].why) whys.set(q, answered[q].why);
   const models = await modelAnswersOf(env, attempt, scope, st);
-  const prompts = await promptsFor(env, scope, st.items.fill);
+  const prompts = await promptsFor(env, scope, isOralScope(scope) ? st.items.sa : st.items.fill);
   return {
     attemptId: attempt.id, scope: attempt.scope, status: attempt.status, track: attempt.track, lang: attempt.lang, disclosure,
     needs: { mc: st.req.mc.need, fill: st.req.fill.need, sa: st.req.sa.need },
@@ -604,6 +673,8 @@ export async function attemptView(env, attempt, scope, keys) {
     lock: lockOf(attempt),
     ...(prompts ? { prompts } : {}),
     ...(models ? { models } : {}),
+    ...(isOralScope(scope) ? { oral: { endsAt: new Date(oralDeadline(attempt)).toISOString(), answerSeconds: ORAL.answerSeconds, startSeconds: ORAL.startSeconds,
+      takes: ORAL.takes, pass: st.req.sa.need, typedAllowed: await isExempt(env, attempt.student_id), degree: scope.degree || null } } : {}),
     items: {
       mc: mcAsked.map((q) => (whys.get(q) ? { qid: q, why: whys.get(q) } : { qid: q })),
       fill: st.items.fill,

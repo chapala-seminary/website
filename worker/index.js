@@ -92,6 +92,8 @@ function cacheControl(path) {
 function decorate(res, path, { staging }) {
   const out = new Response(res.body, res);
   for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
+  // The oral exam records the student's answer (worker/grading/oral.js): that page alone may use the microphone, and only its own.
+  if (/^\/(?:[a-z]{2}\/)?CTSOralExam(?:\.html)?$/.test(path)) out.headers.set('permissions-policy', 'camera=(), microphone=(self), geolocation=()');
   const cache = cacheControl(path);
   if (cache) out.headers.set('cache-control', cache);
   if (staging || isPrivatePath(path)) out.headers.set('x-robots-tag', 'noindex, nofollow');

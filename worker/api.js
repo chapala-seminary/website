@@ -29,6 +29,7 @@ import { activationEnvironment } from './test-activation.js';
 import { testContext, browserRequiredFrom } from './test-context.js';
 import { gradingRoute } from './grading/routes.js';
 import { assignmentRoute } from './assignments.js';
+import { DEGREES_WITH_ORAL, degreeOralSlug, watchStatus } from './grading/oral.js';
 import { isLive, legacySyncOpen, legacyCohortMember } from './grading/mode.js';
 import { completeCourseIfDone, completeSingleIfDone, loadStudent } from './grading/attempts.js';
 import { SINGLES } from './grading/singles.js';
@@ -110,6 +111,9 @@ function str(v, max, { required = false, field = 'field' } = {}) {
   if (t.length > max) throw new HttpError(400, `${field} is longer than ${max} characters`);
   return t || null;
 }
+/* Whether the student holds a bachelor's degree (migrations/0022): asked, never required. */
+const bachelorOf = (v) => (v === 'yes' || v === 'no' ? v : null);
+
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -127,7 +131,7 @@ async function body(request) {
 
 async function loadState(env, id) {
   const student = await env.DB.prepare(
-    'SELECT id, name, email, email_verified_at, country, track, goal, heard, lang, created_at, updated_at FROM students WHERE id = ?')
+    'SELECT id, name, email, email_verified_at, country, track, goal, heard, bachelor, lang, created_at, updated_at FROM students WHERE id = ?')
     .bind(id).first();
   if (!student) return null;
   const [progress, completions, certs, textbooks, honors] = await Promise.all([
@@ -293,10 +297,10 @@ async function register(request, env, ctx) {
   for (let attempt = 0; attempt < 5; attempt++) {
     const id = studentCode();
     const res = await env.DB.prepare(
-      `INSERT INTO students (id, name, email, country, track, goal, heard, lang, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`)
+      `INSERT INTO students (id, name, email, country, track, goal, heard, bachelor, lang, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO NOTHING`)
       .bind(id, name, email, canonicalCountry(str(b.country, MAX.country, { field: 'country' })),
-        track, str(b.goal, MAX.goal, { field: 'goal' }), str(b.heard, MAX.heard, { field: 'heard' }), lang(b.lang), t, t).run();
+        track, str(b.goal, MAX.goal, { field: 'goal' }), str(b.heard, MAX.heard, { field: 'heard' }), bachelorOf(b.bachelor), lang(b.lang), t, t).run();
     if (res.meta?.changes) {
       /* The welcome note (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026):
          after the response, so registering never waits on the mail service
@@ -345,9 +349,9 @@ async function sync(request, env) {
       `UPDATE students SET name = COALESCE(?, name),
          email = CASE WHEN email_verified_at IS NULL THEN COALESCE(?, email) ELSE email END,
          country = COALESCE(?, country), track = COALESCE(?, track),
-         goal = CASE WHEN ? THEN ? ELSE goal END, heard = COALESCE(?, heard), lang = COALESCE(?, lang), updated_at = ? WHERE id = ?`)
+         goal = CASE WHEN ? THEN ? ELSE goal END, heard = COALESCE(?, heard), bachelor = COALESCE(?, bachelor), lang = COALESCE(?, lang), updated_at = ? WHERE id = ?`)
       .bind(name, str(s.email, MAX.email, { field: 'email' }), canonicalCountry(str(s.country, MAX.country, { field: 'country' })),
-        chosen ? track : null, chosen && Object.hasOwn(s, 'goal') ? 1 : 0, str(s.goal, MAX.goal, { field: 'goal' }) || '', str(s.heard, MAX.heard, { field: 'heard' }), lang(b.lang), now(), id));
+        chosen ? track : null, chosen && Object.hasOwn(s, 'goal') ? 1 : 0, str(s.goal, MAX.goal, { field: 'goal' }) || '', str(s.heard, MAX.heard, { field: 'heard' }), bachelorOf(s.bachelor), lang(b.lang), now(), id));
   }
 
   // Browsers resend their full record. D1 counts an UPDATE as a write even
@@ -564,6 +568,17 @@ async function issueCertificate(request, env) {
     const plan = level === 'thm' ? await loadThmStudyPlan(env, id) : null;
     const why = degreeShortfall(level, rows.results ?? [], own, plan?.substitutions);
     if (why) return fail(409, why);
+    // The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates). It applies when the degree is
+    // awarded, whenever the courses were finished; a watched student's diploma also waits for staff
+    // to read the transcripts (worker/grading/oral.js). The test suite may skip it for a test that is
+    // about something else (AI_FAKE only).
+    const skipOral = env.AI_FAKE && request.headers.get('x-test-degree-oral') === 'off';
+    if (DEGREES_WITH_ORAL.includes(level) && !skipOral) {
+      const passed = await env.DB.prepare('SELECT 1 FROM textbook_results WHERE student_id = ? AND textbook = ?').bind(id, degreeOralSlug(level)).first();
+      if (!passed) return json({ error: 'degree oral exam not passed', needs: 'degree-oral', degree: level }, 409);
+      const watch = await watchStatus(env, id);
+      if (watch.watched && !watch.approved) return json({ error: 'the degree is being reviewed before it is issued', needs: 'review', degree: level }, 409);
+    }
   }
 
   const title = officialTitle(level, course, awardLevel);
@@ -807,6 +822,11 @@ async function deleteStudent(env, rawCode) {
       env.DB.prepare('DELETE FROM attempts WHERE student_id = ?').bind(g),
       // Ministry papers (migrations/0019_assignments.sql): the student's own text and its grades.
       env.DB.prepare('DELETE FROM assignments WHERE student_id = ?').bind(g),
+      // Oral exam transcripts (migrations/0021_oral_takes.sql).
+      env.DB.prepare('DELETE FROM oral_takes WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_followups WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_exemptions WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM oral_watch WHERE student_id = ?').bind(g),
     ]),
   ]);
   // apart, like the sync's: before migration 0020 there is nothing to delete
@@ -1104,7 +1124,7 @@ export async function handle(request, env, ctx) {
 
     // AI grading: attempts, multiple choice, written answers, appeals, the shadow trial.
     if (path === '/api/attempt' || path.startsWith('/api/attempt/') || path === '/api/mc' || path === '/api/grade'
-        || path === '/api/appeal' || path === '/api/shadow') {
+        || path === '/api/appeal' || path === '/api/shadow' || path.startsWith('/api/oral/')) {
       const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
       if (res) return res;
       return fail(405, 'method not allowed');

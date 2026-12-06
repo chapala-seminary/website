@@ -478,6 +478,7 @@
       }
       renderRegister();
       renderGreeting();
+      showNextStep();
       if (LIVE) liveStart(); else renderQuestions();
     });
     var name = el("regName");
@@ -568,6 +569,31 @@
     if (!g || !g.parentNode) return;
     if (!b) { b = document.createElement("div"); b.id = "cts-passed-banner"; g.parentNode.insertBefore(b, g.nextSibling); }
     b.innerHTML = passedPanel();
+  }
+
+  /* Right after registering, say what to do next and take the student there
+     (retention, Dr. Cook 5 Dec 2026): most students who start, start the same
+     day they register, and most who register never pass Unit 1. Shown once,
+     on the click that registers; never on later visits. */
+  function showNextStep() {
+    var g = greetEl();
+    if (!g || el("cts-next-step")) return;
+    var p = document.createElement("p");
+    p.id = "cts-next-step";
+    p.className = "cts-next-step";
+    p.setAttribute("role", "status");
+    p.style.cssText = "margin:0 0 16px;padding:10px 14px;border-left:4px solid #1f5a2e;background:#f3f7f2";
+    p.textContent = pick({
+      en: "You are registered. Next: read the lesson below, then answer the questions at the end of the page. Take your time; you can come back to this page whenever you like.",
+      es: "Ya está inscrito. Siguiente paso: lea la lección de abajo y luego responda las preguntas al final de la página. Tómese su tiempo; puede volver a esta página cuando quiera.",
+      fr: "Vous êtes inscrit. Étape suivante : lisez la leçon ci-dessous, puis répondez aux questions en bas de la page. Prenez votre temps ; vous pouvez revenir à cette page quand vous voulez.",
+      sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini, kisha jibu maswali yaliyo mwishoni mwa ukurasa. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
+      pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo e depois responda às perguntas no final da página. Não tenha pressa; você pode voltar a esta página quando quiser.",
+      ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படித்து, பக்கத்தின் இறுதியில் உள்ள கேள்விகளுக்குப் பதிலளியுங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
+      ht: "Ou enskri. Pwochen etap: li leson ki anba a, epi reponn kesyon ki nan fen paj la. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
+    });
+    if (g.parentNode) g.parentNode.insertBefore(p, g.nextSibling);
+    try { p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { p.scrollIntoView(); }
   }
 
   function renderGreeting() {

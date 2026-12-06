@@ -23,11 +23,14 @@ node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.tes
 node --test test/cleanup-swahili-beta-probe.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
+node test/creole-pinned-release.test.mjs --built
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
 node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
+# Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
+node test/paper-languages.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs
@@ -350,6 +353,7 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/coor
 # graded by the server alone, credited once, and required of no one. After the grading and
 # calibration suites, so its AI-graded essays are not in their samples.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/assessments.api.mjs
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/oral-exam.api.mjs
 
 # Returning students from the old site (Dr. Cook's review, 29 Sept 2026):
 # three browsers as the old site left them, each opening the new site -- the

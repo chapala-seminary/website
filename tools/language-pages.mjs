@@ -177,7 +177,15 @@ export function buildLanguagePages(dir) {
       // Interface text marked data-cts-chrome is translated with the frame; it
       // does not make the page's own content French.
       const content = (el) => !el.closest('[data-cts-chrome]');
-      const translated = lang === sourceLang || (lesson
+      // A ministry-paper page (CTS<Course>Paper.html), and likewise an optional review exam
+      // (CTS<Course>Final.html, Finals.json; its questions come from the final's file), is all interface: its text is
+      // marked data-cts-chrome and its form speaks the language (cts-paper.js). In a
+      // dictionary language with Papers.json it counts as translated when its pairs
+      // were applied, and as complete when no English is left on it.
+      const paperPage = !!root.querySelector('#tb-questions[data-pledge="paper"], script[src*="cts-final.js"]');
+      const paperTranslated = paperPage && staticPage && fromDictionary(lang)
+        && root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some((el) => el.closest('main'));
+      const translated = lang === sourceLang || paperTranslated || (lesson
         ? lesson.blocks.some(block => !!block.text[lang])
         : root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some(content));
       const complete = lang === sourceLang || (lesson
@@ -220,6 +228,7 @@ export function buildLanguagePages(dir) {
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
         : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
+          : paperTranslated ? dictPending(root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : 'draftAnswers')
           : staticPage ? dictPending(englishLeft || asks ? 'partlyTranslated' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
@@ -268,7 +277,21 @@ export function buildLanguagePages(dir) {
     // The French home page is the one French page meant to be found: it is
     // indexable, and says which courses have a French draft.
     const french = `<url>\n    <loc>${SITE}/fr/index.html</loc>\n    <priority>0.9</priority>\n  </url>`;
-    xml = xml.replace('</urlset>', additions + '\n' + french + '\n</urlset>');
+    /* Portuguese (Dr. Cook, 5 Dec 2026: Brazilian students arrive, but no search engine
+       found CTS in Portuguese). Every Portuguese page that is open to search engines is
+       listed, beside the English page it translates; a page marked noindex stays out. */
+    const SITEMAP_LANGUAGES = ['pt'];
+    const extra = [];
+    for (const l of SITEMAP_LANGUAGES) {
+      for (const m of xml.matchAll(/<url>\s*<loc>https:\/\/chapalaseminary\.org\/([^<]*)<\/loc>\s*<priority>([0-9.]+)<\/priority>/g)) {
+        const page = m[1] || 'index.html';
+        if (page.includes('/')) continue;
+        const file = path.join(dir, l, page);
+        if (!fs.existsSync(file) || /<meta name="robots" content="noindex/i.test(fs.readFileSync(file, 'utf8'))) continue;
+        extra.push(`<url>\n    <loc>${SITE}/${l}/${page}</loc>\n    <priority>${m[2]}</priority>\n  </url>`);
+      }
+    }
+    xml = xml.replace('</urlset>', additions + '\n' + french + '\n' + extra.join('\n') + '\n</urlset>');
     fs.writeFileSync(map, xml);
   }
   return files.length;

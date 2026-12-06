@@ -180,6 +180,14 @@
       h += '<div class="cc-ok">' + t(S.done) + ' <code>' + esc(state.verifyCode) + '</code></div>' +
            '<div class="cc-sub">' + t(S.doneSub) + ' <a href="' + esc(verifyUrl(state.verifyCode)) + '">' + esc(verifyUrl(state.verifyCode).replace(/^https?:\/\//, '')) + '</a>' +
            (state.emailed && state.email ? '<br>' + t(S.mailed) + ' <b>' + esc(state.email) + '</b>.' : '') + '</div>';
+    } else if (state.step === 'oral') {
+      var ORAL = { en: 'Your courses are complete. One step remains before this degree is awarded: the degree oral exam.', es: 'Sus cursos están completos. Falta un paso para otorgar este título: el examen oral de grado.', fr: 'Vos cours sont terminés. Il reste une étape avant la remise de ce diplôme : l’examen oral de diplôme.', pt: 'Seus cursos estão completos. Falta um passo para conceder este grau: o exame oral de grau.' };
+      var GO = { en: 'Take the degree oral exam', es: 'Presentar el examen oral de grado', fr: 'Passer l’examen oral de diplôme', pt: 'Fazer o exame oral de grau' };
+      h += '<div class="cc-head">' + t(S.head) + '</div><div class="cc-sub">' + t(ORAL) + '</div>' +
+           '<div><a class="btn solid" href="/CTSOralExam.html?degree=' + esc(state.degree || a.level) + '">' + t(GO) + '</a></div>';
+    } else if (state.step === 'review') {
+      var REV = { en: 'You passed the degree oral exam. The seminary reviews some degrees before issuing them; come back to this page in a few days and your diploma will be issued once the review is done.', es: 'Aprobó el examen oral de grado. El seminario revisa algunos títulos antes de otorgarlos; vuelva a esta página en unos días y su diploma se emitirá cuando termine la revisión.', fr: 'Vous avez réussi l’examen oral de diplôme. Le séminaire examine certains diplômes avant de les délivrer ; revenez sur cette page dans quelques jours : votre diplôme sera délivré une fois l’examen terminé.', pt: 'Você foi aprovado no exame oral de grau. O seminário revisa alguns graus antes de concedê-los; volte a esta página em alguns dias e seu diploma será emitido quando a revisão terminar.' };
+      h += '<div class="cc-head">' + t(S.head) + '</div><div class="cc-sub">' + t(REV) + '</div>';
     } else if (state.step === 'notyet') {
       h += '<div class="cc-head">' + t(S.head) + '</div><div class="cc-sub">' + t(S.notYet) + '</div>' +
            '<div><button type="button" data-act="retry">' + t(S.retry) + '</button></div>';
@@ -244,6 +252,8 @@
         return;
       }
       if (r.status === 403 && r.body && r.body.needs === 'email') { state.step = 'email'; render(); return; }
+      if (r.status === 409 && r.body && r.body.needs === 'degree-oral') { state.step = 'oral'; state.degree = r.body.degree; render(); return; }
+      if (r.status === 409 && r.body && r.body.needs === 'review') { state.step = 'review'; render(); return; }
       if (r.status === 409) { state.step = 'notyet'; render(); return; }
       state.step = 'notyet'; say(errorFor(r), true);
     }).catch(function () { state.step = 'notyet'; say(S.offline, true); });

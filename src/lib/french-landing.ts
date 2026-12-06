@@ -8,6 +8,7 @@ const formCopy: Record<string, string> = {
   'Email (optional)': 'E-mail (facultatif)',
   'Country — select': 'Pays — sélectionnez',
   'How did you hear about CTS? (optional)': 'Comment avez-vous découvert le STC ? (facultatif)',
+  "Do you hold a bachelor's degree? (optional)": 'Avez-vous une licence (diplôme de premier cycle) ? (facultatif)',
 };
 export const FRENCH_HOME_MESSAGES: Record<string, string> = {
   'Please enter your name': 'Veuillez saisir votre nom',
@@ -99,6 +100,7 @@ export function frenchLanding(root: HTMLElement) {
   }
   for (const [selector, labels] of Object.entries({
     '#reg-track': {cert:'Certificat de ministère',assoc:'Diplôme associé en théologie',thm:'Master en théologie (Th.M.)',mdiv:'Master en théologie pastorale (M.Div.)'},
+    '#reg-bachelor': {yes:'Oui',no:'Non'},
     '#reg-heard': {ai:'Assistant IA (ChatGPT, Gemini, etc.)',search:'Google ou autre moteur de recherche',referral:'Pasteur ou ami',church:'Église ou groupe d’étude',social:'Réseaux sociaux',other:'Autre'},
   })) for (const option of root.querySelectorAll(`${selector} option`)) {
     const text = (labels as Record<string,string>)[option.getAttribute('value') || ''];
@@ -106,7 +108,7 @@ export function frenchLanding(root: HTMLElement) {
     option.setAttribute('data-en', option.text); option.setAttribute('data-es', option.text);
     option.setAttribute('data-fr', text); option.set_content(text);
   }
-  const labels: Record<string,string> = {'reg-name':'Nom complet','reg-email':'Adresse e-mail','reg-country':'Pays','reg-heard':'Comment avez-vous découvert le STC ?','reg-track':'Parcours d’études','reg-existing-code':'Code étudiant'};
+  const labels: Record<string,string> = {'reg-name':'Nom complet','reg-email':'Adresse e-mail','reg-country':'Pays','reg-heard':'Comment avez-vous découvert le STC ?','reg-bachelor':'Avez-vous une licence ?','reg-track':'Parcours d’études','reg-existing-code':'Code étudiant'};
   for (const [id,label] of Object.entries(labels)) root.querySelector('#'+id)?.setAttribute('aria-label',label);
   root.querySelector('img[alt="Chapala Theological Seminary seal"]')?.setAttribute('alt','Sceau du Séminaire théologique de Chapala');
   const title = 'Séminaire en ligne gratuit | Séminaire théologique de Chapala';
