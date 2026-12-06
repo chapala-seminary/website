@@ -37,6 +37,18 @@ export function fakeAIRun(env, model, params) {
   const sys = params.messages.find((m) => m.role === 'system')?.content || '';
   const payload = JSON.parse(params.messages.find((m) => m.role === 'user').content);
   if (payload.kind === 'paper') return fakePaper(env, model, sys, payload);
+  // the oral exam's follow-up (worker/grading/oral.js): [[fu-error]] in the student's first answer
+  // makes the question fail (the server then asks its fixed question); [[met]] / [[not_met]] in the
+  // follow-up answer are its grade, and [[fu-error]] there leaves it ungraded.
+  if (payload.kind === 'oral-followup') {
+    if (hintsOf(payload.student_answer).includes('fu-error')) throw new Error('fake AI error');
+    return { response: JSON.stringify({ question: `Fake follow-up: why do you say that? (${payload.language})` }), usage: { prompt_tokens: 100, completion_tokens: 20 } };
+  }
+  if (payload.kind === 'oral-followup-grade') {
+    const hs = hintsOf(payload.followup_answer);
+    if (hs.includes('fu-error')) throw new Error('fake AI error');
+    return { response: JSON.stringify({ verdict: hs.includes('met') ? 'met' : 'not_met', feedback: 'Fake follow-up feedback.' }), usage: { prompt_tokens: 100, completion_tokens: 20 } };
+  }
   const fill = payload.kind === 'fill';
   const primary = model === env.GRADER_MODEL;
   const repairing = params.messages.length > 2;                                     // the repair call (model.js) adds two messages

@@ -1071,3 +1071,59 @@ cannot grade stays `pending` (retried by the 15-minute cron and by a GET
 when due; `unavailable` after 6 tries or 24 hours). One version waits at a
 time, three a day. The student is emailed only at a confirmed address.
 Delete My Record removes `assignments` rows (section 10).
+
+## 17. The oral exam (Dr. Cook, 5 Dec 2026)
+
+For the M.Div. and Th.M. tracks (and the JTS track once it exists). Purpose:
+make it hard to pass with AI-written answers, and show the student has
+learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
+`worker/grading/oral.js`, `public/assets/js/cts-oral.js`; staff:
+`/staff/grading/oral`; test: `test/oral-exam.api.mjs`.
+
+- Scope `or:<pages>`. Five short-answer questions, each from a different
+  unit, drawn from the course's own unit keys, new for every attempt.
+- The student speaks. `POST /api/oral/transcribe` sends the recording to
+  Workers AI Whisper (`@cf/openai/whisper-large-v3-turbo`, about $0.0005 a
+  minute), and the recording is dropped. The words go through `/api/grade`
+  like any short answer, and must be the server's own transcript, word for word.
+- After each answer the AI asks one follow-up question built on what the
+  student said (`POST /api/oral/followup`), and grades the spoken answer to
+  it (`/api/oral/followup/answer`). A question counts only when the answer
+  and the follow-up both meet the standard. Four of five pass. If the model
+  cannot ask, a fixed question is used; if it cannot grade, the follow-up
+  counts as met and staff see "ungraded".
+- Speaking is required. Staff may excuse a student (deaf, speech-impaired)
+  on `/staff/grading/oral` (`oral_exemptions`); that student may type, with
+  pasting blocked, and the answers are kept as typed.
+- No race: a minute to begin speaking (recording then starts by itself), up
+  to ten minutes an answer, two hours for the sitting. A fail waits 24 hours.
+- Flags for a person, never a verdict: leaving the page while a question is
+  open, a slow start, a typed answer, an ungraded follow-up, and a written
+  unit answer to the same question that met the standard when the spoken one
+  did not. All on `/staff/grading/oral` with the transcripts.
+- A pass is written to `textbook_results` as `oral-<pages>`. Not yet a
+  requirement of any credential: `worker/awards.js` does not list it until
+  Dr. Cook sets a date. No camera.
+- Only this page may use the microphone (`worker/index.js` permissions-policy).
+
+### The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates)
+
+- Scope `od:thm` / `od:mdiv`. Opens once the degree's courses are on the
+  record. Ten questions, one from each of ten courses the student completed at
+  a master's level, with the same follow-ups; 80% must meet the standard. The
+  draw is kept on the attempt (`attempts.draw_json`). Three hours.
+- `POST /api/certificate` refuses a Th.M. or M.Div. (409, `needs:
+  'degree-oral'`) until `oral-degree-<degree>` is in `textbook_results`. This
+  applies when the degree is awarded, however long ago the courses were done.
+  The diploma page links to `/CTSOralExam.html?degree=<degree>`.
+- Follow-ups: one for most students, with a second chance if the first falls
+  short. The page tells everyone "10 to 15 questions" and "one or two
+  follow-ups", and that degrees may be reviewed.
+- Closer review (`oral_watch`): a student the rules flag (more than 10 units in
+  one day; most units imported from the old site; two or more spoken answers
+  short where the written answer met the standard) or staff flag gets 15
+  questions from the courses finished fastest, must meet both follow-ups on
+  every answer, and their diploma waits (`needs: 'review'`) until staff release
+  it on `/staff/grading/oral`. Staff may also clear a student. Nothing the
+  student sees says they are flagged.
+- Tests skip the degree oral with `x-test-degree-oral: off` (AI_FAKE only).

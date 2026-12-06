@@ -136,7 +136,7 @@ export function heardSummary(rows) {
 /* One row per student, everything the roster shows, computed once. */
 async function roster(env, asOf = new Date()) {
   const rows = (await env.DB.prepare(
-    `SELECT s.rowid AS n, a.*, d.foundation_done, d.assoc_done, d.masters_done, d.mdiv_core_done
+    `SELECT s.rowid AS n, s.bachelor, a.*, d.foundation_done, d.assoc_done, d.masters_done, d.mdiv_core_done
      FROM student_activity a JOIN students s ON s.id = a.student_id JOIN degree_progress d ON d.student_id = a.student_id
      WHERE lower(COALESCE(a.email, '')) <> 'tester@chapalaseminary.org'
      ORDER BY a.last_progress_at DESC`).all()).results ?? [];
@@ -164,7 +164,7 @@ async function roster(env, asOf = new Date()) {
       last_progress: String(r.last_progress_at).slice(0, 10), days_since_progress: days,
       status: !started ? (days >= NOT_STARTED_DAYS ? 'not started' : 'new') : days >= QUIET_DAYS ? 'quiet' : 'active',
       notes: r.contact_opt_out_at ? 'stopped' : 'on', last_note: String(r.last_contacted_at || '').slice(0, 10),
-      registered: String(r.created_at).slice(0, 10), heard: r.heard || '',
+      registered: String(r.created_at).slice(0, 10), heard: r.heard || '', bachelor: r.bachelor || '',
     };
   }));
 }

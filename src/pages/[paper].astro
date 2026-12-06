@@ -63,9 +63,19 @@ const book = { slug: paper.slug, page: paper.page, course: paper.course, title: 
     <table class="tb-rubric">
       <tr><th><span class="lang-en">Part</span><span class="lang-es">Parte</span><span class="lang-fr">Partie</span></th><th><span class="lang-en">Points</span><span class="lang-es">Puntos</span><span class="lang-fr">Points</span></th><th><span class="lang-en">What is looked for</span><span class="lang-es">Lo que se busca</span><span class="lang-fr">Ce qui est attendu</span></th></tr>
       {paper.criteria.map((c) => (
-        <tr><td><span class="lang-en">{c.name.en}</span><span class="lang-es">{c.name.es}</span><span class="lang-fr">{c.name.en}</span></td><td>{c.points}</td><td><span class="lang-en">{c.look.en}</span><span class="lang-es">{c.look.es}</span><span class="lang-fr">{c.look.en}</span></td></tr>
+        <tr data-criterion={c.id}><td><span class="lang-en">{c.name.en}</span><span class="lang-es">{c.name.es}</span><span class="lang-fr">{c.name.en}</span></td><td>{c.points}</td><td><span class="lang-en">{c.look.en}</span><span class="lang-es">{c.look.es}</span><span class="lang-fr">{c.look.en}</span></td></tr>
       ))}
     </table>
+    {/* The topics' wording for the form's topic list (cts-paper.js). Hidden: the
+        list is the select below. Here so that a dictionary language's page
+        pairs each topic with its translation like any other passage
+        (src/data/interface/static/<lang>/Papers.json, tools/language-paper-pages.mjs).
+        French has no topic wording yet and keeps the English, as the rubric does. */}
+    <ul id="pp-topic-text" hidden>
+      {paper.topics.map((tp) => (
+        <li data-topic={tp.id}><span class="lang-en">{tp.en}</span><span class="lang-es">{tp.es}</span><span class="lang-fr">{tp.en}</span></li>
+      ))}
+    </ul>
   </section>
 
   <section class="card tb-test" id="tb-test">

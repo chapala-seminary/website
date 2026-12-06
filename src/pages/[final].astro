@@ -9,6 +9,7 @@
  * The pledge and the note for AI assistants come with the layout
  * (cts-integrity.js, mounted on #tb-questions). The page's script is
  * public/assets/js/cts-final.js. Not a requirement of any track yet. */
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Textbook from '../layouts/Textbook.astro';
 import catalog from '../../worker/catalog.json';
@@ -29,6 +30,10 @@ const { final, course, accent } = Astro.props;
 const entry = (catalog as any).assessments?.[final.slug];
 if (!entry || entry.kind !== 'final') throw new Error(`worker/catalog.json does not carry the final ${final.slug}: run node tools/gen-worker-catalog.mjs`);
 const masters = final.page.replace(/Final$/, 'Masters');
+// A course without a master's page yet (Islam) links back to its first unit, as its paper page does.
+const back = existsSync(`public/${masters}.html`)
+  ? { href: `/${masters}.html`, en: "Master's requirements", es: 'Requisitos de maestría', fr: 'Exigences du master' }
+  : { href: `/${final.page.replace(/Final$/, 'Unit1')}.html`, en: 'The course', es: 'El curso', fr: 'Le cours' };
 const scope = `fn:${final.slug}`;
 /* Wording only: never an answer, a model answer or a rubric (tools/verify-no-keys.mjs). */
 const data = JSON.stringify({
@@ -36,17 +41,17 @@ const data = JSON.stringify({
   fill: final.fill.map((q, i) => ({ qid: `${scope}/fill/${i}`, prompt: q.prompt, ...(q.reading ? { reading: q.reading } : {}) })),
   sa: final.sa.map((q, i) => ({ qid: `${scope}/sa/${i}`, prompt: q.prompt })),
 }).replace(/</g, '\\u003c');
-const book = { slug: final.slug, page: final.page, course: final.course, title: { ...final.title, fr: final.title.en }, edition: 'final' };
+const book = { slug: final.slug, page: final.page, course: final.course, title: { ...final.title, fr: final.title.fr ?? final.title.en }, edition: 'final' };
 const nf = final.fill.length, ns = final.sa.length;
 ---
 <Textbook kind="final" book={book} course={course} accent={accent} sync={true} scripts={['/assets/js/cts-final.js']}
-  back={{ href: `/${masters}.html`, en: "Master's requirements", es: 'Requisitos de maestría', fr: 'Exigences du master' }}>
+  back={back}>
   <section class="card tb-about" data-cts-chrome>
     <h2><span class="lang-en">Optional review exam</span><span class="lang-es">Examen de repaso opcional</span><span class="lang-fr">Examen de révision facultatif</span></h2>
     <p>
       <span class="lang-en">{nf} fill-in-the-blank questions from both parts of the five readings, and {ns} written questions that connect the whole course. You need {final.pass.fill} of {nf} fill-ins and {final.pass.sa} of {ns} written answers that meet the standard. Each written answer may be up to {final.maxChars.toLocaleString('en-US')} characters (about {Math.round(final.maxChars / 6 / 10) * 10} words). Answers are graded by the seminary's server; a written answer that meets the standard is kept if you need to try again. If you fall short, review the course and try again after a short wait.</span>
       <span class="lang-es">{nf} preguntas para completar sobre ambas partes de las cinco lecturas, y {ns} preguntas escritas que relacionan todo el curso. Necesita {final.pass.fill} de {nf} respuestas para completar y {final.pass.sa} de {ns} respuestas escritas que cumplan el nivel. Cada respuesta escrita puede tener hasta {final.maxChars.toLocaleString('es-MX')} caracteres (unas {Math.round(final.maxChars / 6 / 10) * 10} palabras). Las respuestas las califica el servidor del seminario; una respuesta escrita que cumple el nivel se conserva si necesita intentarlo de nuevo. Si no alcanza la nota, repase el curso e inténtelo de nuevo tras una breve espera.</span>
-      <span class="lang-fr">{nf} questions à compléter sur les deux parties des cinq lectures, et {ns} questions écrites qui relient tout le cours. Il faut {final.pass.fill} bonnes réponses sur {nf} et {final.pass.sa} réponses écrites sur {ns} qui atteignent le niveau requis. Chaque réponse écrite peut compter jusqu’à {final.maxChars} caractères. Les réponses sont corrigées par le serveur du séminaire ; une réponse écrite qui atteint le niveau est conservée si vous devez réessayer. Les questions sont en anglais et en espagnol.</span>
+      <span class="lang-fr">{nf} questions à compléter sur les deux parties des cinq lectures, et {ns} questions écrites qui relient tout le cours. Il faut {final.pass.fill} bonnes réponses sur {nf} et {final.pass.sa} réponses écrites sur {ns} qui atteignent le niveau requis. Chaque réponse écrite peut compter jusqu’à {final.maxChars} caractères. Les réponses sont corrigées par le serveur du séminaire ; une réponse écrite qui atteint le niveau est conservée si vous devez réessayer.</span>
     </p>
     <p>
       <span class="lang-en">This is an optional review for M.Div. and Th.M. students who want to check that they have the whole course: it is not required, and nothing in any student's course, certificate or degree depends on it. A pass is kept in your record.</span>

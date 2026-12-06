@@ -201,9 +201,10 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   // (#318) sit in the same schedule and are checked in masters-assessments.test.mjs
   const dated = Object.entries(SCHED).filter(([slug]) => catalog.textbooks[slug]);
   const electives = dated.filter(([slug]) => slug.startsWith('elec'));
-  ok(dated.length === 48, 'post-activation: 48 explicitly dated examinations in the academic schedule', dated.length);
-  ok(electives.length === 40 && dated.length - electives.length === 8,
-    'post-activation: 40 elective and eight foundation/core reading tests', {
+  ok(dated.length === 50, 'post-activation: 50 explicitly dated examinations in the academic schedule', dated.length);
+  // ...the eight foundation/core reading tests plus the Islam course's textbook and reading tests (Dr. Cook, 5 Dec 2026)
+  ok(electives.length === 40 && dated.length - electives.length === 10,
+    'post-activation: 40 elective tests, eight foundation/core reading tests and the two Islam course tests', {
       elective: electives.length, core: dated.length - electives.length,
     });
 

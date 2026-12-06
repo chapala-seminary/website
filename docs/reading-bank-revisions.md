@@ -62,6 +62,16 @@ The new revisions generate Tamil reviews as well. The sync adds 328 rows and
 changes none. `test/tamil-pinned-release.test.mjs` proves that only Tamil was
 added, against the frozen copies in each release's `history/`.
 
+The Creole release (3 Dec 2026) adds only Haitian Creole prompts, answers and
+accepted answers to the Baptist C2–5 and Pentecostal C3–5 banks, as two new
+revisions: `ht-bap-20261203` retains `ta-bap-20261203` and `wayne-20261130`;
+`ht-pc-20261203` retains `ta-pc-20261203`, `sw-pc-20261201` and
+`wayne-20261130`. Pentecostal C2 already had Creole and stays on
+`ta-pc-20261203`. A frozen review may contain passages that are still English text on the
+language page (three Tamil Baptist passages are); those are kept as served.
+The sync adds 287 rows and changes no pinned row.
+`test/creole-pinned-release.test.mjs` proves that only Creole was added.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
@@ -69,6 +79,7 @@ node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.tes
 ASSESSMENT_KEYS=/path/to/private/keys node test/reading-bank-release.test.mjs
 ASSESSMENT_KEYS=/path/to/private/keys node test/swahili-pentecostal-release.test.mjs --built
 ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-pinned-release.test.mjs --built
+ASSESSMENT_KEYS=/path/to/private/keys node test/creole-pinned-release.test.mjs --built
 ```
 
 These exercise the actual importer, sync plan, production API handlers and queue
