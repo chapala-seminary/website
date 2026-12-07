@@ -1185,8 +1185,8 @@ window.CTS_FILL_DATA["wisespeak"] = {
   },
   {
    "prompt": {
-    "en": "Mehrabian's research suggests communication is seven percent verbal, thirty-eight percent vocal, and fifty-five percent ____.",
-    "es": "La investigación de Mehrabian sugiere que la comunicación es siete por ciento verbal, treinta y ocho por ciento vocal y cincuenta y cinco por ciento ____."
+    "en": "When words and tone conflict about feelings, Mehrabian found that listeners rely on words seven percent, on voice thirty-eight percent, and on ____ expression fifty-five percent.",
+    "es": "Cuando las palabras y el tono no concuerdan acerca de los sentimientos, Mehrabian halló que los oyentes se fían de las palabras en un siete por ciento, de la voz en un treinta y ocho por ciento y de la expresión ____ en un cincuenta y cinco por ciento."
    },
    "answer": {
     "en": "facial",
@@ -1194,10 +1194,11 @@ window.CTS_FILL_DATA["wisespeak"] = {
    },
    "accept": {
     "en": [
-     "facial expressions"
+     "face",
+     "the face"
     ],
     "es": [
-     "expresiones faciales"
+     "del rostro"
     ]
    }
   },
@@ -1239,8 +1240,8 @@ window.CTS_FILL_DATA["wisespeak"] = {
   },
   {
    "prompt": {
-    "en": "Because he preached so powerfully, the city named John Chrysostom \"____ Mouth.\"",
-    "es": "Porque predicaba con tanto poder, la ciudad llamó a Juan Crisóstomo «Boca de ____»."
+    "en": "Because of his powerful preaching, the church later named John Chrysostom \"____ Mouth.\"",
+    "es": "Por su poderosa predicación, la iglesia más tarde llamó a Juan Crisóstomo «Boca de ____»."
    },
    "answer": {
     "en": "Golden",
