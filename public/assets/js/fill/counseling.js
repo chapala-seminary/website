@@ -511,7 +511,7 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "\"He that answereth a matter before he heareth it, it is ____ and shame unto him\" (Proverbs 18:13).",
+    "en": "\"He who answers a matter before he hears it, it is ____ and shame to him\" (Proverbs 18:13).",
     "es": "\"El que responde palabra antes de oír, le es ____ y vergüenza\" (Proverbios 18:13)."
    },
    "answer": {
@@ -621,6 +621,11 @@ window.CTS_FILL_DATA["counseling"] = {
    "answer": {
     "en": "gypsy",
     "es": "gitano"
+   },
+   "accept": {
+    "en": [
+     "shopper"
+    ]
    }
   },
   {
@@ -864,16 +869,16 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "\"And why beholdest thou the mote that is in thy brother's eye, but considerest not the ____ that is in thine own eye?\" (Matthew 7:3).",
+    "en": "\"And why do you look at the speck in your brother's eye, but do not consider the ____ in your own eye?\" (Matthew 7:3).",
     "es": "\"¿Y por qué miras la paja que está en el ojo de tu hermano, y no echas de ver la ____ que está en tu propio ojo?\" (Mateo 7:3)."
    },
    "answer": {
-    "en": "beam",
+    "en": "plank",
     "es": "viga"
    },
    "accept": {
     "en": [
-     "plank",
+     "beam",
      "log"
     ],
     "es": []
@@ -945,7 +950,7 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "Drakeford called pinpointing biblical specificity: \"Whatsoever thy hand findeth to do, do it with thy ____\" (Eccl 9:10).",
+    "en": "Drakeford called pinpointing biblical specificity: \"Whatever your hand finds to do, do it with your ____\" (Eccl 9:10).",
     "es": "Drakeford llamó al especificar precisión bíblica: \"Todo lo que te viniere a la mano para hacer, hazlo según tus ____\" (Ecl 9:10)."
    },
    "answer": {
@@ -1055,7 +1060,7 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "\"Where no counsel is, the people fall: but in the multitude of counsellors there is ____\" (Proverbs 11:14).",
+    "en": "\"Where there is no counsel, the people fall; but in the multitude of counselors there is ____\" (Proverbs 11:14).",
     "es": "\"Donde no hay consejo, el pueblo cae, mas en la multitud de consejeros hay ____\" (Proverbios 11:14)."
    },
    "answer": {
@@ -1200,7 +1205,7 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "Solomon wrote, \"A ____ man foreseeth the evil, and hideth himself: but the simple pass on, and are punished\" (Prov 22:3).",
+    "en": "Solomon wrote, \"A ____ man foresees evil and hides himself, but the simple pass on and are punished\" (Prov 22:3).",
     "es": "Salomón escribió: \"El ____ ve el mal y se esconde; mas los simples pasan y reciben el daño\" (Prov 22:3)."
    },
    "answer": {
@@ -1260,16 +1265,16 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "Sin is rarely contained within the sinner: \"None of us liveth to himself, and no man ____ to himself\" (Rom 14:7).",
+    "en": "Sin is rarely contained within the sinner: \"For none of us lives to himself, and no one ____ to himself\" (Rom 14:7).",
     "es": "El pecado rara vez se contiene dentro del pecador: \"Porque ninguno de nosotros vive para sí, y ninguno ____ para sí\" (Rom 14:7)."
    },
    "answer": {
-    "en": "dieth",
+    "en": "dies",
     "es": "muere"
    },
    "accept": {
     "en": [
-     "dies"
+     "dieth"
     ],
     "es": []
    }
@@ -1388,16 +1393,16 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "Scripture is given \"that the man of God may be perfect, throughly ____ unto all good works\" (2 Tim 3:17).",
+    "en": "Scripture is given \"that the man of God may be complete, thoroughly ____ for every good work\" (2 Tim 3:17).",
     "es": "La Escritura es dada \"a fin de que el hombre de Dios sea perfecto, enteramente ____ para toda buena obra\" (2 Tim 3:17)."
    },
    "answer": {
-    "en": "furnished",
+    "en": "equipped",
     "es": "preparado"
    },
    "accept": {
     "en": [
-     "equipped"
+     "furnished"
     ],
     "es": [
      "capacitado"
@@ -1625,17 +1630,17 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "James wrote, \"Confess your ____ one to another, and pray one for another, that ye may be healed\" (Jas 5:16).",
+    "en": "James wrote, \"Confess your ____ to one another, and pray for one another, that you may be healed\" (Jas 5:16).",
     "es": "Santiago escribió: \"Confesaos vuestras ____ unos a otros, y orad unos por otros, para que seáis sanados\" (Stg 5:16)."
    },
    "answer": {
-    "en": "faults",
+    "en": "trespasses",
     "es": "ofensas"
    },
    "accept": {
     "en": [
-     "sins",
-     "trespasses"
+     "faults",
+     "sins"
     ],
     "es": [
      "pecados",
@@ -1645,7 +1650,7 @@ window.CTS_FILL_DATA["counseling"] = {
   },
   {
    "prompt": {
-    "en": "\"The effectual fervent prayer of a ____ man availeth much\" (Jas 5:16).",
+    "en": "\"The effective, fervent prayer of a ____ man avails much\" (Jas 5:16).",
     "es": "\"La oración eficaz del ____ puede mucho\" (Stg 5:16)."
    },
    "answer": {
