@@ -1070,7 +1070,12 @@ and writes `textbook_results(<slug>)`; otherwise "revise". A paper the model
 cannot grade stays `pending` (retried by the 15-minute cron and by a GET
 when due; `unavailable` after 6 tries or 24 hours). One version waits at a
 time, three a day. The student is emailed only at a confirmed address.
-Delete My Record removes `assignments` rows (section 10).
+Delete My Record removes `assignments` rows (section 10). The paper's file
+(`src/content/papers/<slug>.json`) carries each topic and rubric line in
+English, Spanish and French; the French is for the French page only. The
+grader is given the English topic and rubric whatever the page language
+(`tools/gen-worker-catalog.mjs` copies only `en` into the catalog's topics and
+criteria), so adding or changing the French changes nothing in grading.
 
 ## 17. The oral exam (Dr. Cook, 5 Dec 2026)
 

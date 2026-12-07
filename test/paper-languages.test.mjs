@@ -43,6 +43,23 @@ test('the template gives the form its topics and rubric rows to read', () => {
   assert.match(tpl, /<tr data-criterion=\{c\.id\}>/);
 });
 
+test('every paper carries its title, topics and rubric in French, and the template shows them', () => {
+  for (const f of fs.readdirSync('src/content/papers')) {
+    const p = JSON.parse(fs.readFileSync(`src/content/papers/${f}`, 'utf8'));
+    assert.ok(p.title.fr?.trim() && p.title.fr !== p.title.en, `${f}: title.fr`);
+    for (const t of p.topics) assert.ok(t.fr?.trim() && t.fr !== t.en, `${f}: topic ${t.id}`);
+    for (const c of p.criteria) for (const k of ['name', 'look']) assert.ok(c[k].fr?.trim() && c[k].fr !== c[k].en, `${f}: ${c.id}.${k}`);
+  }
+  const tpl = fs.readFileSync('src/pages/[paper].astro', 'utf8');
+  for (const s of ['{tp.fr ?? tp.en}', '{c.name.fr ?? c.name.en}', '{c.look.fr ?? c.look.en}', 'fr: paper.title.fr ?? paper.title.en']) assert.ok(tpl.includes(s), s);
+  // The grader reads English only: the catalog's topics and criteria carry no French.
+  const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
+  for (const a of Object.values(catalog.assessments).filter((a) => a.kind === 'paper')) {
+    for (const t of a.topics) assert.deepEqual(Object.keys(t), ['id', 'en']);
+    for (const c of a.criteria) assert.deepEqual(Object.keys(c), ['id', 'points', 'en']);
+  }
+});
+
 for (const lang of PAPER_LANGS) {
   test(`${lang}: Papers.json translates every passage of all ${papers.length} paper pages`, () => {
     const file = `src/data/interface/static/${lang}/Papers.json`;
