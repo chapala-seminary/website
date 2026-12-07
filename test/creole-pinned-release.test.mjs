@@ -1,7 +1,10 @@
 // Haitian Creole for the seven pinned Baptist C2-5 and Pentecostal C3-5 reading
 // banks, published as new revisions: ht-bap-20261203 (retains ta-bap-20261203
 // and wayne-20261130) and ht-pc-20261203 (retains ta-pc-20261203,
-// sw-pc-20261201 and wayne-20261130). Pentecostal C2 stays on ta-pc-20261203.
+// sw-pc-20261201 and wayne-20261130). Pentecostal C2 stays on ta-pc-20261203,
+// or on a later release that retains it (the Portuguese pt-pc2-20261206). A
+// Creole revision may since be retained by a later release (the Portuguese
+// pt-bap-20261206 and pt-pc-20261206); its frozen copy there is what is checked.
 // Proves that only Creole was added, that every earlier row/review is
 // unchanged, and that the actual grader accepts every Creole key. Failures
 // name a stage, never a key.
@@ -21,7 +24,8 @@ try{
  const keys=resolveKeysRoot('.'),rows=readingKeyRows({root:'.',keysRoot:keys,catalog:JSON.parse(fs.readFileSync('worker/catalog.json'))});
  let banks=0,questions=0,accepted=0,rejected=0,pinned=0,added=0,reviews=0,priorReviews=0;
  stage='Pentecostal C2 unchanged';
- assert.equal(JSON.parse(fs.readFileSync('src/content/readings/elecpctworeadings.json')).keyRevision,'ta-pc-20261203');
+ const pc2=JSON.parse(fs.readFileSync('src/content/readings/elecpctworeadings.json')).keyRevision;
+ assert.ok(pc2==='ta-pc-20261203'||previousReadingBanks(keys,pc2,'elecpctworeadings').some(p=>p.reading.keyRevision==='ta-pc-20261203'));
  for(const r of releases){
   stage=r.revision+' manifest';
   const dir=path.join(keys,'reading-releases',r.revision),manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));
@@ -33,7 +37,11 @@ try{
   for(const older of r.previous.slice(1)){stage=`${r.revision} ${older} copy`;const a=path.join(dir,'history',older),b=path.join(keys,'reading-releases',r.prior,'history',older);for(const rel of Object.keys(JSON.parse(fs.readFileSync(path.join(b,'manifest.json'))).files).concat('manifest.json'))assert.ok(fs.readFileSync(path.join(a,rel)).equals(fs.readFileSync(path.join(b,rel))));}
   for(const[ci,slug]of r.slugs.entries()){
    stage=`${slug} public selection`;
-   const pub=JSON.parse(fs.readFileSync(`src/content/readings/${slug}.json`)),priv=JSON.parse(fs.readFileSync(path.join(dir,'readings',`${slug}.json`)));
+   const page=JSON.parse(fs.readFileSync(`src/content/readings/${slug}.json`)),current=page.keyRevision;
+   const later=current===r.revision?null:previousReadingBanks(keys,current,slug).find(p=>p.reading.keyRevision===r.revision);
+   assert.ok(current===r.revision||later);
+   const pub=later?later.reading:page,priv=JSON.parse(fs.readFileSync(later?path.join(later.root,'keys','readings',`${slug}.json`):path.join(dir,'readings',`${slug}.json`)));
+   if(later)assert.deepEqual(priv,JSON.parse(fs.readFileSync(path.join(dir,'readings',`${slug}.json`))));
    assert.ok(pub.keyRevision===r.revision&&pub.test.revision===r.revision&&priv.keyRevision===r.revision&&pub.source.file===`assessment-keys/reading-releases/${r.revision}/readings/${slug}.json`);
    const olds=previousReadingBanks(keys,r.revision,slug);assert.deepEqual(olds.map(o=>o.reading.keyRevision),r.previous);
    const prev=olds[0];
@@ -60,10 +68,10 @@ try{
    }
    if(built){
     stage=`${slug} built reviews`;
-    for(const lang of r.languages){const file=`dist/assets/exam-review/${slug}@${r.revision}.${lang}.json`,d=JSON.parse(fs.readFileSync(file));assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40&&d.questions.every(q=>q.lang===lang||q.lang==='en'));reviews++;}
+    for(const lang of r.languages){const file=`dist/assets/exam-review/${slug}@${r.revision}.${lang}.json`,d=JSON.parse(fs.readFileSync(file));assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40&&d.questions.every(q=>q.lang===lang||q.lang==='en'));if(later)assert.ok(fs.readFileSync(file).equals(later.reviews[lang].bytes));reviews++;}
     for(const old of olds)for(const[lang,review]of Object.entries(old.reviews)){assert.ok(fs.readFileSync(`dist/assets/exam-review/${slug}@${old.reading.keyRevision}.${lang}.json`).equals(review.bytes));priorReviews++;}
     const html=fs.readFileSync(`dist/ht/${r.page(ci)}Test.html`,'utf8'),m=html.match(/window\.CTS_TEXTBOOK_TEST\s*=\s*(\{[^<]*\})\s*;/);assert.ok(m);const data=JSON.parse(m[1]);
-    assert.ok(data.scope===`rd:${slug}@${r.revision}`&&data.revision===r.revision&&data.questions.length===0);
+    assert.ok(data.scope===`rd:${slug}@${current}`&&data.revision===current&&data.questions.length===0);
    }
    banks++;
   }
