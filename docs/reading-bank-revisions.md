@@ -87,6 +87,26 @@ course's Portuguese digest. The sync adds 328 rows and changes none.
 `test/portuguese-pinned-release.test.mjs` proves that only Portuguese was
 added; the Creole and Tamil tests check their revisions' frozen copies.
 
+The Tamil Bible-wording release (7 Dec 2026) puts the Tamil Union Version
+quotations, held back on 3 Dec 2026, into the Tamil digests of seven pinned
+rooms (Baptist C2–4, Pentecostal C2–5). No question, key or language changes;
+the new revisions only re-pin the same banks so that new Tamil reviews quote
+the corrected digests: `ta2-bap-20261207` (Baptist C2–4) retains
+`pt-bap-20261206`, `ht-bap-20261203`, `ta-bap-20261203` and `wayne-20261130`;
+`ta2-pc-20261207` (Pentecostal C3–5) retains `pt-pc-20261206`,
+`ht-pc-20261203`, `ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`;
+`ta2-pc2-20261207` (Pentecostal C2) retains `pt-pc2-20261206`,
+`ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`. Baptist C5 had no
+correction and stays on `pt-bap-20261206`. A review anchor is a fingerprint of
+its paragraph, so a corrected paragraph would lose the anchor a frozen review
+links to; `src/data/exam-review-anchor-aliases.json` names, per page, each such
+old anchor and the corrected paragraph that now carries it (12 anchors), and
+`tools/exam-review.mjs` adds it there. Review pins are copied from the previous
+revisions; the 17 Tamil pins whose passage was corrected follow it. The sync
+adds 287 rows and changes none. `test/tamil-bible-pinned-release.test.mjs`
+proves that only Tamil review passages changed, and only to the corrected
+paragraph.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
@@ -96,6 +116,7 @@ ASSESSMENT_KEYS=/path/to/private/keys node test/swahili-pentecostal-release.test
 ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-pinned-release.test.mjs --built
 ASSESSMENT_KEYS=/path/to/private/keys node test/creole-pinned-release.test.mjs --built
 ASSESSMENT_KEYS=/path/to/private/keys node test/portuguese-pinned-release.test.mjs --built
+ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-bible-pinned-release.test.mjs --built
 ```
 
 These exercise the actual importer, sync plan, production API handlers and queue

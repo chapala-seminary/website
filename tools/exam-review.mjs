@@ -46,6 +46,8 @@ const prefix = lang => lang === 'en' ? '/' : `/${lang}/`;
 const LIVE = (process.env.CTS_GRADING_MODE ?? 'live').trim().toLowerCase() !== 'shadow';
 const fingerprint = value => createHash('sha256').update(value).digest('hex').slice(0,16);
 const REFERENCE_FILE = 'src/data/exam-review-references.json';
+const ANCHOR_ALIAS_FILE = 'src/data/exam-review-anchor-aliases.json';
+const anchorAliases = fs.existsSync(ANCHOR_ALIAS_FILE) ? JSON.parse(fs.readFileSync(ANCHOR_ALIAS_FILE,'utf8')) : {};
 // Keep a long source paragraph readable on a phone. Choose a contiguous
 // sentence passage, never rewrite the author or cut a sentence in half.
 function focusedPassage(paragraph, prompt, answers, lang) {
@@ -280,8 +282,15 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
           const url=new URL(q.href,'https://chapalaseminary.org');
           const expected=`/${lang==='en'?'':lang+'/'}${prior.reading.page}.html`;
           if(url.origin!=='https://chapalaseminary.org'||url.pathname!==expected||!/^#cts-review-[a-f0-9]+$/.test(url.hash))throw Error(`${record.slug}: previous review source link differs`);
-          const source=load(url.pathname.slice(1));
-          if(!source?.root.querySelector(`[id="${url.hash.slice(1)}"]`))throw Error(`${record.slug}: previous review source anchor is unavailable`);
+          const source=load(url.pathname.slice(1)),anchor=url.hash.slice(1);
+          // A digest paragraph revised later (e.g. Tamil Bible wording) keeps
+          // the anchor a frozen review links to: src/data/exam-review-anchor-aliases.json
+          // names the revised paragraph by its current fingerprint.
+          if(source&&!source.root.querySelector(`[id="${anchor}"]`)&&anchorAliases[source.file]?.[anchor]){
+            const target=candidates(source.file,lang,null).find(p=>`cts-review-${fingerprint(p.text)}`===anchorAliases[source.file][anchor]);
+            if(target){target.node.insertAdjacentHTML('afterbegin',`<span id="${anchor}"></span>`);source.changed=true;}
+          }
+          if(!source?.root.querySelector(`[id="${anchor}"]`))throw Error(`${record.slug}: previous review source anchor is unavailable`);
         }
         const file=path.join(dist,'assets','exam-review',`${record.slug}@${prior.reading.keyRevision}.${lang}.json`);
         fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,review.bytes);
