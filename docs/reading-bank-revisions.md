@@ -72,6 +72,41 @@ language page (three Tamil Baptist passages are); those are kept as served.
 The sync adds 287 rows and changes no pinned row.
 `test/creole-pinned-release.test.mjs` proves that only Creole was added.
 
+The Portuguese release (6 Dec 2026) adds only Brazilian Portuguese prompts,
+answers and accepted answers to the eight Baptist and Pentecostal C2–5 banks.
+Each bank's own selected revision is retained, so there are three new
+revisions: `pt-bap-20261206` retains `ht-bap-20261203`, `ta-bap-20261203` and
+`wayne-20261130`; `pt-pc-20261206` (Pentecostal C3–5) retains
+`ht-pc-20261203`, `ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`;
+`pt-pc2-20261206` (Pentecostal C2, which was still on `ta-pc-20261203`)
+retains `ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`. Each adds
+Portuguese reviews (`pt` is now an allowed review language). Scripture in
+the Portuguese prompts follows Almeida Revista e Corrigida (ARC), as the
+Portuguese reading digests do, and every Portuguese answer appears in that
+course's Portuguese digest. The sync adds 328 rows and changes none.
+`test/portuguese-pinned-release.test.mjs` proves that only Portuguese was
+added; the Creole and Tamil tests check their revisions' frozen copies.
+
+The Tamil Bible-wording release (7 Dec 2026) puts the Tamil Union Version
+quotations, held back on 3 Dec 2026, into the Tamil digests of seven pinned
+rooms (Baptist C2–4, Pentecostal C2–5). No question, key or language changes;
+the new revisions only re-pin the same banks so that new Tamil reviews quote
+the corrected digests: `ta2-bap-20261207` (Baptist C2–4) retains
+`pt-bap-20261206`, `ht-bap-20261203`, `ta-bap-20261203` and `wayne-20261130`;
+`ta2-pc-20261207` (Pentecostal C3–5) retains `pt-pc-20261206`,
+`ht-pc-20261203`, `ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`;
+`ta2-pc2-20261207` (Pentecostal C2) retains `pt-pc2-20261206`,
+`ta-pc-20261203`, `sw-pc-20261201` and `wayne-20261130`. Baptist C5 had no
+correction and stays on `pt-bap-20261206`. A review anchor is a fingerprint of
+its paragraph, so a corrected paragraph would lose the anchor a frozen review
+links to; `src/data/exam-review-anchor-aliases.json` names, per page, each such
+old anchor and the corrected paragraph that now carries it (12 anchors), and
+`tools/exam-review.mjs` adds it there. Review pins are copied from the previous
+revisions; the 17 Tamil pins whose passage was corrected follow it. The sync
+adds 287 rows and changes none. `test/tamil-bible-pinned-release.test.mjs`
+proves that only Tamil review passages changed, and only to the corrected
+paragraph.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
@@ -80,6 +115,8 @@ ASSESSMENT_KEYS=/path/to/private/keys node test/reading-bank-release.test.mjs
 ASSESSMENT_KEYS=/path/to/private/keys node test/swahili-pentecostal-release.test.mjs --built
 ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-pinned-release.test.mjs --built
 ASSESSMENT_KEYS=/path/to/private/keys node test/creole-pinned-release.test.mjs --built
+ASSESSMENT_KEYS=/path/to/private/keys node test/portuguese-pinned-release.test.mjs --built
+ASSESSMENT_KEYS=/path/to/private/keys node test/tamil-bible-pinned-release.test.mjs --built
 ```
 
 These exercise the actual importer, sync plan, production API handlers and queue
