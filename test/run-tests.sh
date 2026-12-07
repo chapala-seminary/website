@@ -25,6 +25,7 @@ node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
 node test/portuguese-pinned-release.test.mjs --built
+node test/tamil-bible-pinned-release.test.mjs --built
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
