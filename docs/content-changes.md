@@ -1449,6 +1449,16 @@ Dr. Cook approved fixing the errors in the English that the translators found
   setup in Apologetics unit 1.
 * Content and prose baselines re-recorded.
 
+## 7 December 2026 — Dr. Alex Hennis's revisions of Pentecostal Courses 3, 4 and 5 (CTSElecPC3–5)
+
+Dr. Hennis finished reviewing all five courses on 30 November 2026; Dr. Cook asked on 7 December for his revisions of Courses 3–5 to go onto the site.
+
+- **Lesson text, all thirty units:** his revised text, prepared on 1 December on `content/hennis-pc3`, `-pc4` and `-pc5` (with the fact-check corrections from the integrated review already applied), brought onto current beta. Those branches were 203 commits behind and predate Haitian Creole, so each lesson file was rebuilt block by block: a block whose English did not change keeps beta's current text in every language (including later Tamil and Portuguese fixes); a changed or new block takes the branch's text. 478 blocks changed or new. Each unit gains his "Review and Reflection" questions (ungraded) and "Sources and Verification Notes".
+- **Translations:** Spanish, French, Swahili, Portuguese and Tamil of the changed passages from the 1 December branches (marked `machine`). Haitian Creole of the 478 changed blocks: 123 reused word for word from Courses 1–2 and other courses (credit line, biography, headings), 355 written by Claude following `docs/creole-glossary.md`; all marked `machine`. Every Creole block was checked to keep the English HTML tags, source markers ([U…]) and links.
+- **Credit:** the same as Courses 1 and 2: every unit reads "Contributing author and primary reviewer: Dr. Alex Hennis, Global University" and "Revised edition"; Unit 1 carries his biography; the catalog description names him.
+- **Not yet done:** the exam edits. The 1 December review drafts proposed 25 (Course 3), 28 (Course 4) and 35 (Course 5) question changes so the exams match his wording; they were never sent to him and need his approval before the keys change. Also for him to confirm: two Assemblies of God position-paper titles ("Mental Health and Mental Illness", "Worship and Praise") and the Ziefle dissertation note in Course 5 unit 10.
+- Prose baseline re-recorded for the 30 units.
+
 ## 1 December 2026 — Dr. Alex Hennis's revision of Pentecostal and Charismatic Theology (CTSElecPC2)
 
 Approved by Dr. Hennis on 29 November 2026 ("Go ahead with the previous two", covering Courses 1 and 2).
