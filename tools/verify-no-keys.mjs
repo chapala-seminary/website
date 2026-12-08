@@ -47,6 +47,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { COURSES, singleSections } from './single-pages-lib.mjs';
+import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { PRIVATE_READINGS } from './import-readings.mjs';
 import { privateReadingLeaks, finalLeaks, finalQuestions, resolveKeysRoot } from './grading-keys-lib.mjs';
 
@@ -181,7 +182,7 @@ let singlePages = 0;
   const decode = (t) => t.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\"/g, '"').replace(/\\'/g, "'");
   for (const c of Object.values(COURSES)) {
     for (const file of c.family === 'ethics' ? c.files : [c.file]) {
-      for (const v of ['', 'es', 'fr']) {
+      for (const v of SITE_LANGUAGES.map((l) => (l === 'en' ? '' : l))) {
         const f = path.join(dir, v, file);
         if (!fs.existsSync(f)) continue;
         singlePages++;
@@ -203,7 +204,7 @@ let singlePages = 0;
           if ((m = /^UNITS\[(\d+)\] = (\{.*\});$/.exec(ln))) walkKeys(JSON.parse(m[2]), `${rel} UNITS[${m[1]}]`);
           else if (/^UNITS\[\d+\] = /.test(ln)) note(`${rel}: a unit block that is not stripped data`);
           if ((m = /^const (mcQuestions|kwQuestions) = (\[.*\]);$/.exec(ln))) walkKeys(JSON.parse(m[2]), `${rel} ${m[1]}`);
-          if ((m = /^const (FRENCH_COURSE|FRENCH_UNIT|FRENCH_WISESPEAK)=(.*);$/.exec(ln))) walkKeys(JSON.parse(m[2]), `${rel} ${m[1]}`);
+          if ((m = /^const (FRENCH_COURSE|FRENCH_UNIT|FRENCH_WISESPEAK|LANG_EXAMS)=(.*);$/.exec(ln))) walkKeys(JSON.parse(m[2]), `${rel} ${m[1]}`);
         }
         if (c.family === 'ethics' && !/^const mcQuestions = \[\{/m.test(code)) note(`${rel}: the multiple-choice block is not stripped data`);
         if (/\.answer\.fr\s*=/.test(code)) note(`${rel}: French fill-in answers are still written into the page`);

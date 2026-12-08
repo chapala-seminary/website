@@ -14,6 +14,7 @@ import { LANGUAGES, NAMES, localeHref, localizeMarkup, renderLanguageLesson, mar
 import { frenchLanding, frenchLibraryCards } from '../src/lib/french-landing.ts';
 import { frenchWiseSpeak } from './french-wisespeak.mjs';
 import { frenchStaticCourse } from './french-static-courses.mjs';
+import { examLanguagePage } from './static-exam-languages.mjs';
 import { frenchInterface } from '../src/lib/french-interface.ts';
 import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fallbackNotice, frenchTypography } from '../src/lib/french-pages.ts';
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
@@ -137,6 +138,8 @@ export function buildLanguagePages(dir) {
       if (lang === 'fr' && file === 'CTS_WiseSpeak_Preaching.html') frenchWiseSpeak(root);
       // Narrative Preaching, Counseling and Ethics: French machine drafts (tools/french-static-courses.mjs).
       const staticDraft = lang === 'fr' && frenchStaticCourse(root, file);
+      // Their exams in Swahili, Portuguese, Tamil and Creole (tools/static-exam-languages.mjs).
+      const staticExam = fromDictionary(lang) && examLanguagePage(root, file, lang);
       const html = root.querySelector('html'), body = root.querySelector('body'), head = root.querySelector('head');
       if (!html || !body || !head) continue;
       // The legacy controls stay as hidden hooks for old inline scripts. All
@@ -169,7 +172,7 @@ export function buildLanguagePages(dir) {
       const room = roomsData.rooms[file.replace(/\.html$/, '')];
       if (lang === 'fr' && room && room.kind !== 'honors') frenchRoom(root, frBookTitle);
       // A later language's reading-room digests, kept beside the page (tools/import-language-books.mjs).
-      // a single-page course keeps its English exam for now: said on the page
+      // a single-page course's exam is translated question by question (tools/static-exam-languages.mjs)
       const staticPage = fromDictionary(lang) && (addLanguageBlocks(root, file, lang), addStaticPairs(root, file, lang));
       root = parse(localizeMarkup(root.toString(), lang, sourceLang), { comment: true, parseNoneClosedTags: true });
       const b = root.querySelector('body'), h = root.querySelector('head');
@@ -223,13 +226,13 @@ export function buildLanguagePages(dir) {
       // A static page translated from src/data/interface/static/: counted after the dictionary has run, so a
       // page with nothing left in English is called a draft translation, not "partly translated" (the browser
       // assistant's Swahili check, 30 Oct 2026). Empty fallback markers say nothing to a reader. A single-page
-      // course still keeps its English exam, so it stays "partly translated".
+      // course whose exam is not yet wholly translated (tools/static-exam-languages.mjs) stays "partly translated".
       const englishLeft = root.querySelectorAll('[data-cts-fallback]').some(el => content(el) && el.textContent.trim());
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
         : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
           : paperTranslated ? dictPending(root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : 'draftAnswers')
-          : staticPage ? dictPending(englishLeft || asks ? 'partlyTranslated' : 'draftPage')
+          : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
       const controls = control(file, lang, sourceLang, translated);

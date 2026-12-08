@@ -971,7 +971,7 @@ passed after the last unit completes it (`completeCourseIfDone` ->
 no `units` there) and is unchanged.
 
 **The pages.** `tools/single-pages.mjs` runs when the build finishes, after the
-language pages, on `X.html`, `es/X.html` and `fr/X.html` of the 13 pages:
+language pages, on `X.html` and every language's copy (`es/`, `fr/`, `sw/`, `pt/`, `ta/`, `ht/`) of the 13 pages:
 
 - *live*: the unit data in each page keeps only wording (a question, its
   options); the French draft literals lose `why`, `model`, `kw`, `answer`,
@@ -984,7 +984,7 @@ language pages, on `X.html`, `es/X.html` and `fr/X.html` of the 13 pages:
 - *shadow*: the page is untouched; `cts-shadow.js` and `cts-shadow-single.js`
   post each submitted unit (`sp:` ids) to `/api/shadow`.
 
-`tools/verify-no-keys.mjs` fails a live build if any of the 39 pages (or the fill
+`tools/verify-no-keys.mjs` fails a live build if any of the 91 pages (13 in each of the seven languages) (or the fill
 data) carries a key field, a French key, or a model answer or explanation of 40
 characters or more in a script. Left on the pages on purpose: the WiseSpeak
 practice exercises (`U1_ANSWERS`, `U7_FILL`), which never count for credit.

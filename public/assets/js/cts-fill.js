@@ -92,7 +92,17 @@
     return normalise(fold(s)).trim().replace(/^(?:a|an|the|el|la|los|las|lo|un|una|unos|unas|le|les|l|une|des) (?=\S)/, "");
   }
 
-  function fillCodes() { var l = window.CTSLanguage?.lang; return l === "fr" || l === "pt" || l === "ta" || l === "ht" ? [l, "en"] : ["en", "es"]; }
+  function fillCodes() { var l = window.CTSLanguage?.lang; return l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" ? [l, "en"] : ["en", "es"]; }
+  /* The reader's language when it is neither English nor Spanish (French, and
+     the later languages whose wording a page adds under their own code). */
+  /* The answer shown after a wrong fill-in, in a later language (the
+     interface words around it come from that language's own dictionary). */
+  function withLater(o, answer, some) {
+    var lt = later();
+    if (lt && lt !== "fr" && answer && answer[lt]) o[lt] = (some ? "&#10007; " : "") + esc(answer[lt]);
+    return o;
+  }
+  function later() { var l = window.CTSLanguage && window.CTSLanguage.lang; return l && l !== "en" && l !== "es" ? l : null; }
 
   function need(n) { return Math.ceil(n * PASS_RATIO); }
   function esc(v) {
@@ -167,6 +177,8 @@
         // An English fallback is source text, not a French translation.
         // Omit the missing target so CTSLanguage does not duplicate it.
         if (q.prompt.fr) prompt.fr = (i + 1) + ". " + esc(q.prompt.fr);
+        var lt = later();
+        if (lt && lt !== "fr" && q.prompt[lt]) prompt[lt] = (i + 1) + ". " + esc(q.prompt[lt]);
         out += '<div class="cts-fill-q" data-cts-fill="' + i + '"><p>' + bi(prompt) + "</p>";
         if (q.options) {
           q.options.en.forEach(function (opt, k) {
@@ -188,8 +200,8 @@
             ? '<div class="cts-fill-ok">' + bi({ en: "&#10003; Correct!", es: "&#10003; ¡Correcto!", fr: "&#10003; Correct\u202f!" }) + "</div>"
             : o.hideAnswers
             ? '<div class="cts-fill-bad">' + bi({en:"&#10007; Incorrect.",es:"&#10007; Incorrecto.",fr:"&#10007; Incorrect."}) + '</div>'
-            : '<div class="cts-fill-bad">' + bi({ en: (some ? "&#10007; Incorrect. " : "") + "Answer: " + esc(q.answer.en),
-                                                 es: (some ? "&#10007; Incorrecto. " : "") + "Respuesta: " + esc(q.answer.es), fr: (some ? "&#10007; Incorrect. " : "") + "Réponse\u00a0: " + esc(q.answer.fr || q.answer.en) }) + "</div>";
+            : '<div class="cts-fill-bad">' + bi(withLater({ en: (some ? "&#10007; Incorrect. " : "") + "Answer: " + esc(q.answer.en),
+                                                 es: (some ? "&#10007; Incorrecto. " : "") + "Respuesta: " + esc(q.answer.es), fr: (some ? "&#10007; Incorrect. " : "") + "Réponse\u00a0: " + esc(q.answer.fr || q.answer.en) }, q.answer, some)) + "</div>";
         }
         out += "</div>";
       });
