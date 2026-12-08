@@ -344,16 +344,7 @@ async function sync(request, env) {
     // the browser's copy, and an old device's "Certificate" used to overwrite a
     // master's student's record, so their next exams were graded and their
     // courses recorded at Certificate level (#298, #292, #239).
-    // A master's record is never lowered from a browser (Dec 2026): stale
-    // devices that each held a "chosen" track flipped students between Th.M.
-    // and Associate many times a day, and every test taken while the record
-    // said Associate was credited at Associate level. Moving between Th.M. and
-    // M.Div., or up from Certificate or Associate, is still the student's
-    // choice; lowering a master's record is done by staff.
-    const masters = (lv) => lv === 'thm' || lv === 'mdiv';
-    const wanted = studentLevel(track, Object.hasOwn(s, 'goal') ? s.goal : exists.goal);
-    const lowering = masters(studentLevel(exists.track, exists.goal)) && !masters(wanted);
-    const chosen = s.trackChange === true && !lowering;
+    const chosen = s.trackChange === true;
     statements.push(env.DB.prepare(
       `UPDATE students SET name = COALESCE(?, name),
          email = CASE WHEN email_verified_at IS NULL THEN COALESCE(?, email) ELSE email END,
