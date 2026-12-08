@@ -23,6 +23,9 @@ export const DEFAULT_FALLBACK = '@cf/openai/gpt-oss-120b';
 export const DEFAULT_VERSION = '2026-10-19.1';
 export const CAPACITY = /\b(3036|3040|3007)\b/;
 const TIMEOUT_MS = 25000;
+// A reasoning model (the gpt-oss fallback) thinks before it answers; 25 s
+// was too short for it. Still capped by whatever budget remains.
+const REASONING_TIMEOUT_MS = 45000;
 // Leave the browser's 60-second request deadline time for database writes.
 // Retries and quote repairs share this budget rather than each consuming it.
 export const GRADING_BUDGET_MS = 40000;
@@ -84,7 +87,7 @@ async function call(env, model, kind, lang, items, version, more = [], deadline 
     response_format: { type: 'json_schema', json_schema: schema(kind) },
     max_tokens: maxTokensFor(model, 250 * items.length + 300),
     temperature: 0,
-  }, { deadline });
+  }, { deadline, timeoutMs: isReasoningModel(model) ? REASONING_TIMEOUT_MS : TIMEOUT_MS });
 }
 
 /** One model call with its time limit: the Workers AI binding, or the test

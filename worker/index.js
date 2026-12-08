@@ -26,7 +26,7 @@ import { runQueue } from './grading/queue.js';
 import { runPaperQueue } from './assignments.js';
 import { blocksReviewAsset } from './review-assets.js';
 
-const GRADING_CRON = '*/15 * * * *';
+const GRADING_CRON = '* * * * *';
 async function gradingRun(env) {
   try { console.log('grading queue', JSON.stringify(await runQueue(env))); }
   catch (e) { console.error('grading queue error', e && e.stack || e); }
@@ -163,7 +163,7 @@ async function route(request, env, ctx) {
 
 export default {
   // Two schedules (wrangler.jsonc triggers.crons):
-  //   every 15 minutes   the pending-grade queue (worker/grading/queue.js)
+  //   every minute       the pending-grade queue (worker/grading/queue.js)
   //   once a day         notes to students who have gone quiet, and on Mondays
   //                      the seminary's weekly summary (worker/outreach.js)
   // An event with no cron (a manual trigger) is the daily run, as it always was.
