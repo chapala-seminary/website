@@ -476,6 +476,10 @@
         // A response may queue an explicit Associate reconciliation in apply().
         // Record the digest that was actually sent so the next normal poll
         // detects and transmits that new change instead of swallowing it.
+        // The record has now heard this browser's chosen track once. Clear the
+        // flag so the record's answer is adopted: a flag kept until the two
+        // agreed let two devices overwrite each other's choice for weeks.
+        if (snap.student && snap.student.trackChange) { try { localStorage.removeItem('cts_track_change'); } catch (e) {} }
         apply(packed.state); lastDigest = d;
         var problem = document.getElementById('cts-registration-problem');
         if (problem) problem.remove();
