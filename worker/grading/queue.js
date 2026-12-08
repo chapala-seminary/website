@@ -21,6 +21,12 @@ export const MAX_TRIES = 9;   // with the quicker backoff, still about 13 hours 
 export const ESCALATE_HOURS = 24;
 const CAPACITY = /\b(3036|3040|3007)\b/;
 const BATCH = 10;
+/* No student waits on the queue, so a batch here may take longer than a
+   request from the page (40 s): long enough for the slower fallback model to
+   answer after the primary has failed (7 Dec 2026: it failed 130 of 146
+   calls, nearly all for lack of time). */
+export const QUEUE_BUDGET_MS = 90000;
+const CLAIM_MINUTES = 5;
 
 /** Minutes to wait before try n+1: 1, 2, 5, 15, 60, 240. A student is usually
  *  waiting on the page, so the first retries come quickly (Paul Cox's report,
@@ -65,6 +71,15 @@ export async function runQueue(env, { limit = 40 } = {}) {
     `SELECT q.grade_id, q.attempts AS tries, q.created_at AS queued_at, g.attempt_id, g.qid, g.kind, g.lang, g.answer_text
      FROM grade_queue q JOIN answer_grades g ON g.id = q.grade_id
      WHERE q.next_try_at <= ? AND g.verdict = 'pending' ORDER BY q.created_at LIMIT ?`).bind(t, limit).all()).results ?? [];
+  // Claim them: the one-minute cron can start again while this run is still
+  // asking the model, and must not ask about the same answers twice.
+  if (due.length) {
+    const claim = new Date(Date.now() + CLAIM_MINUTES * 60000).toISOString();
+    for (let i = 0; i < due.length; i += 50) {
+      const ids = due.slice(i, i + 50).map((d) => d.grade_id);
+      await env.DB.prepare(`UPDATE grade_queue SET next_try_at = ? WHERE grade_id IN (${ids.map(() => '?').join(',')})`).bind(claim, ...ids).run();
+    }
+  }
   // rows whose answer is no longer pending have nothing left to wait for
   await env.DB.prepare(`DELETE FROM grade_queue WHERE grade_id NOT IN (SELECT id FROM answer_grades WHERE verdict = 'pending')`).run();
 
@@ -83,13 +98,13 @@ export async function runQueue(env, { limit = 40 } = {}) {
       const part = rows.slice(i, i + BATCH);
       // one entry per grade, so give the model a unique id for each
       const items = part.map((d) => ({ qid: `g${d.grade_id}`, key: keys.get(d.qid)?.key, answer: d.answer_text })).filter((x) => x.key);
-      let batch = items.length ? await gradeBatch(env, kind, lang, items, { chunk: CHUNK[kind] }) : { results: new Map(), unresolved: [], error: 'the question is no longer in grading_keys' };
+      let batch = items.length ? await gradeBatch(env, kind, lang, items, { chunk: CHUNK[kind], deadline: Date.now() + QUEUE_BUDGET_MS }) : { results: new Map(), unresolved: [], error: 'the question is no longer in grading_keys' };
       /* One answer that the model cannot take must not hold up the others in its
          batch: when nothing came back and the cause is not a capacity limit, ask for each on its own. */
       if (items.length > 1 && !batch.results.size && batch.error && !CAPACITY.test(batch.error)) {
         const each = { results: new Map(), unresolved: [], error: batch.error };
         for (const it of items) {
-          const one = await gradeBatch(env, kind, lang, [it]);
+          const one = await gradeBatch(env, kind, lang, [it], { deadline: Date.now() + QUEUE_BUDGET_MS });
           for (const [qid, r] of one.results) each.results.set(qid, r);
           if (one.error) each.error = one.error;
         }
