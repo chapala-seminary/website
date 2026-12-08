@@ -135,7 +135,7 @@
         // Reloading first raced the periodic sync and retained the old rigor.
         var sync = window.CTS_SYNC && window.CTS_SYNC.sync;
         Array.prototype.forEach.call(wrap.querySelectorAll('button'), function (button) { button.disabled = true; });
-        function failed() {
+        function failed(kept) {
           localStorage.removeItem("cts_track_change");
           if (oldTrack === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, oldTrack);
           if (oldGoal === null) localStorage.removeItem('cts_goal'); else localStorage.setItem('cts_goal', oldGoal);
@@ -145,6 +145,18 @@
           menu.style.display = 'none';
           var note = wrap.querySelector('[role="alert"]');
           if (!note) { note = document.createElement('p'); note.setAttribute('role', 'alert'); wrap.appendChild(note); }
+          // The seminary refuses to lower a master's record from a browser
+          // (worker/api.js, Dec 2026); say so instead of blaming the connection.
+          if (kept) {
+            var L = pageLang();
+            note.textContent = L === 'es' ? 'Un plan de maestría (M.Div. o Th.M.) no se puede bajar desde aquí. Escriba a info@chapalaseminary.org y el seminario hará el cambio.'
+              : L === 'fr' ? 'Un parcours de master (M.Div. ou Th.M.) ne peut pas être abaissé ici. Écrivez à info@chapalaseminary.org et le séminaire fera le changement.'
+              : L === 'pt' ? 'Um curso de mestrado (M.Div. ou Th.M.) não pode ser rebaixado aqui. Escreva para info@chapalaseminary.org e o seminário fará a mudança.'
+              : L === 'sw' ? 'Mpango wa uzamili (M.Div. au Th.M.) hauwezi kushushwa hapa. Andika kwa info@chapalaseminary.org na seminari itafanya mabadiliko.'
+              : L === 'ht' ? 'Ou pa ka bese yon pwogram metriz (M.Div. oswa Th.M.) isit la. Ekri info@chapalaseminary.org epi seminè a ap fè chanjman an.'
+              : 'A master\u2019s track (M.Div. or Th.M.) cannot be lowered from here. Write to info@chapalaseminary.org and the seminary will make the change.';
+            return;
+          }
           note.textContent = pageLang() === 'es' ? 'No se pudo guardar el cambio de plan. Revise su conexión e inténtelo de nuevo. Sus respuestas se conservan.'
             : pageLang() === 'fr' ? 'Le changement de parcours n’a pas pu être enregistré. Vérifiez votre connexion et réessayez. Vos réponses sont conservées.'
             : 'The track change could not be saved. Check your connection and try again. Your answers are kept.';
@@ -156,9 +168,11 @@
           var registered = false;
           try { registered = !!localStorage.getItem('cts_student_code'); } catch (e) {}
           var mustConfirm = !!window.CTSGrading || (!!sync && registered);
-          if (mustConfirm && (!state || !state.student || state.student.track !== newTrack || (state.student.goal || '') !== newGoal)) return failed();
+          var masters = function (t) { return t === 'thm' || t === 'mth' || t === 'mdiv'; };
+          var kept = !!(state && state.student && masters(state.student.track) && !masters(newTrack));
+          if (mustConfirm && (!state || !state.student || state.student.track !== newTrack || (state.student.goal || '') !== newGoal)) return failed(kept);
           location.reload();
-        }, failed);
+        }, function () { failed(false); });
       });
     });
   }
