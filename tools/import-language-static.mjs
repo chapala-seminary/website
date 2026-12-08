@@ -13,7 +13,8 @@
  * puts each translation beside its English on that language's page; an
  * English passage with no translation (the page changed after the packet) stays
  * English, and the page says it is partly translated. The questions of these
- * pages stay English for now (their page scripts are English/Spanish only).
+ * pages are translated separately, unit by unit (src/data/static-exams/,
+ * tools/static-exam-languages.mjs).
  */
 import fs from 'node:fs';
 import path from 'node:path';

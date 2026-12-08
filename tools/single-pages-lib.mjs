@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SINGLES } from '../worker/grading/singles.js';
+import { addExamLanguages } from './static-exams-lib.mjs';
 
 /* code, course slug, units and lock minutes come from the Worker's own table */
 const S = (code) => ({ code, course: SINGLES[code].course, units: SINGLES[code].units,
@@ -103,7 +104,7 @@ function withFr(map, fr) { return fr == null || fr === '' ? map : { ...map, fr }
 
 /** Every graded section as
  *  { course, page, file, unit, scope, code, courseSlug, units, lockMinutes?,
- *    mc:   [{ stem:{en,es,fr?}, options:{en:[],es:[],fr?:[]}, answer, why:{en,es,fr?} }],
+ *    mc:   [{ stem:{en,es,fr?,sw?,pt?,ta?,ht?}, options:{en:[],es:[],fr?:[],...}, answer, why:{en,es,fr?,...} }],
  *    fill: [{ prompt:{...}, answer:{...}, accept?:{...} }],
  *    sa:   [{ prompt:{...}, model:{...}, keywords:{en:[],es:[]} }] }
  *  in page order. `only` limits it to one course key. */
@@ -163,6 +164,8 @@ export function singleSections({ root = '.', only = null } = {}) {
       });
     }
   }
+  // Swahili, Portuguese, Tamil and Creole wording and answers (tools/static-exams-lib.mjs).
+  for (const sec of out) addExamLanguages(sec, root);
   return out;
 }
 
