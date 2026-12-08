@@ -16,7 +16,7 @@
   // built for. AI_FAKE is for this file alone: tools/verify-worker-config.mjs
   // refuses it in any deployed configuration. The suites for the old rules ask
   // for the old behaviour per request (worker/grading/mode.js).
-  "triggers": { "crons": ["0 15 * * *", "*/15 * * * *"] },
+  "triggers": { "crons": ["0 15 * * *", "* * * * *"] },
   "vars": {
     "AI_FAKE": "1", "GRADING_MODE": "live", "MASTERS_PACE": "off",
     "GRADER_MODEL": "@cf/test/primary", "GRADER_MODEL_FALLBACK": "@cf/test/fallback", "GRADER_PROMPT_VERSION": "test.1",

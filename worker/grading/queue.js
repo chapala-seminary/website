@@ -2,11 +2,11 @@
  *
  * An answer the model could not grade (an outage, a capacity limit, a reply
  * that broke the rules twice and on the fallback model) is saved as pending
- * with a row in grade_queue. The fifteen-minute cron (see wrangler.jsonc) calls runQueue():
+ * with a row in grade_queue. The one-minute cron (see wrangler.jsonc) calls runQueue():
  * each due answer is asked again, and when its attempt has nothing pending
  * left, the attempt is settled -- which may pass the unit.
  *
- * An answer still pending after 24 hours, or after 6 tries, is escalated: its
+ * An answer still pending after 24 hours, or after 9 tries, is escalated: its
  * queue row is removed and its points_json says {"held":"escalated"}. A
  * pending answer with no queue row is one a person must grade (this, an
  * injection-like answer, or a model that answered "pending"): the faculty
@@ -17,13 +17,16 @@ import { normAnswer } from './text.js';
 import { loadKeys, loadAttempt, loadStudent, settle, cacheDecision, nowIso } from './attempts.js';
 import { sendEmail, emailConfigured, emailLanguage, languageLink } from '../email.js';
 
-export const MAX_TRIES = 6;
+export const MAX_TRIES = 9;   // with the quicker backoff, still about 13 hours of tries before a person is asked
 export const ESCALATE_HOURS = 24;
 const CAPACITY = /\b(3036|3040|3007)\b/;
 const BATCH = 10;
 
-/** Minutes to wait before try n+1: 15, 30, 60, 120, 240. */
-export const backoffMinutes = (tries) => Math.min(15 * 2 ** Math.max(0, tries - 1), 240);
+/** Minutes to wait before try n+1: 1, 2, 5, 15, 60, 240. A student is usually
+ *  waiting on the page, so the first retries come quickly (Paul Cox's report,
+ *  7 Dec 2026: answers waited 15-77 minutes for the old 15-minute cron). */
+const BACKOFF = [1, 2, 5, 15, 60, 240];
+export const backoffMinutes = (tries) => BACKOFF[Math.min(Math.max(0, tries - 1), BACKOFF.length - 1)];
 
 async function escalate(env, gradeId, why) {
   await env.DB.batch([
