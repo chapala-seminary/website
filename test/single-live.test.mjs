@@ -116,7 +116,13 @@ async function takeUnit(p, s, { wrongMc = 0, fills = true, written = true, tag =
     // made, whatever check() then says of it, and the evidence that it took is
     // the page's feedback. A click that lands as the page redraws its questions
     // is really lost, and is made again.
+    // A forced click lands wherever the radio is on screen, whatever covers it.
+    // Scrolled only as far as needed, a radio can sit at the foot of the window,
+    // under the fixed "Change track" control (cts-track.js, bottom left): the
+    // click then opens that menu, and a retry picks a track in it, changing the
+    // student's track on the record. So the radio is brought to the middle first.
     for (let tries = 0; ; tries++) {
+      await p.locator(u.mc(i, j)).evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});
       await p.locator(u.mc(i, j)).check({ force: true, timeout: 3000 }).catch(() => {});
       try { await p.waitForSelector(`#fb_${s.unit}_${i}.show`, { timeout: 10000 }); break; }
       catch (e) { if (tries >= 3) throw e; }
