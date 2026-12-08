@@ -117,6 +117,15 @@ bank in all seven languages. It is the first versioned release of
 revisions. The sync re-emits the 41 legacy rows unchanged and adds 41 new
 ones; earlier passes keep their credit.
 
+The World Missions readings v2 release (7 Dec 2026), `misv2-20261207`,
+re-anchors Reading 3 (*Planting Churches That Last*), which had been a digest
+of Allen's *Missionary Methods*, the course textbook, on Nevius, Venn and
+Anderson, and Speer, and replaces question 18 (it asked for Allen) in all
+seven languages. It is the first versioned release of `missionsreadings`, a
+core course, so it keeps its own `legacy/` archive of the deployed
+unversioned bank and declares no previous revisions. The sync re-emits the 41
+legacy rows unchanged and adds 41 new ones; earlier passes keep their credit.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
