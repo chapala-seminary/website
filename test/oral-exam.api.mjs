@@ -227,7 +227,8 @@ a = await post('/api/attempt', { code: wCode, scope: 'od:thm', lang: 'en' });
 const wItems = a.body?.items?.sa || [];
 ok(a.status === 200 && wItems.length === 15 && a.body.needs?.sa === 12, 'a record with 12 units in one day gets fifteen questions, twelve to pass', { n: wItems.length, needs: a.body?.needs });
 ok(/12 units recorded/.test(q(`SELECT reason FROM oral_watch WHERE student_id = '${wSid}'`)[0]?.reason || ''), 'and the rules record why');
-ok(!JSON.stringify(a.body).includes('watch'), 'nothing in the reply says the student is watched');
+// Question text can itself contain the word (a watchman, "watch and pray"), so check the reply without it.
+ok(!JSON.stringify({ ...a.body, items: undefined }).toLowerCase().includes('watch'), 'nothing in the reply says the student is watched');
 const wId = a.body.attemptId;
 await sitAll(wCode, wId, wItems.slice(0, 1), ['met']);
 ok((await post('/api/oral/followup', { code: wCode, attemptId: wId, qid: wItems[0] })).body?.round === 2, 'a watched student always gets a second follow-up');
