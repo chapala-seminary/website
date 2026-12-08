@@ -50,7 +50,7 @@ function db(command) {
   return JSON.parse(out.slice(out.indexOf('['))).map((r) => r.results);
 }
 const q1 = (command) => db(command)[0];
-const cron = async () => (await fetch(`${BASE}/__scheduled?cron=*%2F15+*+*+*+*`)).status;
+const cron = async () => (await fetch(`${BASE}/__scheduled?cron=*+*+*+*+*`)).status;
 const unitBank = (prefix, n) => JSON.parse(fs.readFileSync(`src/content/units/${prefix}/${n}.json`, 'utf8'));
 const tbBank = (slug) => {
   const { book, questions } = textbookQuestions('.', slug);

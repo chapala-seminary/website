@@ -683,7 +683,7 @@ export async function attemptView(env, attempt, scope, keys) {
   };
 }
 
-/** A written answer the model could not grade yet: the 15-minute run tries again (queue.js). */
+/** A written answer the model could not grade yet: the one-minute run tries again (queue.js). */
 export async function enqueue(env, gradeId, error) {
   const t = nowIso();
   await env.DB.prepare('INSERT OR REPLACE INTO grade_queue (grade_id, attempts, next_try_at, last_error, created_at) VALUES (?, 0, ?, ?, ?)')
