@@ -64,6 +64,7 @@ test('other languages and courses are untouched; Ethics no longer falls to Spani
   assert.equal(examLanguagePage(root, 'ethics_unit01.html', 'fr'), false);
   assert.equal(examLanguagePage(root, 'index.html', 'sw'), false);
   const r = examLanguagePage(root, 'ethics_unit01.html', 'sw');
-  assert.equal(r.complete, false);
+  assert.equal(r.complete, true, 'Ethics unit 1 has Swahili');
   assert.match(root.toString(), /currentLang = 'en';/);
+  assert.match(root.toString(), /const LANG_EXAMS=\{"1":/);
 });
