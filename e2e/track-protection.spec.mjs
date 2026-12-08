@@ -62,9 +62,7 @@ test('an old device adopts the track chosen on another, and grades at that level
   });
 });
 
-test('a master\u2019s track is not lowered from a browser: Certificate chosen on the laptop is refused and the phone stays Th.M.', async ({ device, students }) => {
-  /* Dec 2026 (worker/api.js sync): stale devices flipped master's students to
-     Associate, so a browser can no longer lower a master's record; staff do. */
+test('moving down is a choice too: Certificate chosen on the laptop reaches the phone', async ({ device, students }) => {
   const laptop = await device('laptop');
   const phone = await device('phone');
   const code = await signUp(laptop.page, { ...person('Track Down'), track: 'thm' });
@@ -73,15 +71,11 @@ test('a master\u2019s track is not lowered from a browser: Certificate chosen on
   expect(await ls(phone.page, 'cts_track')).toBe('thm');
 
   await laptop.page.goto('/CTSCHUnit1.html');
-  await laptop.page.locator('#cts-track-ctl .tg').click();
-  await laptop.page.locator('#cts-track-ctl .menu [data-t="cert"]').click();
-  await expect(laptop.page.locator('#cts-track-ctl [role="alert"]'), 'the student is told why, not blamed on the connection')
-    .toContainText('info@chapalaseminary.org', { timeout: 30_000 });
-  await expect.poll(() => ls(laptop.page, 'cts_track')).toBe('thm');
-  expect((await record(code)).student.track).toBe('thm');
+  await changeTrack(laptop.page, 'cert');
+  expect((await record(code)).student.track).toBe('cert');
 
   await openExam(phone.page, { ...CH, n: 1 });
-  await expect.poll(() => sitting(phone.page), { message: 'the Worker still grades at master\u2019s level' })
-    .toEqual({ track: 'thm', sa: true });
-  expect((await record(code)).student.track, 'the record stayed Th.M.').toBe('thm');
+  await expect.poll(() => sitting(phone.page), { message: 'the Worker grades at Certificate level, short answers not counting' })
+    .toEqual({ track: 'cert', sa: false });
+  expect((await record(code)).student.track, 'the phone did not move the record back up').toBe('cert');
 });
