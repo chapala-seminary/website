@@ -107,6 +107,16 @@ adds 287 rows and changes none. `test/tamil-bible-pinned-release.test.mjs`
 proves that only Tamil review passages changed, and only to the corrected
 paragraph.
 
+The Pentecostal C1 readings v2 release (7 Dec 2026), `pc1v2-20261207`,
+replaces the five CTSElecPC1 readings, which were digests of the course's own
+textbook (*The Apostolic Faith*), with digests of five other pre-1931 books
+(Sarah Parham, Bartleman, Abrams, Barratt, Tomlinson), and a new 40-question
+bank in all seven languages. It is the first versioned release of
+`elecpconereadings`, so, like `wayne-20261130`, it keeps its own
+`legacy/` archive of the deployed unversioned bank and declares no previous
+revisions. The sync re-emits the 41 legacy rows unchanged and adds 41 new
+ones; earlier passes keep their credit.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
