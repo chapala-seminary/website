@@ -1,12 +1,15 @@
 /* The optional review exams (CTS<Course>Final.html) in a dictionary language
- * (Swahili, Tamil, Haitian Creole). Same mechanism as the ministry-paper pages
+ * (Swahili, Portuguese, Tamil, Haitian Creole). Same mechanism as the ministry-paper pages
  * (tools/language-paper-pages.mjs): tools/language-pages.mjs pairs each
  * English-marked passage of a page listed in
  * src/data/interface/static/<lang>/Finals.json with its translation. The
  * questions themselves are in each final's own file (prompt.<lang>), and the
  * form speaks the language through public/assets/js/cts-final.js.
  *
- *   node tools/language-final-pages.mjs [--write]
+ *   node tools/language-final-pages.mjs [--write] [--lang <code>]
+ *
+ * --lang limits the check and the write to one language, so writing one
+ * language leaves the others' files (and their notes and dates) as they are.
  *
  * Reads the page's fixed English (src/pages/[final].astro, with each final's
  * numbers filled in) and the course titles, pairs them with
@@ -21,7 +24,10 @@ import { plain } from './language-paper-pages.mjs';
 const FINALS = 'src/content/finals';
 const TEMPLATE = 'src/pages/[final].astro';
 const CHROME = 'src/data/finals-chrome.json';
-const LANGS = { sw: 'Swahili', ta: 'Tamil', ht: 'Haitian Creole' };
+const LANGS = { sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole' };
+/* Who drafted each language's page text (the note in its Finals.json). */
+const DRAFTED = { pt: 'Machine draft (Claude)' };
+const DEFAULT_DRAFTED = 'Machine draft (DeepSeek, reviewed by Claude)';
 
 const finals = fs.readdirSync(FINALS).filter((f) => f.endsWith('.json')).sort()
   .map((f) => JSON.parse(fs.readFileSync(path.join(FINALS, f), 'utf8')));
@@ -47,8 +53,11 @@ function fixedPassages(fin) {
 
 const chrome = JSON.parse(fs.readFileSync(CHROME, 'utf8'));
 const write = process.argv.includes('--write');
+const onlyLang = process.argv.includes('--lang') ? process.argv[process.argv.indexOf('--lang') + 1] : null;
+if (onlyLang && !LANGS[onlyLang]) throw new Error(`language-final-pages: unknown --lang ${onlyLang}`);
 let missingAny = false;
 for (const [lang, name] of Object.entries(LANGS)) {
+  if (onlyLang && lang !== onlyLang) continue;
   if (!finals.every((f) => f.title[lang] && f.fill.every((q) => q.prompt[lang]) && f.sa.every((q) => q.prompt[lang]))) {
     console.log(`Finals (${lang}): not every final carries ${name} yet; skipped`);
     continue;
@@ -69,7 +78,7 @@ for (const [lang, name] of Object.entries(LANGS)) {
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, JSON.stringify({
       course: 'Finals', lang,
-      note: `${name} for the 65 optional review exam pages (CTS<Course>Final.html): the page text and titles. The questions are in each final's own file. Machine draft (DeepSeek, reviewed by Claude), ${new Date().toISOString().slice(0, 10)}. Made with tools/language-final-pages.mjs.`,
+      note: `${name} for the ${finals.length} optional review exam pages (CTS<Course>Final.html): the page text and titles. The questions are in each final's own file. ${DRAFTED[lang] || DEFAULT_DRAFTED}, ${new Date().toISOString().slice(0, 10)}. Made with tools/language-final-pages.mjs.`,
       pages: finals.map((f) => `${f.page}.html`), pairs: [...pairs],
     }, null, 1) + '\n');
     console.log(`  wrote ${out}`);
