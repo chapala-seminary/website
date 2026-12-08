@@ -35,12 +35,16 @@ ok(r.body?.student?.track === 'mdiv' && (r.body?.student?.goal || '') === '', 'a
 // 3. the student's own choice still works, both ways
 r = await post('/api/sync', { code, student: { ...me, track: 'thm', trackChange: true } });
 ok(r.body?.student?.track === 'thm', 'Change track to Th.M. is saved', r.body?.student);
+// ...but a browser cannot lower a master's record, chosen or not (Dec 2026:
+// two devices flipped a Th.M. student to Associate for weeks); staff do that.
 r = await post('/api/sync', { code, student: { ...me, track: 'cert', goal: 'assoc', trackChange: true } });
-ok(r.body?.student?.track === 'cert' && r.body?.student?.goal === 'assoc', 'Change track to Associate is saved', r.body?.student);
+ok(r.body?.student?.track === 'thm' && (r.body?.student?.goal || '') === '', "a chosen Associate does not lower a master's record", r.body?.student);
+r = await post('/api/sync', { code, student: { ...me, track: 'cert', trackChange: true } });
+ok(r.body?.student?.track === 'thm', "a chosen Certificate does not lower a master's record", r.body?.student);
 
 // 4. other details still follow the latest save
 r = await post('/api/sync', { code, student: { ...me, country: 'MX', track: 'mdiv' } });
-ok(r.body?.student?.track === 'cert' && r.body?.student?.country === 'MX', 'country still updates; track does not', r.body?.student);
+ok(r.body?.student?.track === 'thm' && r.body?.student?.country === 'MX', 'country still updates; track does not', r.body?.student);
 
 // 5. a value that is not a track is still refused, chosen or not
 r = await post('/api/sync', { code, student: { ...me, track: 'wizard', trackChange: true } });
