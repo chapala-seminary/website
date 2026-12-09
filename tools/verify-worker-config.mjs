@@ -88,10 +88,11 @@ for (const [name, c] of [['production', prod], ['beta', prod.env?.beta]]) {
   for (const k of ['EMAIL_FROM', 'OUTREACH_FROM'])
     ok(!/^[^"]*,[^"]*</.test(c.vars?.[k] || ''), `${name}: ${k} has no unquoted comma in the sender's name`, c.vars?.[k]);
   /* Two schedules, and these two: the daily notes to students, and the
-     fifteen-minute run of the pending-grade queue (worker/index.js routes by
-     event.cron). */
-  ok(JSON.stringify([...(c.triggers?.crons || [])].sort()) === JSON.stringify(['*/15 * * * *', '0 15 * * *']),
-    `${name}: two scheduled runs -- daily for the notes to students, every 15 minutes for the grading queue`,
+     every-minute run of the pending-grade queue (worker/index.js routes by
+     event.cron; every minute since 8 Dec 2026, so waiting answers are graded
+     within minutes). */
+  ok(JSON.stringify([...(c.triggers?.crons || [])].sort()) === JSON.stringify(['* * * * *', '0 15 * * *']),
+    `${name}: two scheduled runs -- daily for the notes to students, every minute for the grading queue`,
     `found ${JSON.stringify(c.triggers?.crons)}`);
   /* AI grading (worker/grading/): Workers AI is bound as AI, and the fake model
      the suite uses is for test/wrangler.local.jsonc alone. */
@@ -105,7 +106,7 @@ for (const [name, c] of [['production', prod], ['beta', prod.env?.beta]]) {
 }
 /* The test harness: the fake model, the live mode, both schedules. */
 ok(!!local.vars?.AI_FAKE && local.vars?.GRADING_MODE === 'live', 'the test harness grades with the fake model in live mode');
-ok(JSON.stringify([...(local.triggers?.crons || [])].sort()) === JSON.stringify(['*/15 * * * *', '0 15 * * *']),
+ok(JSON.stringify([...(local.triggers?.crons || [])].sort()) === JSON.stringify(['* * * * *', '0 15 * * *']),
   'the test harness has both schedules', JSON.stringify(local.triggers?.crons));
 /* The AI grader is live on beta and, since Wayne approved the switch on 19 Oct 2026, on production. */
 ok(prod.env?.beta?.vars?.GRADING_MODE === 'live', 'beta grades live');

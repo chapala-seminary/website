@@ -205,13 +205,28 @@ export async function bankedFor(env, studentId, scope, attemptId) {
   // An oral draws new questions and banks nothing: a retake is a new oral.
   if (/^o[rd]:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
   const prior = (await env.DB.prepare(
-    `SELECT id, status, mc_right, mc_total FROM attempts
+    `SELECT id, status, track, mc_right, mc_total FROM attempts
      WHERE student_id = ? AND scope = ? AND shadow = 0 AND rowid < COALESCE((SELECT rowid FROM attempts WHERE id = ?), 9223372036854775807)
      ORDER BY rowid DESC`).bind(studentId, scope, attemptId || '').all()).results ?? [];
+  const current = attemptId ? await env.DB.prepare('SELECT track FROM attempts WHERE id = ?').bind(attemptId).first() : null;
+  const want = current ? (RANK[studentLevel(current.track)] ?? 0) : 0;
   const ids = [];
   let mc = false;
   for (const a of prior) {
-    if (a.status === 'passed') break;
+    if (a.status === 'passed') {
+      /* A pass at a lower level than this attempt (Certificate or Associate,
+         taken again for the Th.M. or M.Div.) keeps what that level graded:
+         its multiple choice, and on the Associate its fill-ins. The student
+         then writes only what the higher level adds (Dr. Cook, 8 Dec 2026,
+         for students whose record wrongly said Associate). A pass at the same
+         level or higher still makes this attempt practice, from nothing. */
+      const at = RANK[studentLevel(a.track)] ?? 0;
+      if (at < want) {
+        if (a.mc_total > 0 && a.mc_right * 10 >= a.mc_total * 9) mc = true;
+        if (at >= RANK.assoc) ids.push(a.id);
+      }
+      break;
+    }
     ids.push(a.id);
     if (a.mc_total > 0 && a.mc_right * 10 >= a.mc_total * 9) mc = true;
   }
@@ -683,7 +698,7 @@ export async function attemptView(env, attempt, scope, keys) {
   };
 }
 
-/** A written answer the model could not grade yet: the 15-minute run tries again (queue.js). */
+/** A written answer the model could not grade yet: the one-minute run tries again (queue.js). */
 export async function enqueue(env, gradeId, error) {
   const t = nowIso();
   await env.DB.prepare('INSERT OR REPLACE INTO grade_queue (grade_id, attempts, next_try_at, last_error, created_at) VALUES (?, 0, ?, ?, ?)')

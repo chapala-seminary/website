@@ -1,6 +1,10 @@
 #!/usr/bin/env node
 /** Read-only quality screen for the 20 denominational electives.
- * Usage: node tools/audit-elective-readings.mjs [--root PATH] [--course D-C4|CTSElecRef4] [--json] [--strict] [--beta]
+ * Usage: node tools/audit-elective-readings.mjs [--root PATH] [--course D-C4|CTSElecRef4|CTSMissions] [--json] [--strict] [--beta]
+ *
+ * On the site, --course may name any course that has a textbook and a reading
+ * room (Dr. Cook's 13 Nov 2026 rule covers every course, not only electives);
+ * without it, the screen covers the 20 electives as before.
  *
  * Two layouts:
  *  - packages (handoff/book-sources): books/<A-C1..D-C5>/textbook.md and reading-1..5.md;
@@ -30,8 +34,10 @@ const BETA = flag('--beta') || (!fs.existsSync(path.join(root, 'books')) && fs.e
 const SITE = BETA ? (() => {
   const dir = (d) => path.join(root, 'src/content', d);
   const load = (d) => fs.readdirSync(dir(d)).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir(d), f), 'utf8')));
-  const books = load('textbooks').filter(t => /^CTSElec/.test(t.course || ''));
-  const rooms = new Map(load('readings').filter(r => /^CTSElec/.test(r.course || '')).map(r => [r.course, r]));
+  // the 20 electives; --course may also name any other course with a textbook and a reading room
+  const inScope = (code) => /^CTSElec/.test(code || '') || (only && code === only);
+  const books = load('textbooks').filter(t => inScope(t.course));
+  const rooms = new Map(load('readings').filter(r => inScope(r.course)).map(r => [r.course, r]));
   return new Map(books.map(t => [t.course, { textbook: t, readings: rooms.get(t.course) }]).sort(([a], [b]) => a.localeCompare(b)));
 })() : null;
 if (BETA) CODES.splice(0, CODES.length, ...SITE.keys());

@@ -5,7 +5,7 @@
  *   API_BASE=http://127.0.0.1:8798 STATE=.wrangler-local node test/grading-api.test.mjs
  *
  * The Worker must have been started with --test-scheduled (the pending queue
- * is run the way Cloudflare runs it, by firing the 15-minute cron), and
+ * is run the way Cloudflare runs it, by firing the one-minute cron), and
  * migrations/0015_grading.sql and tools/sync-grading-keys.mjs applied to the
  * same database (test/run-tests.sh does both).
  *
@@ -73,7 +73,7 @@ function db(command) {
   return JSON.parse(out.slice(out.indexOf('['))).map((r) => r.results);
 }
 const q1 = (command) => db(command)[0];
-const cron = async () => (await fetch(`${BASE}/__scheduled?cron=*%2F15+*+*+*+*`)).status;
+const cron = async () => (await fetch(`${BASE}/__scheduled?cron=*+*+*+*+*`)).status;
 async function waitFor(fn, what, ms = 25000) {
   const end = Date.now() + ms;
   for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) { ok(false, 'timed out waiting for ' + what); return null; } await sleep(700); }
@@ -449,7 +449,7 @@ for (const lang of ['es', 'fr']) {
 
   // the model comes back: the cron grades the queue and the unit passes
   db(`UPDATE answer_grades SET answer_text = REPLACE(answer_text, '[[error]]', '[[met]]') WHERE id = ${pend.gradeId}`);
-  ok((await cron()) === 200, 'the 15-minute cron runs');
+  ok((await cron()) === 200, 'the one-minute cron runs');
   const done = await waitFor(async () => { const r = (await get(`/api/attempt/${a.attemptId}?code=${code}`)).body; return r.status === 'passed' ? r : null; }, 'the cron to grade the queue');
   ok(done && done.unitDone === true, 'the cron grades the answer and the attempt passes', done);
   eq((await progressOf(code)).progress.map((p) => p.unit), [4], 'and the unit is in the record');
@@ -464,12 +464,12 @@ for (const lang of ['es', 'fr']) {
   eq(g.body.items[0].verdict, 'pending', 'a capacity error (3040) leaves the answer pending');
   await cron(); await sleep(1500);
   const qr = q1(`SELECT attempts, next_try_at, last_error FROM grade_queue WHERE grade_id = ${id}`)[0];
-  ok(qr && qr.attempts === 0 && Date.parse(qr.next_try_at) > Date.now() + 5 * 60000, 'the queue waits and does not count capacity errors as tries', qr);
+  ok(qr && qr.attempts === 0 && Date.parse(qr.next_try_at) > Date.now() + 30000, 'the queue waits and does not count capacity errors as tries', qr);
 
   // escalation after 6 tries, and after 24 hours
   const g2 = await post('/api/grade', { code, attemptId: a.attemptId, items: [{ qid: a.items.sa[1], answer: essay('error') }, { qid: a.items.sa[2], answer: essay('error') }] });
   const [t1, t2] = g2.body.items.map((i) => i.gradeId);
-  db(`UPDATE grade_queue SET attempts = 5, next_try_at = '2000-01-01T00:00:00Z' WHERE grade_id = ${t1}; UPDATE grade_queue SET created_at = '2000-01-01T00:00:00Z', next_try_at = '2000-01-01T00:00:00Z' WHERE grade_id = ${t2}`);
+  db(`UPDATE grade_queue SET attempts = 8, next_try_at = '2000-01-01T00:00:00Z' WHERE grade_id = ${t1}; UPDATE grade_queue SET created_at = '2000-01-01T00:00:00Z', next_try_at = '2000-01-01T00:00:00Z' WHERE grade_id = ${t2}`);
   await cron();
   await waitFor(() => q1(`SELECT COUNT(*) AS n FROM grade_queue WHERE grade_id IN (${t1}, ${t2})`)[0].n === 0, 'both to be escalated');
   const esc = q1(`SELECT verdict, points_json FROM answer_grades WHERE id IN (${t1}, ${t2}) ORDER BY id`);

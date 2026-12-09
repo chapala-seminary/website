@@ -197,7 +197,7 @@ The rules:
   `grade_queue` waits for the model (the cron). A pending answer with **no**
   queue row is with a person: held for injection (`points_json` `{"held":
   "injection"}`), the model answered "pending" (`"model"`), or escalated after
-  24 hours or 6 tries (`"escalated"`). The Pending tab lists exactly those.
+  24 hours or 9 tries (`"escalated"`). The Pending tab lists exactly those.
   An attempt whose pass or fail depends on a pending item is `pending`; if it
   passes (or cannot pass) whatever the pending items turn out to be, it is
   settled at once.
@@ -472,11 +472,11 @@ Notes on the routes (as built):
   On an invalid reply, retry once (with its own repair call if quotes fail), then try the fallback model. If that fails too, the
   item is pending and goes into `grade_queue`.
 - **Errors:** AI error codes 3036, 3040 and 3007 make the item pending at
-  once (no retry, no fallback). The cron `*/15 * * * *` retries the queue,
+  once (no retry, no fallback). The cron `* * * * *` retries the queue,
   waiting 15, 30, 60, 120, 240 minutes between tries; a capacity error is not
   counted as a try. A batch the model cannot take at all is retried item by
   item, so one bad answer does not hold up the others. Anything still
-  pending after 24 h, or after 6 tries, is escalated to faculty, who see it
+  pending after 24 h, or after 9 tries (retries at 1, 2, 5, 15, 60 and then 240 minutes), is escalated to faculty, who see it
   under Pending. When the cron settles an attempt a student was waiting on,
   they are emailed if their email is confirmed.
 - **Usage:** every call adds to `ai_usage`.
@@ -490,7 +490,7 @@ Notes on the routes (as built):
 - **No rubric yet:** a question without one is graded against its model
   answer as a single essential point, and `rubric_version` is recorded NULL.
 - **Crons:** `worker/index.js` runs the queue when `event.cron` is
-  `*/15 * * * *` and the daily job otherwise.
+  `* * * * *` and the daily job otherwise.
 
 ### Beta review corrections — 16 October 2026
 
