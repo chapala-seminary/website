@@ -31,6 +31,8 @@ const ADDED = [
   'Parables of the Bible',
   // 7 Nov 2026
   'Defending the Christian Faith in Conversation with Islam',
+  // 8 Dec 2026
+  'Systematic Theology II: Christian Doctrine in Depth',
   // 24 Oct 2026: the twenty denominational electives
   "History and Development of Pentecostalism",
   "Pentecostal and Charismatic Theology",
