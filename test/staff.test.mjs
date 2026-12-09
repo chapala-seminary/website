@@ -96,14 +96,14 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
   await reg({ name: EMPTY.mdiv, track: 'mdiv' });
   await reg({ name: EMPTY.jts, track: 'jts' });
   const er = await (await staff('/staff/students.json')).json();
-  // the JTS Transfer Associate: 20 required courses (9 Dec 2026)
-  for (const [k, want] of [['assoc', '0/25'], ['thm', '0/15'], ['mdiv', '0/30'], ['jts', '0/20']]) {
+  // the JTS Transfer Associate: 23 required courses (9 Dec 2026)
+  for (const [k, want] of [['assoc', '0/25'], ['thm', '0/15'], ['mdiv', '0/30'], ['jts', '0/23']]) {
     const e = er.find((x) => x.name === EMPTY[k]);
     ok(e && e.program_progress === want && e.courses_done === 0, `a ${k} student with nothing done shows ${want}`, JSON.stringify(e && { p: e.program_progress, c: e.courses_done }));
   }
   {
     const j = er.find((x) => x.name === EMPTY.jts);
-    ok(j && j.program === 'JTS Transfer Associate' && j.foundation === '0/20 required', 'a JTS student shows the program and its 20 required courses', JSON.stringify(j && { p: j.program, f: j.foundation }));
+    ok(j && j.program === 'JTS Transfer Associate' && j.foundation === '0/23 required', 'a JTS student shows the program and its 23 required courses', JSON.stringify(j && { p: j.program, f: j.foundation }));
   }
   const csv = await (await staff('/staff/students.csv')).text();
   ok(/^Name,Email,Email confirmed,Country,Language,Program/.test(csv), 'the CSV has a header row');

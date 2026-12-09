@@ -15,8 +15,8 @@ export const MDIV_CORE = [
   'CTSAPOL', 'COUNSELING', 'CTSAL', 'CTSWORSHIP', 'CTSCE', 'CTSMISSIONS',
 ];
 /* The JTS Transfer Associate (Dr. Cook, 2 Dec 2026): worker/awards.js JTS_REQUIRED
-   and JTS_ELECTIVES. Twenty fixed courses (9 Dec 2026), no elective pool. */
-export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS'];
+   and JTS_ELECTIVES. Twenty-three fixed courses (9 Dec 2026), no elective pool. */
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2', 'CTSLA', 'CTSGENESIS'];
 export const JTS_ELECTIVE_POOL: string[] = [];
 const JTS_ELECTIVES = 0;
 const DEGREE_COUNTS = { certificate: 12, associate: 25, thm: 15, mdiv: 30, jts: JTS_REQUIRED.length + JTS_ELECTIVES } as const;

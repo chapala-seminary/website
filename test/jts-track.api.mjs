@@ -5,7 +5,7 @@
  * jts is a track of its own: a student can register on it and change to it;
  * its completions are stored at level jts, never normalized; a jts completion
  * is written only for a course the record does not hold, and a jts row never
- * changes; JTS work counts only toward the JTS award, which is its 20 required
+ * changes; JTS work counts only toward the JTS award, which is its 23 required
  * courses (worker/awards.js JTS_REQUIRED, 9 Dec 2026; no elective list); a
  * course certificate earned on it names the JTS Transfer Associate. Every name
  * here is made up; no student data.
@@ -46,7 +46,7 @@ async function register(track) {
 }
 const me = (i) => ({ name: `JTS Tester ${RUN} ${i}`, email: `jts-${RUN}-${i}@example.test` });
 
-ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 20, 'the JTS track is 20 required courses with no elective list (9 Dec 2026)');
+ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 23, 'the JTS track is 23 required courses with no elective list (9 Dec 2026)');
 
 // 1. Registration and Change track
 {
@@ -102,7 +102,7 @@ ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 20, 'the JTS track 
     'every course at level jts earns the JTS award and nothing else: not the Certificate, Associate, Th.M. or M.Div.', st.body?.degrees);
   db(`UPDATE students SET email_verified_at = '2026-11-01T00:00:00Z' WHERE id = '${code}'`);
   const award = await post('/api/certificate', { code, level: 'jts', title: 'JTS Transfer Associate' });
-  ok(award.status === 201 && award.body?.verifyCode, 'the JTS award is granted when all 20 required courses are done at level jts', award);
+  ok(award.status === 201 && award.body?.verifyCode, 'the JTS award is granted when all 23 required courses are done at level jts', award);
   const thm = await post('/api/certificate', { code, level: 'thm', title: 'Master of Theology' });
   ok(thm.status === 409, 'JTS-level courses do not make a Th.M.', thm);
 }
