@@ -761,6 +761,15 @@ window.CTS_CERT_NAMES = {
    "rogers"
   ]
  },
+ "ctsst2certificate.html": {
+  "en": "Systematic Theology II: Christian Doctrine in Depth",
+  "es": "Teología Sistemática II: La doctrina cristiana a fondo",
+  "fr": "Théologie systématique II : la doctrine chrétienne en profondeur",
+  "pt": "Teologia Sistemática II: A Doutrina Cristã em Profundidade",
+  "authors": [
+   "cook"
+  ]
+ },
  "ctsstcertificate.html": {
   "en": "Systematic Theology",
   "es": "Teología Sistemática",
@@ -1207,6 +1216,12 @@ window.CTS_COURSE_NAMES = {
   "es": "Romanos",
   "fr": "L’Épître aux Romains",
   "pt": "Epístola aos Romanos"
+ },
+ "CTSST2": {
+  "en": "Systematic Theology II: Christian Doctrine in Depth",
+  "es": "Teología Sistemática II: La doctrina cristiana a fondo",
+  "fr": "Théologie systématique II : la doctrine chrétienne en profondeur",
+  "pt": "Teologia Sistemática II: A Doutrina Cristã em Profundidade"
  },
  "CTSST": {
   "en": "Systematic Theology",
