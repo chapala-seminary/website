@@ -40,7 +40,18 @@
     var b = document.body;
     var l = (window.CTSLanguage && window.CTSLanguage.lang) || (b && b.dataset.pageLang) || document.documentElement.lang || "en";
     l = String(l).toLowerCase().split("-")[0];
-    return l === "es" || l === "fr" ? l : "en";
+    // Every site language: the attempt is opened in it, so the server accepts
+    // fill-in answers in it (beside English) and writes its feedback in it.
+    return ["es", "fr", "sw", "pt", "ta", "ht"].indexOf(l) !== -1 ? l : "en";
+  }
+  function word(map) { return map[lang()] || map.en; }
+  /* A question's wording: English, Spanish, French, and the translation into a
+     later language (Swahili, Portuguese, Tamil, Creole) under that language's
+     code -- tools/static-exam-languages.mjs gives it as textL, promptL, opt.l. */
+  function words(en, es, fr, t) {
+    var m = { en: en, es: es, fr: fr }, l = lang();
+    if (t && !(l in m)) m[l] = t;
+    return m;
   }
   function bi(map) {
     if (map == null) return "";
@@ -486,11 +497,11 @@
       unit.mcq.forEach(function (q, i) {
         var chosen = c.cfg.getMc(i), res = c.mcRes[c.qid("mc", i)], answered = chosen != null && !!res, busy = !!c.busy[c.qid("mc", i)];
         var cls = answered ? (res.right ? " correct" : " incorrect") : "";
-        h += '<div class="question-card"><div class="question-text">' + (i + 1) + ". " + bi({ en: q.textEn, es: q.textEs, fr: q.textFr }) + '</div><div class="options">';
+        h += '<div class="question-card"><div class="question-text">' + (i + 1) + ". " + bi(words(q.textEn, q.textEs, q.textFr, q.textL)) + '</div><div class="options">';
         q.options.forEach(function (opt, j) {
           h += '<label class="option' + (chosen === j ? " selected" : "") + '"><input type="radio" name="u' + n + "q" + i + '" value="' + j + '" data-live-mc="' + i + "," + j + '"' +
                (chosen === j ? " checked" : "") + (answered || busy || (closed && !answered) || c.mcBanked ? " disabled" : "") + "><span>" +
-               String.fromCharCode(65 + j) + ". " + bi({ en: opt.en, es: opt.es, fr: opt.fr }) + "</span></label>";
+               String.fromCharCode(65 + j) + ". " + bi(words(opt.en, opt.es, opt.fr, opt.l)) + "</span></label>";
         });
         h += '</div><div class="feedback' + (answered ? " show" + cls : "") + '" id="fb_' + n + "_" + i + '">' + c.mcFeedback(i, chosen) + "</div></div>";
       });
@@ -504,9 +515,9 @@
         unit[o.saKey].forEach(function (q, i) {
           var res = c.saRes[c.qid("sa", i)], txt = String(c.cfg.getSa(i) || ""), banked = !!(res && res.banked);
           var ro = !!res || closed;
-          sh += '<div class="essay-card"><div class="essay-prompt">' + (i + 1) + ". " + bi({ en: q[o.saText.en], es: q[o.saText.es], fr: q[o.saText.fr] }) + "</div>";
+          sh += '<div class="essay-card"><div class="essay-prompt">' + (i + 1) + ". " + bi(words(q[o.saText.en], q[o.saText.es], q[o.saText.fr], o.saText.l && q[o.saText.l])) + "</div>";
           if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
-          else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(T.yourAnswer[lang()]) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
+          else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
           sh += c.verdict("sa", c.qid("sa", i), res, i);
           if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
           sh += "</div>";
@@ -640,7 +651,7 @@
         var res = c.saRes[c.qid("sa", i)], txt = String(cfg.getSa(i) || ""), banked = !!(res && res.banked), ro = !!res || closed;
         sh += '<div class="question"><p style="font-weight:bold;">' + (currentLang === "en" ? q.textEn : q.textEs) + "</p>";
         if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
-        else sh += '<textarea class="kw-answer" rows="3" data-live-sa="' + i + '" placeholder="' + esc(T.yourAnswer[lang()]) + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
+        else sh += '<textarea class="kw-answer" rows="3" data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
         sh += c.verdict("sa", c.qid("sa", i), res, i).replace(/class="feedback /, 'class="feedback-text ');
         if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
         sh += "</div>";

@@ -43,6 +43,7 @@ node --test correspondence/test/*.test.mjs
 # Faculty-review World Library catalog; counts, URLs, filters, accessibility.
 node --test test/world-library-v1.test.mjs
 node --test test/ethics-unit-links.test.mjs
+node --test test/static-exam-languages.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs
@@ -321,7 +322,7 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/requ
 
 # AI grading and server-written credit (docs/ai-grading.md): attempts, multiple
 # choice, written answers graded by the fake model, track rules, lockouts, the
-# pending queue run by the 15-minute cron, appeals, the hourly cap, course
+# pending queue run by the one-minute cron, appeals, the hourly cap, course
 # completion, /api/sync in live mode, and the shadow trial. The old-rules suites
 # above and below ask for the old /api/sync with x-test-grading-mode: shadow.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/grading-api.test.mjs
@@ -378,11 +379,11 @@ curl -sf "http://127.0.0.1:$PORT/__scheduled?cron=0+15+*+*+*" >/dev/null && slee
   && echo "PASS — the daily run for the notes to students completes." \
   || { echo "FAIL — the daily scheduled run failed:"; grep -E "outreach|digest" "$STATE/dev.log" | tail -5; exit 1; }
 
-# ...and the 15-minute run of the grading queue completes without an error.
-curl -sf "http://127.0.0.1:$PORT/__scheduled?cron=*%2F15+*+*+*+*" >/dev/null && sleep 2 \
+# ...and the one-minute run of the grading queue completes without an error.
+curl -sf "http://127.0.0.1:$PORT/__scheduled?cron=*+*+*+*+*" >/dev/null && sleep 2 \
   && ! grep -q "grading queue error" "$STATE/dev.log" \
   && grep -q '^grading queue {' "$STATE/dev.log" \
-  && echo "PASS — the 15-minute grading queue run completes." \
+  && echo "PASS — the one-minute grading queue run completes." \
   || { echo "FAIL — the grading queue run failed:"; grep -E "grading queue" "$STATE/dev.log" | tail -5; exit 1; }
 
 # Some environments (the sandboxed Linux VM the desktop app runs commands in,

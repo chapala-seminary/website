@@ -90,6 +90,26 @@ holds the translators' corrections to multiple-choice keys
 (`frprint/build_sw.py` `KEY_FIX`); the report says, for each, whether the
 site's key already agrees. The site's key is never changed by an import.
 
+### The single-page courses' exams (Counseling, Narrative, WiseSpeak, Ethics)
+
+Their lesson text comes from `src/data/interface/static/<lang>/` (above
+in this file's import tools); their unit exams, which the page scripts write
+in English and Spanish only, come from one file per unit and language,
+`src/data/static-exams/<lang>/<course>/<unit>.json` (sw, pt, ta, ht; rules in
+`tools/static-exams-lib.mjs`). Each item carries `src`, a hash of the English
+it translates: an item whose English changed since stays English and its
+translated answers are not accepted until it is redone. These courses keep
+their keys in the page (and the French drafts in `_review/french`); the live
+build strips them from every language's page and the server grades the
+fill-ins in the student's language or English.
+
+```sh
+node tools/static-exam-languages.mjs extract --lang pt --course ethics --out <dir>   # packets: English + src
+# translate each <course>-<unit>.src.json as {mc:[{stem,options,why}], fill:[{prompt,answer,accept}], sa:[prompt]}
+node tools/static-exam-languages.mjs apply --lang pt --packet <dir>/ethics-3.src.json --from <translation.json>
+node tools/static-exam-languages.mjs check --strict        # translated / missing / stale
+```
+
 ### Electives
 
 The units come from the Swahili Google Docs, exported as Markdown into

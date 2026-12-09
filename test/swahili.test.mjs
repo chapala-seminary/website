@@ -181,7 +181,9 @@ try {
   // a single-page course: its lesson text in Swahili, said to be partly translated
   await page.goto(`${BASE}/sw/CTSCounseling.html`);
   ok(/Mbinu ya Ushauri ya Hatua Kumi ya Drakeford/.test(await page.locator('body').innerText()), 'Counseling text is in Swahili');
-  ok(/Baadhi ya maandishi haya bado hayajatafsiriwa/.test(await page.locator('body').innerText()), 'and says it is partly translated');
+  // Its exam questions are now translated too (src/data/static-exams/sw), so the page may be fully
+  // translated; it must not claim to be untranslated.
+  ok(!(await page.locator('body').innerText()).includes(NOTE), 'and is not said to be untranslated');
 
   // B-C1 textbook and room in Swahili
   await page.goto(`${BASE}/sw/CTSTextbookElecBapOne.html`);

@@ -4,7 +4,7 @@
  * public/, with their questions, keys and grading inline, so Astro copies them
  * as they are. This runs when the build finishes -- after the language pages
  * have been made from them -- and, for every variant of every page
- * (dist/X.html, dist/es/X.html, dist/fr/X.html):
+ * (dist/X.html and dist/<lang>/X.html for every site language):
  *
  *   CTS_GRADING_MODE=live    takes the answer keys out of the page and out of
  *                            assets/js/fill/<course>.js, and puts
@@ -22,8 +22,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { COURSES, fillBank } from './single-pages-lib.mjs';
+import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 
-const LIVE_JS = '/assets/js/cts-single-live.js?v=20261014a';
+const LIVE_JS = '/assets/js/cts-single-live.js?v=20261207a';
 const GRADING_JS = '/assets/js/cts-grading.js';
 const LEVEL_JS = '/assets/js/cts-level-gate.js';
 
@@ -92,9 +93,11 @@ function deepStrip(v) {
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => !SECRET.has(k)).map(([k, x]) => [k, deepStrip(x)]));
   return v;
 }
-/* The French drafts add their own copy of the keys (why, model, kw, answer, accept) in a JSON literal. */
+/* The French drafts add their own copy of the keys (why, model, kw, answer, accept) in a JSON literal,
+   and so do the Swahili, Portuguese, Tamil and Creole exams (LANG_EXAMS, tools/static-exam-languages.mjs;
+   their statements write answers only when the data holds them). */
 export function stripFrench(code) {
-  return code.replace(/const (FRENCH_COURSE|FRENCH_UNIT|FRENCH_WISESPEAK)=([^\n]*?);\n/g, (all, name, json) => `const ${name}=${JSON.stringify(deepStrip(JSON.parse(json)))};\n`)
+  return code.replace(/const (FRENCH_COURSE|FRENCH_UNIT|FRENCH_WISESPEAK|LANG_EXAMS)=([^\n]*?);\n/g, (all, name, json) => `const ${name}=${JSON.stringify(deepStrip(JSON.parse(json)))};\n`)
     // ...and a statement that writes the French answers into the fill-in data
     .replace(/q\.answer\.fr=[^;]*;q\.accept\?\?=\{\};q\.accept\.fr=[^;]*;/g, '');
 }
@@ -113,9 +116,9 @@ export function liveFillFile(root, courseKey) {
 
 /* ---- the live page --------------------------------------------------------------- */
 const UNITS_CFG = {
-  counseling: { course: 'counseling', scopePrefix: 'sp:CTSCounseling-u', saKey: 'shortAnswer', saText: { en: 'textEn', es: 'textEs', fr: 'textFr' }, fillKey: 'counseling' },
-  narrative: { course: 'storytel', scopePrefix: 'sp:CTS_Narrative_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr' }, fillKey: 'narrative' },
-  wisespeak: { course: 'wisespeak', scopePrefix: 'sp:CTS_WiseSpeak_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr' }, fillKey: 'wisespeak' },
+  counseling: { course: 'counseling', scopePrefix: 'sp:CTSCounseling-u', saKey: 'shortAnswer', saText: { en: 'textEn', es: 'textEs', fr: 'textFr', l: 'textL' }, fillKey: 'counseling' },
+  narrative: { course: 'storytel', scopePrefix: 'sp:CTS_Narrative_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr', l: 'promptL' }, fillKey: 'narrative' },
+  wisespeak: { course: 'wisespeak', scopePrefix: 'sp:CTS_WiseSpeak_Preaching-u', saKey: 'essays', saText: { en: 'promptEn', es: 'promptEs', fr: 'promptFr', l: 'promptL' }, fillKey: 'wisespeak' },
 };
 const tags = `</script>\n<script src="${GRADING_JS}"></script>\n<script src="${LEVEL_JS}"></script>\n<script src="${LIVE_JS}"></script>\n<script>\n`;
 
@@ -139,7 +142,7 @@ export function livePage(html, courseKey, file) {
   code = stripFrench(code);
   let out = splice(html, s.start, s.end, code);
   // the fill-in widget has changed: do not let a cached copy run against the live page
-  out = out.replace(/(assets\/js\/cts-fill\.js)\?v=[A-Za-z0-9]+/g, '$1?v=20261014a').replace(/(assets\/js\/fill\/\w+\.js)\?v=[A-Za-z0-9]+/g, '$1?v=20261014a');
+  out = out.replace(/(assets\/js\/cts-fill\.js)\?v=[A-Za-z0-9]+/g, '$1?v=20261207a').replace(/(assets\/js\/fill\/\w+\.js)\?v=[A-Za-z0-9]+/g, '$1?v=20261207a');
   // Ethics units 2 to 10 never loaded the sync client (only unit 1 does), so a student who opened one first
   // had no code to be graded under. The grading client needs it on every page that asks questions.
   if (!/cts-sync\.js/.test(out)) out = out.replace('</body>', () => '<script src="/assets/js/cts-sync.js" defer></script>\n</body>');
@@ -160,7 +163,8 @@ export function shadowPage(html, courseKey, file) {
 /* ---- the build -------------------------------------------------------------------------- */
 export function transformDist(dir, { live, root = '.' }) {
   let pages = 0;
-  const variants = ['', 'es', 'fr'];
+  // Every language's copy: a page of a later language (sw, pt, ta, ht) left out here kept its keys and graded in the browser.
+  const variants = SITE_LANGUAGES.map((l) => (l === 'en' ? '' : l));
   for (const c of Object.values(COURSES)) {
     for (const file of c.family === 'ethics' ? c.files : [c.file]) {
       for (const v of variants) {

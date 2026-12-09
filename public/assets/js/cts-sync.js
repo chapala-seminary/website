@@ -476,6 +476,10 @@
         // A response may queue an explicit Associate reconciliation in apply().
         // Record the digest that was actually sent so the next normal poll
         // detects and transmits that new change instead of swallowing it.
+        // The record has now heard this browser's chosen track once. Clear the
+        // flag so the record's answer is adopted: a flag kept until the two
+        // agreed let two devices overwrite each other's choice for weeks.
+        if (snap.student && snap.student.trackChange) { try { localStorage.removeItem('cts_track_change'); } catch (e) {} }
         apply(packed.state); lastDigest = d;
         var problem = document.getElementById('cts-registration-problem');
         if (problem) problem.remove();
@@ -675,9 +679,9 @@
     var p = document.createElement('p');
     p.style.margin = '0 0 8px';
     p.textContent = words({
-      en: 'Confirm your email so we can return your student code, send reminders, and deliver a certificate. You can keep studying if the message is slow to arrive.',
-      es: 'Confirme su correo para que podamos devolverle su código de estudiante, enviarle recordatorios y entregarle el certificado. Puede seguir estudiando si el mensaje tarda en llegar.',
-      fr: 'Confirmez votre adresse e-mail afin que nous puissions vous renvoyer votre code étudiant, vous envoyer des rappels et vous remettre un certificat. Vous pouvez continuer à étudier si le message tarde à arriver.', sw: 'Thibitisha barua pepe yako ili tuweze kukurudishia msimbo wako wa mwanafunzi, kukutumia vikumbusho na kukupa cheti. Unaweza kuendelea kusoma hata ujumbe ukichelewa kufika.'
+      en: 'To start your lesson now, press Keep studying. When you have a moment, confirm your email so we can return your student code, send reminders and deliver a certificate: press Send confirmation, then type the six-digit code from the email and press Enter code.',
+      es: 'Para empezar su lección ahora, pulse Seguir estudiando. Cuando tenga un momento, confirme su correo para que podamos devolverle su código de estudiante, enviarle recordatorios y entregarle el certificado: pulse Enviar confirmación, escriba el código de seis dígitos del correo y pulse Introducir código.',
+      fr: 'Pour commencer votre leçon maintenant, appuyez sur Continuer à étudier. Quand vous aurez un moment, confirmez votre adresse e-mail afin que nous puissions vous renvoyer votre code étudiant, vous envoyer des rappels et vous remettre un certificat : appuyez sur Envoyer la confirmation, saisissez le code à six chiffres reçu par e-mail, puis appuyez sur Saisir le code.', sw: 'Ili kuanza somo lako sasa, bonyeza Endelea kusoma. Ukipata nafasi, thibitisha barua pepe yako ili tuweze kukurudishia msimbo wako wa mwanafunzi, kukutumia vikumbusho na kukupa cheti: bonyeza Tuma uthibitisho, andika msimbo wa tarakimu sita uliokuja kwenye barua pepe, kisha bonyeza Andika msimbo.'
     });
     var status = document.createElement('p');
     status.className = 'cts-email-status';
@@ -696,9 +700,12 @@
       b.style.cssText = 'margin:0 8px 8px 0;padding:6px 10px;font:15px Georgia,serif;cursor:pointer;border-radius:8px;border:1px solid #6d2233;background:' + (primary ? '#6d2233' : '#fff') + ';color:' + (primary ? '#fff' : '#6d2233');
       return b;
     }
-    var sendBtn = button(words({ en: 'Send confirmation', es: 'Enviar confirmación', fr: 'Envoyer la confirmation', sw: 'Tuma uthibitisho' }), true);
+    // A newcomer's first need is the lesson (Dec 2026: a new student saw four
+    // equal choices and could not tell where to begin), so Keep studying comes
+    // first and is the filled button; confirming the email is the second step.
+    var sendBtn = button(words({ en: 'Send confirmation', es: 'Enviar confirmación', fr: 'Envoyer la confirmation', sw: 'Tuma uthibitisho' }), false);
     var confirmBtn = button(words({ en: 'Enter code', es: 'Introducir código', fr: 'Saisir le code', sw: 'Andika msimbo' }), false);
-    var keep = button(words({ en: 'Keep studying', es: 'Seguir estudiando', fr: 'Continuer à étudier', sw: 'Endelea kusoma' }), false);
+    var keep = button(words({ en: 'Keep studying', es: 'Seguir estudiando', fr: 'Continuer à étudier', sw: 'Endelea kusoma' }), true);
     var link = document.createElement('a');
     link.href = '/cts-confirm-email.html';
     link.style.color = '#6d2233';
@@ -735,11 +742,12 @@
     });
     keep.addEventListener('click', function () { sessionSet('cts_email_dismiss', code); note.remove(); });
     note.appendChild(p);
-    note.appendChild(status);
-    note.appendChild(input);
-    note.appendChild(sendBtn);
-    note.appendChild(confirmBtn);
     note.appendChild(keep);
+    note.appendChild(document.createElement('br'));
+    note.appendChild(status);
+    note.appendChild(sendBtn);
+    note.appendChild(input);
+    note.appendChild(confirmBtn);
     note.appendChild(link);
     compactOnPhone(note, code, { en: 'Confirm your email (tap to open)', es: 'Confirme su correo (toque para abrir)', fr: 'Confirmez votre e-mail (touchez pour ouvrir)', sw: 'Thibitisha barua pepe yako (gusa kufungua)' });
     document.body.appendChild(note);
