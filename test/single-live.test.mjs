@@ -104,6 +104,8 @@ async function clickSubmit(p, selector) {
   if (selector === '#submitExamBtn' && !(await btn.isEnabled())) return;
   await btn.click();
 }
+/* Show or hide the fixed "Change track" control (cts-track.js). */
+const trackControl = (p, shown) => p.evaluate((on) => { const c = document.getElementById('cts-track-ctl'); if (c) c.style.display = on ? '' : 'none'; }, shown).catch(() => {});
 async function takeUnit(p, s, { wrongMc = 0, fills = true, written = true, tag = 'met' } = {}) {
   const u = U(s.unit);
   for (let i = 0; i < s.mc.length; i++) {
@@ -121,6 +123,11 @@ async function takeUnit(p, s, { wrongMc = 0, fills = true, written = true, tag =
     // under the fixed "Change track" control (cts-track.js, bottom left): the
     // click then opens that menu, and a retry picks a track in it, changing the
     // student's track on the record. So the radio is brought to the middle first.
+    // A radio near the foot of the page cannot be brought to the middle, and
+    // the control is taller now that it lists the JTS track (9 Dec 2026): the
+    // control is taken off the screen while the forced clicks are made, and
+    // put back after them.
+    await trackControl(p, false);
     for (let tries = 0; ; tries++) {
       await p.locator(u.mc(i, j)).evaluate((el) => el.scrollIntoView({ block: 'center' })).catch(() => {});
       await p.locator(u.mc(i, j)).check({ force: true, timeout: 3000 }).catch(() => {});
@@ -128,6 +135,7 @@ async function takeUnit(p, s, { wrongMc = 0, fills = true, written = true, tag =
       catch (e) { if (tries >= 3) throw e; }
     }
   }
+  await trackControl(p, true);
   if (fills) for (let i = 0; i < s.fill.length; i++) {
     await p.locator(u.fillIn(i)).fill(s.fill[i].answer.en); await p.locator(u.fillIn(i)).press('Enter');
     await p.waitForSelector(`#fill_${s.unit} .cts-fill-q[data-cts-fill="${i}"] .cts-fill-ok`, { timeout: 15000 });
