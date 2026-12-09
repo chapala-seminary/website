@@ -69,6 +69,7 @@ export function programLevel(track, goal) {
   const t = String(track || '').toLowerCase();
   if (t === 'mdiv') return 'mdiv';
   if (t === 'thm' || t === 'mth') return 'thm';
+  if (t === 'jts') return 'jts';
   if (String(goal || '').toLowerCase() === 'assoc' || t === 'associate') return 'associate';
   return 'certificate';
 }

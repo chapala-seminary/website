@@ -21,7 +21,7 @@ import { chromium } from 'playwright';
 // replaced by the same data.
 const awardsSrc = fs.readFileSync('worker/awards.js', 'utf8').replace(
   /import catalog from '\.\/catalog\.json';/, `const catalog = ${fs.readFileSync('worker/catalog.json', 'utf8')};`);
-const { DEGREES, FOUNDATION, MDIV_CORE, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
+const { DEGREES, FOUNDATION, MDIV_CORE, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8798';
 const CHROME = process.env.CHROME_PATH;
@@ -37,6 +37,16 @@ ok(JSON.stringify(client.MDIV_CORE) === JSON.stringify(MDIV_CORE), 'the M.Div. c
 for (const [k, d] of Object.entries(DEGREES))
   ok(client.DEGREES[k] && client.DEGREES[k].courses === d.courses && JSON.stringify(client.DEGREES[k].levels) === JSON.stringify(d.levels),
     `${k}: the same count and levels in the browser and the Worker`);
+// The JTS Transfer Associate (2 Dec 2026): its own lists, in both copies.
+ok(JSON.stringify(client.JTS_REQUIRED) === JSON.stringify(JTS_REQUIRED), 'the JTS required courses are the same in the browser and the Worker');
+ok(JSON.stringify(client.JTS_ELECTIVE_POOL) === JSON.stringify(JTS_ELECTIVE_POOL), 'the JTS elective pool is the same in the browser and the Worker');
+ok(client.JTS_ELECTIVES === JTS_ELECTIVES && client.DEGREES.jts.poolNeeded === DEGREES.jts.poolNeeded, 'the JTS elective count is the same in the browser and the Worker');
+ok(JSON.stringify(client.DEGREES.jts.core) === JSON.stringify(DEGREES.jts.core) && JSON.stringify(client.DEGREES.jts.pool) === JSON.stringify(DEGREES.jts.pool),
+  'the JTS award reads the same lists in the browser and the Worker');
+ok(DEGREES.jts.courses === JTS_REQUIRED.length + JTS_ELECTIVES && JTS_REQUIRED.length === 20 && JTS_ELECTIVES === 0 && new Set(JTS_REQUIRED).size === 20,
+  `the JTS award is 20 required courses, no electives (${JTS_REQUIRED.length} + ${JTS_ELECTIVES} = ${DEGREES.jts.courses})`);
+ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.levels) === '["jts"]' : !d.levels.includes('jts')),
+  'JTS work counts only toward the JTS award, and only JTS work counts toward it');
 
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
@@ -53,6 +63,8 @@ for (const [k, d] of Object.entries(DEGREES))
   ok(unitCodes.every((c) => cat.completions[c]) && new Set(unitCodes).size === unitCodes.length,
     'every course with unit pages has one of those IDs, and no two share one');
   ok([...FOUNDATION, ...MDIV_CORE].every((c) => cat.completions[c]), 'the foundation and M.Div. core name only those IDs');
+  ok([...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].every((c) => cat.completions[c]), 'the JTS required courses and elective pool name only those IDs',
+    [...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].filter((c) => !cat.completions[c]).join(' '));
   const names2 = new Set(Object.values(cat.completions).map((c) => c.name));
   ok(names2.size === 66, 'and no two courses share a name', `${names2.size} distinct names`);
 }
@@ -60,6 +72,7 @@ for (const [k, d] of Object.entries(DEGREES))
 /* ---- the boundaries ------------------------------------------------------- */
 const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
 const ALL = Object.keys(catalog.completions);
+ok(JTS_REQUIRED.every((c) => ALL.includes(c)), 'every JTS required course is a course in the catalog', JTS_REQUIRED.filter((c) => !ALL.includes(c)).join(', '));
 const electives = ALL.filter((c) => !MDIV_CORE.includes(c));
 const at = (codes, track) => codes.map((code) => ({ code, track }));
 const f7 = FOUNDATION, f6 = FOUNDATION.slice(0, 6);
@@ -102,13 +115,48 @@ for (const [label, degree, list, want] of CASES) {
   ok(degreeShortfall('associate', bare, 'assoc') === null, 'an Associate student\'s unlevelled completions (from before levels) do');
 }
 
+/* ---- the JTS Transfer Associate (Dr. Cook, 2 Dec 2026; list of 9 Dec 2026) ----
+   20 required courses, all at level jts; no electives to choose. */
+const JTS_OTHER = ALL.filter((c) => !JTS_REQUIRED.includes(c));
+const JTS_TEST_POOL = JTS_OTHER.slice(0, 9);
+function withPool(fn) { return fn(); }
+const JTS_CASES = [
+  // [label, completions, earned?]
+  ['JTS: the 20 required at jts', at([...JTS_REQUIRED], 'jts'), true],
+  ['JTS: the 20 required and other courses at jts', at([...JTS_REQUIRED, ...JTS_OTHER.slice(0, 5)], 'jts'), true],
+  ['JTS: 19 required at jts', at(JTS_REQUIRED.slice(1), 'jts'), false],
+  ['JTS: 19 required + another course at jts', at([...JTS_REQUIRED.slice(1), JTS_OTHER[0]], 'jts'), false],
+  ['JTS: the same 20 courses at the Th.M. level', at([...JTS_REQUIRED], 'thm'), false],
+  ['JTS: the same 20 courses at the M.Div. level', at([...JTS_REQUIRED], 'mdiv'), false],
+  ['JTS: one required course at the Th.M. level, the rest at jts', [...at(JTS_REQUIRED.slice(1), 'jts'), ...at([JTS_REQUIRED[0]], 'thm')], false],
+];
+ok(JTS_ELECTIVE_POOL.length === 0, 'the JTS track has no elective pool (20 fixed courses, 9 Dec 2026)');
+for (const [label, list, want] of JTS_CASES) {
+  const why = degreeShortfall('jts', list, 'jts');
+  ok((why === null) === want, `Worker — ${label}: ${want ? 'earned' : 'not earned'}`, why);
+}
+{
+  // JTS work never counts toward the other awards, nor theirs toward it
+  const jtsAll = at([...JTS_REQUIRED, ...ALL.filter((c) => !JTS_REQUIRED.includes(c)).slice(0, 20)], 'jts');
+  for (const d of ['certificate', 'associate', 'thm', 'mdiv'])
+    ok(degreeShortfall(d, jtsAll, 'jts') !== null, `JTS-level courses do not make the ${d} award`);
+  ok(degreeShortfall('thm', [...at(pick(15, f7), 'thm')], 'jts') === null, 'a JTS student keeps a Th.M. earned at the Th.M. level');
+  // unlevelled completions: never JTS, and Certificate work for a JTS student
+  const bare = [...JTS_REQUIRED, ...JTS_TEST_POOL.slice(0, 7)].map((code) => ({ code, track: null }));
+  ok(withPool(() => degreeShortfall('jts', bare, 'jts')) !== null, 'unlevelled completions never count toward JTS');
+  ok(degreeShortfall('certificate', [...f7, ...electives.slice(0, 5)].map((code) => ({ code, track: null })), 'jts') === null,
+    'a JTS student\'s unlevelled completions count as Certificate work');
+  ok(degreeShortfall('thm', pick(15, f7).map((code) => ({ code, track: null })), 'jts') !== null,
+    'and not as master\'s work');
+}
+
 /* ---- in the browser: the same cases, and each diploma page ---------------- */
 const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
-const LIST = { cert: 'cts_done_codes', assoc: 'cts_assoc_done_codes', thm: 'cts_thm_done_codes', mdiv: 'cts_mdiv_done_codes' };
+const LIST = { cert: 'cts_done_codes', assoc: 'cts_assoc_done_codes', thm: 'cts_thm_done_codes', mdiv: 'cts_mdiv_done_codes', jts: 'cts_jts_done_codes' };
 function seedFor(list, track = 'cert', goal) {
   const s = { cts_student: JSON.stringify({ name: 'Case Student', track, ...(goal ? { goal } : {}) }), cts_track: track,
-              cts_done_codes: JSON.stringify(list.map((c) => c.code)), cts_assoc_done_codes: '[]', cts_thm_done_codes: '[]', cts_mdiv_done_codes: '[]' };
-  for (const lv of ['assoc', 'thm', 'mdiv']) s[LIST[lv]] = JSON.stringify(list.filter((c) => c.track === lv).map((c) => c.code));
+              cts_done_codes: JSON.stringify(list.map((c) => c.code)), cts_assoc_done_codes: '[]', cts_thm_done_codes: '[]', cts_mdiv_done_codes: '[]', cts_jts_done_codes: '[]' };
+  for (const lv of ['assoc', 'thm', 'mdiv', 'jts']) s[LIST[lv]] = JSON.stringify(list.filter((c) => c.track === lv).map((c) => c.code));
   // the names list a real browser also carries, which the pages once counted
   s.cts_degree_courses = JSON.stringify(list.map((c) => catalog.completions[c.code].name));
   return s;
@@ -137,6 +185,34 @@ for (const [label, degree, list, want] of CASES) {
   await ctx.close();
 }
 ok(seenPage.size === 8, 'every diploma page was opened on both sides of its boundary');
+
+/* The JTS page and the browser's rules, the same cases: 20 required courses,
+   no electives, so the electives parts of the page are hidden and the award
+   prints exactly when the Worker would grant it. */
+for (const [label, list, want] of JTS_CASES) {
+  const { ctx, p, errs } = await open('CTSJTSCertificate.html', seedFor(list, 'jts'));
+  const r = await p.evaluate(() => {
+    const D = window.CTSDegrees;
+    if (!D) return null;
+    const st = D.status('jts');
+    const note = document.getElementById('poolNote');
+    const main = document.querySelector('main');
+    return { earned: st.earned, poolSet: st.poolSet, count: st.count, shown: !!main && !main.hidden,
+      note: !!note && getComputedStyle(note).display !== 'none', printable: !document.getElementById('printBtn').disabled };
+  });
+  ok(r && r.earned === want && r.printable === want, `browser — ${label}: ${want ? 'earned and printable' : 'not earned, cannot be printed'}`, JSON.stringify(r));
+  ok(r && r.shown && !r.note, 'CTSJTSCertificate.html — shown off the live site, with no elective note', JSON.stringify(r));
+  ok(!errs.length, 'CTSJTSCertificate.html: no page errors', errs.join(' | '));
+  await ctx.close();
+}
+/* A JTS completion is in the gating list too; it is not Certificate work. */
+{
+  const codes = [...f7, ...electives.slice(0, 5)];
+  const { ctx, p } = await open(PAGE.certificate, { ...seedFor(at(codes, 'cert'), 'jts'), cts_jts_done_codes: JSON.stringify(codes) });
+  const st = await p.evaluate(() => window.CTSDegrees.status('certificate'));
+  ok(st && !st.earned && st.count === 0, 'courses completed on the JTS track do not count toward the Certificate of Ministry in the browser', JSON.stringify(st && st.count));
+  await ctx.close();
+}
 
 /* ---- the one-time Associate step ------------------------------------------- */
 {

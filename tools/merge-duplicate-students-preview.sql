@@ -31,7 +31,7 @@ SELECT
       THEN CASE WHEN (SELECT COUNT(*) FROM live k WHERE k.e = l.e AND k.nm = l.nm) > 1 THEN 'keep' ELSE 'check' END
     ELSE 'merge' END                                            AS action,
   substr(l.created_at, 1, 10)                                   AS registered,
-  CASE WHEN lower(l.track) = 'mdiv' THEN 'M.Div.' WHEN lower(l.track) IN ('thm', 'mth') THEN 'Th.M.'
+  CASE WHEN lower(l.track) = 'mdiv' THEN 'M.Div.' WHEN lower(l.track) IN ('thm', 'mth') THEN 'Th.M.' WHEN lower(l.track) = 'jts' THEN 'JTS'
        WHEN lower(l.track) = 'associate' OR lower(COALESCE(l.goal, '')) = 'assoc' THEN 'Associate'
        ELSE 'Certificate' END                                   AS program,
   (SELECT COUNT(*) FROM unit_progress u WHERE u.student_id = l.id)        AS units,

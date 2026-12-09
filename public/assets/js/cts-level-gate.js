@@ -28,14 +28,22 @@
  *      closed (Cristian's case, 22 Nov 2026). Nothing is removed from them.
  *   3. otherwise unknown, and the pass is honoured as before. A student part
  *      way through a course is never sent back over units already passed.
+ *
+ * The JTS Transfer Associate ('jts', 2 Dec 2026) ranks with the master's levels:
+ * it is held to the same standard. But it is a track of its own, and the
+ * server never turns a course the record already holds into a JTS completion
+ * (worker/api.js, worker/grading/attempts.js). So a JTS student is not sent
+ * back over a course already held at any level: a fresh attempt could not
+ * change the record.
  */
 (function (root) {
   "use strict";
 
-  var RANK = { cert: 0, assoc: 1, thm: 2 };
+  var RANK = { cert: 0, assoc: 1, thm: 2, jts: 2 };
 
   function norm(level) {
     var t = String(level == null ? "" : level).toLowerCase();
+    if (t === "jts") return "jts";
     if (t === "mdiv" || t === "thm" || t === "mth" || t === "mtheol" || /master/.test(t)) return "thm";
     if (t === "assoc" || t === "associate" || t === "ad") return "assoc";
     if (t === "cert" || t === "certificate") return "cert";
@@ -45,12 +53,12 @@
   // the level a student studies at now: track, then the Associate goal
   function currentLevel(track, goal) {
     var t = norm(track);
-    if (t === "thm") return "thm";
+    if (t === "thm" || t === "jts") return t;
     if (t === "assoc" || norm(goal) === "assoc") return "assoc";
     return "cert";
   }
 
-  // lists: { done, assoc, thm, mdiv } arrays of codes as stored
+  // lists: { done, assoc, thm, mdiv, jts } arrays of codes as stored
   function courseLevel(code, lists) {
     var want = String(code || "").toUpperCase();
     if (!want || !lists) return null;
@@ -68,6 +76,7 @@
     if (has(lists.thm) || has(lists.mdiv)) return "thm";
     if (namedMasters(lists.done) || namedMasters(lists.assoc) || namedMasters(lists.thm) || namedMasters(lists.mdiv)) return "thm";
     if (has(lists.assoc)) return "assoc";
+    if (has(lists.jts)) return "jts";
     if (has(lists.done)) return "cert";
     return null;
   }
@@ -84,7 +93,9 @@
   function covers(o) {
     o = o || {};
     var now = currentLevel(o.track, o.goal);
-    var at = norm(o.stored) || recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
+    var held = recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
+    if (now === "jts" && held) return true;     // a course already held: JTS never replaces it
+    var at = norm(o.stored) || held;
     if (!at) return true;                       // unknown: honoured, as before
     return RANK[at] >= RANK[now];
   }

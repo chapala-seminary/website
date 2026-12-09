@@ -55,14 +55,14 @@ WHERE merged_into IS NULL
 -- 2. The record that stays: the most advanced program, and what it lacks.
 UPDATE students SET (track, goal) = (
     SELECT m.track, m.goal FROM students m WHERE m.merged_into = students.id
-    ORDER BY CASE WHEN lower(m.track) = 'mdiv' THEN 4 WHEN lower(m.track) IN ('thm', 'mth') THEN 3
+    ORDER BY CASE WHEN lower(m.track) = 'mdiv' THEN 4 WHEN lower(m.track) IN ('thm', 'mth', 'jts') THEN 3
                   WHEN lower(m.track) = 'associate' OR lower(COALESCE(m.goal, '')) = 'assoc' THEN 2 ELSE 1 END DESC
     LIMIT 1)
 WHERE merged_into IS NULL
-  AND (SELECT MAX(CASE WHEN lower(m.track) = 'mdiv' THEN 4 WHEN lower(m.track) IN ('thm', 'mth') THEN 3
+  AND (SELECT MAX(CASE WHEN lower(m.track) = 'mdiv' THEN 4 WHEN lower(m.track) IN ('thm', 'mth', 'jts') THEN 3
                        WHEN lower(m.track) = 'associate' OR lower(COALESCE(m.goal, '')) = 'assoc' THEN 2 ELSE 1 END)
        FROM students m WHERE m.merged_into = students.id)
-    > CASE WHEN lower(track) = 'mdiv' THEN 4 WHEN lower(track) IN ('thm', 'mth') THEN 3
+    > CASE WHEN lower(track) = 'mdiv' THEN 4 WHEN lower(track) IN ('thm', 'mth', 'jts') THEN 3
            WHEN lower(track) = 'associate' OR lower(COALESCE(goal, '')) = 'assoc' THEN 2 ELSE 1 END;
 
 UPDATE students SET
@@ -99,6 +99,8 @@ INSERT INTO course_completions (student_id, code, track, completed_at)
   ON CONFLICT(student_id, code) DO UPDATE SET
     completed_at = MIN(course_completions.completed_at, excluded.completed_at),
     track = CASE
+      -- a JTS completion never replaces another row (Dr. Cook, 2 Dec 2026)
+      WHEN excluded.track = 'jts' THEN course_completions.track
       WHEN course_completions.track IS NULL THEN excluded.track
       WHEN course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv') THEN excluded.track
       WHEN course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv') THEN excluded.track
