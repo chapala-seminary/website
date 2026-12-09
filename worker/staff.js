@@ -1,5 +1,5 @@
 import { loadThmStudyPlan, handleThmStudyPlan } from './study-plans.js';
-import { thmFoundation } from './awards.js';
+import { thmFoundation, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES } from './awards.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
 /* The seminary's own view of its students: /staff/...
  *
@@ -105,7 +105,7 @@ const NOSTORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollo
 const html = (body, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
 const json = (v, status = 200) => new Response(JSON.stringify(v, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...NOSTORE } });
 
-const NEED = { certificate: 12, associate: 25, thm: 15, mdiv: 30 };
+const NEED = { certificate: 12, associate: 25, thm: 15, mdiv: 30, jts: JTS_REQUIRED.length + JTS_ELECTIVES };
 
 /* How students say they found the seminary (the registration form's reg-heard
    select; stored as these keys in students.heard). Wayne asked (14 Oct 2026,
@@ -148,7 +148,18 @@ async function roster(env, asOf = new Date()) {
       const have = new Set(done.map(c => c.code));
       r.foundation_done = thmFoundation(plan.substitutions).filter(c => have.has(c)).length;
     }
-    const counted = level === 'thm' || level === 'mdiv' ? r.masters_done : level === 'associate' ? r.assoc_done : r.courses_done;
+    let counted = level === 'thm' || level === 'mdiv' ? r.masters_done : level === 'associate' ? r.assoc_done : r.courses_done;
+    let foundation = `${r.foundation_done}/7`, poolNote = '';
+    if (level === 'jts') {
+      // JTS counts only completions recorded at level jts (worker/awards.js
+      // degreeShortfall): the 20 required (and up to JTS_ELECTIVES electives from the pool: now 0).
+      const have = new Set(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track = 'jts'").bind(r.student_id).all()).results || []).map(c => c.code));
+      const required = JTS_REQUIRED.filter(c => have.has(c)).length;
+      const electives = JTS_ELECTIVE_POOL.filter(c => !JTS_REQUIRED.includes(c) && have.has(c)).length;
+      counted = required + Math.min(electives, JTS_ELECTIVES);
+      foundation = `${required}/${JTS_REQUIRED.length} required`;
+      if (JTS_ELECTIVES && !JTS_ELECTIVE_POOL.length) poolNote = ' (elective list not set)';
+    }
     const days = Math.floor((asOf.getTime() - Date.parse(r.last_progress_at)) / DAY);
     const m = /^(\S+) (\d+)$/.exec(r.last_unit || '');
     const c = m && catalog.courses[m[1]];
@@ -158,7 +169,7 @@ async function roster(env, asOf = new Date()) {
       email_confirmed: r.email_verified_at ? 'yes' : 'no',
       country: canonicalCountry(r.country) || '',
       lang: r.lang || '', program: PROGRAM_NAMES[level].en, courses_done: r.courses_done,
-      program_progress: `${Math.min(counted, NEED[level])}/${NEED[level]}`, foundation: `${r.foundation_done}/7`,
+      program_progress: `${Math.min(counted, NEED[level])}/${NEED[level]}${poolNote}`, foundation,
       units_passed: r.units_passed, notices: r.notices_sent,
       last_unit: c ? `${c.title?.en || m[1]}, unit ${m[2]}` : '',
       last_progress: String(r.last_progress_at).slice(0, 10), days_since_progress: days,

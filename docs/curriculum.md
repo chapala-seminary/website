@@ -12,6 +12,7 @@ _25 Sept 2026. Written after Wayne's consolidated audit of the beta (items 12 an
 | Master of Theology (Th.M.) | 15 courses including the seven foundation courses, earned on a master's track |
 | Master of Divinity (M.Div.) | 30 courses including the 20 M.Div. core courses, earned on a master's track |
 | M.Div. core (20) | the seven foundation courses plus Hermeneutics `CTSHERMENEUTICS`, Language Appreciation `CTSLA`, Genesis Intensive `CTSGENESIS`, Psalms `CTSPSALMS`, Matthew Intensive `CTSMATT`, Romans `CTSROMANS`, Acts Intensive `CTSACTS`, Apologetics `CTSAPOL`, Counseling `COUNSELING`, Church Administration & Leadership `CTSAL`, Christian Worship `CTSWORSHIP`, Christian Education `CTSCE`, World Missions `CTSMISSIONS` |
+| JTS Transfer Associate (`jts`, Dr. Cook, 2 Dec 2026) | 20 required courses (the 16 Dr. Thompson marked for transfer on 8 Dec 2026 plus How We Got the Bible, Romans, The Gospel of John and The Holy Spirit; fixed 9 Dec 2026, no student-chosen electives), all completed **on the JTS track** (level `jts`), to the full master's standard (written answers, textbook and reading tests, ministry paper, master's pace). Required: `CTSOTS`, `CTSNT`, `CTSHERMENEUTICS`, `CTSST`, `CTSCH`, `CTSAL`, `CTSCS` (Counseling Situations), `CTSAPOL`, `WISESPEAK`, `CTSCE`, `CTSMISSIONS`, `CTSEVANGELISM`, `CTSWORSHIP`. The elective list (`JTS_ELECTIVE_POOL`) is empty until the JTS meeting; while it is empty the award cannot be earned. JTS work counts toward no other award, and no other level counts toward it. |
 
 ## Two courses are open before the foundation — on purpose
 
@@ -33,5 +34,6 @@ The same seven foundation codes and 20 core codes are written out in each of the
 | `migrations/0003_tracker.sql` | the seven codes and the 20 core codes inside the `degree_progress` view |
 | `public/CTSCertificateOfMinistry.html` and the other degree pages | the counts and core lists the student sees |
 | `tools/verify-certificate-unlock.mjs`, `test/api.test.mjs` | the numbers the checks pin |
+| `worker/awards.js` `JTS_REQUIRED` / `JTS_ELECTIVE_POOL` / `JTS_ELECTIVES` | the JTS Transfer Associate's lists, in one place; `public/assets/js/cts-degrees.js` mirrors them (`tools/verify-degrees.mjs` holds the two equal) and `src/lib/seo.ts` repeats them for course-page labels |
 
 Planned (Phase 3 of `claude/wayne-audit-response-plan.md` in the project): one `src/data/curriculum.json` generated into the Worker catalog, the gating script and the SQL view, with a verify script that fails the build if any copy drifts. Until then, **a change to the foundation or the core list must be made in every file above.**

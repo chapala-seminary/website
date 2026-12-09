@@ -21,6 +21,7 @@
       var v = k || st;
       if (v === "mdiv" || /master of divinity|m\.div/.test(v)) return "Master of Divinity (M.Div.)";
       if (v === "thm" || v === "mth" || /master of theology|m\.th|th\.m/.test(v)) return "Master of Theology (Th.M.)";
+      if (v === "jts") return "JTS Transfer Associate";
       // Associate of Divinity students intentionally sit Certificate-level exams
       // (cts_track stays "cert") toward a 25-course degree goal (cts_goal). Report
       // their actual credential/goal here without changing the exam rigor at all.
@@ -148,6 +149,11 @@
         if (!Array.isArray(t)) t = [];
         if (t.indexOf(code) === -1) { t.push(code); localStorage.setItem("cts_thm_done_codes", JSON.stringify(t)); }
       }
+      if (track() === "JTS Transfer Associate") {
+        var j = JSON.parse(localStorage.getItem("cts_jts_done_codes") || "[]");
+        if (!Array.isArray(j)) j = [];
+        if (j.indexOf(code) === -1) { j.push(code); localStorage.setItem("cts_jts_done_codes", JSON.stringify(j)); }
+      }
     } catch (e) {}
   }
 
@@ -158,7 +164,7 @@
      count for a completion this browser has recorded but not yet reported.
      A degree page (no course code of its own) still reports the award once,
      as it always did. */
-  var DEGREE_PAGES = ["CTSASSOCIATE", "CTSCERTIFICATEOFMINISTRY", "CTSMDIV", "CTSTHM"];
+  var DEGREE_PAGES = ["CTSASSOCIATE", "CTSCERTIFICATEOFMINISTRY", "CTSMDIV", "CTSTHM", "CTSJTS"];
   function pageCode() {
     // A page may name its code outright (data-course-code on <body>): the
     // single-page courses' certificate pages record COUNSELING, WISESPEAK and

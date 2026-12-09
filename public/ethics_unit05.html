@@ -80,6 +80,7 @@ body.lang-es .lang-en { display: none; } body.lang-es .lang-es { display: inline
         <option value="certificate">Certificate Track</option>
         <option value="mdiv">Master of Divinity (M.Div.) Track</option>
         <option value="thm">Master of Theology (Th.M.) Track</option>
+        <option value="jts">JTS Transfer Associate</option>
     </select>
     <button class="nav-btn" id="regBtn"><span class="lang-en">Register</span><span class="lang-es">Registrarse</span></button>
     <div id="regStatus" style="margin-top: 10px; font-weight: bold;"></div>
@@ -180,7 +181,7 @@ function lockMinutes() {
     try {
         const st = JSON.parse(localStorage.getItem('cts_student') || 'null');
         const t = st && st.track ? st.track : 'certificate';
-        return (t === 'mdiv' || t === 'thm') ? 15 : 2;
+        return (t === 'mdiv' || t === 'thm' || t === 'jts') ? 15 : 2;
     } catch (e) { return 2; }
 }
 
@@ -610,7 +611,7 @@ function ctsIsAssociate(){
   }catch(e){ return false; }
 }
 function isMastersLevel(track) {
-    return track === 'mdiv' || track === 'thm';
+    return track === 'mdiv' || track === 'thm' || track === 'jts';   // JTS: master's standard (2 Dec 2026)
 }
 
 // ---- Fill in the blank ----------------------------------------------------

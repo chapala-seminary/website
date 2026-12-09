@@ -1,5 +1,5 @@
 /* CTS Genesis Intensive shared course engine
-   Tracks: cert | mdiv | thm
+   Tracks: cert | mdiv | thm | jts
    Unit requirements: 20 MCQ; graduate tracks add 10 SA.
    Pass: 18/20 MCQ; 9/10 SA. SA genuine response >=100 chars,
    8 bilingual single-concept keywords, threshold 3 hits.
@@ -77,6 +77,9 @@
     if (t === 'certificate' || t === 'cert') return 'cert';
     if (t === 'mdiv' || t === 'm.div.' || t === 'm.div') return 'mdiv';
     if (t === 'mth' || t === 'thm' || t === 'm.th.' || t === 'm.th') return 'thm';
+    // The JTS Transfer Associate (2 Dec 2026) is kept as it is: rewriting it to
+    // 'cert' here would move a JTS student to the Certificate track.
+    if (t === 'jts') return 'jts';
     return 'cert';
   }
 
@@ -94,7 +97,7 @@
 
   function isGraduate(track) {
     const t = normalizeTrack(track);
-    return t === 'mdiv' || t === 'thm';
+    return t === 'mdiv' || t === 'thm' || t === 'jts';
   }
 
   function cleanText(s) {
@@ -144,7 +147,7 @@
     const t = normalizeTrack(track);
     // Graduate work satisfies certificate-level rigor. Graduate tracks remain
     // distinct so a student cannot relabel an M.Div. completion as Th.M. (or vice versa).
-    if (t === 'cert') return !!(trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm'));
+    if (t === 'cert') return !!(trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts'));
     return !!trackCompletion(unit,t);
   }
 
@@ -296,7 +299,7 @@
       const legacy = safeJSON(K.completion(unit), null);
       if (legacy && normalizeTrack(legacy.track) === t) safeRemove(K.completion(unit));
       const p = getProgress();
-      const anyRemaining = trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm');
+      const anyRemaining = trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts');
       if (!anyRemaining) delete p[`unit${unit}`];
       return setProgress(p);
     } catch (_) { return false; }
