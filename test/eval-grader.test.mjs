@@ -224,7 +224,16 @@ const items = readItemFiles();
   ok('adapter: cheap checks in the server order; model path through model.js (validation, retry, fallback, capacity error)');
 
   // 3. --print-prompt: the exact request, no network
-  const S = { saEn: 'u:CTSJohn/1/sa/9', fillEn: 'u:CTSJohn/5/fill/2', fillEs: 'u:CTSJohn/5/fill/7', fillFr: 'u:CTSGenesis/3/fill/3', chSa: 'u:CTSCH/6/sa/5', chFill: 'u:CTSCH/9/fill/4', genSa: 'u:CTSGenesis/1/sa/0' };
+  // The sample questions are taken from the generated set, not named here: the set is a seeded
+  // shuffle of the whole pool, so adding a course (Systematic Theology II, 9 Dec 2026) changes which
+  // questions are in it, and a question named here can drop out. Each is the first of its kind in id
+  // order, from the course the check was written about, so the choice is the same on every run.
+  const pickItem = (kind, course) => {
+    const q = items.filter(i => i.kind === kind && i.qid.startsWith(`u:${course}/`)).map(i => i.qid).sort((x, y) => x.localeCompare(y, 'en', { numeric: true }))[0];
+    assert.ok(q, `the eval set holds no ${kind} question from ${course}`);
+    return q;
+  };
+  const S = { saEn: pickItem('sa', 'CTSJohn'), fillEn: pickItem('fill', 'CTSJohn'), fillFr: pickItem('fill', 'CTSGenesis'), chFill: pickItem('fill', 'CTSCH'), genSa: pickItem('sa', 'CTSGenesis') };
   const pp = (qid, lang, extra = []) => { const r = node(['tools/eval-grader.mjs', '--print-prompt', qid, ...(lang ? ['--lang', lang] : []), ...extra]); assert.equal(r.status, 0, r.stdout + r.stderr); return r.stdout; };
   const userJson = (out) => JSON.parse(out.slice(out.indexOf('----- message: user -----') + 26, out.indexOf('----- response_format.json_schema -----')));
   let out = pp(S.saEn, 'es');

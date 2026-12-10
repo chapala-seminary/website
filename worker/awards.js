@@ -24,7 +24,7 @@
  * track of its own, done to the full master's standard (written answers,
  * readings and textbook tests, the ministry paper, the master's pace). Its
  * completions are stored at level 'jts' and count toward nothing else, and no
- * other level counts toward it: 20 required courses (JTS_REQUIRED), fixed by
+ * other level counts toward it: 23 required courses (JTS_REQUIRED), fixed by
  * CTS on 9 Dec 2026. The elective pool (JTS_ELECTIVE_POOL) is kept for a later
  * change but is empty, and JTS_ELECTIVES is 0.
  */
@@ -39,13 +39,16 @@ export const MDIV_CORE = [
 ];
 
 /* The JTS Transfer Associate's courses, in one place (Dr. Cook, 2 Dec 2026;
-   list of 9 Dec 2026). Twenty fixed courses, all required: the 16 Dr. Thompson
-   marked for transfer on 8 Dec 2026 and four electives CTS chose (How We Got
-   the Bible, Romans, The Gospel of John, The Holy Spirit). No student-chosen
+   list of 9 Dec 2026). Twenty-three fixed courses, all required: the 16 Dr.
+   Thompson marked for transfer on 8 Dec 2026, four electives CTS chose (How We
+   Got the Bible, Romans, The Gospel of John, The Holy Spirit), and three that
+   CTS adds as bridging toward JTS's Bible and theology courses (Systematic
+   Theology II, Language Appreciation, Genesis Intensive). JTS credits 20; the
+   CTS award needs all 23 (Dr. Cook, 9 Dec 2026). No student-chosen
    electives, so the pool is empty and JTS_ELECTIVES is 0.
    public/assets/js/cts-degrees.js holds the same lists for the award page;
    tools/verify-degrees.mjs holds them equal. */
-export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS'];
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2', 'CTSLA', 'CTSGENESIS'];
 export const JTS_ELECTIVE_POOL = [];  // none: all 20 are fixed (9 Dec 2026)
 export const JTS_ELECTIVES = 0;
 
@@ -63,7 +66,7 @@ export const DEGREES = {
   associate:   { courses: 25, core: FOUNDATION, levels: ['assoc', 'thm', 'mdiv'] },           // Associate of Divinity
   thm:         { courses: 15, core: FOUNDATION, levels: ['thm', 'mdiv'] },                    // Master of Theology
   mdiv:        { courses: 30, core: MDIV_CORE,  levels: ['thm', 'mdiv'] },                    // Master of Divinity
-  // JTS Transfer Associate: the 20 required (+ JTS_ELECTIVES from the pool, now 0), all at level jts
+  // JTS Transfer Associate: the 23 required (+ JTS_ELECTIVES from the pool, now 0), all at level jts
   jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ['jts'] },
 };
 

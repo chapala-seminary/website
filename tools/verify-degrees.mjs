@@ -43,22 +43,22 @@ ok(JSON.stringify(client.JTS_ELECTIVE_POOL) === JSON.stringify(JTS_ELECTIVE_POOL
 ok(client.JTS_ELECTIVES === JTS_ELECTIVES && client.DEGREES.jts.poolNeeded === DEGREES.jts.poolNeeded, 'the JTS elective count is the same in the browser and the Worker');
 ok(JSON.stringify(client.DEGREES.jts.core) === JSON.stringify(DEGREES.jts.core) && JSON.stringify(client.DEGREES.jts.pool) === JSON.stringify(DEGREES.jts.pool),
   'the JTS award reads the same lists in the browser and the Worker');
-ok(DEGREES.jts.courses === JTS_REQUIRED.length + JTS_ELECTIVES && JTS_REQUIRED.length === 20 && JTS_ELECTIVES === 0 && new Set(JTS_REQUIRED).size === 20,
-  `the JTS award is 20 required courses, no electives (${JTS_REQUIRED.length} + ${JTS_ELECTIVES} = ${DEGREES.jts.courses})`);
+ok(DEGREES.jts.courses === JTS_REQUIRED.length + JTS_ELECTIVES && JTS_REQUIRED.length === 23 && JTS_ELECTIVES === 0 && new Set(JTS_REQUIRED).size === 23,
+  `the JTS award is 23 required courses, no electives (${JTS_REQUIRED.length} + ${JTS_ELECTIVES} = ${DEGREES.jts.courses})`);
 ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.levels) === '["jts"]' : !d.levels.includes('jts')),
   'JTS work counts only toward the JTS award, and only JTS work counts toward it');
 
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
-   database and the certificate names all use it. Exactly 66, no two alike,
+   database and the certificate names all use it. Exactly 67, no two alike,
    and every list of courses names only those. */
 {
   const cat = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
   const ids = Object.keys(cat.completions);
-  ok(ids.length === 66 && new Set(ids).size === 66, `the Worker knows exactly 66 course IDs, none repeated (${ids.length})`);
+  ok(ids.length === 67 && new Set(ids).size === 67, `the Worker knows exactly 67 course IDs, none repeated (${ids.length})`);
   const names = new Function('window', fs.readFileSync('public/assets/js/cts-cert-names.js', 'utf8') + '; return window.CTS_COURSE_NAMES;')({});
-  ok(Object.keys(names).length === 66 && Object.keys(names).every((c) => cat.completions[c]),
-    'the certificate names use the same 66 IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
+  ok(Object.keys(names).length === 67 && Object.keys(names).every((c) => cat.completions[c]),
+    'the certificate names use the same 67 IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
   const unitCodes = Object.values(cat.courses).map((c) => c.code);
   ok(unitCodes.every((c) => cat.completions[c]) && new Set(unitCodes).size === unitCodes.length,
     'every course with unit pages has one of those IDs, and no two share one');
@@ -66,7 +66,7 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
   ok([...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].every((c) => cat.completions[c]), 'the JTS required courses and elective pool name only those IDs',
     [...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].filter((c) => !cat.completions[c]).join(' '));
   const names2 = new Set(Object.values(cat.completions).map((c) => c.name));
-  ok(names2.size === 66, 'and no two courses share a name', `${names2.size} distinct names`);
+  ok(names2.size === 67, 'and no two courses share a name', `${names2.size} distinct names`);
 }
 
 /* ---- the boundaries ------------------------------------------------------- */
@@ -116,21 +116,21 @@ for (const [label, degree, list, want] of CASES) {
 }
 
 /* ---- the JTS Transfer Associate (Dr. Cook, 2 Dec 2026; list of 9 Dec 2026) ----
-   20 required courses, all at level jts; no electives to choose. */
+   23 required courses, all at level jts; no electives to choose. */
 const JTS_OTHER = ALL.filter((c) => !JTS_REQUIRED.includes(c));
 const JTS_TEST_POOL = JTS_OTHER.slice(0, 9);
 function withPool(fn) { return fn(); }
 const JTS_CASES = [
   // [label, completions, earned?]
-  ['JTS: the 20 required at jts', at([...JTS_REQUIRED], 'jts'), true],
-  ['JTS: the 20 required and other courses at jts', at([...JTS_REQUIRED, ...JTS_OTHER.slice(0, 5)], 'jts'), true],
-  ['JTS: 19 required at jts', at(JTS_REQUIRED.slice(1), 'jts'), false],
-  ['JTS: 19 required + another course at jts', at([...JTS_REQUIRED.slice(1), JTS_OTHER[0]], 'jts'), false],
-  ['JTS: the same 20 courses at the Th.M. level', at([...JTS_REQUIRED], 'thm'), false],
-  ['JTS: the same 20 courses at the M.Div. level', at([...JTS_REQUIRED], 'mdiv'), false],
+  ['JTS: the 23 required at jts', at([...JTS_REQUIRED], 'jts'), true],
+  ['JTS: the 23 required and other courses at jts', at([...JTS_REQUIRED, ...JTS_OTHER.slice(0, 5)], 'jts'), true],
+  ['JTS: 22 required at jts', at(JTS_REQUIRED.slice(1), 'jts'), false],
+  ['JTS: 22 required + another course at jts', at([...JTS_REQUIRED.slice(1), JTS_OTHER[0]], 'jts'), false],
+  ['JTS: the same 23 courses at the Th.M. level', at([...JTS_REQUIRED], 'thm'), false],
+  ['JTS: the same 23 courses at the M.Div. level', at([...JTS_REQUIRED], 'mdiv'), false],
   ['JTS: one required course at the Th.M. level, the rest at jts', [...at(JTS_REQUIRED.slice(1), 'jts'), ...at([JTS_REQUIRED[0]], 'thm')], false],
 ];
-ok(JTS_ELECTIVE_POOL.length === 0, 'the JTS track has no elective pool (20 fixed courses, 9 Dec 2026)');
+ok(JTS_ELECTIVE_POOL.length === 0, 'the JTS track has no elective pool (23 fixed courses, 9 Dec 2026)');
 for (const [label, list, want] of JTS_CASES) {
   const why = degreeShortfall('jts', list, 'jts');
   ok((why === null) === want, `Worker — ${label}: ${want ? 'earned' : 'not earned'}`, why);
@@ -186,7 +186,7 @@ for (const [label, degree, list, want] of CASES) {
 }
 ok(seenPage.size === 8, 'every diploma page was opened on both sides of its boundary');
 
-/* The JTS page and the browser's rules, the same cases: 20 required courses,
+/* The JTS page and the browser's rules, the same cases: 23 required courses,
    no electives, so the electives parts of the page are hidden and the award
    prints exactly when the Worker would grant it. */
 for (const [label, list, want] of JTS_CASES) {
