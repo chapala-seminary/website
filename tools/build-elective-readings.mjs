@@ -64,8 +64,10 @@ const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : nu
 const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--content');
 /* ISLAM: the core course Defending the Christian Faith in Conversation with
    Islam (tools/import-islam.mjs) uses the same room and test layout. */
-const ISLAM = CODE === 'ISLAM';
-if (!CODE || !(ISLAM || /^[A-D]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … D-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
+const CORE = { ISLAM: { prefix: 'CTSIslam', slug: 'islamreadings', importer: 'tools/import-islam.mjs', sources: 'islam' },
+               ST2: { prefix: 'CTSST2', slug: 'sttworeadings', importer: 'tools/import-st2.mjs', sources: 'st2' } }[CODE];
+const ISLAM = !!CORE;   // a core course (ISLAM, ST2), not an elective
+if (!CODE || !(ISLAM || /^[A-D]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … D-C5 | ISLAM | ST2> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'reading room and reading test');
 const CONTENT = path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content'), CODE);
 const LANGS = ['en', 'es', 'fr'];
@@ -82,8 +84,8 @@ const run = (args) => {
 };
 
 /* ---- names ---- */
-const prefix = ISLAM ? 'CTSIslam' : prefixOf(CODE);
-const slug = ISLAM ? 'islamreadings' : `elec${TRADITIONS[CODE[0]].tag.toLowerCase()}${NUM[+CODE.slice(-1) - 1]}readings`;
+const prefix = ISLAM ? CORE.prefix : prefixOf(CODE);
+const slug = ISLAM ? CORE.slug : `elec${TRADITIONS[CODE[0]].tag.toLowerCase()}${NUM[+CODE.slice(-1) - 1]}readings`;
 const page = `${prefix}Readings`;
 const roomFile = `src/body/rooms/${page}.html`;
 const cardFile = `src/content/courses/${prefix}.json`;
@@ -293,6 +295,6 @@ if (!new RegExp(`\\n  ${prefix}: "${page}\\.html",`).test(ts)) {
   fs.writeFileSync(partials, ts);
 }
 const SOURCES = path.join(keys, 'sources', 'denominational');
-const reimport = ISLAM ? ['tools/import-islam.mjs', path.join(keys, 'sources', 'islam'), keys, '--write'] : ['tools/import-electives.mjs', SOURCES, keys, CODE, '--write'];
+const reimport = ISLAM ? [CORE.importer, path.join(keys, 'sources', CORE.sources), keys, '--write'] : ['tools/import-electives.mjs', SOURCES, keys, CODE, '--write'];
 console.log(`4. READING_ROOM.${prefix}; ${run(reimport)}; ${run(['tools/private-units.mjs'])}; ${run(['tools/gen-worker-catalog.mjs'])}`);
 console.log(`Done. Now: npm run build; node tools/exam-review.mjs dist --refresh-missing; npm run build.`);
