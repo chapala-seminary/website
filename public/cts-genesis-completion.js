@@ -16,6 +16,7 @@
       var t = s && s.track ? String(s.track).toLowerCase() : "";
       if (t === "mdiv" || t === "m.div" || t === "m.div.") return "Master of Divinity (M.Div.)";
       if (t === "thm" || t === "mth" || t === "m.th" || t === "m.th.") return "Master of Theology (Th.M.)";
+      if (t === "jts") return "JTS Transfer Associate";
     } catch (e) {}
     return "Certificate of Ministry";
   }
@@ -121,6 +122,12 @@
         var th = JSON.parse(localStorage.getItem("cts_thm_done_codes") || "[]");
         if (!Array.isArray(th)) th = [];
         if (th.indexOf(code) === -1) { th.push(code); localStorage.setItem("cts_thm_done_codes", JSON.stringify(th)); }
+      }
+      // The JTS Transfer Associate keeps its own list (cts-degrees.js, 2 Dec 2026).
+      if (track() === "JTS Transfer Associate") {
+        var jt = JSON.parse(localStorage.getItem("cts_jts_done_codes") || "[]");
+        if (!Array.isArray(jt)) jt = [];
+        if (jt.indexOf(code) === -1) { jt.push(code); localStorage.setItem("cts_jts_done_codes", JSON.stringify(jt)); }
       }
     } catch (e) {}
   }

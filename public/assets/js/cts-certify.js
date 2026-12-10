@@ -32,7 +32,7 @@
   // The four degree pages have fixed levels; every other certificate page is
   // a course, and its code comes from the filename the way cts-completion.js
   // and the Worker's catalog derive it (CTS1PeterCertificate.html -> CTS1PETER).
-  var DEGREE = { 'ctsmdivcertificate.html': 'mdiv', 'ctsthmcertificate.html': 'thm',
+  var DEGREE = { 'ctsmdivcertificate.html': 'mdiv', 'ctsthmcertificate.html': 'thm', 'ctsjtscertificate.html': 'jts',
                  'ctsassociatecertificate.html': 'associate', 'ctscertificateofministry.html': 'certificate' };
   function award() {
     if (DEGREE[file]) return { level: DEGREE[file] };
@@ -65,6 +65,7 @@
     var s = student();
     var v = String(get('cts_track') || s.track || s.program || '').toLowerCase();
     if (v === 'mdiv' || /master of divinity|m\.div/.test(v)) return { en: 'Master of Divinity', es: 'Maestría en Divinidad', fr: 'Master en théologie pastorale (M.Div.)' };
+    if (v === 'jts') return { en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS' };
     if (v === 'thm' || v === 'mth' || /master of theology|m\.th|th\.m/.test(v)) return { en: 'Master of Theology', es: 'Maestría en Teología', fr: 'Master en théologie (Th.M.)' };
     var g = String(get('cts_goal') || s.goal || '').toLowerCase();
     if (g === 'assoc' || v === 'ad' || v === 'associate') return { en: 'Associate of Divinity', es: 'Asociado en Divinidad', fr: 'Diplôme associé en théologie' };

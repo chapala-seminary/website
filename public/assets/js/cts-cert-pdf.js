@@ -32,7 +32,7 @@
 
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
   var DEGREE = { 'ctscertificateofministry.html': 'certificate', 'ctsassociatecertificate.html': 'associate',
-                 'ctsthmcertificate.html': 'thm', 'ctsmdivcertificate.html': 'mdiv' };
+                 'ctsthmcertificate.html': 'thm', 'ctsmdivcertificate.html': 'mdiv', 'ctsjtscertificate.html': 'jts' };
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function parse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
@@ -133,13 +133,16 @@
     certificate: { en: 'Certificate of Ministry Track', es: 'Programa: Certificado de Ministerio', fr: 'Parcours Certificat de ministère', pt: 'Programa: Certificado de Ministério' },
     associate: { en: 'Associate of Divinity Track', es: 'Programa: Asociado en Divinidad', fr: 'Parcours Diplôme associé en théologie', pt: 'Programa: Grau Associado em Divindade' },
     thm: { en: 'Master of Theology Track', es: 'Programa: Maestría en Teología', fr: 'Parcours Master en théologie', pt: 'Programa: Mestrado em Teologia' },
-    mdiv: { en: 'Master of Divinity Track', es: 'Programa: Maestría en Divinidad', fr: 'Parcours Master en théologie pastorale', pt: 'Programa: Mestrado em Divindade' }
+    mdiv: { en: 'Master of Divinity Track', es: 'Programa: Maestría en Divinidad', fr: 'Parcours Master en théologie pastorale', pt: 'Programa: Mestrado em Divindade' },
+    // es/fr/pt: drafts for Dr. Cook to approve (2 Dec 2026)
+    jts: { en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS', pt: 'Associado de Transferência JTS' }
   };
   var DEGREE_NAME = {
     certificate: { en: 'Certificate of Ministry', es: 'Certificado de Ministerio', fr: 'Certificat de ministère', pt: 'Certificado de Ministério', abbr: 'C.Min.' },
     associate: { en: 'Associate of Divinity', es: 'Asociado en Divinidad', fr: 'Diplôme associé en théologie', pt: 'Grau Associado em Divindade', abbr: 'A.Div.' },
     thm: { en: 'Master of Theology', es: 'Maestría en Teología', fr: 'Master en théologie', pt: 'Mestrado em Teologia', abbr: 'Th.M.' },
-    mdiv: { en: 'Master of Divinity', es: 'Maestría en Divinidad', fr: 'Master en théologie pastorale', pt: 'Mestrado em Divindade', abbr: 'M.Div.' }
+    mdiv: { en: 'Master of Divinity', es: 'Maestría en Divinidad', fr: 'Master en théologie pastorale', pt: 'Mestrado em Divindade', abbr: 'M.Div.' },
+    jts: { en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS', pt: 'Associado de Transferência JTS', abbr: 'JTS' }
   };
   var MONTHS = {
     pt: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
@@ -163,6 +166,7 @@
     if (/thmcertificate\.html$/.test(file)) return 'thm';
     var s = student();
     var v = String(get('cts_track') || s.track || s.program || '').toLowerCase();
+    if (v === 'jts') return 'jts';
     if (v === 'mdiv' || /master of divinity|m\.div/.test(v)) return 'mdiv';
     if (v === 'thm' || v === 'mth' || /master of theology|m\.th|th\.m/.test(v)) return 'thm';
     var g = String(get('cts_goal') || s.goal || '').toLowerCase();
@@ -394,7 +398,7 @@
     centre(doc, name, 188);
     doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(1.4); doc.line(f.Wp / 2 - 140, 199, f.Wp / 2 + 140, 199);
     doc.setTextColor(51, 51, 51); doc.setFont('times', 'normal'); doc.setFontSize(12.5);
-    doc.text(doc.splitTextToSize(level === 'certificate' ? w.conferCert : w.confer, 540), f.Wp / 2, 224, { align: 'center', lineHeightFactor: 1.4 });
+    doc.text(doc.splitTextToSize(level === 'certificate' || level === 'jts' ? w.conferCert : w.confer, 540), f.Wp / 2, 224, { align: 'center', lineHeightFactor: 1.4 });
     doc.setTextColor.apply(doc, NAVY); doc.setFont('times', 'bold'); doc.setFontSize(30);
     centre(doc, d[lang], 278);
     doc.setTextColor.apply(doc, GOLD); doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
@@ -476,7 +480,7 @@
     return null;
   }
   function anchor() {
-    if (DEGREE[file] === 'thm' || DEGREE[file] === 'mdiv') {
+    if (DEGREE[file] === 'thm' || DEGREE[file] === 'mdiv' || DEGREE[file] === 'jts') {
       var pb = printButton();
       return pb ? pb.parentNode : null;
     }

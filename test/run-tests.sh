@@ -21,6 +21,7 @@ node tools/private-units.mjs --check
 node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
+node --test test/legacy-reminder.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
@@ -342,6 +343,8 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/staf
 # A completion's level is earned (attempts.js earnedLevel). After staff-grading,
 # whose calibration sample is drawn from every AI-graded answer in the database.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/earned-level.test.mjs
+# The JTS Transfer Associate (2 Dec 2026): its own track and level, never over another.
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/jts-track.api.mjs
 
 # The student tracker: the staff roster behind Cloudflare Access, and the notes
 # to students who have gone quiet (worker/staff.js, worker/outreach.js).

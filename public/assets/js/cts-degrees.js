@@ -12,9 +12,12 @@
  *   cert     the Certificate track             Certificate of Ministry
  *   assoc    the Associate goal (MC + fill-ins) Certificate, Associate
  *   thm/mdiv a master's track (+ short answer) all four
+ *   jts      the JTS Transfer Associate (master's  the JTS Transfer Associate only
+ *            standard)
  *
  * The browser keeps the level in lists beside cts_done_codes:
- * cts_assoc_done_codes (since 29 Sept), cts_thm_done_codes, cts_mdiv_done_codes.
+ * cts_assoc_done_codes (since 29 Sept), cts_thm_done_codes, cts_mdiv_done_codes,
+ * cts_jts_done_codes (2 Dec 2026).
  * Courses are counted by code, never by name: the names have varied ("Romans |",
  * "Preaching (WiseSpeak)"), the codes have not.
  */
@@ -27,11 +30,18 @@
     "CTSHERMENEUTICS", "CTSLA", "CTSGENESIS", "CTSPSALMS", "CTSMATT", "CTSROMANS", "CTSACTS",
     "CTSAPOL", "COUNSELING", "CTSAL", "CTSWORSHIP", "CTSCE", "CTSMISSIONS"
   ]);
+  /* The JTS Transfer Associate (Dr. Cook, 2 Dec 2026): the same lists as
+     worker/awards.js JTS_REQUIRED / JTS_ELECTIVE_POOL / JTS_ELECTIVES. Twenty-three
+     fixed courses (9 Dec 2026): no elective pool, JTS_ELECTIVES is 0. */
+  var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2", "CTSLA", "CTSGENESIS"];
+  var JTS_ELECTIVE_POOL = [];
+  var JTS_ELECTIVES = 0;
   var DEGREES = {
     certificate: { courses: 12, core: FOUNDATION, levels: ["cert", "assoc", "thm", "mdiv"] },
     associate:   { courses: 25, core: FOUNDATION, levels: ["assoc", "thm", "mdiv"] },
     thm:         { courses: 15, core: FOUNDATION, levels: ["thm", "mdiv"] },
-    mdiv:        { courses: 30, core: MDIV_CORE,  levels: ["thm", "mdiv"] }
+    mdiv:        { courses: 30, core: MDIV_CORE,  levels: ["thm", "mdiv"] },
+    jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ["jts"] }
   };
 
   var mem = {};
@@ -72,6 +82,13 @@
      ...THMCERTIFICATE name also says the level it was earned on. */
   var ALIASES = { CTSCOUNSELING: "COUNSELING", CTSNARRATIVEPREACHING: "STORYTEL", CTSPREACHING: "WISESPEAK", ETHICS_: "ETHICS" };
   var RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 3 };
+  /* The JTS list is a track of its own, not a level above or below the
+     others: levels() leaves it out, and jtsCodes() reads it alone. */
+  function jtsCodes() {
+    var out = {};
+    list("cts_jts_done_codes").forEach(function (raw) { var c = canonical(raw); if (c) out[c.code] = true; });
+    return out;
+  }
   function canonical(raw) {
     var up = String(raw || "").trim().toUpperCase().replace(/\.HTML$/, "");
     var m = /(MDIV|THM|MTH)CERTIFICATE$/.exec(up);
@@ -84,11 +101,16 @@
   }
   function levels() {
     var out = {};
+    /* A JTS completion is in the gating list too, but it is not Certificate
+       work: on the record it is level jts, which counts toward the JTS award
+       only. It counts here only if a ranked list also holds it. */
+    var jts = jtsCodes();
     [["cts_done_codes", "cert"], ["cts_assoc_done_codes", "assoc"],
      ["cts_thm_done_codes", "thm"], ["cts_mdiv_done_codes", "mdiv"]].forEach(function (p) {
       list(p[0]).forEach(function (raw) {
         var c = canonical(raw);
         if (!c) return;
+        if (p[1] === "cert" && jts[c.code] && !c.level) return;
         var lv = c.level && RANK[c.level] > RANK[p[1]] ? c.level : p[1];
         if (!(c.code in out) || RANK[lv] >= RANK[out[c.code]]) out[c.code] = lv;
       });
@@ -133,6 +155,7 @@
   function status(degree) {
     var d = DEGREES[degree];
     if (!d) return null;
+    if (degree === "jts") return jtsStatus(d);
     var lv = levels(), have = {}, count = 0;
     Object.keys(lv).forEach(function (c) { if (d.levels.indexOf(lv[c]) !== -1) { have[c] = true; count++; } });
     var plan = degree === "thm" ? studyPlan() : null;
@@ -146,8 +169,28 @@
     };
   }
 
+  /* The JTS award: every required course and poolNeeded distinct pool
+     courses, all recorded in cts_jts_done_codes (worker/awards.js
+     jtsShortfall). count is the required courses done plus the electives
+     that count, at most poolNeeded. An empty pool is never earned. */
+  function jtsStatus(d) {
+    var have = jtsCodes();
+    var missing = d.core.filter(function (c) { return !have[c]; });
+    var pool = d.pool.filter(function (c) { return d.core.indexOf(c) === -1; });
+    var electives = pool.filter(function (c) { return have[c]; }).length;
+    var count = d.core.length - missing.length + Math.min(electives, d.poolNeeded);
+    shown.jts = sig(count, missing.length);
+    return {
+      degree: "jts", count: count, required: d.courses, have: have,
+      core: d.core, coreDone: d.core.length - missing.length, missing: missing,
+      pool: pool, poolSet: pool.length > 0 || !d.poolNeeded, electives: electives, electivesNeeded: d.poolNeeded,
+      earned: missing.length === 0 && (!d.poolNeeded || (pool.length > 0 && electives >= d.poolNeeded))
+    };
+  }
+
   window.CTSDegrees = {
     FOUNDATION: FOUNDATION, MDIV_CORE: MDIV_CORE, DEGREES: DEGREES,
+    JTS_REQUIRED: JTS_REQUIRED, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
     studyPlan: studyPlan, grandfather: grandfather, levels: levels, status: status, goalIsAssoc: goalIsAssoc
   };
 })();

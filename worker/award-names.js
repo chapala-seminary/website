@@ -15,6 +15,8 @@ export const PROGRAM_NAMES = {
   associate: { en: 'Associate of Divinity', es: 'Asociado en Divinidad', fr: 'Diplôme associé en théologie', pt: 'Grau Associado em Divindade' },
   thm: { en: 'Master of Theology (Th.M.)', es: 'Maestría en Teología (Th.M.)', fr: 'Master en théologie (Th.M.)', pt: 'Mestrado em Teologia (Th.M.)' },
   mdiv: { en: 'Master of Divinity (M.Div.)', es: 'Maestría en Divinidad (M.Div.)', fr: 'Master en théologie pastorale (M.Div.)', pt: 'Mestrado em Divindade (M.Div.)' },
+  // es/fr/pt: drafts for Dr. Cook to approve (2 Dec 2026)
+  jts: { en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS', pt: 'Associado de Transferência JTS' },
 };
 
 /* The title of record, built on the server from the award and the student's
@@ -25,8 +27,8 @@ export const PROGRAM_NAMES = {
  *   degree  -> "Master of Theology"
  *   course  -> "1 Peter Intensive — Master of Theology" (the student's program)
  * null when the course is unknown. */
-const PROGRAM_TITLE = { cert: 'Certificate of Ministry', assoc: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity' };
-const DEGREE_TITLE = { certificate: 'Certificate of Ministry', associate: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity' };
+const PROGRAM_TITLE = { cert: 'Certificate of Ministry', assoc: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate' };
+const DEGREE_TITLE = { certificate: 'Certificate of Ministry', associate: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate' };
 export function officialTitle(level, course, program) {
   if (level !== 'course') return DEGREE_TITLE[level] || null;
   const name = courseTitle(course, 'en');
@@ -45,6 +47,7 @@ export function courseTitle(course, lang) {
  * end of the English title (cts-certify.js trackLabel). */
 function programIn(title) {
   const t = String(title || '');
+  if (/jts (?:transfer associate|associate track)/i.test(t)) return 'jts';
   if (/master of divinity/i.test(t)) return 'mdiv';
   if (/master of theology/i.test(t)) return 'thm';
   if (/associate of divinity/i.test(t)) return 'associate';

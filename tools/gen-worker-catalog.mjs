@@ -65,7 +65,7 @@ for (const f of fs.readdirSync('public').sort()) {
     const named = /<body[^>]*\sdata-course-code="([A-Za-z0-9_]+)"/.exec(h);
     if (named) code = named[1].toUpperCase();
     // degree pages load the same script but are not courses
-    if (['CTSASSOCIATE', 'CTSCERTIFICATEOFMINISTRY', 'CTSMDIV', 'CTSTHM'].includes(code)) continue;
+    if (['CTSASSOCIATE', 'CTSCERTIFICATEOFMINISTRY', 'CTSMDIV', 'CTSTHM', 'CTSJTS'].includes(code)) continue;
     const explicit = /data-course="([^"]+)"/.exec(h);
     let name;
     if (explicit) name = unescape(explicit[1]).trim();

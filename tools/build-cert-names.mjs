@@ -19,7 +19,7 @@ import path from 'node:path';
 
 const OUT = 'public/assets/js/cts-cert-names.js';
 const DEGREES = new Set(['ctsmdivcertificate.html', 'ctsthmcertificate.html',
-  'ctsassociatecertificate.html', 'ctscertificateofministry.html']);
+  'ctsassociatecertificate.html', 'ctscertificateofministry.html', 'ctsjtscertificate.html']);
 const ODD = {                       // certificate page base -> catalog file
   CTSOTS: 'CTS',
   CTSNarrativePreaching: 'CTS_Narrative_Preaching',

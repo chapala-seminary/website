@@ -50,6 +50,7 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                      still shows any site's summary on request.
  */
 import { emailConfigured, emailLogOnly, sendEmail } from './email.js';
+import { LEGACY_REMINDER, legacyNote, legacyReminderCandidates } from './legacy-reminder.js';
 import { degreeShortfall, studentLevel } from './awards.js';
 import catalog from './catalog.json';
 
@@ -69,6 +70,7 @@ export function programLevel(track, goal) {
   const t = String(track || '').toLowerCase();
   if (t === 'mdiv') return 'mdiv';
   if (t === 'thm' || t === 'mth') return 'thm';
+  if (t === 'jts') return 'jts';
   if (String(goal || '').toLowerCase() === 'assoc' || t === 'associate') return 'associate';
   return 'certificate';
 }
@@ -398,17 +400,18 @@ export async function sendWelcome(env, studentId, { asOf = new Date() } = {}) {
 
 /* The daily run. Returns what it did (or, when not sending, would do). */
 export async function runOutreach(env, { asOf = new Date(), send = env.OUTREACH_MODE === 'send' } = {}) {
-  const list = await candidates(env, asOf);
+  // The legacy-credit reminder has a closing date, so it goes ahead of the other notes (worker/legacy-reminder.js).
+  const list = [...await legacyReminderCandidates(env, asOf), ...await candidates(env, asOf)];
   const site = origin(env);
   const results = [];
-  for (const { kind, st } of list.slice(0, DAILY_CAP)) {
+  for (const { kind, st, until } of list.slice(0, DAILY_CAP)) {
     const r = { kind, student: st.name, email: st.email, lang: st.lang || 'en' };
     if (!send) { results.push({ ...r, status: 'preview' }); continue; }
     const stopUrl = `${site}/stop-notes/${await contactToken(env, st.student_id)}`;
     let status = 'sent', error = null, msg = null;
     try {
       if (!emailConfigured(env)) throw new Error('email is not configured');
-      msg = note(kind, st, { stopUrl, site });
+      msg = kind === LEGACY_REMINDER ? legacyNote(st, { stopUrl, site, until }) : note(kind, st, { stopUrl, site });
       await sendEmail({ ...env, EMAIL_FROM: env.OUTREACH_FROM || env.EMAIL_FROM,
                         EMAIL_REPLY_TO: env.OUTREACH_REPLY_TO || env.EMAIL_REPLY_TO }, { to: st.email, ...msg });
     } catch (e) {
@@ -448,7 +451,7 @@ export async function digest(env, asOf = new Date()) {
   const byStudent = {};
   for (const f of finished) (byStudent[f.name] ??= []).push(courseName(f.code));
   const gradingLine = await gradingDigestLine(env, asOf);
-  const KIND = { quiet: 'quiet 3 weeks', not_started: 'not started after a week', confirm_invite: 'please confirm your registration', welcome: 'welcome on registering' };
+  const KIND = { quiet: 'quiet 3 weeks', not_started: 'not started after a week', confirm_invite: 'please confirm your registration', welcome: 'welcome on registering', legacy_reminder: 'open the site before browser credit closes' };
   const lines = [
     `The week to ${day(asOf.toISOString())}`,
     `${total} students; ${active} made progress in the last ${QUIET_DAYS} days.`,

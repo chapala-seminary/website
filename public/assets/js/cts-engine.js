@@ -114,7 +114,8 @@
     var s = student();
     return lsGet("cts_track") || (s && s.track) || "cert";
   }
-  function isMasters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth"; }
+  // the JTS Transfer Associate is held to the full master's standard (2 Dec 2026)
+  function isMasters() { var t = track(); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts"; }
   function lockMinutes() { return isMasters() ? LOCK_MASTERS_MIN : LOCK_CERT_MIN; }
   /* Where "continue" points: the next unit if the page has one, else the
      certificate. Read from nextHref, not unit+1 < totalUnits, because
@@ -191,7 +192,7 @@
     "wisespeak":            { state: "cts_wisespeak_state" }
   };
   var legacy = LEGACY[U.course] || null;
-  function genesisTrack() { var t = track(); return t === "mdiv" ? "mdiv" : (t === "thm" || t === "mth") ? "thm" : "cert"; }
+  function genesisTrack() { var t = track(); return t === "mdiv" ? "mdiv" : (t === "thm" || t === "mth") ? "thm" : t === "jts" ? "jts" : "cert"; }
   function legacyPassed(n) {
     if (!legacy) return false;
     if (legacy.slug) {
@@ -202,7 +203,7 @@
     if (legacy.state) { var st = jget(legacy.state, {}); if (st[n] && st[n].passed) return true; }
     if (legacy.completion) {
       var ks = ["cts_genesis_u" + n + "_completion", "cts_genesis_u" + n + "_completion_cert",
-                "cts_genesis_u" + n + "_completion_mdiv", "cts_genesis_u" + n + "_completion_thm"];
+                "cts_genesis_u" + n + "_completion_mdiv", "cts_genesis_u" + n + "_completion_thm", "cts_genesis_u" + n + "_completion_jts"];
       for (var i = 0; i < ks.length; i++) if (jget(ks[i], null)) return true;
     }
     return false;
@@ -247,7 +248,7 @@
      completion and its certificate stay recorded. cts-level-gate.js decides;
      a page without it keeps the old behaviour. */
   var LEVEL_KEY = "cts_" + U.course + "_u" + U.unit + "_level";   // new key: the level a pass was made at
-  function levelNow() { return isMasters() ? "thm" : isAssociate() ? "assoc" : "cert"; }
+  function levelNow() { return String(track()).toLowerCase() === "jts" ? "jts" : isMasters() ? "thm" : isAssociate() ? "assoc" : "cert"; }
   function passCovers() {
     var LG = window.CTSLevelGate;
     if (!LIVE || !LG || !U.completion || !U.completion.code) return true;
@@ -256,7 +257,7 @@
       stored: lsGet(LEVEL_KEY), code: U.completion.code, track: track(), goal: lsGet("cts_goal") || s.goal,
       record: jget("cts_record_levels", {}),
       lists: { done: jget("cts_done_codes", []), assoc: jget("cts_assoc_done_codes", []),
-               thm: jget("cts_thm_done_codes", []), mdiv: jget("cts_mdiv_done_codes", []) }
+               thm: jget("cts_thm_done_codes", []), mdiv: jget("cts_mdiv_done_codes", []), jts: jget("cts_jts_done_codes", []) }
     });
   }
   var reassessing = unitPassed && !passCovers();
@@ -602,10 +603,10 @@
     var s = student();
     if (!s || !s.name) { g.textContent = ""; return; }
     var names = pick({
-      en: { cert: "Certificate of Ministry", ad: "Associate of Divinity", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M." },
-      es: { cert: "Certificado de Ministerio", ad: "Asociado en Divinidad", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M." },
-      fr: { cert: "Certificat de ministère", ad: "Diplôme associé en théologie", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M." },
-      sw: { cert: "Cheti", ad: "Shahada ya Mshiriki", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M." }
+      en: { cert: "Certificate of Ministry", ad: "Associate of Divinity", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS Transfer Associate" },
+      es: { cert: "Certificado de Ministerio", ad: "Asociado en Divinidad", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "Asociado de Transferencia JTS" },
+      fr: { cert: "Certificat de ministère", ad: "Diplôme associé en théologie", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "Associé de transfert JTS" },
+      sw: { cert: "Cheti", ad: "Shahada ya Mshiriki", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "Shahada ya Mshiriki ya Uhamisho ya JTS" }
     });
     var label = names[track()] || names.cert;
     g.textContent = pick({ en: "Welcome, ", es: "Bienvenido, ", fr: "Bienvenue, ", sw: "Karibu, " }) + s.name + " — " + label;
