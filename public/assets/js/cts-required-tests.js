@@ -849,6 +849,14 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": null
   }
  ],
+ "CTSST2": [
+  {
+   "slug": "sttwotext",
+   "page": "CTSTextbookSTTwo",
+   "kind": "textbook",
+   "requiredFrom": null
+  }
+ ],
  "CTSHERMENEUTICS": [
   {
    "slug": "studybible",
