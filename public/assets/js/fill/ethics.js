@@ -558,8 +558,8 @@ window.CTS_FILL_DATA["ethics"] = {
   },
   {
    "prompt": {
-    "en": "A husband's authority is real, but it is the authority of the one who washes ____.",
-    "es": "La autoridad de un esposo es real, pero es la autoridad del que lava los ____."
+    "en": "Whatever authority a husband has is the authority of the one who washes ____.",
+    "es": "Cualquier autoridad que tenga un esposo es la autoridad del que lava los ____."
    },
    "answer": {
     "en": "feet",
