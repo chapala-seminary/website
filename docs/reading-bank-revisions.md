@@ -126,6 +126,28 @@ core course, so it keeps its own `legacy/` archive of the deployed
 unversioned bank and declares no previous revisions. The sync re-emits the 41
 legacy rows unchanged and adds 41 new ones; earlier passes keep their credit.
 
+The Reformed and Wesleyan readings v2 release (11 Dec 2026), `refwes-20261211`,
+replaces the five readings of nine courses (CTSElecRef1–5, CTSElecWes1, 3, 4
+and 5), which were digests of each course’s own textbook, with digests of other
+public-domain works, and gives each a new 40-question bank. It is the first
+versioned release of those nine banks, so it keeps one `legacy/` archive of the
+nine deployed unversioned banks and declares no previous revisions. The sync
+re-emits the 369 legacy rows unchanged and adds 369 new ones; earlier passes
+keep their credit. English and Spanish are written. French, Swahili, Tamil,
+Haitian Creole and Portuguese are merged from the translators’ files by the
+release script (PR #576); until every bank has a language, the private
+manifest lists it under `pendingLanguages`, the new questions do not carry
+it, and the release is not ready to activate.
+
+The Church Growth readings v2 release (11 Dec 2026), `cgv2-20261211`,
+re-anchors Reading 5, which summarized Nevius, the course textbook, on Rufus
+Anderson and Henry Venn, and replaces question 33 (it asked for Nevius; it now asks for Rufus Anderson). It
+is the first versioned release of `cgreadings`, a core course, so, like
+`misv2-20261207`, it keeps its own `legacy/` archive and declares no previous
+revisions. The sync re-emits the 41 legacy rows unchanged and adds 41 new
+ones; earlier passes keep their credit. Question 33 is written in English,
+Spanish and French; the other four languages are pending in the same way.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh

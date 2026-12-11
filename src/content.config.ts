@@ -439,6 +439,12 @@ const finals = defineCollection({
     keys: z.literal('private'),
     pass: z.object({ fill: z.number().int().positive(), sa: z.number().int().positive() }),
     maxChars: z.number().int().min(4000).max(12000),
+    /* A final rewritten after its questions were published: the slug of the
+       final that replaced it (a new slug, since stored grades are matched by
+       question id). Its page stays reachable but is no longer linked; a
+       final is never a requirement, so nothing else changes
+       (tools/gen-worker-catalog.mjs; readings v2, 11 Dec 2026). */
+    replacedBy: z.string().regex(/^[a-z0-9]+final$/).optional(),
     fill: z.array(finalPrompt.refine((q) => Object.values(q.prompt).every(oneBlank), { message: `a fill-in prompt must contain exactly one blank, written ${BLANK}` })).min(1),
     sa: z.array(finalPrompt).min(1),
   }).strict(),
