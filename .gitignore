@@ -12,6 +12,8 @@
 
 # ---- Node / tooling (Stage 2+) ----
 node_modules/
+# a worktree may link node_modules from another checkout
+/node_modules
 dist/
 dist-shadow/
 .astro/
@@ -122,3 +124,5 @@ test/.wrangler.mastersfinal.jsonc
 /e2e-report/
 /e2e-results/
 src/content/units/CTSST2/
+# local activation test scratch (tools/prepare-beta-activation.mjs and its tests)
+/.wrangler-activation-*/

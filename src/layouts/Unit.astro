@@ -79,9 +79,11 @@ const shownUnit = position(unit.unit);
 const cat = (catalog.courses as Record<string, { code: string; units: number[]; tests?: string[] }>)[unit.course];
 const done = cat && (catalog.completions as Record<string, { name: string; page: string }>)[cat.code];
 if (!cat || !done) throw new Error(`worker/catalog.json has no course "${unit.course}": run node tools/gen-worker-catalog.mjs`);
-const tbMap = catalog.textbooks as Record<string, { page: string; kind: string; requiredFrom?: string | null }>;
+const tbMap = catalog.textbooks as Record<string, { page: string; kind: string; requiredFrom?: string | null; accepts?: string[] }>;
 const required = (cat.tests ?? []).map((slug) => ({ slug, page: tbMap[slug].page, kind: tbMap[slug].kind,
-  ...('requiredFrom' in tbMap[slug] ? { requiredFrom: tbMap[slug].requiredFrom } : {}) }));
+  ...('requiredFrom' in tbMap[slug] ? { requiredFrom: tbMap[slug].requiredFrom } : {}),
+  // an earlier test whose pass also counts (the textbook this one replaced)
+  ...(tbMap[slug].accepts ? { accepts: tbMap[slug].accepts } : {}) }));
 const first = cat.tests?.[0] ?? null;
 /* The course's ministry paper (#318): cts-record.js holds a master's
    completion for it only once it is dated. Never the final (Dr. Cook, 12 Nov 2026). */

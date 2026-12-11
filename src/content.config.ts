@@ -303,6 +303,12 @@ const textbooks = defineCollection({
     // course completion is held by it. Omitted means old mandatory textbook.
     requiredFrom: z.string().refine((v) => /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v)),
       { message: 'requiredFrom must be an ISO date/time' }).nullable().optional(),
+    /* An earlier textbook of the course, replaced by the one named here (its
+       slug). Its test stays open, and a pass on it counts as a pass on the
+       new book's test, so no student loses credit (Dr. Cook, 17 Oct 2026:
+       Christian Education, Trumbull -> Jones). It is no longer a requirement
+       of its own: tools/gen-worker-catalog.mjs, worker/awards.js. */
+    countsAs: z.string().regex(/^[a-z]+$/).optional(),
     // a further language (fr) is the English markup with its words translated
     body: z.object({ en: bookHtml, es: bookHtml }).catchall(bookHtml),
     tr: fieldTranslations.optional(),
