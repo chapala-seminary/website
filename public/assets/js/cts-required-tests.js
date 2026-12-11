@@ -142,6 +142,23 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": null
   }
  ],
+ "CTSCE": [
+  {
+   "slug": "curriculumjones",
+   "page": "CTSTextbookCurriculumJones",
+   "kind": "textbook",
+   "requiredFrom": null,
+   "accepts": [
+    "teaching"
+   ]
+  },
+  {
+   "slug": "cereadings",
+   "page": "CTSCEReadings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
  "CTSDEACONFAMILYMINISTRY": [
   {
    "slug": "deaconship",
@@ -861,20 +878,6 @@ window.CTS_REQUIRED_TESTS = {
    "page": "CTSHermeneuticsReadings",
    "kind": "reading",
    "requiredFrom": "2026-10-28T06:00:00Z"
-  }
- ],
- "CTSCE": [
-  {
-   "slug": "teaching",
-   "page": "CTSTextbookTeaching",
-   "kind": "textbook",
-   "requiredFrom": null
-  },
-  {
-   "slug": "cereadings",
-   "page": "CTSCEReadings",
-   "kind": "reading",
-   "requiredFrom": null
   }
  ],
  "CTSLOC": [

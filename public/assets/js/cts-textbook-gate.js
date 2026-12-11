@@ -53,7 +53,12 @@
     if (isNaN(from) || Date.now() < from) return false;
     return !get("cts_textbook_" + t.slug + "_exempt");
   }
-  function pending() { return tests.filter(function (t) { return counts(t) && !get("cts_textbook_" + t.slug + "_passed"); }); }
+  /* Passed by its own pass, or by a pass on an earlier test it accepts
+     (`accepts`: the textbook this one replaced; worker/awards.js testPassed). */
+  function passed(t) {
+    return [t.slug].concat(t.accepts || []).some(function (s) { return !!get("cts_textbook_" + s + "_passed"); });
+  }
+  function pending() { return tests.filter(function (t) { return counts(t) && !passed(t); }); }
   function track() {
     var s = {}; try { s = JSON.parse(get("cts_student") || "null") || {}; } catch (e) {}
     return String(get("cts_track") || s.track || s.program || "").toLowerCase();

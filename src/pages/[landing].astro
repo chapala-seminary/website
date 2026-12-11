@@ -81,7 +81,7 @@ export async function getStaticPaths() {
     }
     if (!unitList.length) unitList = [{ n: 1, href: course.entry, en: course.title.en, es: course.title.es }];
     const code = completionCode(course);
-    const book = textbooks.map((t) => t.data).find((t) => t.course === course.code);
+    const book = textbooks.map((t) => t.data).find((t) => t.course === course.code && !t.countsAs);
     const reading = readings.map((r) => r.data).find((r) => r.course === course.code);
     return {
       params: { landing: landingFile(course.entry).replace(/\.html$/, '') },

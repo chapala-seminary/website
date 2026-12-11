@@ -175,8 +175,18 @@ export function courseShortfall(slug, unitsDone, level, textbooks, ctx) {
 export function testsFor(code) {
   const up = String(code || '').toUpperCase();
   const out = [];
-  for (const [slug, t] of Object.entries(catalog.textbooks || {})) if (t.code === up) out.push(slug);
+  // a replaced textbook (countsAs) is not required: its pass counts for the book that replaced it
+  for (const [slug, t] of Object.entries(catalog.textbooks || {})) if (t.code === up && !t.countsAs) out.push(slug);
   return out.sort((a, b) => (catalog.textbooks[a].kind === 'textbook' ? 0 : 1) - (catalog.textbooks[b].kind === 'textbook' ? 0 : 1));
+}
+/** Whether the record holds a pass that counts for the test `slug`: on the
+ *  test itself, or on an earlier test it accepts (worker/catalog.json
+ *  `accepts`; Dr. Cook, 17 Oct 2026: a pass on EITHER the old Trumbull test
+ *  or the new Jones test completes Christian Education's textbook
+ *  requirement). `have` is a Set of lower-case slugs from textbook_results. */
+export function testPassed(slug, have) {
+  if (have.has(slug)) return true;
+  return ((catalog.textbooks || {})[slug]?.accepts || []).some((old) => have.has(old));
 }
 /** The first of them, or null: what "the course's textbook" meant before a
  *  course could have two. */
@@ -269,7 +279,7 @@ export function textbookShortfall(code, level, textbooks, ctx) {
   if (!MASTERS_LEVELS.includes(level)) return null;
   const have = new Set((textbooks || []).map((t) => String(typeof t === 'string' ? t : t.textbook).toLowerCase()));
   for (const slug of testsFor(code)) {
-    if (have.has(slug) || !testCounts(slug, code, ctx)) continue;
+    if (testPassed(slug, have) || !testCounts(slug, code, ctx)) continue;
     return catalog.textbooks[slug].kind === 'reading'
       ? `required-reading test not recorded as passed: ${slug}`
       : `textbook test not recorded as passed: ${slug}`;

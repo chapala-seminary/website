@@ -183,10 +183,22 @@ const textbooks = {};
     const unitCourse = Object.entries(courses).find(([, c]) => c.pages === t.course);
     const code = unitCourse ? unitCourse[1].code : SINGLE[t.course];
     if (!code || !completions[code]) { console.error(`textbook ${t.slug}: its course ${t.course} has no completion code`); process.exit(2); }
-    if (unitCourse) (unitCourse[1].tests ??= []).push(t.slug);
+    // A replaced textbook (countsAs) is not a requirement of its own: it is
+    // left out of the course's tests, and its pass counts for the book named.
+    if (unitCourse && !t.countsAs) (unitCourse[1].tests ??= []).push(t.slug);
     if (t.requiredFrom != null && Number.isNaN(Date.parse(t.requiredFrom))) { console.error(`textbook ${t.slug}: bad activation date`); process.exit(2); }
     textbooks[t.slug] = { code, page: t.page, title: t.title, kind: 'textbook',
-      ...('requiredFrom' in t ? { requiredFrom: t.requiredFrom } : {}) };
+      ...('requiredFrom' in t ? { requiredFrom: t.requiredFrom } : {}),
+      ...(t.countsAs ? { countsAs: t.countsAs } : {}) };
+  }
+  // Either test counts (Dr. Cook, 17 Oct 2026): the new book lists, as
+  // `accepts`, each earlier test whose pass is a pass on its own. One step
+  // only -- the book named must be a current textbook of the same course.
+  for (const [slug, t] of Object.entries(textbooks)) {
+    if (!t.countsAs) continue;
+    const target = textbooks[t.countsAs];
+    if (!target || target.countsAs || target.kind !== 'textbook' || target.code !== t.code || t.countsAs === slug) { console.error(`textbook ${slug}: countsAs "${t.countsAs}" must name a current textbook of the same course`); process.exit(2); }
+    (target.accepts ??= []).push(slug);
   }
   // The required-reading tests (src/content/readings, Dr. Cook's Add-ons, 4 Oct
   // 2026) sit in the same map with kind "reading": the Worker and the pages
@@ -284,8 +296,11 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
 // the certificate pages in public/ -- as a script they load before
 // cts-textbook-gate.js: by completion code, every test the course requires.
 const required = {};
-for (const [slug, t] of Object.entries(textbooks))
-  (required[t.code] ??= []).push({ slug, page: t.page, kind: t.kind, ...('requiredFrom' in t ? { requiredFrom: t.requiredFrom } : {}) });
+for (const [slug, t] of Object.entries(textbooks)) {
+  if (t.countsAs) continue;      // a replaced textbook: not required; its pass counts through `accepts`
+  (required[t.code] ??= []).push({ slug, page: t.page, kind: t.kind, ...('requiredFrom' in t ? { requiredFrom: t.requiredFrom } : {}),
+    ...(t.accepts ? { accepts: t.accepts } : {}) });
+}
 // A course's ministry paper, apart (#318): it holds a master's certificate
 // only once a requiredFrom date is set, as worker/awards.js assessmentsFor.
 // Finals are never listed: they are not a requirement (Dr. Cook, 12 Nov 2026).
