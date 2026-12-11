@@ -21,15 +21,15 @@ const STAGED = path.join(resolveKeysRoot('.') || '../assessment-keys', 'textbook
 
 const WRITE = process.argv.includes('--write'), STRICT = process.argv.includes('--strict');
 const BOOKS = [
-  { key: 'joshua', slug: 'joshua', title: 'El libro de Josué', sw: 'Kitabu cha Yoshua', series: 'The Expositor’s Bible', author: 'William Garden Blaikie', year: '1893', gutenberg: 42319,
+  { key: 'joshua', slug: 'joshua', title: 'El libro de Josué', sw: 'Kitabu cha Yoshua', pt: 'O livro de Josué', ta: 'யோசுவாவின் புத்தகம்', ht: 'Liv Jozye a', series: 'The Expositor’s Bible', author: 'William Garden Blaikie', year: '1893', gutenberg: 42319,
     english: 'CTSJoshua_Blaikie_English.html', out: 'public/textbooks/CTSJoshua_Blaikie_Spanish.html', room: 'CTSJoshReadings.html',
     bank: path.join(STAGED, 'joshua-blaikie.bank.v4-balanced.json'),
     groups: [['I', 'II', 'III'], ['X', 'XI'], ['XVIII', 'XIX', 'XX'], ['XXI', 'XXII', 'XXIII', 'XXIV', 'XXV', 'XXVI'], ['XXX', 'XXXI', 'XXXII', 'XXXIII']] },
-  { key: 'galatians', slug: 'galatiansfindlay', title: 'La epístola a los Gálatas', sw: 'Waraka kwa Wagalatia', series: 'The Expositor’s Bible', author: 'George G. Findlay', year: '1888', gutenberg: 42645,
+  { key: 'galatians', slug: 'galatiansfindlay', title: 'La epístola a los Gálatas', sw: 'Waraka kwa Wagalatia', pt: 'A Epístola aos Gálatas', ta: 'கலாத்தியருக்கு எழுதின நிருபம்', ht: 'Lèt pou Galat yo', series: 'The Expositor’s Bible', author: 'George G. Findlay', year: '1888', gutenberg: 42645,
     english: 'CTSGalatians_Findlay_English.html', out: 'public/textbooks/CTSGalatians_Findlay_Spanish.html', room: 'CTSGalatiansReadings.html',
     bank: path.join(STAGED, 'galatians-findlay.bank.v2-balanced.json'),
     groups: [['IV'], ['X'], ['XIV', 'XVI'], ['XXII', 'XXV'], ['XXVI', 'XXVII']] },
-  { key: 'romans', slug: 'romansmoule', title: 'La epístola de san Pablo a los Romanos', sw: 'Waraka wa Mtakatifu Paulo kwa Warumi', series: 'The Expositor’s Bible', author: 'Handley C. G. Moule', year: '1894', gutenberg: 48858,
+  { key: 'romans', slug: 'romansmoule', title: 'La epístola de san Pablo a los Romanos', sw: 'Waraka wa Mtakatifu Paulo kwa Warumi', pt: 'A Epístola de São Paulo aos Romanos', ta: 'பவுல் ரோமருக்கு எழுதின நிருபம்', ht: 'Lèt apòt Pòl pou Women yo', series: 'The Expositor’s Bible', author: 'Handley C. G. Moule', year: '1894', gutenberg: 48858,
     english: 'CTSRomans_Moule_English.html', out: 'public/textbooks/CTSRomans_Moule_Spanish.html', room: 'CTSRomansReadings.html',
     bank: path.join(STAGED, 'romans-moule.bank.v3-balanced.json'),
     groups: [['III', 'VIII'], ['IX', 'XII'], ['XIV', 'XVII'], ['XX', 'XXIV'], ['XXV', 'XXIX']] },
@@ -54,7 +54,7 @@ function render(md) {
   }
   return { title, html: out.join('\n') };
 }
-const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const fold = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
 
 /* Each language's page text. Spanish first (Dr. Cook, 10 Oct 2026); Swahili
    from docs/readers/textbooks/<book>/sw/ when that folder exists. */
@@ -67,6 +67,18 @@ const LANGS = {
     kind: 'sura zilizoagizwa kwa Kiswahili, CTS', room: '← Chumba cha masomo cha kozi', kicker: 'Kitabu cha kiada cha shahada ya uzamili · sura zilizoagizwa · tafsiri ya CTS',
     note: (b) => `<b>Neno la CTS.</b> Tafsiri kamili na aminifu, aya kwa aya, ya sura zilizoagizwa kwa ajili ya mtihani wa kitabu cha kiada cha shahada ya uzamili. Inahifadhi maoni na istilahi za mwandishi na za wakati wake, ambazo CTS haikubaliani nazo lazima. Nukuu za Biblia zinafuata Biblia Takatifu (Union Version) pale kifungu kilipo wazi kuwa kilekile. Sura zinafuata namba za toleo la Kiingereza (Project Gutenberg na. ${b.gutenberg}).`,
     footer: (b) => `Tafsiri ya Kiswahili ya Chapala Theological Seminary (Seminari ya Kitheolojia ya Chapala), 2026, ya kazi asilia ya Kiingereza ya ${esc(b.author)}, ambayo ni mali ya umma. <a href="../${b.room}">Rudi kwenye chumba cha masomo</a>` },
+  pt: { suffix: 'Portuguese', title: (b) => b.pt, chapter: 'Capítulo', toc: 'Capítulos indicados', group: 'grupo', pending: 'Em preparação: capítulos',
+    kind: 'capítulos indicados em português, CTS', room: '← Sala de leituras do curso', kicker: 'Livro-texto do mestrado · capítulos indicados · tradução do CTS',
+    note: (b) => `<b>Nota do CTS.</b> Tradução integral e fiel, parágrafo por parágrafo, dos capítulos indicados para a prova do livro-texto do mestrado. Conserva as opiniões e a terminologia do autor e de sua época, que o CTS não necessariamente compartilha. As citações bíblicas seguem a Almeida Revista e Corrigida quando a passagem é claramente a mesma. Os capítulos seguem a numeração da edição inglesa (Project Gutenberg n.º ${b.gutenberg}). Tradução feita com ajuda de IA e ainda em revisão; em caso de dúvida, compare com o inglês ou o espanhol e escreva para info@chapalaseminary.org.`,
+    footer: (b) => `Tradução para o português do Chapala Theological Seminary (Seminário Teológico de Chapala), 2026, da obra original em inglês de ${esc(b.author)}, que é de domínio público. <a href="../${b.room}">Voltar à sala de leituras</a>` },
+  ta: { suffix: 'Tamil', title: (b) => b.ta, chapter: 'அதிகாரம்', toc: 'ஒதுக்கப்பட்ட அதிகாரங்கள்', group: 'குழு', pending: 'தயாரிப்பில் உள்ளவை: அதிகாரங்கள்',
+    kind: 'தமிழில் ஒதுக்கப்பட்ட அதிகாரங்கள், CTS', room: '← பாடத்தின் வாசிப்பு அறை', kicker: 'முதுநிலைப் பாடநூல் · ஒதுக்கப்பட்ட அதிகாரங்கள் · CTS மொழிபெயர்ப்பு',
+    note: (b) => `<b>CTS குறிப்பு.</b> முதுநிலைப் பாடநூல் தேர்வுக்காக ஒதுக்கப்பட்ட அதிகாரங்களின் முழுமையான, உண்மையான, பத்திக்குப் பத்தி மொழிபெயர்ப்பு இது. ஆசிரியரின் கருத்துகளும் அவருடைய காலத்தின் சொற்களும் அப்படியே வைக்கப்பட்டுள்ளன; அவற்றை CTS அவசியமாக ஏற்றுக்கொள்வதில்லை. வேதவசனப் பகுதி தெளிவாக ஒன்றாக இருக்கும் இடங்களில் மேற்கோள்கள் தமிழ் யூனியன் (பழைய) மொழிபெயர்ப்பைப் பின்பற்றுகின்றன. அதிகார எண்கள் ஆங்கிலப் பதிப்பின்படி உள்ளன (Project Gutenberg எண் ${b.gutenberg}). இந்த மொழிபெயர்ப்பு AI உதவியுடன் தயாரிக்கப்பட்டது, இன்னும் சரிபார்க்கப்படுகிறது; சந்தேகம் இருந்தால் ஆங்கிலம் அல்லது ஸ்பானிஷ் பதிப்புடன் ஒப்பிட்டு, info@chapalaseminary.org க்கு எழுதுங்கள்.`,
+    footer: (b) => `சாபாலா இறையியல் கல்லூரி (Chapala Theological Seminary), 2026 — ${esc(b.author)} ஆங்கிலத்தில் எழுதிய, பொதுவுடைமையில் உள்ள மூல நூலின் தமிழ் மொழிபெயர்ப்பு. <a href="../${b.room}">வாசிப்பு அறைக்குத் திரும்பு</a>` },
+  ht: { suffix: 'HaitianCreole', title: (b) => b.ht, chapter: 'Chapit', toc: 'Chapit ki asiyen yo', group: 'gwoup', pending: 'Ap prepare: chapit',
+    kind: 'chapit ki asiyen yo an kreyòl, CTS', room: '← Sal lekti kou a', kicker: 'Liv etid metriz · chapit ki asiyen yo · tradiksyon CTS',
+    note: (b) => `<b>Nòt CTS.</b> Tradiksyon konplè e fidèl, paragraf pa paragraf, chapit ki asiyen pou egzamen liv etid metriz la. Li kenbe opinyon ak mo otè a ak mo epòk li, ke CTS pa fòseman dakò avè yo. Sitasyon Bib yo swiv Bib la (1985) lè pasaj la klèman menm nan. Chapit yo swiv nimewo edisyon angle a (Project Gutenberg n° ${b.gutenberg}). Tradiksyon sa a te fèt ak èd IA epi n ap revize l toujou; si yon mo pa klè, konpare ak angle oswa panyòl la, epi ekri nou nan info@chapalaseminary.org.`,
+    footer: (b) => `Tradiksyon an kreyòl ayisyen Chapala Theological Seminary (Seminè Teyolojik Chapala) fè an 2026, sou zèv orijinal an angle ${esc(b.author)} ekri, ki nan domèn piblik. <a href="../${b.room}">Retounen nan sal lekti a</a>` },
 };
 function page(b, parts, missing, lang = 'es') {
   const L = LANGS[lang];
@@ -166,7 +178,9 @@ for (const lang of Object.keys(LANGS).filter((l) => l !== 'es')) for (const b of
     if (group.some((ch) => texts[ch] === undefined)) { waiting++; continue; }
     const t = ' ' + group.map((ch) => texts[ch]).join(' ') + ' ';
     const answers = [q.answer[lang], ...(q.accept?.[lang] || [])].map(fold);
-    if (answers.some((a) => t.includes(` ${a} `))) ok++;
+    /* Tamil joins case endings to the word (dropping a final -u or pulli), so an answer may begin a longer word. */
+    const taStem = (a) => (a.length > 3 ? a.replace(/[\u0BC1\u0BCD]$/u, '') : a); // அழைப்பு → அழைப்பை, ஐக்கியம் → ஐக்கியமாய்
+    if (answers.some((a) => (lang === 'ta' ? t.includes(` ${taStem(a)}`) : t.includes(` ${a} `)))) ok++;
     else { console.error(`${b.key} ${lang} question ${i + 1} (group ${q.chapter}): no answer of [${[q.answer[lang], ...(q.accept?.[lang] || [])].join(' / ')}] in the translation`); problems++; }
   }
   console.log(`${b.key} (${lang}): ${chs.length - missing.length} of ${chs.length} chapters translated; ${ok} answers found${waiting ? `, ${waiting} on chapters not yet translated` : ''}`);

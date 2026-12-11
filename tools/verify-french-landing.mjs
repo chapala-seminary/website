@@ -23,15 +23,15 @@ assert.equal(root.querySelectorAll('[data-cts-fallback]').length, 0);
 assert.equal(root.querySelectorAll('.cts-translation-pending').length, 0);
 assert.ok(root.querySelectorAll('.cts-reading').every(n=>n.getAttribute('lang') === 'fr'));
 assert.equal(root.querySelectorAll('#catalog a.course').length, 67);
-// The 46 core textbooks and reading sets (45, plus the Islam course on 8 Nov 2026); the electives' (slug "elec…") are listed apart as each is added.
+// The 46 core reading sets (45, plus the Islam course on 8 Nov 2026) and 47 core textbooks (Jones joined Trumbull for Christian Education on 11 Dec 2026); the electives' (slug "elec…") are listed apart as each is added.
 const slugs = (d) => fs.readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 const electiveReadings = slugs('src/content/readings').filter((s) => s.startsWith('elec')).length;
 const electiveBooks = slugs('src/content/textbooks').filter((s) => s.startsWith('elec')).length;
-assert.equal(library.querySelectorAll('#textbooks a.textbook:not(.reading)').length, 46 + electiveBooks);
+assert.equal(library.querySelectorAll('#textbooks a.textbook:not(.reading)').length, 47 + electiveBooks);
 assert.equal(library.querySelectorAll('#elective-textbooks a.textbook:not(.reading)').length, electiveBooks);
 assert.equal(library.querySelectorAll('#required-readings a.textbook.reading').length, 46);
 assert.equal(library.querySelectorAll('#elective-readings a.textbook.reading').length, electiveReadings);
-assert.equal(library.querySelectorAll('#textbooks a.tb-test-link').length, 92 + electiveReadings + electiveBooks);
+assert.equal(library.querySelectorAll('#textbooks a.tb-test-link').length, 93 + electiveReadings + electiveBooks);
 assert.ok(root.querySelector('#catalog').text.includes('en anglais et en espagnol, avec des traductions en français, en swahili, en portugais et en tamoul'));
 // Every course has a French draft, so every card carries the badge.
 assert.equal(root.querySelectorAll('#catalog a.course .c-fr').length, 67);

@@ -236,6 +236,9 @@ node test/french-readings.test.mjs
 # completions the record held before a reading test was activated: the rule
 # itself, case by case, without a server.
 node test/required-tests.test.mjs
+# A replaced textbook (Christian Education: Trumbull -> Jones): a pass on
+# either test counts, in the Worker and in the browser.
+node test/either-textbook.test.mjs
 node test/unit-legacy.test.mjs
 # The master's ministry paper as a course requirement (#318): none in force as
 # shipped; once a pilot paper is dated, a master's course needs it, except a
