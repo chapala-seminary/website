@@ -255,7 +255,13 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
       if (!a.slug || a.slug !== f.replace(/\.json$/, '') || !/^[a-z0-9]{2,40}$/.test(a.slug)) { console.error(`${where}: slug must be the file name (a-z, 0-9)`); process.exit(2); }
       if (!code || !completions[code]) { console.error(`${where}: course ${a.course} is neither a unit course nor a single-page course with a completion code`); process.exit(2); }
       if (textbooks[a.slug] || assessments[a.slug]) { console.error(`${where}: slug ${a.slug} is already a test`); process.exit(2); }
-      if (Object.values(assessments).some((x) => x.code === code && x.kind === kind)) { console.error(`${where}: ${a.course} already has a ${kind}; a course has one`); process.exit(2); }
+      /* One current final and one paper per course. A final rewritten after its
+         questions were published gets a new slug (stored grades are matched by
+         question id); the old file says replacedBy: <new slug>, keeps its page
+         and its grading rows, and is no longer linked (Dr. Cook's readings v2,
+         11 Dec 2026). It does not count as the course's final. */
+      if (a.replacedBy !== undefined && (kind !== 'final' || !/^[a-z0-9]{2,40}$/.test(a.replacedBy) || a.replacedBy === a.slug)) { console.error(`${where}: replacedBy names the slug of the final that replaced this one`); process.exit(2); }
+      if (!a.replacedBy && Object.values(assessments).some((x) => x.code === code && x.kind === kind && !x.replacedBy)) { console.error(`${where}: ${a.course} already has a ${kind}; a course has one`); process.exit(2); }
       /* null: not a requirement. A date only on a pilot paper, and only as
          tools/activate-required.mjs records it in src/data/required-from.json
          (#318): a stray date would hold master's students for no reason. A
@@ -278,6 +284,7 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
         }
         if (!(a.pass?.fill >= 1 && a.pass.fill <= a.fill.length && a.pass?.sa >= 1 && a.pass.sa <= a.sa.length)) { console.error(`${where}: pass must give fill and sa marks within the question counts`); process.exit(2); }
         entry.pass = a.pass; entry.maxChars = a.maxChars;
+        if (a.replacedBy) entry.replacedBy = a.replacedBy;
       } else {
         const sum = (a.criteria || []).reduce((n, c) => n + c.points, 0);
         if (sum !== 100 || (a.criteria || []).some((c) => !/^[a-z]{2,20}$/.test(c.id) || !Number.isInteger(c.points) || !c.name?.en || !c.look?.en)) { console.error(`${where}: criteria need ids, whole points adding to 100, and English names`); process.exit(2); }
@@ -289,6 +296,12 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
       }
       assessments[a.slug] = entry;
     }
+  }
+  // a replaced final names a current final of the same course
+  for (const [slug, a] of Object.entries(assessments)) {
+    if (!a.replacedBy) continue;
+    const to = assessments[a.replacedBy];
+    if (!to || to.kind !== 'final' || to.replacedBy || to.code !== a.code) { console.error(`src/content/finals/${slug}.json: replacedBy "${a.replacedBy}" must name a current final of the same course`); process.exit(2); }
   }
 }
 
