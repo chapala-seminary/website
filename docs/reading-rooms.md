@@ -135,7 +135,7 @@ activation date never makes one required. Making one required takes its own
 
 ## Elective reading rooms (Oct 2026)
 
-Each of the 20 denominational electives gets a reading room and a private
+Each of the 25 denominational electives gets a reading room and a private
 reading test from one command:
 
     node tools/build-elective-readings.mjs <CODE> --write

@@ -1,4 +1,4 @@
-// Regression for the 20 denominational elective French reading rooms.
+// Regression for the 25 denominational elective French reading rooms.
 // Checks the generated translation STORE against the actual EN/ES room source,
 // not the intermediate src/body HTML's count of lang-fr elements.
 // Does NOT certify academic accuracy, source rights, or human review.
@@ -52,7 +52,7 @@ let rooms = 0;
 let builtRooms = 0;
 const fail = (page, message) => failures.push(`${page}: ${message}`);
 
-for (const tradition of ['PC', 'Bap', 'Wes', 'Ref']) {
+for (const tradition of ['PC', 'Bap', 'Wes', 'Ref', 'Ang']) {
   for (let n = 1; n <= 5; n++) {
     const page = `CTSElec${tradition}${n}Readings`;
     const source = `src/body/rooms/${page}.html`;
@@ -141,13 +141,13 @@ for (const tradition of ['PC', 'Bap', 'Wes', 'Ref']) {
   }
 }
 
-if (rooms !== 20) fail('all electives', `only ${rooms} of 20 rooms inspected`);
-if (fs.existsSync(path.join(ROOT, 'dist', 'fr')) && builtRooms !== 20)
-  fail('generated French routes', `only ${builtRooms} of 20 built French routes inspected`);
+if (rooms !== 25) fail('all electives', `only ${rooms} of 25 rooms inspected`);
+if (fs.existsSync(path.join(ROOT, 'dist', 'fr')) && builtRooms !== 25)
+  fail('generated French routes', `only ${builtRooms} of 25 built French routes inspected`);
 if (failures.length) {
   console.error(`Elective French room parity: ${failures.length} failure(s):\n${failures.join('\n')}`);
   process.exitCode = 1;
 } else {
-  const built = builtRooms === 20 ? ', 20 generated French routes checked' : '';
-  console.log(`Elective French room parity: ${rooms}/20 rooms${built}, ${entriesChecked} nonblank bilingual entries, ${machine} machine-status entries; five substantive French digests per room. Human/rights review NOT certified.`);
+  const built = builtRooms === 25 ? ', 25 generated French routes checked' : '';
+  console.log(`Elective French room parity: ${rooms}/25 rooms${built}, ${entriesChecked} nonblank bilingual entries, ${machine} machine-status entries; five substantive French digests per room. Human/rights review NOT certified.`);
 }

@@ -199,6 +199,76 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": "2026-10-28T06:00:00Z"
   }
  ],
+ "CTSELECANG5": [
+  {
+   "slug": "elecangfive",
+   "page": "CTSTextbookElecAngFive",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecangfivereadings",
+   "page": "CTSElecAng5Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
+ "CTSELECANG4": [
+  {
+   "slug": "elecangfour",
+   "page": "CTSTextbookElecAngFour",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecangfourreadings",
+   "page": "CTSElecAng4Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
+ "CTSELECANG1": [
+  {
+   "slug": "elecangone",
+   "page": "CTSTextbookElecAngOne",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecangonereadings",
+   "page": "CTSElecAng1Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
+ "CTSELECANG3": [
+  {
+   "slug": "elecangthree",
+   "page": "CTSTextbookElecAngThree",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecangthreereadings",
+   "page": "CTSElecAng3Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
+ "CTSELECANG2": [
+  {
+   "slug": "elecangtwo",
+   "page": "CTSTextbookElecAngTwo",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecangtworeadings",
+   "page": "CTSElecAng2Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
  "CTSELECBAP5": [
   {
    "slug": "elecbapfive",
@@ -1041,6 +1111,46 @@ window.CTS_REQUIRED_ASSESSMENTS = {
   {
    "slug": "dppaper",
    "page": "CTSDPPaper",
+   "kind": "paper",
+   "requiredFrom": "2026-12-01T06:00:00Z"
+  }
+ ],
+ "CTSELECANG1": [
+  {
+   "slug": "elecang1paper",
+   "page": "CTSElecAng1Paper",
+   "kind": "paper",
+   "requiredFrom": "2026-12-01T06:00:00Z"
+  }
+ ],
+ "CTSELECANG2": [
+  {
+   "slug": "elecang2paper",
+   "page": "CTSElecAng2Paper",
+   "kind": "paper",
+   "requiredFrom": "2026-12-01T06:00:00Z"
+  }
+ ],
+ "CTSELECANG3": [
+  {
+   "slug": "elecang3paper",
+   "page": "CTSElecAng3Paper",
+   "kind": "paper",
+   "requiredFrom": "2026-12-01T06:00:00Z"
+  }
+ ],
+ "CTSELECANG4": [
+  {
+   "slug": "elecang4paper",
+   "page": "CTSElecAng4Paper",
+   "kind": "paper",
+   "requiredFrom": "2026-12-01T06:00:00Z"
+  }
+ ],
+ "CTSELECANG5": [
+  {
+   "slug": "elecang5paper",
+   "page": "CTSElecAng5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
   }
