@@ -54,6 +54,12 @@ const ADDED = [
   "Covenant Theology, Scripture, and Reformed Confessions",
   "Presbyterian Polity, Worship, and Sacraments",
   "Reformed Pastoral Ministry, Preaching, and Missions",
+  // 11 Dec 2026: the five Anglican electives
+  "Anglican History: From the English Reformation to the Church in Africa",
+  "Anglican Doctrine: Scripture, the Creeds and the Thirty-Nine Articles",
+  "Anglican Worship: The Book of Common Prayer and the Sacraments",
+  "Anglican Church Order: The Ordinal, Bishops and Synods, and the Communion Today",
+  "Anglican Pastoral Ministry, Preaching and Mission in Africa",
 ];
 
 /* Comparing the built page against the reference page is necessary and not

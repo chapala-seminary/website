@@ -24,6 +24,6 @@ for(const course of fs.readdirSync('src/content/units')) {
   }
  }
 }
-assert.equal(units,692,'all standard units checked');  // 466 + the 200 denominational elective units (24 Oct 2026) + 12 Islam (7 Nov 2026) + 2 Presbyterian History (24 Nov 2026) + 12 Systematic Theology II (9 Dec 2026)
+assert.equal(units,742,'all standard units checked');  // 466 + the 200 denominational elective units (24 Oct 2026) + 12 Islam (7 Nov 2026) + 2 Presbyterian History (24 Nov 2026) + 12 Systematic Theology II (9 Dec 2026) + 50 Anglican elective units (11 Dec 2026)
 assert.deepEqual(failures,[]);
 console.log(`PASS — ${units} unit banks in three languages; ${headings} explicit MC headings match actual question counts.`);
