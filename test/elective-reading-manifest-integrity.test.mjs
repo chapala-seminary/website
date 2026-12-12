@@ -48,9 +48,12 @@ const courses = [
 const knownMissing = [
   // elecrefonereadings:24 and elecwestworeadings:27 fixed in #201 (Nov 2026).
   // Baptist readings v2 Swahili landed Nov 2026 (launch first, native review after).
+  // Anglican electives (11 Dec 2026): the five reading banks are in English,
+  // Spanish and French only; Swahili for all 40 prompts of each is open debt.
+  ...['one', 'two', 'three', 'four', 'five'].flatMap((n) => Array.from({ length: 40 }, (_, i) => `elecang${n}readings:${i + 1}:sw`)),
 ].sort();
 
-test('all 20 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
+test('all 25 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
   const missing = [];
   const errors = [];
   const seen = new Set();

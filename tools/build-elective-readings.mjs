@@ -270,10 +270,12 @@ const tbNoticeFr = (en) => {
   if (!tbBook || !/^<strong>The Master's textbook test:<\/strong>/.test(en) || !/fill-in-the-blank questions/.test(en) || !/It is separate from the reading test/.test(en)) return null;
   return `<strong>Le test du manuel du Master :</strong> lisez <a href="/${tbBook.page}.html">${tbBook.title.fr ?? tbBook.title.en}</a>, puis passez <a href="/${tbBook.page}Test.html">son test</a> : vingt questions à compléter, tirées d’un ensemble de quarante ; dix-huit bonnes réponses suffisent pour réussir. Chaque réponse est immédiatement marquée comme correcte ou incorrecte. Les bonnes réponses et les explications deviennent disponibles après la réussite de la tentative. Il est distinct du test de lecture sur les cinq résumés ci-dessous : réussir l’un ne valide pas l’autre. Dans les parcours M.Div. et Th.M., les deux tests sont en cours de mise en place ; la page de chaque test indique s’il est déjà en vigueur. D’ici là, tout étudiant peut les passer, et une réussite est conservée dans votre dossier.`;
 };
+// a shelf link with its own label ("Open 1888") carries its French beside it in reading-shelf.json (links[].fr)
+const shelfLinkFr = new Map((readJson('src/data/reading-shelf.json').rooms?.[page]?.entries || []).flatMap((e) => e.links || []).filter((l) => l.fr).map((l) => [l.en, l.fr]));
 for (const s of markupSegments(built)) {
   if (others.has(s.key)) continue;
   const notice = tbNoticeFr(s.en);
-  const fr = pairs.get(s.key) ?? (notice && frenchSpaces(notice));
+  const fr = pairs.get(s.key) ?? (notice && frenchSpaces(notice)) ?? (shelfLinkFr.has(s.en) ? frenchSpaces(shelfLinkFr.get(s.en)) : null);
   if (fr == null) { missing.push(`${s.tag}: ${s.en.replace(/<[^>]+>/g, '').slice(0, 90)}`); continue; }
   entries[s.key] = { en: s.en, fr, tr: { fr: { status: 'machine', from: s.key } } };
 }
