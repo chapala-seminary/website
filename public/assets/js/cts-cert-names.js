@@ -980,6 +980,36 @@ window.CTS_COURSE_NAMES = {
   "fr": "Plan de ministère familial des diacres",
   "pt": "Plano de Ministério Diaconal às Famílias"
  },
+ "CTSELECANG1": {
+  "en": "Anglican History: From the English Reformation to the Church in Africa",
+  "es": "Historia anglicana: de la Reforma inglesa a la iglesia en África",
+  "fr": "Histoire anglicane : de la Réforme anglaise à l’Église en Afrique",
+  "pt": "História Anglicana: Da Reforma Inglesa à Igreja na África"
+ },
+ "CTSELECANG2": {
+  "en": "Anglican Doctrine: Scripture, the Creeds and the Thirty-Nine Articles",
+  "es": "Doctrina anglicana: la Escritura, los credos y los Treinta y Nueve Artículos",
+  "fr": "Doctrine anglicane : l’Écriture, les credos et les Trente-Neuf Articles",
+  "pt": "Doutrina Anglicana: As Escrituras, os Credos e os Trinta e Nove Artigos"
+ },
+ "CTSELECANG3": {
+  "en": "Anglican Worship: The Book of Common Prayer and the Sacraments",
+  "es": "Culto anglicano: el Libro de Oración Común y los sacramentos",
+  "fr": "Le culte anglican : le Livre de la prière commune et les sacrements",
+  "pt": "Culto Anglicano: O Livro de Oração Comum e os Sacramentos"
+ },
+ "CTSELECANG4": {
+  "en": "Anglican Church Order: The Ordinal, Bishops and Synods, and the Communion Today",
+  "es": "Orden de la iglesia anglicana: el Ordinal, obispos y sínodos, y la Comunión hoy",
+  "fr": "L’ordre de l’Église anglicane : l’Ordinal, les évêques et les synodes, et la Communion aujourd’hui",
+  "pt": "Ordem da Igreja Anglicana: O Ordinal, Bispos e Sínodos, e a Comunhão Hoje"
+ },
+ "CTSELECANG5": {
+  "en": "Anglican Pastoral Ministry, Preaching and Mission in Africa",
+  "es": "Ministerio pastoral anglicano, predicación y misión en África",
+  "fr": "Ministère pastoral, prédication et mission anglicans en Afrique",
+  "pt": "Ministério Pastoral, Pregação e Missão Anglicanos na África"
+ },
  "CTSELECBAP1": {
   "en": "Baptist History and Denominational Development",
   "es": "Historia y desarrollo denominacional de los bautistas",
