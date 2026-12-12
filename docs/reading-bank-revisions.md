@@ -148,6 +148,22 @@ revisions. The sync re-emits the 41 legacy rows unchanged and adds 41 new
 ones; earlier passes keep their credit. Question 33 is written in English,
 Spanish and French; the other four languages are pending in the same way.
 
+The Language Appreciation laboratories release (11 Dec 2026), `lalabs-20261211`,
+makes the room's two laboratories graded (Dr. Cook's decision of the same day).
+The Hebrew laboratory (Genesis 1) replaces Reading 3, *The Beauty of Hebrew*, and
+the Greek laboratory (John 1) replaces Reading 4, *The Precision of Greek*, in
+the Master's reading test. The two essays stay in the room as optional reading.
+Questions 17–24 and 25–32 are new, still numbered reading 3 and 4. They are in
+English and Spanish only; the other five languages show the English prompt
+until a later revision, retaining this one, adds them. The other 24 questions
+are unchanged. It is the first versioned release of `lareadings`, a core
+course, so it keeps its own `legacy/` archive and declares no previous
+revisions. The sync re-emits the 41 legacy rows unchanged and adds 41 new
+ones; earlier passes keep their credit. In the room the two laboratories take the
+essays' places among the five honors selections, and their study notes
+(`.cts-study`, not `.dg-block`) carry the teaching passages that
+`tools/exam-review.mjs` pins for questions 17–32.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh
