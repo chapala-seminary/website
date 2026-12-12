@@ -31,6 +31,11 @@ const courses = [
   ['elecrefthreereadings', 'CTSElecRef3'],
   ['elecreffourreadings', 'CTSElecRef4'],
   ['elecreffivereadings', 'CTSElecRef5'],
+  ['elecangonereadings', 'CTSElecAng1'],
+  ['elecangtworeadings', 'CTSElecAng2'],
+  ['elecangthreereadings', 'CTSElecAng3'],
+  ['elecangfourreadings', 'CTSElecAng4'],
+  ['elecangfivereadings', 'CTSElecAng5'],
 ];
 
 // Known, OPEN translation debt as of 2026-10-29, tracked in issue #201.

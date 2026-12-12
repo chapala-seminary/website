@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FILE = path.join(ROOT, 'src/data/elective-held.json');
-const TAGS = { A: 'PC', B: 'Bap', C: 'Wes', D: 'Ref' };   // tools/import-electives.mjs TRADITIONS
+const TAGS = { A: 'PC', B: 'Bap', C: 'Wes', D: 'Ref', E: 'Ang' };   // tools/import-electives.mjs TRADITIONS
 
 /** { code: reason } */
 export const HELD = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')).held || {} : {};

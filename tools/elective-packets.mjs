@@ -24,7 +24,7 @@ import { parseLesson, parseExam, prefixOf } from './import-electives.mjs';
 const argv = process.argv.slice(2);
 const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : null; };
 const LANG = arg('--lang'), SOURCES = arg('--sources'), OUT = arg('--out');
-const codes = argv.filter((a, i) => /^[A-D]-C[1-5]$/.test(a) && !argv[i - 1]?.startsWith('--'));
+const codes = argv.filter((a, i) => /^[A-E]-C[1-5]$/.test(a) && !argv[i - 1]?.startsWith('--'));
 if (!LANG || !SOURCES || !OUT) { console.error('usage: node tools/elective-packets.mjs --lang sw --sources <dir> --out <dir> [CODE ...]'); process.exit(2); }
 
 const FRAME = {
@@ -44,7 +44,7 @@ const dict = JSON.parse(fs.readFileSync(`src/data/interface/${LANG}.json`, 'utf8
 
 const problems = [];
 let written = 0;
-const all = codes.length ? codes : fs.readdirSync(SOURCES).filter((c) => /^[A-D]-C[1-5]$/.test(c)).sort();
+const all = codes.length ? codes : fs.readdirSync(SOURCES).filter((c) => /^[A-E]-C[1-5]$/.test(c)).sort();
 for (const code of all) {
   const prefix = prefixOf(code), dir = path.join(SOURCES, code);
   const courseTitle = dict['@course']?.[prefix];

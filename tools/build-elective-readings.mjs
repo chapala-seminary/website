@@ -7,7 +7,7 @@
  *   node tools/build-elective-readings.mjs <CODE> --write
  *     [--content DIR]   default $ELECTIVE_CONTENT or ../elective-content (beside this repo)
  *
- * CODE is A-C1 … D-C5. The course is tools/import-electives.mjs prefixOf(CODE)
+ * CODE is A-C1 … E-C5. The course is tools/import-electives.mjs prefixOf(CODE)
  * (A-C1 -> CTSElecPC1); its test slug is elec<tag><one..five>readings
  * (elecpconereadings: letters only, as cts-sync.js requires) and its room
  * <Prefix>Readings.html. <DIR>/<CODE>/ holds
@@ -65,7 +65,7 @@ const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--conte
 /* ISLAM: the core course Defending the Christian Faith in Conversation with
    Islam (tools/import-islam.mjs) uses the same room and test layout. */
 const ISLAM = CODE === 'ISLAM';
-if (!CODE || !(ISLAM || /^[A-D]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … D-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
+if (!CODE || !(ISLAM || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'reading room and reading test');
 const CONTENT = path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content'), CODE);
 const LANGS = ['en', 'es', 'fr'];

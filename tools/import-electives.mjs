@@ -5,9 +5,9 @@
  *
  *   node tools/import-electives.mjs <sources dir> <assessment-keys dir> [CODE ...] [--write]
  *
- * Without --write it only reads and reports. CODE is A-C1 … D-C5 (A Pentecostal–
+ * Without --write it only reads and reports. CODE is A-C1 … E-C5 (A Pentecostal–
  * Charismatic, B Baptist–Congregational, C Methodist–Wesleyan–Nazarene,
- * D Reformed–Presbyterian); default is every code with sources present.
+ * D Reformed–Presbyterian, E Anglican); default is every code with sources present.
  *
  * Per course it writes
  *   src/content/courses/<Prefix>.json             the catalog card
@@ -43,12 +43,15 @@ export const TRADITIONS = {
        title: { en: 'Methodist–Wesleyan–Nazarene Electives', es: 'Electivas metodistas, wesleyanas y nazarenas', fr: 'Cours optionnels méthodistes, wesleyens et nazaréens' } },
   D: { id: 'reformed-electives', tag: 'Ref',
        title: { en: 'Reformed–Presbyterian Electives', es: 'Electivas reformadas y presbiterianas', fr: 'Cours optionnels réformés et presbytériens' } },
+  E: { id: 'anglican-electives', tag: 'Ang',
+       title: { en: 'Anglican Electives', es: 'Electivas anglicanas', fr: 'Cours optionnels anglicans' } },
 };
 const DESC = {
   A: { en: 'Interim elective written from within the Pentecostal and Charismatic tradition.', es: 'Electiva provisional escrita desde la tradición pentecostal y carismática.', fr: 'Cours optionnel provisoire rédigé de l’intérieur de la tradition pentecôtiste et charismatique.' },
   B: { en: 'Interim elective written from within the Baptist and Congregational tradition.', es: 'Electiva provisional escrita desde la tradición bautista y congregacional.', fr: 'Cours optionnel provisoire rédigé de l’intérieur de la tradition baptiste et congrégationaliste.' },
   C: { en: 'Interim elective written from within the Methodist, Wesleyan and Nazarene tradition.', es: 'Electiva provisional escrita desde la tradición metodista, wesleyana y nazarena.', fr: 'Cours optionnel provisoire rédigé de l’intérieur de la tradition méthodiste, wesleyenne et nazaréenne.' },
   D: { en: 'Interim elective written from within the Reformed and Presbyterian tradition.', es: 'Electiva provisional escrita desde la tradición reformada y presbiteriana.', fr: 'Cours optionnel provisoire rédigé de l’intérieur de la tradition réformée et presbytérienne.' },
+  E: { en: 'Interim elective written from within the Anglican tradition.', es: 'Electiva provisional escrita desde la tradición anglicana.', fr: 'Cours optionnel provisoire rédigé de l’intérieur de la tradition anglicane.' },
 };
 /* A-C1 -> CTSElecPC1 / elecpc1 / CTSELECPC1. Names are permanent once live. */
 export const prefixOf = (code) => `CTSElec${TRADITIONS[code[0]].tag}${code.slice(-1)}`;
@@ -363,7 +366,7 @@ function certificate(prefix, slug, title, unitTitles) {
 const promptPasses = [];
 if (isMain) main();
 function main() {
-const codes = rest.length ? rest : fs.readdirSync(SRC).filter((d) => /^[A-D]-C[1-5]$/.test(d)).sort();
+const codes = rest.length ? rest : fs.readdirSync(SRC).filter((d) => /^[A-E]-C[1-5]$/.test(d)).sort();
 const problems = [];
 const ignoreAdd = [];
 for (const code of codes) {
