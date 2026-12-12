@@ -204,13 +204,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "elecangfive",
    "page": "CTSTextbookElecAngFive",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   },
   {
    "slug": "elecangfivereadings",
    "page": "CTSElecAng5Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   }
  ],
  "CTSELECANG4": [
@@ -218,13 +218,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "elecangfour",
    "page": "CTSTextbookElecAngFour",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   },
   {
    "slug": "elecangfourreadings",
    "page": "CTSElecAng4Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   }
  ],
  "CTSELECANG1": [
@@ -232,13 +232,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "elecangone",
    "page": "CTSTextbookElecAngOne",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   },
   {
    "slug": "elecangonereadings",
    "page": "CTSElecAng1Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   }
  ],
  "CTSELECANG3": [
@@ -246,13 +246,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "elecangthree",
    "page": "CTSTextbookElecAngThree",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   },
   {
    "slug": "elecangthreereadings",
    "page": "CTSElecAng3Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   }
  ],
  "CTSELECANG2": [
@@ -260,13 +260,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "elecangtwo",
    "page": "CTSTextbookElecAngTwo",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   },
   {
    "slug": "elecangtworeadings",
    "page": "CTSElecAng2Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2026-12-13T06:00:00Z"
   }
  ],
  "CTSELECBAP5": [
