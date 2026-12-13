@@ -25,7 +25,7 @@ const offJs = (() => {
 })();
 const activeJs = (() => {
   const w = readMaps();
-  for (const t of w.CTS_REQUIRED_ASSESSMENTS.CTSOTS) t.requiredFrom = '2026-01-01T00:00:00Z';
+  for (const t of w.CTS_REQUIRED_ASSESSMENTS.CTSOTS) if (t.kind === 'paper') t.requiredFrom = '2026-01-01T00:00:00Z';   // the paper only: the oral keeps its own date (test/oral-required.test.mjs)
   return `window.CTS_REQUIRED_TESTS = ${JSON.stringify(w.CTS_REQUIRED_TESTS)};\nwindow.CTS_REQUIRED_ASSESSMENTS = ${JSON.stringify(w.CTS_REQUIRED_ASSESSMENTS)};`;
 })();
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});

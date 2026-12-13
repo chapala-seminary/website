@@ -14,7 +14,7 @@ for (const course of fs.readdirSync('src/content/lessons')) {
     units.push({ ...u, mc: trim(u.mc || []), fill: trim(u.fill || []), sa: trim(u.sa || []) });
   }
 }
-assert.equal(units.length, 692);  // 466 + 200 denominational elective units (24 Oct 2026) + 12 Islam (7 Nov 2026) + 2 Presbyterian History (24 Nov 2026) + 12 Systematic Theology II (9 Dec 2026)
+assert.equal(units.length, 742);  // 466 + 200 denominational elective units (24 Oct 2026) + 12 Islam (7 Nov 2026) + 2 Presbyterian History (24 Nov 2026) + 12 Systematic Theology II (9 Dec 2026) + 50 Anglican elective units (11 Dec 2026)
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 try {
   const page = await browser.newPage();

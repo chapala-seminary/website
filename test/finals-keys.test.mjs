@@ -108,3 +108,63 @@ test('the worker catalog is current and carries the final and the paper outside 
   assert.equal(cat.assessments.otspaper.pass, 80);
   assert.ok(!cat.textbooks.otsfinal && !cat.textbooks.otspaper);
 });
+
+/* A final rewritten after its questions were published (readings v2, 11 Dec
+ * 2026) gets a new slug, because stored grades are matched by question id.
+ * The old file says replacedBy: <new slug>; its page stays reachable, but the
+ * course's master's page links only the current final. A final is never a
+ * requirement, so nothing else has to count it. */
+test('a replaced final names a current final of its course, and the master\'s pages link only current finals', () => {
+  const dir = 'src/content/finals';
+  const all = Object.fromEntries(fs.readdirSync(dir).filter((f) => f.endsWith('.json'))
+    .map((f) => { const a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); return [a.slug, a]; }));
+  const current = Object.values(all).filter((a) => !a.replacedBy);
+  const replaced = Object.values(all).filter((a) => a.replacedBy);
+  assert.ok(replaced.length >= 9, 'the readings-v2 finals are replaced');
+  for (const a of replaced) {
+    const to = all[a.replacedBy];
+    assert.ok(to, `${a.slug}: replacedBy ${a.replacedBy} is not a final`);
+    assert.ok(!to.replacedBy, `${a.slug}: replacedBy names a final that is itself replaced`);
+    assert.equal(to.course, a.course, `${a.slug}: replacedBy names a final of another course`);
+    assert.notEqual(to.page, a.page, `${a.slug}: the new final needs a page of its own`);
+  }
+  const perCourse = {};
+  for (const a of current) perCourse[a.course] = (perCourse[a.course] || 0) + 1;
+  for (const [c, n] of Object.entries(perCourse)) assert.equal(n, 1, `${c} has ${n} current finals`);
+  const currentPages = new Set(current.map((a) => a.page));
+  const replacedPages = new Set(replaced.map((a) => a.page));
+  for (const f of fs.readdirSync('public').filter((x) => /Masters\.html$/.test(x))) {
+    const html = fs.readFileSync(path.join('public', f), 'utf8');
+    for (const m of html.matchAll(/href="\/(CTS[A-Za-z0-9]+Final)\.html"/g)) {
+      assert.ok(!replacedPages.has(m[1]), `${f} still links the replaced final ${m[1]}`);
+      assert.ok(currentPages.has(m[1]), `${f} links ${m[1]}, which is not a final`);
+    }
+  }
+  const cat = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
+  for (const a of replaced) {
+    assert.equal(cat.assessments[a.slug]?.replacedBy, a.replacedBy, `worker/catalog.json keeps ${a.slug}, marked replaced (run node tools/gen-worker-catalog.mjs)`);
+    assert.equal(cat.assessments[a.replacedBy]?.kind, 'final', `worker/catalog.json carries ${a.replacedBy}`);
+  }
+});
+
+test('with the private file: each new final has its keys, and its fill-ins and essays are complete in every language of the old one', { skip: !hasKeys && 'no assessment-keys checkout with finals/' }, () => {
+  const dir = 'src/content/finals';
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const old = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (!old.replacedBy) continue;
+    const pubNew = JSON.parse(fs.readFileSync(path.join(dir, `${old.replacedBy}.json`), 'utf8'));
+    assert.deepEqual(finalLeaks(pubNew), []);
+    assert.equal(pubNew.fill.length, old.fill.length);
+    assert.equal(pubNew.sa.length, old.sa.length);
+    assert.deepEqual(pubNew.pass, old.pass);
+    const langs = Object.keys(old.fill[0].prompt).sort();
+    for (const q of [...pubNew.fill, ...pubNew.sa]) assert.deepEqual(Object.keys(q.prompt).sort(), langs, `${pubNew.slug}: every prompt in ${langs}`);
+    assert.deepEqual([...new Set(pubNew.fill.map((q) => q.reading))].sort(), [1, 2, 3, 4, 5]);
+    assert.deepEqual([...new Set(pubNew.fill.map((q) => q.part))].sort(), [1, 2]);
+    const k = JSON.parse(fs.readFileSync(path.join(keysRoot, 'finals', `${pubNew.slug}.json`), 'utf8'));
+    assert.equal(k.slug, pubNew.slug);
+    assert.equal(k.fill.length, pubNew.fill.length);
+    for (const q of k.fill) assert.deepEqual(Object.keys(q.answer).sort(), langs, `${pubNew.slug}: an answer in every language`);
+    assert.ok(fs.existsSync(path.join(keysRoot, 'finals', f)), `${old.slug}: the replaced final keeps its keys (open sittings are still graded)`);
+  }
+});

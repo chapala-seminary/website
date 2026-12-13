@@ -8,7 +8,10 @@
  * The questions, the time and the pass mark come from the server
  * (worker/grading/oral.js); nothing is graded here.
  *
- * Nothing is kept in this browser: the recording is sent and dropped.
+ * The recording is never kept: it is sent and dropped. A passed course oral
+ * is kept as cts_textbook_oral-<pages>_passed, as every required test is.
+ * Every track may sit a course oral (Dr. Cook, 12 Dec 2026); for a
+ * Certificate or Associate student the page says it is optional practice.
  */
 (function () {
   "use strict";
@@ -82,6 +85,11 @@
     reviewed: { en: "Degrees may be reviewed by the seminary before they are issued.", es: "El seminario puede revisar los títulos antes de otorgarlos.", fr: "Le séminaire peut examiner les diplômes avant de les délivrer.", sw: "Seminari inaweza kupitia shahada kabla ya kuzitoa.", pt: "O seminário pode revisar os graus antes de concedê-los.", ta: "பட்டங்கள் வழங்கப்படும் முன் செமினரி அவற்றை மீளாய்வு செய்யலாம்.", ht: "Seminè a ka revize diplòm yo anvan li bay yo." },
     notYetDegree: { en: "The degree oral opens once every course of the degree is on your record.", es: "El examen oral de grado se abre cuando todos los cursos del título están en su registro.", fr: "L’examen oral de diplôme s’ouvre quand tous les cours du diplôme figurent dans votre dossier.", sw: "Mtihani wa mdomo wa shahada unafunguliwa kozi zote za shahada zikiwa kwenye rekodi yako.", pt: "O exame oral de grau abre quando todos os cursos do grau estiverem no seu registro.", ta: "பட்டத்தின் எல்லாப் பாடநெறிகளும் உங்கள் பதிவில் வந்த பின் இந்தத் தேர்வு திறக்கும்.", ht: "Egzamen oral pou diplòm nan louvri lè tout kou diplòm nan nan dosye w." },
     done: { en: "Question finished.", es: "Pregunta terminada.", fr: "Question terminée.", sw: "Swali limekamilika.", pt: "Pergunta concluída.", ta: "கேள்வி முடிந்தது.", ht: "Kesyon an fini." },
+    eyebrowPractice: { en: "Course oral exam · optional practice", es: "Examen oral del curso · práctica opcional", fr: "Examen oral du cours · entraînement facultatif", sw: "Mtihani wa mdomo wa kozi · mazoezi ya hiari", pt: "Exame oral do curso · prática opcional", ta: "பாடநெறி வாய்மொழித் தேர்வு · விருப்பப் பயிற்சி", ht: "Egzamen oral kou a · pratik opsyonèl" },
+    practice: { en: "For you this oral exam is optional practice. It does not count toward your certificate or associate award, and it never holds back your course. Try it whenever you like; if you later move to a master's track, a pass is already on your record.", es: "Para usted este examen oral es una práctica opcional. No cuenta para su certificado ni para su título asociado, y nunca detiene su curso. Hágalo cuando quiera; si más adelante pasa a un programa de maestría, la aprobación ya queda en su registro.", fr: "Pour vous, cet examen oral est un entraînement facultatif. Il ne compte pas pour votre certificat ou votre diplôme associé, et il ne bloque jamais votre cours. Essayez-le quand vous voulez ; si vous passez plus tard à un parcours de master, une réussite figure déjà dans votre dossier.", sw: "Kwako mtihani huu wa mdomo ni mazoezi ya hiari. Hauhesabiwi kwa cheti chako wala shahada shirikishi, na hauzuii kozi yako kamwe. Ujaribu wakati wowote; ukihamia baadaye kwenye programu ya uzamili, kufaulu kwako tayari kumo kwenye rekodi yako.", pt: "Para você, este exame oral é uma prática opcional. Não conta para o seu certificado nem para o seu grau associado, e nunca impede o seu curso. Faça-o quando quiser; se mais tarde passar para um programa de mestrado, a aprovação já estará no seu registro.", ta: "உங்களுக்கு இந்த வாய்மொழித் தேர்வு விருப்பப் பயிற்சி மட்டுமே. இது உங்கள் சான்றிதழுக்கோ இணைப் பட்டத்துக்கோ கணக்கில் வராது; உங்கள் பாடநெறியை ஒருபோதும் தடுக்காது. விரும்பும்போது முயலுங்கள்; பின்னர் முதுநிலைப் பாதைக்கு மாறினால், உங்கள் தேர்ச்சி ஏற்கனவே உங்கள் பதிவில் இருக்கும்.", ht: "Pou ou, egzamen oral sa a se yon pratik opsyonèl. Li pa konte pou sètifika w oswa diplòm asosye w, e li pa janm bloke kou w. Eseye l lè ou vle; si pita ou pase nan yon pwogram metriz, siksè ou deja nan dosye w." },
+    honestPractice: { en: "Answer from what you have learned: no notes, books or other help.", es: "Responda con lo que ha aprendido: sin apuntes, libros ni otra ayuda.", fr: "Répondez avec ce que vous avez appris : sans notes, livres ni autre aide.", sw: "Jibu kutokana na ulichojifunza: bila maandishi, vitabu wala msaada mwingine.", pt: "Responda com o que aprendeu: sem anotações, livros ou outra ajuda.", ta: "நீங்கள் கற்றதிலிருந்து பதில் சொல்லுங்கள்: குறிப்புகள், நூல்கள் அல்லது வேறு உதவி வேண்டாம்.", ht: "Reponn ak sa ou aprann: san nòt, san liv, san okenn lòt èd." },
+    required: { en: "On the Th.M., M.Div. and JTS tracks this oral exam is required to complete the course from 1 January 2027. A master's completion already on your record before then stays valid, and a pass recorded at any time counts.", es: "En los programas Th.M., M.Div. y JTS este examen oral es obligatorio para completar el curso desde el 1 de enero de 2027. Una finalización de maestría que ya esté en su registro antes de esa fecha sigue siendo válida, y una aprobación registrada en cualquier momento cuenta.", fr: "Dans les parcours Th.M., M.Div. et JTS, cet examen oral est obligatoire pour terminer le cours à partir du 1er janvier 2027. Un cours de master déjà terminé dans votre dossier avant cette date reste valable, et une réussite enregistrée à tout moment compte.", sw: "Katika programu za Th.M., M.Div. na JTS mtihani huu wa mdomo unahitajika kukamilisha kozi kuanzia tarehe 1 Januari 2027. Kozi ya uzamili iliyokamilika kwenye rekodi yako kabla ya hapo inabaki halali, na kufaulu kulikorekodiwa wakati wowote kunahesabiwa.", pt: "Nos programas Th.M., M.Div. e JTS este exame oral é obrigatório para concluir o curso a partir de 1º de janeiro de 2027. Uma conclusão de mestrado que já esteja no seu registro antes dessa data continua válida, e uma aprovação registrada a qualquer momento conta.", ta: "Th.M., M.Div., JTS பாதைகளில் 2027 ஜனவரி 1 முதல் பாடநெறியை முடிக்க இந்த வாய்மொழித் தேர்வு கட்டாயம். அதற்கு முன் உங்கள் பதிவில் உள்ள முதுநிலை நிறைவு செல்லுபடியாகும்; எப்போது பதிவான தேர்ச்சியும் கணக்கில் வரும்.", ht: "Nan pwogram Th.M., M.Div. ak JTS yo, egzamen oral sa a obligatwa pou fini kou a apati 1ye janvye 2027. Yon kou metriz ki te deja fini nan dosye w anvan dat sa a rete valab, e yon siksè ki anrejistre nenpòt ki lè konte." },
+    progress: { en: "Progress in this course", es: "Progreso en este curso", fr: "Progression dans ce cours", sw: "Maendeleo katika kozi hii", pt: "Progresso neste curso", ta: "இந்தப் பாடநெறியில் முன்னேற்றம்", ht: "Pwogrè nan kou sa a" },
     back: { en: "Master's requirements", es: "Requisitos de maestría", fr: "Exigences du master", sw: "Mahitaji ya uzamili", pt: "Requisitos do mestrado", ta: "முதுநிலைத் தேவைகள்", ht: "Kondisyon metriz" }
   };
 
@@ -91,13 +99,37 @@
     mdiv: { en: "Master of Divinity (M.Div.)", es: "Maestría en Divinidad (M.Div.)", fr: "Maîtrise en divinité (M.Div.)", pt: "Mestrado em Divindade (M.Div.)", sw: "Shahada ya Uzamili ya Uungu (M.Div.)", ta: "தெய்வீகத்தில் முதுநிலை (M.Div.)", ht: "Metriz nan Divinite (M.Div.)" } };
   var C = degree ? { title: DEG[degree], scope: "od:" + degree } : slug && D.courses[slug.toLowerCase()];
   if (C && !degree) C.scope = "or:" + C.pages;
-  say(document.getElementById("or-eyebrow"), t(W.eyebrow));
+  /* A course oral is open to every track (Dr. Cook, 12 Dec 2026): for a
+     Certificate or Associate student it is optional practice, said so here.
+     The track is the one this browser holds (cts-sync.js keeps it equal to the
+     record); the server decides what counts (worker/awards.js). */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function masters() {
+    var st = {}; try { st = JSON.parse(lsGet("cts_student") || "null") || {}; } catch (e) {}
+    var tr = String(lsGet("cts_track") || st.track || st.program || "").toLowerCase();
+    return tr === "mdiv" || tr === "thm" || tr === "mth" || tr === "jts" || /master/.test(tr);
+  }
+  var practice = !degree && !masters();
+  say(document.getElementById("or-eyebrow"), t(practice ? W.eyebrowPractice : W.eyebrow));
   if (!C) { say(about, "<p>" + t(W.noCourse) + "</p>"); return; }
   say(document.getElementById("or-title"), "🎙️ " + t(degree ? W.degreeTitle : W.title) + " · " + t(C.title));
   document.title = "CTS Oral Exam: " + C.title.en;
   say(document.getElementById("or-nav"), degree ? '<a class="btn" href="/index.html#catalog">← CTS</a>'
     : '<a class="btn" href="/' + esc(C.entry) + '">← ' + t(W.course) + ": " + t(C.title) + "</a>" +
-    ' <a class="btn solid" href="/' + esc(C.pages) + 'Masters.html">← ' + t(W.back) + "</a>");
+    (practice ? (C.cert ? ' <a class="btn solid" href="/' + esc(C.cert) + '">← ' + t(W.progress) + "</a>" : "")
+      : ' <a class="btn solid" href="/' + esc(C.pages) + 'Masters.html">← ' + t(W.back) + "</a>"));
+  /* A pass is kept in this browser under the key every required test uses
+     (cts_textbook_<slug>_passed), so the unit and certificate pages see it at
+     once; cts-sync.js brings the same pass from the record on another device. */
+  function keepPass() {
+    if (degree || !C || !C.pages) return;
+    var oral = "oral-" + String(C.pages).toLowerCase();
+    try {
+      if (!lsGet("cts_textbook_" + oral + "_passed")) localStorage.setItem("cts_textbook_" + oral + "_passed", new Date().toISOString().slice(0, 10));
+      var all = []; try { all = JSON.parse(lsGet("cts_textbooks_passed") || "[]") || []; } catch (e) { all = []; }
+      if (all.indexOf(oral) === -1) { all.push(oral); localStorage.setItem("cts_textbooks_passed", JSON.stringify(all)); }
+    } catch (e) {}
+  }
 
   var css = document.createElement("style");
   css.textContent = ".tb-ok{color:#1f5a2e;font-weight:700}.tb-bad{color:#8a1f1f;font-weight:700}.tb-wait{color:#6b5a1d}" +
@@ -110,7 +142,9 @@
 
   function intro() {
     say(about, degree ? "<p>" + t(W.degreeIntro) + "</p><p>" + t(W.degreeRules) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>" + "<p class=\"small muted\">" + t(W.reviewed) + "</p>"
-      : "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(W.honest) + "</strong></p><p class=\"small muted\">" + t(W.watch) + "</p>");
+      : (practice ? '<p class="cts-oral-practice" style="padding:10px 14px;border-left:4px solid #5a6270;background:#f4f4f2">' + t(W.practice) + "</p>" : "") +
+        "<p>" + t(n(W.intro, 5)) + "</p><p>" + t(n(W.rules, 4)) + "</p><p><strong>" + t(practice ? W.honestPractice : W.honest) + "</strong></p>" +
+        (practice ? "" : '<p class="small">' + t(W.required) + "</p>") + "<p class=\"small muted\">" + t(W.watch) + "</p>");
     say(qEl, '<button type="button" class="btn solid" id="or-begin">' + t(W.begin) + "</button>");
   }
 
@@ -352,6 +386,7 @@
     S.done = true; clearInterval(S.clock);
     var s = r.scores && r.scores.sa, line = s ? "<p>" + t(n(W.score, s.right + " / " + s.total)) + "</p>" : "";
     say(qEl, "");
+    if (r.status === "passed") keepPass();
     if (r.status === "passed") say(resultEl, '<p class="tb-ok"><strong>&#10003; ' + t(W.passed) + "</strong></p>" + line);
     else if (r.status === "failed") { lockedResult(r.lock); resultEl.innerHTML += line; }
     else if (r.status === "pending") {
