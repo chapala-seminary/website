@@ -992,7 +992,8 @@ window.CTS_REQUIRED_TESTS = {
   }
  ]
 };
-/* Each course's ministry paper: required on the M.Div. and Th.M. tracks
+/* Each course's ministry paper, then its oral exam (kind "oral", page
+ * CTSOralExam.html?course=<course>): required on the M.Div. and Th.M. tracks
  * only once dated (requiredFrom null: not in force). Finals are never required. */
 window.CTS_REQUIRED_ASSESSMENTS = {
  "CTS1PETER": [
@@ -1001,6 +1002,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTS1PeterPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-cts1peter",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "1peter"
   }
  ],
  "CTSACTS": [
@@ -1009,6 +1017,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSActsPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsacts",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "acts"
   }
  ],
  "CTSAL": [
@@ -1017,6 +1032,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSALPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsal",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "al"
   }
  ],
  "CTSAPOL": [
@@ -1025,6 +1047,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSApolPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsapol",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "apol"
   }
  ],
  "CTSBIBLECHARACTERS2": [
@@ -1033,6 +1062,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSBibleCharacters2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsbiblecharacters2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "biblecharacters2"
   }
  ],
  "CTSBIBLECHARACTERS": [
@@ -1041,6 +1077,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSBibleCharactersPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsbiblecharacters",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "biblecharacters"
   }
  ],
  "CTSBIBLE": [
@@ -1049,6 +1092,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSBiblePaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsbible",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "bible"
   }
  ],
  "CTSCE": [
@@ -1057,6 +1107,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSCEPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsce",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "ce"
   }
  ],
  "CTSCG": [
@@ -1065,6 +1122,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSCGPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctscg",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "cg"
   }
  ],
  "CTSCH": [
@@ -1073,6 +1137,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSCHPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsch",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "ch"
   }
  ],
  "COUNSELING": [
@@ -1089,6 +1160,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSCSPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctscs",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "cs"
   }
  ],
  "CTSCULTS": [
@@ -1097,6 +1175,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSCultsPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctscults",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "cults"
   }
  ],
  "CTSDEACONFAMILYMINISTRY": [
@@ -1105,6 +1190,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSDeaconFamilyMinistryPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsdeaconfamilyministry",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "deaconfamilyministry"
   }
  ],
  "CTSDP": [
@@ -1113,6 +1205,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSDPPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsdp",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "dp"
   }
  ],
  "CTSELECANG1": [
@@ -1121,6 +1220,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecAng1Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecang1",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecang1"
   }
  ],
  "CTSELECANG2": [
@@ -1129,6 +1235,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecAng2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecang2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecang2"
   }
  ],
  "CTSELECANG3": [
@@ -1137,6 +1250,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecAng3Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecang3",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecang3"
   }
  ],
  "CTSELECANG4": [
@@ -1145,6 +1265,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecAng4Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecang4",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecang4"
   }
  ],
  "CTSELECANG5": [
@@ -1153,6 +1280,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecAng5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecang5",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecang5"
   }
  ],
  "CTSELECBAP1": [
@@ -1161,6 +1295,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecBap1Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecbap1",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecbap1"
   }
  ],
  "CTSELECBAP2": [
@@ -1169,6 +1310,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecBap2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecbap2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecbap2"
   }
  ],
  "CTSELECBAP3": [
@@ -1177,6 +1325,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecBap3Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecbap3",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecbap3"
   }
  ],
  "CTSELECBAP4": [
@@ -1185,6 +1340,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecBap4Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecbap4",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecbap4"
   }
  ],
  "CTSELECBAP5": [
@@ -1193,6 +1355,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecBap5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecbap5",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecbap5"
   }
  ],
  "CTSELECPC1": [
@@ -1201,6 +1370,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecPC1Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecpc1",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecpc1"
   }
  ],
  "CTSELECPC2": [
@@ -1209,6 +1385,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecPC2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecpc2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecpc2"
   }
  ],
  "CTSELECPC3": [
@@ -1217,6 +1400,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecPC3Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecpc3",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecpc3"
   }
  ],
  "CTSELECPC4": [
@@ -1225,6 +1415,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecPC4Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecpc4",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecpc4"
   }
  ],
  "CTSELECPC5": [
@@ -1233,6 +1430,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecPC5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecpc5",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecpc5"
   }
  ],
  "CTSELECREF1": [
@@ -1241,6 +1445,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecRef1Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecref1",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecref1"
   }
  ],
  "CTSELECREF2": [
@@ -1249,6 +1460,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecRef2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecref2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecref2"
   }
  ],
  "CTSELECREF3": [
@@ -1257,6 +1475,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecRef3Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecref3",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecref3"
   }
  ],
  "CTSELECREF4": [
@@ -1265,6 +1490,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecRef4Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecref4",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecref4"
   }
  ],
  "CTSELECREF5": [
@@ -1273,6 +1505,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecRef5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecref5",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecref5"
   }
  ],
  "CTSELECWES1": [
@@ -1281,6 +1520,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecWes1Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecwes1",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecwes1"
   }
  ],
  "CTSELECWES2": [
@@ -1289,6 +1535,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecWes2Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecwes2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecwes2"
   }
  ],
  "CTSELECWES3": [
@@ -1297,6 +1550,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecWes3Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecwes3",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecwes3"
   }
  ],
  "CTSELECWES4": [
@@ -1305,6 +1565,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecWes4Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecwes4",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecwes4"
   }
  ],
  "CTSELECWES5": [
@@ -1313,6 +1580,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSElecWes5Paper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctselecwes5",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "elecwes5"
   }
  ],
  "ETHICS": [
@@ -1329,6 +1603,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSEvangelismPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsevangelism",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "evangelism"
   }
  ],
  "CTSEVANPREACH": [
@@ -1337,6 +1618,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSEvanPreachPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsevanpreach",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "evanpreach"
   }
  ],
  "CTSGALATIANS": [
@@ -1345,6 +1633,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSGalatiansPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsgalatians",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "galatians"
   }
  ],
  "CTSGENESIS": [
@@ -1353,6 +1648,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSGenesisPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsgenesis",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "genesis"
   }
  ],
  "CTSHERMENEUTICS": [
@@ -1361,6 +1663,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSHermeneuticsPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctshermeneutics",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "hermeneutics"
   }
  ],
  "CTSHS": [
@@ -1369,6 +1678,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSHSPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctshs",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "hs"
   }
  ],
  "CTSISLAM": [
@@ -1377,6 +1693,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSIslamPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsislam",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "islam"
   }
  ],
  "CTSJOHN": [
@@ -1385,6 +1708,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSJohnPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsjohn",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "john"
   }
  ],
  "CTSJOSH": [
@@ -1393,6 +1723,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSJoshPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsjosh",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "josh"
   }
  ],
  "CTSLA": [
@@ -1401,6 +1738,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSLAPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsla",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "la"
   }
  ],
  "CTSLOC": [
@@ -1409,6 +1753,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSLOCPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsloc",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "loc"
   }
  ],
  "CTSMATT": [
@@ -1417,6 +1768,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSMattPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsmatt",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "matt"
   }
  ],
  "CTSMISSIONS": [
@@ -1425,6 +1783,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSMissionsPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsmissions",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "missions"
   }
  ],
  "STORYTEL": [
@@ -1441,6 +1806,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSNTPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsnt",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "nt"
   }
  ],
  "CTSOTS": [
@@ -1449,6 +1821,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSOTSPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-cts",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "ots"
   }
  ],
  "CTSPARABLES": [
@@ -1457,6 +1836,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSParablesPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsparables",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "parables"
   }
  ],
  "CTSPENTECOSTAL": [
@@ -1465,6 +1851,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSPentecostalPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctspentecostal",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "pentecostal"
   }
  ],
  "CTSPENT": [
@@ -1473,6 +1866,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSPentPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctspent",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "pent"
   }
  ],
  "CTSPM": [
@@ -1481,6 +1881,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSPMPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctspm",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "pm"
   }
  ],
  "WISESPEAK": [
@@ -1497,6 +1904,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSPsalmsPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctspsalms",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "psalms"
   }
  ],
  "CTSPT": [
@@ -1505,6 +1919,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSPTPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctspt",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "pt"
   }
  ],
  "CTSRADICAL": [
@@ -1513,6 +1934,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSRadicalPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsradical",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "radical"
   }
  ],
  "CTSRE": [
@@ -1521,6 +1949,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSREPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsre",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "re"
   }
  ],
  "CTSREV": [
@@ -1529,6 +1964,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSRevPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsrev",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "rev"
   }
  ],
  "CTSROMANS": [
@@ -1537,6 +1979,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSRomansPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsromans",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "romans"
   }
  ],
  "CTSST": [
@@ -1545,6 +1994,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSSTPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsst",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "st"
   }
  ],
  "CTSWORSHIP": [
@@ -1553,6 +2009,13 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSWorshipPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsworship",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "worship"
   }
  ],
  "CTSWR": [
@@ -1561,6 +2024,22 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "page": "CTSWRPaper",
    "kind": "paper",
    "requiredFrom": "2026-12-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctswr",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "wr"
+  }
+ ],
+ "CTSST2": [
+  {
+   "slug": "oral-ctsst2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "st2"
   }
  ]
 };

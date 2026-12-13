@@ -45,7 +45,7 @@ const PILOT_LIST = JSON.parse(fs.readFileSync('src/data/paper-pilot.json', 'utf8
 const ALL_PAPERS = fs.readdirSync('src/content/papers').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync('src/content/papers/' + f, 'utf8')).slug).sort();
 ok(JSON.stringify([...PILOT_LIST].sort()) === JSON.stringify(ALL_PAPERS) && PILOT.every((p) => PILOT_LIST.includes(p.paper)), 'every course\'s paper may be dated, the first three pilot papers included', PILOT_LIST);
 for (const p of PILOT) {
-  ok(JSON.stringify(A.assessmentsFor(p.code)) === JSON.stringify([p.paper]), `${p.code}: its paper only, never its final`, A.assessmentsFor(p.code));
+  ok(JSON.stringify(A.assessmentsFor(p.code)) === JSON.stringify([p.paper, `oral-${catalog.courses[p.slug].pages.toLowerCase()}`]), `${p.code}: its paper, then its course oral (12 Dec 2026), never its final`, A.assessmentsFor(p.code));
   ok(catalog.assessments[p.final]?.kind === 'final', `${p.code}: the final still exists as an optional exam`);
 }
 // no course lists a final among what it requires
@@ -53,6 +53,8 @@ for (const t of Object.values(catalog.assessments)) if (t.kind === 'final') ok(!
 // every paper ships not in force, unless it is a pilot paper with its recorded moment; a final is never dated
 for (const [slug, t] of Object.entries(catalog.assessments)) {
   if (t.kind === 'final') ok(t.requiredFrom === null, `${slug}: a final is never dated`, t.requiredFrom);
+  // the course oral (Dr. Cook, 12 Dec 2026): dated exactly as src/data/required-from.json records it
+  else if (t.kind === 'oral') ok(t.requiredFrom === (SCHED[slug] ?? null), `${slug}: the oral's requiredFrom is its recorded moment`, t.requiredFrom);
   else ok(t.requiredFrom === (SCHED[slug] ?? null) && (t.requiredFrom === null || PILOT_LIST.includes(slug)), `${slug}: requiredFrom is null, or its recorded moment on a pilot paper`, t.requiredFrom);
 }
 for (const kind of ['finals', 'papers'])

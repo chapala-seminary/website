@@ -332,7 +332,8 @@
     });
 
     (state.textbooks || []).forEach(function (t) {
-      if (!t || !/^[a-z]+$/.test(String(t.textbook || ''))) return;
+      // a-z, and digits and a hyphen for a paper (elecang1paper) or a course oral (oral-ctsst)
+      if (!t || !/^[a-z][a-z0-9-]{1,59}$/.test(String(t.textbook || ''))) return;
       var k = 'cts_textbook_' + t.textbook + '_passed';
       if (!get(k)) { set(k, String(t.passed_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10)); credit.push('textbook:' + t.textbook); }
       addTo('cts_textbooks_passed', t.textbook);
@@ -344,7 +345,7 @@
     // up as one -- so the pages say what the record says (cts-record.js,
     // cts-textbook-gate.js).
     (state.exemptions || []).forEach(function (slug) {
-      if (!/^[a-z]+$/.test(String(slug || ''))) return;
+      if (!/^[a-z][a-z0-9-]{1,59}$/.test(String(slug || ''))) return;
       var k = 'cts_textbook_' + slug + '_exempt';
       if (!get(k)) { set(k, 'record'); credit.push('exempt:' + slug); }
     });
