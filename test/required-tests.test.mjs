@@ -95,7 +95,8 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active(case1)) === null, 'Case 1: a
 ok(A.textbookShortfall(CODE, 'thm', [BOOK], active([{ code: CODE, track: 'thm', completed_at: before }])) === null, 'Case 1 on the Th.M. as well');
 ok(/textbook test/.test(A.textbookShortfall(CODE, 'mdiv', [], active(case1)) || ''), 'Case 1 protects from the new test only: the textbook rule of 4 Oct is unchanged');
 // (the textbook and reading tests only: a dated ministry paper is exempted beside them, #318)
-const testsOnly = (list) => list.filter((s) => !/paper$|final$/.test(s));
+// (and the course oral, oral-<pages>, from 1 Jan 2027: Dr. Cook, 12 Dec 2026)
+const testsOnly = (list) => list.filter((s) => !/paper$|final$|^oral-/.test(s));
 ok(JSON.stringify(testsOnly(A.exemptionsFor(case1, active()))) === JSON.stringify([READ]), 'Case 1: the record names the exemption, for the browser to show', A.exemptionsFor(case1, active()));
 ok(testsOnly(A.exemptionsFor(case1)).length === (shipped && Date.parse(before) < Date.parse(shipped) ? 1 : 0), 'and names none while the test is not activated (one, once it is and the completion came first)');
 ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: CODE, track: 'mdiv', completed_at: '2026-10-20 15:00:00' }])) === null,
@@ -164,7 +165,7 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   // in a map of its own, not in force as shipped (finals are never required)
   ok(!Object.values(m).flat().some((t) => /final$|paper$/.test(t.kind || '') || /^(otsfinal|otspaper)$/.test(t.slug)), 'the textbook and reading map is not told of the final or the paper');
   const am = win.CTS_REQUIRED_ASSESSMENTS || {};
-  ok(JSON.stringify((am.CTSOTS || []).map((t) => t.slug)) === '["otspaper"]', 'the paper has a map of its own; the final is never in it (Dr. Cook, 12 Nov 2026)', am.CTSOTS);
+  ok(JSON.stringify((am.CTSOTS || []).filter((t) => t.kind !== 'oral').map((t) => t.slug)) === '["otspaper"]', 'the paper has a map of its own; the final is never in it (Dr. Cook, 12 Nov 2026)', am.CTSOTS);
   ok(!Object.values(am).flat().some((t) => t.kind === 'final'), 'no final is in the requirements map');
   ok(Object.values(am).flat().every((t) => t.requiredFrom === null || SCHED[t.slug] === t.requiredFrom), 'and each is not in force, or dated as activate-required.mjs recorded');
 }

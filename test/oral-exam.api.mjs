@@ -5,7 +5,8 @@
 //
 //   API_BASE=http://127.0.0.1:8798 STATE=.wrangler-local node test/oral-exam.api.mjs
 //
-// Pins: master's tracks only; five questions from five different units; four
+// Pins: a course oral open to every track (12 Dec 2026), the degree oral
+// master's only; five questions from five different units; four
 // must meet the standard; an answer must be the server's own transcript or be
 // marked typed; three recordings a question; the 30-minute sitting; a pass
 // written as oral-<pages>; a fail waits 24 hours; nothing banked; no browser
@@ -46,10 +47,14 @@ if (!keyed) {
   process.exit(0);
 }
 
-// Only the master's tracks
+// A course oral is open to every track: optional practice below the master's
+// level (Dr. Cook, 12 Dec 2026). The degree oral stays master's-only (below).
 const cert = await student('cert');
 let a = await post('/api/attempt', { code: cert, scope: 'or:CTSST', lang: 'en' });
-ok(a.status === 403, 'a Certificate student cannot open the oral exam', a);
+ok(a.status === 200 && (a.body?.items?.sa || []).length === 5, 'a Certificate student can open a course oral, as practice', a);
+ok((await post('/api/attempt', { code: cert, scope: 'od:thm', lang: 'en' })).status === 403, 'but not the degree oral');
+const assoc = await student('ad');
+ok((await post('/api/attempt', { code: assoc, scope: 'or:CTSST', lang: 'en' })).status === 200, 'an Associate student can open a course oral too');
 ok((await post('/api/attempt', { code: cert, scope: 'or:NoSuchCourse', lang: 'en' })).status === 400, 'an unknown course is not an oral exam');
 
 // A pass

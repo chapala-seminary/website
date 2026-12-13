@@ -35,8 +35,17 @@
  *   - the recording is never stored: it is sent to Whisper and dropped. The
  *     transcript is the student's answer, kept as every written answer is
  *     (oral_takes, answer_grades) and removed by Delete My Record.
- * It is not yet a requirement of any credential (worker/awards.js does not
- * list it): Dr. Cook sets the date once he has tried it.
+ * Who sits it (Dr. Cook, 12 Dec 2026): any student may sit a course oral.
+ * On the master's tracks (Th.M., M.Div., JTS) it is a requirement of every
+ * unit course from 2027-01-01T06:00:00Z (src/data/required-from.json; the
+ * catalog's assessments carry it as kind "oral", slug oral-<pages>), under
+ * the same rule as the ministry paper (worker/awards.js testCounts): a
+ * master's completion the record held before that moment stays valid
+ * without it, and a pass recorded at any time -- before the date too --
+ * satisfies it. For a Certificate or Associate student it is optional
+ * practice: it counts toward nothing and holds nothing. The single-page
+ * courses (Counseling, Narrative Preaching, Preaching, Ethics) have no
+ * course oral: their questions are not unit questions this scope can draw.
  */
 import { isMasters } from './rules.js';
 import { addUsage, runModel, modelsOf, aiAvailable, parseJson, replyText, maxTokensFor } from './model.js';
@@ -66,8 +75,12 @@ export const isOralScope = (scope) => !!scope && (scope.type === 'or' || scope.t
 export const WHISPER_MODEL = '@cf/openai/whisper-large-v3-turbo';
 const WHISPER_TIMEOUT_MS = 45000;
 
-/** Who may sit an oral: the master's tracks, and the JTS track once there is one. */
-export const oralAllowed = (track) => isMasters(track) || track === 'jts';
+/** Who may sit an oral. The degree oral (type 'od'): the master's tracks and
+ *  the JTS track. A course oral (type 'or'): every track (Dr. Cook, 12 Dec
+ *  2026) -- for a Certificate or Associate student it is optional practice
+ *  that counts toward nothing and holds nothing (worker/awards.js asks for it
+ *  only at a master's level). Without a type, the degree rule. */
+export const oralAllowed = (track, type = 'od') => type === 'or' || isMasters(track) || track === 'jts';
 
 /** The completion slug an oral pass is recorded under (textbook_results). */
 export const oralSlug = (pages) => `oral-${String(pages).toLowerCase()}`;

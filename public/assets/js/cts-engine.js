@@ -523,10 +523,17 @@
     // the same hold for a required-reading test (Genesis, World Religions), in its own words
     var tbReading = tbHold && first.kind === "reading";
     // the final synthesis exam and ministry paper, once dated (#318): after the textbook and reading tests
-    var fp = function (t) { return t.kind === "final" || t.kind === "paper"; };
+    var fp = function (t) { return t.kind === "final" || t.kind === "paper" || t.kind === "oral"; };
     var tbAssess = tbHold && fp(first);
     var tbBoth = tbHold && !tbAssess && pending.filter(function (t) { return !fp(t); }).length > 1;
-    var go = tbAssess ? { href: first.page + ".html",
+    /* the course oral exam (kind "oral"; required on the master's tracks from
+       1 Jan 2027, Dr. Cook 12 Dec 2026): its own page, by the course's slug */
+    var oralOf = function (t) { return "/CTSOralExam.html?course=" + encodeURIComponent(t.course || (U.completion && U.completion.slug) || U.course); };
+    var oralLeft = tbAssess && pending.filter(function (t) { return t.kind === "oral"; })[0];
+    var hasOral = U.completion && (U.completion.assessments || []).some(function (t) { return t.kind === "oral"; });
+    var go = tbAssess && first.kind === "oral" ? { href: oralOf(first), en: "Take the oral exam", es: "Presentar el examen oral", fr: "Passer l'examen oral",
+                          sw: "Fanya mtihani wa mdomo", pt: "Fazer o exame oral", ta: "வாய்மொழித் தேர்வை எழுதுங்கள்", ht: "Pase egzamen oral la" }
+      : tbAssess ? { href: first.page + ".html",
                           en: first.kind === "final" ? "Take the final synthesis exam" : "Write the ministry paper",
                           es: first.kind === "final" ? "Presentar el examen final de síntesis" : "Escribir la tarea ministerial",
                           fr: first.kind === "final" ? "Passer l'examen final de synthèse" : "Rédiger le travail ministériel" }
@@ -540,7 +547,23 @@
       '<p class="cts-passed-title">&#10003; ' + bi({ en: "Unit " + (U.position || U.unit) + " passed", es: "Unidad " + (U.position || U.unit) + " aprobada", fr: "Unité " + (U.position || U.unit) + " réussie" }) + "</p>" +
       "<p>" + bi({ en: "It is saved to your progress" + (total ? ": " + n + " of " + total + " units of this course passed." : "."),
                    es: "Quedó guardada en su progreso" + (total ? ": " + n + " de " + total + " unidades de este curso aprobadas." : "."), fr: "Votre progression est enregistrée" + (total ? " : " + n + " unités réussies sur " + total + "." : ".") }) + "</p>";
-    if (tbAssess) h += "<p>" + bi(pending.length > 1
+    if (tbAssess && oralLeft) h += "<p>" + bi(first.kind === "oral"
+      ? { en: "On the M.Div. and Th.M. tracks the course is complete when its oral exam is passed as well.",
+          es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueba el examen oral.",
+          fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen oral pour terminer le cours.",
+          sw: "Katika programu za M.Div. na Th.M. kozi inakamilika mtihani wake wa mdomo ukifaulu pia.",
+          pt: "Nos programas M.Div. e Th.M. o curso se conclui quando o exame oral também é aprovado.",
+          ta: "M.Div., Th.M. பாதைகளில் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் பாடநெறி நிறைவடையும்.",
+          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè egzamen oral li pase tou." }
+      : { en: "On the M.Div. and Th.M. tracks the course is complete when its ministry paper and its oral exam are both passed as well.",
+          es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueban la tarea ministerial y el examen oral.",
+          fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir le travail ministériel et l'examen oral pour terminer le cours.",
+          sw: "Katika programu za M.Div. na Th.M. kozi inakamilika kazi ya huduma na mtihani wa mdomo vikifaulu pia.",
+          pt: "Nos programas M.Div. e Th.M. o curso se conclui quando o trabalho ministerial e o exame oral também são aprovados.",
+          ta: "M.Div., Th.M. பாதைகளில் ஊழியக் கட்டுரையிலும் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் பாடநெறி நிறைவடையும்.",
+          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè travay ministè a ak egzamen oral la pase tou." })
+      + (first.kind === "oral" ? "" : ' <a href="' + attr(oralOf(oralLeft)) + '">' + bi({ en: "The oral exam", es: "El examen oral", fr: "L'examen oral", sw: "Mtihani wa mdomo", pt: "O exame oral", ta: "வாய்மொழித் தேர்வு", ht: "Egzamen oral la" }) + "</a>") + "</p>";
+    else if (tbAssess) h += "<p>" + bi(pending.length > 1
       ? { en: "On the M.Div. and Th.M. tracks the course is complete when its final synthesis exam and its ministry paper are both passed as well.",
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueban el examen final de síntesis y la tarea ministerial.",
           fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen final de synthèse et le travail ministériel pour terminer le cours." }
@@ -559,9 +582,27 @@
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueba el examen de lecturas requeridas.", fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen des lectures obligatoires pour terminer le cours." }
       : { en: "On the M.Div. and Th.M. tracks the course is complete when the textbook test is passed as well.",
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueba el examen del libro de texto.", fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen du manuel pour terminer le cours." }) + "</p>";
-    if (go) h += '<a class="btn solid" href="' + attr(go.href) + '">' + bi({ en: go.en, es: go.es, fr: go.fr }) + " &rarr;</a>";
+    if (go) h += '<a class="btn solid" href="' + attr(go.href) + '">' + bi({ en: go.en, es: go.es, fr: go.fr, sw: go.sw, pt: go.pt, ta: go.ta, ht: go.ht }) + " &rarr;</a>";
     if (cert && go && go.href !== cert)
       h += ' <a class="btn" href="' + attr(cert) + '">' + bi({ en: "Progress in this course", es: "Progreso en este curso", fr: "Progression dans ce cours" }) + "</a>";
+    /* Every unit passed below the master's level: the course oral, as optional
+       practice that counts toward nothing (Dr. Cook, 12 Dec 2026). */
+    if (all && hasOral && !isMasters())
+      h += '<p class="cts-oral-practice small" style="margin-top:10px"><a href="' + attr(oralOf({})) + '">' +
+        bi({ en: "Try the oral exam (optional practice)", es: "Pruebe el examen oral (práctica opcional)", fr: "Essayer l'examen oral (entraînement facultatif)",
+             sw: "Jaribu mtihani wa mdomo (mazoezi ya hiari)", pt: "Experimente o exame oral (prática opcional)", ta: "வாய்மொழித் தேர்வை முயலுங்கள் (விருப்பப் பயிற்சி)", ht: "Eseye egzamen oral la (pratik opsyonèl)" }) + "</a></p>";
+    /* On a master's track before the oral is in force (or where the record
+       exempts this course), the oral is named with its date, not held. */
+    else if (all && hasOral && isMasters() && !oralLeft) {
+      var oralSlug = (U.completion.assessments || []).filter(function (t) { return t.kind === "oral"; })[0].slug;
+      var oralDone = false; try { oralDone = !!localStorage.getItem("cts_textbook_" + oralSlug + "_passed"); } catch (e) {}
+      if (!oralDone)
+        h += '<p class="cts-oral-required small" style="margin-top:10px"><a href="' + attr(oralOf({})) + '">' +
+          bi({ en: "The course oral exam: required for master's completion from 1 January 2027", es: "El examen oral del curso: obligatorio para la finalización de maestría desde el 1 de enero de 2027",
+               fr: "L'examen oral du cours : obligatoire pour terminer le cours en master à partir du 1er janvier 2027", sw: "Mtihani wa mdomo wa kozi: unahitajika kukamilisha kozi ya uzamili kuanzia 1 Januari 2027",
+               pt: "O exame oral do curso: obrigatório para a conclusão de mestrado a partir de 1º de janeiro de 2027", ta: "பாடநெறி வாய்மொழித் தேர்வு: 2027 ஜனவரி 1 முதல் முதுநிலை நிறைவுக்குக் கட்டாயம்",
+               ht: "Egzamen oral kou a: obligatwa pou fini kou metriz apati 1ye janvye 2027" }) + "</a></p>";
+    }
     return h + "</div>";
   }
   function renderPassedBanner() {
