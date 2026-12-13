@@ -1485,6 +1485,16 @@
         if (at >= items.length) return Promise.resolve(true);
         var part = items.slice(at, at + 5);
         return G.calls.grade(live.attemptId, part).then(function (r) {
+          /* An attempt that can no longer pass is recorded by Submit, as the
+             notice above the exam says; finishing it is optional. A written
+             answer too short for the server to grade must not hold that up
+             (a master's student stuck on Systematic Theology Unit 2, 13 Dec
+             2026): leave those out and record the rest. */
+          var short = r && r.status === 422 && r.data && Array.isArray(r.data.needsExpansion) ? r.data.needsExpansion : null;
+          if (short && cannotPass()) {
+            var kept = items.filter(function (it) { return short.indexOf(it.qid) < 0; });
+            if (kept.length < items.length) { items = kept; return next(); }
+          }
           if (!r || !r.ok || !r.data || !Array.isArray(r.data.items)) {
             trouble(r || { offline: true }, again); return false;
           }
