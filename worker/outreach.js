@@ -17,7 +17,7 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                some progress and gone quiet a second time. The weekly
  *                summary lists anyone still quiet six weeks after a note, for
  *                Wayne to write to himself if he wants to.
- *   not_started  registered 7 days ago or more, not one unit passed. Once.
+ *   not_started  registered 2 days ago or more, not one unit passed. Once.
  *
  * and, right after registration rather than in the daily run, a welcome
  * note (sendWelcome, below; WELCOME_MODE).
@@ -55,7 +55,7 @@ import { degreeShortfall, studentLevel } from './awards.js';
 import catalog from './catalog.json';
 
 export const QUIET_DAYS = 21;
-export const NOT_STARTED_DAYS = 7;
+export const NOT_STARTED_DAYS = 2;          // was 7; most starters begin within 3 days of registering (Dr. Cook, 14 Dec 2026)
 export const EARLY_UNITS = 2;               // passed this many units or fewer, and no course done...
 export const EARLY_QUIET_DAYS = 7;          // ...a quiet spell this long is enough for the check-in note (Dr. Cook, 5 Dec 2026)
 export const FOLLOW_UP_DAYS = 42;          // still quiet this long after a note: listed for Wayne
