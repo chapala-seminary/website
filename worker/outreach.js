@@ -110,6 +110,7 @@ export function note(kind, st, { stopUrl, site }) {
   const goPage = where && !where.finished ? where.page : 'index.html#catalog';
   const go = siteLink(site, goPage, lang);
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
+  const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const n = firstName(st.name);
   const en = kind === 'quiet' ? [
     `Dear ${n},`,
@@ -128,7 +129,7 @@ export function note(kind, st, { stopUrl, site }) {
     'Thank you for registering with Chapala Theological Seminary. I wanted to make sure you were able to get started.',
     'Most students begin with New Testament Survey, one of the seven foundation courses:',
     '',
-    `  ${first}`,
+    `  ${first}`, '', 'If you love doctrine, you may prefer to begin with Systematic Theology:', '', `  ${stLink}`,
     '',
     'If something got in your way -- the site would not load, a course was locked, you were not sure where to begin -- please reply to this email and tell me. We read every reply.',
   ];
@@ -149,7 +150,7 @@ export function note(kind, st, { stopUrl, site }) {
     'Gracias por inscribirse en el Seminario Teológico de Chapala. Quería asegurarme de que pudo comenzar.',
     'La mayoría de los estudiantes empiezan con Panorama del Nuevo Testamento, uno de los siete cursos de fundamento:',
     '',
-    `  ${first}`,
+    `  ${first}`, '', 'Si le apasiona la doctrina, quizá prefiera empezar con Teología Sistemática:', '', `  ${stLink}`,
     '',
     'Si algo le impidió comenzar -- el sitio no cargaba, un curso estaba bloqueado, no sabía por dónde empezar --, por favor responda a este correo y cuéntenos. Leemos cada respuesta.',
   ];
@@ -171,7 +172,7 @@ export function note(kind, st, { stopUrl, site }) {
     'Merci de votre inscription au Séminaire théologique de Chapala. Je voulais m’assurer que vous avez pu commencer.',
     'La plupart des étudiants commencent par le Survol du Nouveau Testament, l’un des sept cours fondamentaux :',
     '',
-    `  ${first}`,
+    `  ${first}`, '', 'Si vous aimez la doctrine, vous préférerez peut-être commencer par la Théologie systématique :', '', `  ${stLink}`,
     '',
     'Si vous avez rencontré une difficulté — site inaccessible, cours verrouillé, doute sur le point de départ —, répondez simplement à ce message. Nous lisons chaque réponse.',
   ];
@@ -184,7 +185,7 @@ export function note(kind, st, { stopUrl, site }) {
   ] : [
     `Olá, ${n},`, '',
     'Obrigado por se inscrever no Seminário Teológico de Chapala. Gostaria de saber se você conseguiu começar.',
-    'A maioria dos estudantes começa com Panorama do Novo Testamento, um dos sete cursos fundamentais:', '', `  ${first}`, '',
+    'A maioria dos estudantes começa com Panorama do Novo Testamento, um dos sete cursos fundamentais:', '', `  ${first}`, '', 'Se você ama a doutrina, talvez prefira começar com Teologia Sistemática:', '', `  ${stLink}`, '',
     'Se algo impediu você de começar — o site não carregava, um curso estava bloqueado, você não sabia por onde começar — responda a este e-mail e conte-nos. Lemos todas as respostas.',
   ];
   const host = site.replace(/^https?:\/\//, '');
@@ -212,7 +213,7 @@ export function note(kind, st, { stopUrl, site }) {
   ] : [
     `Bonjou ${n},`, '',
     'Mèsi paske ou enskri nan Seminè Teyolojik Chapala. Mwen te vle asire m ke ou te ka kòmanse.',
-    'Pifò etidyan kòmanse ak Apèsi sou Nouvo Testaman an, youn nan sèt kou fondasyon yo:', '', `  ${first}`, '',
+    'Pifò etidyan kòmanse ak Apèsi sou Nouvo Testaman an, youn nan sèt kou fondasyon yo:', '', `  ${first}`, '', 'Si ou renmen doktrin, ou ka prefere kòmanse ak Teyoloji Sistematik:', '', `  ${stLink}`, '',
     'Si yon bagay te anpeche w kòmanse — sit la pa t chaje, yon kou te fèmen, ou pa t konnen ki kote pou kòmanse — tanpri reponn imèl sa a epi di nou sa. Nou li chak repons.',
   ];
   const body = { en, es, fr, pt, ht }[lang];
@@ -284,6 +285,7 @@ async function contactToken(env, studentId) {
 export function welcomeNote(st, { stopUrl, site }) {
   const lang = ['es', 'fr', 'pt', 'ht'].includes(st.lang) ? st.lang : 'en';
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
+  const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const catalogLink = siteLink(site, 'index.html#catalog', lang);
   const n = firstName(st.name);
   const body = {
@@ -291,7 +293,7 @@ export function welcomeNote(st, { stopUrl, site }) {
       `Bonjou ${n},`, '',
       'Byenveni nan Seminè Teyolojik Chapala, epi mèsi paske ou enskri. Nou kontan wè w la.', '',
       'Tout kou yo gratis epi ou etidye nan ritm pa ou: pa gen dat limit ni frè. Pifò etidyan kòmanse ak Apèsi sou Nouvo Testaman an, youn nan sèt kou fondasyon yo:', '',
-      `  ${first}`, '', `Tout kou yo la: ${catalogLink}`, '',
+      `  ${first}`, '', 'Si ou renmen doktrin, ou ka prefere kòmanse ak Teyoloji Sistematik:', '', `  ${stLink}`, '', `Tout kou yo la: ${catalogLink}`, '',
       'Lè ou te enskri, sit la te montre w yon kòd etidyan. Tanpri ekri l epi kenbe l sekrè, tankou yon modpas: se avè l ou jwenn pwogrè ou ankò sou yon lòt aparèy oswa navigatè. Si ou pèdi l, ou ka mande sit la voye l nan adrès imèl sa a.', '',
       'Si ou gen yon kesyon, oswa si yon bagay sou sit la bloke w, senpleman reponn imèl sa a. Nou li chak repons.',
     ],
@@ -299,7 +301,7 @@ export function welcomeNote(st, { stopUrl, site }) {
       `Olá, ${n},`, '',
       'Boas-vindas ao Seminário Teológico de Chapala e obrigado por se inscrever. Ficamos felizes em receber você.', '',
       'Todos os cursos são gratuitos e você estuda no seu próprio ritmo: não há prazos nem taxas. A maioria dos estudantes começa com Panorama do Novo Testamento, um dos sete cursos fundamentais:', '',
-      `  ${first}`, '', `Todos os cursos estão aqui: ${catalogLink}`, '',
+      `  ${first}`, '', 'Se você ama a doutrina, talvez prefira começar com Teologia Sistemática:', '', `  ${stLink}`, '', `Todos os cursos estão aqui: ${catalogLink}`, '',
       'Ao se inscrever, o site mostrou seu código de estudante. Anote-o e mantenha-o em segredo, como uma senha: ele permite recuperar seu progresso em outro dispositivo ou navegador. Se o perder, você pode pedir ao site que o envie para este endereço de e-mail.', '',
       'Se tiver alguma dúvida ou se algo no site dificultar seus estudos, basta responder a este e-mail. Lemos todas as respostas.',
     ],
@@ -310,7 +312,7 @@ export function welcomeNote(st, { stopUrl, site }) {
       '',
       'Every course is free and you study at your own pace: there are no deadlines and no fees. Most students begin with New Testament Survey, one of the seven foundation courses:',
       '',
-      `  ${first}`,
+      `  ${first}`, '', 'If you love doctrine, you may prefer to begin with Systematic Theology:', '', `  ${stLink}`,
       '',
       `All the courses are listed here: ${catalogLink}`,
       '',
@@ -325,7 +327,7 @@ export function welcomeNote(st, { stopUrl, site }) {
       '',
       'Todos los cursos son gratuitos y usted estudia a su propio ritmo: no hay fechas límite ni costos. La mayoría de los estudiantes empiezan con Panorama del Nuevo Testamento, uno de los siete cursos de fundamento:',
       '',
-      `  ${first}`,
+      `  ${first}`, '', 'Si le apasiona la doctrina, quizá prefiera empezar con Teología Sistemática:', '', `  ${stLink}`,
       '',
       `Todos los cursos están aquí: ${catalogLink}`,
       '',
@@ -341,7 +343,7 @@ export function welcomeNote(st, { stopUrl, site }) {
       '',
       'Tous les cours sont gratuits et vous étudiez à votre rythme : il n’y a ni date limite ni frais. La plupart des étudiants commencent par le Survol du Nouveau Testament, l’un des sept cours fondamentaux :',
       '',
-      `  ${first}`,
+      `  ${first}`, '', 'Si vous aimez la doctrine, vous préférerez peut-être commencer par la Théologie systématique :', '', `  ${stLink}`,
       '',
       `Tous les cours sont présentés ici : ${catalogLink}`,
       '',
