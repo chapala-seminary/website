@@ -1,0 +1,112 @@
+---
+import { version } from '../lib/version';
+
+const languages = [
+  { code: 'en', name: 'English', sem: 'Chapala Theological Seminary', heading: 'This page is not here', lead: 'The address may come from an old course link or a printed handout, or it may have a small typing mistake. Your lessons are still here, and nothing in your student record has changed.', address: 'The address you opened:', catalog: 'Course catalog', home: 'Home page', help: ['Still can’t find your course? Write to ', ' and include the address you tried.'], others: 'Other languages', foot: 'Chapala Theological Seminary · Free theological training in six languages.', all: 'All courses', info: 'Your information', support: 'Support our ministry' },
+  { code: 'es', name: 'Español', sem: 'Seminario Teológico de Chapala', heading: 'Esta página no está aquí', lead: 'Puede que la dirección venga de un enlace antiguo de un curso o de un material impreso, o que tenga un pequeño error. Sus lecciones siguen aquí y su registro de estudiante no ha cambiado.', address: 'La dirección que abrió:', catalog: 'Catálogo de cursos', home: 'Página de inicio', help: ['¿Aún no encuentra su curso? Escriba a ', ' e incluya la dirección que intentó abrir.'], others: 'Otros idiomas', foot: 'Seminario Teológico de Chapala · Formación teológica gratuita.', all: 'Todos los cursos', info: 'Su información', support: 'Apoye nuestro ministerio' },
+  { code: 'fr', name: 'Français', sem: 'Séminaire théologique de Chapala', heading: 'Cette page n’est pas ici', lead: 'L’adresse vient peut-être d’un ancien lien de cours ou d’un document imprimé, ou elle contient une petite erreur. Vos leçons sont toujours là et votre dossier étudiant n’a pas changé.', address: 'L’adresse que vous avez ouverte :', catalog: 'Catalogue des cours', home: 'Page d’accueil', help: ['Vous ne trouvez toujours pas votre cours ? Écrivez à ', ' en indiquant l’adresse que vous avez essayée.'], others: 'Autres langues', foot: 'Séminaire théologique de Chapala · Formation théologique gratuite.', all: 'Tous les cours', info: 'Vos informations', support: 'Soutenez notre ministère' },
+  { code: 'sw', name: 'Kiswahili', sem: 'Seminari ya Theolojia ya Chapala', heading: 'Ukurasa huu haupo hapa', lead: 'Huenda anwani hii inatoka kwenye kiungo cha zamani cha kozi au karatasi iliyochapishwa, au ina kosa dogo. Masomo yako bado yapo, na kumbukumbu zako za mwanafunzi hazijabadilika.', address: 'Anwani uliyofungua:', catalog: 'Orodha ya kozi', home: 'Ukurasa wa mwanzo', help: ['Bado hujapata kozi yako? Andika kwa ', ' na utaje anwani uliyojaribu kufungua.'], others: 'Lugha nyingine', foot: 'Seminari ya Theolojia ya Chapala · Mafunzo ya theolojia bure.', all: 'Kozi zote', info: 'Taarifa zako', support: 'Saidia huduma yetu' },
+  { code: 'pt', name: 'Português', sem: 'Seminário Teológico de Chapala', heading: 'Esta página não está aqui', lead: 'O endereço pode ser de um link antigo de curso ou de um material impresso, ou pode ter um pequeno erro de digitação. Suas lições continuam aqui, e seu registro de estudante não foi alterado.', address: 'O endereço que você abriu:', catalog: 'Catálogo de cursos', home: 'Página inicial', help: ['Ainda não encontrou seu curso? Escreva para ', ' e informe o endereço que tentou abrir.'], others: 'Outros idiomas', foot: 'Seminário Teológico de Chapala · Formação teológica gratuita.', all: 'Todos os cursos', info: 'Suas informações', support: 'Apoie nosso ministério' },
+  { code: 'ta', name: 'தமிழ்', sem: 'சாப்பாலா இறையியல் கல்லூரி', heading: 'இந்தப் பக்கம் இங்கே இல்லை', lead: 'இந்த முகவரி பழைய பாடநெறி இணைப்பிலிருந்தோ அச்சிடப்பட்ட பாடப்பொருளிலிருந்தோ வந்திருக்கலாம், அல்லது அதில் சிறிய தவறு இருக்கலாம். உங்கள் பாடங்கள் இன்னும் இங்கே உள்ளன; உங்கள் மாணவர் பதிவில் எதுவும் மாறவில்லை.', address: 'நீங்கள் திறந்த முகவரி:', catalog: 'பாடநெறிப் பட்டியல்', home: 'முகப்புப் பக்கம்', help: ['உங்கள் பாடநெறியை இன்னும் கண்டுபிடிக்க முடியவில்லையா? ', ' என்ற முகவரிக்கு எழுதுங்கள்; நீங்கள் திறக்க முயன்ற முகவரியையும் குறிப்பிடுங்கள்.'], others: 'பிற மொழிகள்', foot: 'சாப்பாலா இறையியல் கல்லூரி · இலவச இறையியல் பயிற்சி.', all: 'அனைத்துப் பாடநெறிகளும்', info: 'உங்கள் தகவல்', support: 'எங்கள் ஊழியத்தை ஆதரியுங்கள்' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Chapala Theological Seminary</title>
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href="https://chapalaseminary.org/404.html" />
+    <link rel="stylesheet" href={version('/assets/css/cts.css')} />
+    <style is:global>
+      main.nf{max-width:46rem}
+      .nf-lead{font-size:1.14rem;line-height:1.65;max-width:60ch}
+      .nf-address{font-size:.92rem;color:var(--muted);margin:var(--s3) 0 0}
+      .nf-address code{display:inline-block;max-width:100%;overflow-wrap:anywhere;font:.86rem/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--paper);border:1px solid var(--rule-soft);border-radius:6px;padding:2px 7px;margin-top:2px}
+      .nf-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 0}
+      .nf-actions .btn{min-height:48px;padding:11px 20px;font-size:1rem;line-height:1.25;flex-wrap:wrap;gap:2px 10px;text-align:center}
+      .nf-actions .btn:hover{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+      .nf-actions .btn.solid:hover{background:color-mix(in srgb,var(--accent) 86%,#000)}
+      .nf-also{font-weight:400;font-size:.86em;opacity:.85;display:inline-flex;align-items:center;gap:10px}
+      .nf-also::before{content:"";width:1px;height:1.05em;background:currentColor;opacity:.4}
+      .nf-help{font-size:1rem;margin:var(--s4) 0 0;padding-top:var(--s3);border-top:1px solid var(--rule-soft)}
+      .nf-help a{font-weight:600;overflow-wrap:anywhere}
+      .nf-lang[data-role="first"] .nf-short,.nf-lang[data-role="second"] .nf-short,.nf-lang[data-role="other"] .nf-full{display:none}
+      .nf-lang[data-role="second"]{margin:var(--s5) 0 0}
+      .nf-lang[data-role="second"] h2,.nf-others h2{font-size:1.18rem}
+      .nf-lang[data-role="second"] .nf-lead{font-size:1.02rem}
+      .nf-lang[data-role="second"] .nf-help{border:0;padding:0;margin-top:var(--s2);font-size:.95rem;color:var(--muted)}
+      .nf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:var(--s4) var(--s5);margin:var(--s3) 0 0}
+      .nf-short h3{margin:0;font-size:1.06rem}.nf-short p{margin:2px 0 4px;font-size:.98rem}
+      .nf-short a{display:inline-block;padding:4px 0}.nf-short .separator{color:var(--muted);padding:0 .4em}
+      :lang(ta){font-family:"Noto Serif Tamil","Tamil Sangam MN","Nirmala UI","Latha",var(--body)}
+      .nf-lead:lang(ta),.nf-help:lang(ta),.nf-short:lang(ta){line-height:1.9}
+      .cts-masthead .eyebrow:has(:lang(ta):not([hidden])){text-transform:none;letter-spacing:0;font-size:.88rem}
+      .cts-masthead h1:has(:lang(ta):not([hidden])){font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.4}
+      [hidden]{display:none !important}
+      @media(max-width:560px){.nf .card{padding:var(--s3)}.nf-actions .btn{flex:1 1 100%}}
+    </style>
+  </head>
+  <body>
+    <a class="btn skip" href="#content" style="position:absolute;left:-9999px">Skip to the content</a>
+    <header class="cts-masthead"><div class="wrap">
+      <div class="eyebrow">{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.sem}</span>)}</div>
+      <h1>{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.heading}</span>)}</h1>
+      <p id="nf-english-heading" lang="en" hidden>This page is not here</p>
+    </div></header>
+    <main class="wrap nf" id="content">
+      <div class="nf-top">
+        {languages.map((l, i) => <>{i === 1 && <h2 id="nf-others-heading">{languages.map(t => <span lang={t.code} data-nf-lang={t.code} hidden={t.code !== 'en'}>{t.others}</span>)}</h2>}<section class:list={['nf-lang', {card: l.code === 'en'}]} lang={l.code} data-role={l.code === 'en' ? 'first' : 'other'}>
+          <div class="nf-full">
+            <h2 class="nf-second-title" hidden>In English</h2>
+            <p class="nf-lead">{l.lead}</p>
+            <p class="nf-address" hidden>{l.address}<br /><code></code></p>
+            <div class="nf-actions">
+              <a class="btn solid" href="/index.html#catalog"><span>{l.catalog}</span>{l.code !== 'en' && <span class="nf-also" lang="en">Course catalog</span>}</a>
+              <a class="btn" href="/index.html"><span>{l.home}</span>{l.code !== 'en' && <span class="nf-also" lang="en">Home page</span>}</a>
+            </div>
+            <p class="nf-help">{l.help[0]}<a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a>{l.help[1]}</p>
+          </div>
+          <div class="nf-short"><h3>{l.name}</h3><p>{l.heading}</p><p><a href="/index.html#catalog">{l.catalog}</a><span class="separator" aria-hidden="true">·</span><a href="/index.html">{l.home}</a></p></div>
+        </section></>)}
+      </div>
+      <section class="nf-others"><div class="nf-list"></div></section>
+    </main>
+    <script is:inline>
+      (function () {
+        var codes = ['en', 'es', 'fr', 'sw', 'pt', 'ta'];
+        var segment = (location.pathname.split('/')[1] || '').toLowerCase();
+        var saved = null;
+        try { saved = localStorage.getItem('cts_lang'); } catch (e) {}
+        if (saved === 'both') saved = 'es';
+        var lang = codes.indexOf(segment) > 0 ? segment : codes.indexOf(saved) >= 0 ? saved : 'en';
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-nf-lang]').forEach(function (el) { el.hidden = el.dataset.nfLang !== lang; });
+        document.getElementById('nf-english-heading').hidden = lang === 'en';
+        var top = document.querySelector('.nf-top'), list = document.querySelector('.nf-list');
+        document.querySelector('.nf-others').prepend(document.getElementById('nf-others-heading'));
+        var sections = Array.from(document.querySelectorAll('.nf-lang'));
+        sections.forEach(function (section) {
+          var role = section.lang === lang ? 'first' : section.lang === 'en' ? 'second' : 'other';
+          section.dataset.role = role;
+          section.classList.toggle('card', role === 'first');
+          section.querySelector('.nf-second-title').hidden = role !== 'second';
+          section.querySelector('.nf-actions').hidden = role === 'second';
+          if (role === 'first') {
+            var address = section.querySelector('.nf-address');
+            address.querySelector('code').textContent = location.pathname;
+            address.hidden = false;
+            top.prepend(section);
+          } else if (role === 'second') top.append(section);
+          else list.append(section);
+        });
+      })();
+    </script>
+    <footer class="cts-foot"><div class="wrap">
+      <span>{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.foot}</span>)}</span>
+      <span><a href="/index.html#catalog">{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.all}</span>)}</a>&nbsp;·&nbsp;<a href="/CTSPrivacy.html">{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.info}</span>)}</a>&nbsp;·&nbsp;<a href="/CTSSupport.html">{languages.map(l => <span lang={l.code} data-nf-lang={l.code} hidden={l.code !== 'en'}>{l.support}</span>)}</a></span>
+    </div></footer>
+    <script is:inline>document.querySelectorAll('footer [data-nf-lang]').forEach(function (el) { el.hidden = el.dataset.nfLang !== document.documentElement.lang; });</script>
+  </body>
+</html>
