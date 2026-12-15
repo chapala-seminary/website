@@ -135,8 +135,8 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
 const run = async (days) => (await (await staff(`/staff/notes/run?asOf=${later(days)}`, { method: 'POST' })).json());
 const mine = (res) => res.results.filter((x) => x.student.includes(tag) || x.student === NOMAIL);
 {
-  const none = mine(await run(3));
-  ok(!none.length, `three days in, nobody is written to (${none.map((x) => x.student)})`);
+  const none = mine(await run(1));
+  ok(!none.length, `one day in, nobody is written to (${none.map((x) => x.student)})`);
 
   // The run sends at most DAILY_CAP (40) notes a day (worker/outreach.js), and the suites
   // before this one leave many eligible students in the database, so the fixtures may

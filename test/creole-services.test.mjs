@@ -37,7 +37,7 @@ test('Creole messages are complete and link to Creole pages', () => {
     assert.doesNotMatch(m.text, /undefined|Dear |Bonjour|Estimado|Olá/);
   }
   assert.match(messages[1].text, /\/ht\/cts-backup.html\?cts_lang=ht/);
-  assert.match(messages[3].text, /\/ht\/CTSUnit1.html\?cts_lang=ht/);
+  assert.match(messages[3].text, /\/ht\/CTSNTUnit1.html\?cts_lang=ht/);
   assert.match(messages[6].text, /ou fini kou a/);
   assert.match(messages[7].text, /\/ht\/index.html\?cts_lang=ht/);
 });
