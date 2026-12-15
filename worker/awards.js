@@ -52,10 +52,24 @@ export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTS
 export const JTS_ELECTIVE_POOL = [];  // none: all 20 are fixed (9 Dec 2026)
 export const JTS_ELECTIVES = 0;
 
+/* The MINTS Bachelor Transfer (proposed, 15 Dec 2026; CTSMINTSCertificate.html):
+   the 20 courses of Part 1 of Appendix A of the draft CTS-MINTS agreement, for
+   up to 60 semester credit hours toward MINTS's Bachelor of Arts in
+   Theological Studies. A track of its own like the JTS one: done to the
+   master's standard, stored at level 'mints', counted toward nothing else.
+   Open on the test site only until the agreement is signed (worker/jts-gate.js).
+   public/assets/js/cts-degrees.js holds the same list; tools/verify-degrees.mjs
+   holds them equal. */
+export const MINTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSGENESIS', 'CTSPSALMS', 'CTSJOHN', 'CTSROMANS', 'CTSHERMENEUTICS', 'CTSST', 'CTSST2', 'CTSELECREF2', 'CTSELECREF3', 'CTSAPOL', 'CTSCH', 'CTSELECREF1', 'CTSPM', 'WISESPEAK', 'CTSEVANGELISM', 'CTSMISSIONS', 'CTSWORSHIP', 'CTSELECREF4'];
+/* Part 2 of Appendix A: seven courses taken on the CTS master's track (Th.M. or
+   M.Div. level) that MINTS may accept toward up to 50% of a MINTS master's.
+   Not a track or an award: listed on the MINTS page only. */
+export const MINTS_MASTERS_COURSES = ['CTSMATT', 'CTSACTS', 'CTSGALATIANS', 'ETHICS', 'CTSELECREF5', 'CTSAL', 'COUNSELING'];
+
 /* The levels done to the master's standard: the Th.M., the M.Div. and the JTS
    track. Used where the question is "how hard was it" (the required tests),
    never for "what does it count toward" (DEGREES). */
-export const MASTERS_LEVELS = ['thm', 'mdiv', 'jts'];
+export const MASTERS_LEVELS = ['thm', 'mdiv', 'jts', 'mints'];
 
 /* A course counts toward a degree only at the level it was completed on
    (Dr. Cook, 29 Sept 2026): cert < assoc < thm = mdiv. The same table is in
@@ -68,6 +82,8 @@ export const DEGREES = {
   mdiv:        { courses: 30, core: MDIV_CORE,  levels: ['thm', 'mdiv'] },                    // Master of Divinity
   // JTS Transfer Associate: the 23 required (+ JTS_ELECTIVES from the pool, now 0), all at level jts
   jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ['jts'] },
+  // MINTS Bachelor Transfer (proposed): the 20 courses, all at level mints
+  mints:       { courses: MINTS_REQUIRED.length, core: MINTS_REQUIRED, pool: [], poolNeeded: 0, levels: ['mints'] },
 };
 
 /** The level a student's work is done at now: their track, with the
@@ -75,7 +91,7 @@ export const DEGREES = {
  *  counted as 'assoc'. Used for a completion recorded without a level. */
 export function studentLevel(track, goal) {
   const t = String(track || '').toLowerCase();
-  if (t === 'mdiv' || t === 'thm' || t === 'jts') return t;
+  if (t === 'mdiv' || t === 'thm' || t === 'jts' || t === 'mints') return t;
   if (t === 'mth') return 'thm';
   if (t === 'assoc' || t === 'associate' || t === 'ad' || String(goal || '').toLowerCase() === 'assoc') return 'assoc';
   return 'cert';
@@ -310,17 +326,21 @@ export function degreeShortfall(level, completions, track, substitutions) {
      was recorded at level jts. A JTS student's unlevelled completions (from
      before levels were recorded, so before the track existed) count as
      Certificate work, the least they can be. */
-  const own = studentLevel(track) === 'jts' ? 'cert' : studentLevel(track);
+  const own = studentLevel(track) === 'jts' || studentLevel(track) === 'mints' ? 'cert' : studentLevel(track);
   const have = new Set();
   for (const c of completions) {
     const code = canonicalCode(typeof c === 'string' ? c : c.code);
     if (!code) continue;                       // not a course: counts toward nothing
     const recorded = typeof c === 'string' ? null : c.track;
-    if (level === 'jts' && recorded !== 'jts') continue;
+    if ((level === 'jts' || level === 'mints') && recorded !== level) continue;
     const earned = studentLevel(recorded || own);
     if (d.levels.includes(earned)) have.add(code);
   }
   if (level === 'jts') return jtsShortfall(d, have);
+  if (level === 'mints') {
+    const core = d.core.filter((c) => !have.has(c));
+    return core.length ? `required MINTS-level courses not recorded: ${core.join(', ')}` : null;
+  }
   const level_ = level === 'thm' || level === 'mdiv' ? "master's-level " : level === 'associate' ? 'Associate-level ' : '';
   const problems = [];
   if (have.size < d.courses) problems.push(`${have.size} of ${d.courses} ${level_}courses recorded`);

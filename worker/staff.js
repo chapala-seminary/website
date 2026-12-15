@@ -1,5 +1,5 @@
 import { loadThmStudyPlan, handleThmStudyPlan } from './study-plans.js';
-import { thmFoundation, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES } from './awards.js';
+import { thmFoundation, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES, MINTS_REQUIRED } from './awards.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
 /* The seminary's own view of its students: /staff/...
  *
@@ -105,7 +105,7 @@ const NOSTORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollo
 const html = (body, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
 const json = (v, status = 200) => new Response(JSON.stringify(v, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...NOSTORE } });
 
-const NEED = { certificate: 12, associate: 25, thm: 15, mdiv: 30, jts: JTS_REQUIRED.length + JTS_ELECTIVES };
+const NEED = { certificate: 12, associate: 25, thm: 15, mdiv: 30, jts: JTS_REQUIRED.length + JTS_ELECTIVES, mints: MINTS_REQUIRED.length };
 
 /* How students say they found the seminary (the registration form's reg-heard
    select; stored as these keys in students.heard). Wayne asked (14 Oct 2026,
@@ -159,6 +159,12 @@ async function roster(env, asOf = new Date()) {
       counted = required + Math.min(electives, JTS_ELECTIVES);
       foundation = `${required}/${JTS_REQUIRED.length} required`;
       if (JTS_ELECTIVES && !JTS_ELECTIVE_POOL.length) poolNote = ' (elective list not set)';
+    }
+    if (level === 'mints') {
+      // MINTS counts only completions recorded at level mints, as JTS does.
+      const have = new Set(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track = 'mints'").bind(r.student_id).all()).results || []).map(c => c.code));
+      counted = MINTS_REQUIRED.filter(c => have.has(c)).length;
+      foundation = `${counted}/${MINTS_REQUIRED.length} required`;
     }
     const days = Math.floor((asOf.getTime() - Date.parse(r.last_progress_at)) / DAY);
     const m = /^(\S+) (\d+)$/.exec(r.last_unit || '');

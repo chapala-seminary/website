@@ -119,6 +119,10 @@ eq(['cert', 'assoc', 'thm', 'mdiv', 'jts'].map(isMasters), [false, false, true, 
 eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, 'jts: all three, as on the master\'s tracks');
 eq(lockMinutes('jts'), 15, 'jts: the master\'s lockout');
 ok(earliestSubmit('jts', 'unit', '2026-01-01T00:00:00Z', Date.parse('2026-01-01T00:01:00Z')) === '2026-01-01T00:15:00.000Z', 'jts: the master\'s pace (15 minutes for a unit)');
+// The proposed MINTS Bachelor Transfer (15 Dec 2026): the same standard as JTS
+ok(isMasters('mints'), 'isMasters: the MINTS Bachelor Transfer');
+eq(requirements('mints', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, 'mints: all three, as on the master\'s tracks');
+eq(lockMinutes('mints'), 15, 'mints: the master\'s lockout');
 eq(requirements('cert', { mc: 0, fill: 20, sa: 0 }, { pass: 18 }).fill, { total: 20, need: 18 }, 'a textbook test: 18 of 20 on any track');
 eq(requirements('thm', { mc: 10, fill: 0, sa: 10 }, null).fill, { total: 0, need: 0 }, 'a unit with no fill-ins is graded without them');
 eq([lockMinutes('cert'), lockMinutes('assoc'), lockMinutes('thm'), lockMinutes('mdiv')], [2, 2, 15, 15], 'lockout: 15 minutes on master\'s tracks, 2 otherwise');

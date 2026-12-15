@@ -103,6 +103,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
       <option value="mdiv">M.Div. / Maestr&iacute;a en Divinidad</option>
       <option value="thm">Th.M. / Maestr&iacute;a en Teolog&iacute;a</option>
       <option value="jts">JTS Transfer Associate / Asociado de Transferencia JTS</option>
+      <option value="mints">MINTS Bachelor Transfer / Transferencia a la Licenciatura MINTS</option>
     </select>
     <span id="trackNote" class="note" style="display:block;margin-top:8px;"></span>
   </div>
@@ -159,7 +160,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
     document.getElementById('btnEs').classList.toggle('active', l==='es');
     renderTrackNote(); render();
   }
-  function isMastersLevel(){ var t = lsGet('cts_track'); return t==='mdiv' || t==='thm' || t==='jts'; }
+  function isMastersLevel(){ var t = lsGet('cts_track'); return t==='mdiv' || t==='thm' || t==='jts' || t==='mints'; }
   function setTrack(){ lsSet('cts_track', document.getElementById('track').value); renderTrackNote(); render(); }
   function renderTrackNote(){
     var es = document.body.getAttribute('data-lang')==='es';
@@ -172,6 +173,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
     if(t==='mdiv') return es?'Programa de Maestr\u00eda en Divinidad':'Master of Divinity Track';
     if(t==='thm')  return es?'Programa de Maestr\u00eda en Teolog\u00eda':'Master of Theology Track';
     if(t==='jts')  return es?'Asociado de Transferencia JTS':'JTS Transfer Associate';
+    if(t==='mints') return es?'Transferencia a la Licenciatura MINTS':'MINTS Bachelor Transfer';
     return es?'Programa de Certificado':'Certificate Track';
   }
 

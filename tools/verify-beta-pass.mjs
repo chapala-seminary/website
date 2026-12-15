@@ -193,7 +193,7 @@ async function spanishPage(page, file) {
 {
   const ctx = await context({ cts_student: JSON.stringify({ name: 'Ana Prueba', track: 'cert' }), cts_track: 'cert' });
   const p = await ctx.newPage();
-  for (const f of ['CTSCertificateOfMinistry.html', 'CTSAssociateCertificate.html', 'CTSThMCertificate.html', 'CTSMDivCertificate.html', 'CTSJTSCertificate.html']) {
+  for (const f of ['CTSCertificateOfMinistry.html', 'CTSAssociateCertificate.html', 'CTSThMCertificate.html', 'CTSMDivCertificate.html', 'CTSJTSCertificate.html', 'CTSMINTSCertificate.html']) {
     await p.goto(`${BASE}/${f}`, { waitUntil: 'load' }); await p.waitForTimeout(300);
     const r = await p.evaluate(() => ({
       lock: !!document.getElementById('cts-lock-overlay'),

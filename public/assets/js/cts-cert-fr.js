@@ -42,6 +42,8 @@ window.CTS_CERT_FR = {
     'Track: Associate': 'Parcours : Diplôme associé',
     'Track: JTS': 'Parcours : JTS',
     'JTS Transfer Associate': 'Associé de transfert JTS',
+    'Track: MINTS': 'Parcours : MINTS',
+    'MINTS Bachelor Transfer': 'Transfert vers la licence MINTS',
     'Certificate of Ministry': 'Certificat de ministère',
     'Associate of Divinity': 'Diplôme associé en théologie',
     'Master of Divinity': 'Master en théologie pastorale (M.Div.)',

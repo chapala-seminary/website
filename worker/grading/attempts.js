@@ -314,7 +314,8 @@ export async function completeCourseIfDone(env, student, code, level, current) {
    best level the units support; null when not even that may be written. */
 // jts (the JTS Transfer Associate) is done to the master's standard, so a
 // Th.M. or M.Div. attempt is evidence for a JTS completion and the reverse.
-const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
+// mints (the proposed MINTS Bachelor Transfer) is the same.
+const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2, mints: 2 };
 async function earnedLevel(env, student, code, level, held, evidence) {
   const want = studentLevel(level);
   if (RANK[want] === 0) return want;
@@ -376,10 +377,11 @@ export async function writeCompletion(env, student, code, level, held) {
   // A completion's level only rises (the same rule as /api/sync). 'jts' is
   // written only for a course the record does not hold: it never replaces an
   // existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec 2026).
+  // 'mints' (the proposed MINTS Bachelor Transfer) follows the same rule.
   await env.DB.prepare(
     `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, 'server')
      ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = 'server'
-     WHERE excluded.track IS NOT 'jts' AND (
+     WHERE excluded.track NOT IN ('jts', 'mints') AND (
            (course_completions.track IS NULL AND excluded.track IS NOT NULL)
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
         OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)

@@ -103,3 +103,19 @@ test('JTS work covers the master\'s tracks (same standard)', () => {
   assert.equal(LG.covers({ stored: 'jts', code: 'CTSST', track: 'thm', lists: lists() }), true);
   assert.equal(LG.covers({ code: 'CTSST', track: 'mdiv', lists: lists({ done: ['CTSST'], jts: ['CTSST'] }) }), true);
 });
+
+/* The proposed MINTS Bachelor Transfer (15 Dec 2026): the same rules as JTS. */
+test('MINTS: its own level, ranked with the master\'s levels', () => {
+  assert.equal(LG.norm('mints'), 'mints');
+  assert.equal(LG.currentLevel('mints'), 'mints');
+  assert.equal(LG.currentLevel('mints', 'assoc'), 'mints');
+  assert.equal(LG.courseLevel('CTSST', lists({ done: ['CTSST'], mints: ['CTSST'] })), 'mints');
+});
+
+test('MINTS: a course already held at any level is covered; a lower pass in a new course opens again', () => {
+  assert.equal(LG.covers({ code: 'CTSST', track: 'mints', lists: lists({ done: ['CTSST'] }) }), true);
+  assert.equal(LG.covers({ code: 'CTSST', track: 'mints', lists: lists(), record: { CTSST: 'jts' } }), true);
+  assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'mints', lists: lists() }), false);
+  assert.equal(LG.covers({ stored: 'thm', code: 'CTSST', track: 'mints', lists: lists() }), true);
+  assert.equal(LG.covers({ stored: 'mints', code: 'CTSST', track: 'thm', lists: lists() }), true);
+});

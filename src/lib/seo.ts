@@ -117,7 +117,9 @@ export function tracksFor(code: string) {
     out.push({ id: 'mdiv', en: 'Master of Divinity (M.Div.)', es: 'Maestría en Divinidad (M.Div.)', fr: 'Master en théologie pastorale (M.Div.)' });
   /* The JTS Transfer Associate is not named in a course's public data until the
      JTS agreement is signed (Dr. Cook, 8 Dec 2026): the track is open on the
-     test site only (worker/jts-gate.js). */
+     test site only (worker/jts-gate.js). The proposed MINTS Bachelor Transfer,
+     likewise (15 Dec 2026), and it is kept out of the programs' public data
+     (programsJsonLd) too. */
   return out;
 }
 

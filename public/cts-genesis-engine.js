@@ -1,5 +1,5 @@
 /* CTS Genesis Intensive shared course engine
-   Tracks: cert | mdiv | thm | jts
+   Tracks: cert | mdiv | thm | jts | mints
    Unit requirements: 20 MCQ; graduate tracks add 10 SA.
    Pass: 18/20 MCQ; 9/10 SA. SA genuine response >=100 chars,
    8 bilingual single-concept keywords, threshold 3 hits.
@@ -80,6 +80,7 @@
     // The JTS Transfer Associate (2 Dec 2026) is kept as it is: rewriting it to
     // 'cert' here would move a JTS student to the Certificate track.
     if (t === 'jts') return 'jts';
+    if (t === 'mints') return 'mints';   // the proposed MINTS Bachelor Transfer, likewise
     return 'cert';
   }
 
@@ -97,7 +98,7 @@
 
   function isGraduate(track) {
     const t = normalizeTrack(track);
-    return t === 'mdiv' || t === 'thm' || t === 'jts';
+    return t === 'mdiv' || t === 'thm' || t === 'jts' || t === 'mints';
   }
 
   function cleanText(s) {
@@ -147,7 +148,7 @@
     const t = normalizeTrack(track);
     // Graduate work satisfies certificate-level rigor. Graduate tracks remain
     // distinct so a student cannot relabel an M.Div. completion as Th.M. (or vice versa).
-    if (t === 'cert') return !!(trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts'));
+    if (t === 'cert') return !!(trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts') || trackCompletion(unit,'mints'));
     return !!trackCompletion(unit,t);
   }
 
@@ -299,7 +300,7 @@
       const legacy = safeJSON(K.completion(unit), null);
       if (legacy && normalizeTrack(legacy.track) === t) safeRemove(K.completion(unit));
       const p = getProgress();
-      const anyRemaining = trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts');
+      const anyRemaining = trackCompletion(unit,'cert') || trackCompletion(unit,'mdiv') || trackCompletion(unit,'thm') || trackCompletion(unit,'jts') || trackCompletion(unit,'mints');
       if (!anyRemaining) delete p[`unit${unit}`];
       return setProgress(p);
     } catch (_) { return false; }

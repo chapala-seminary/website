@@ -1,7 +1,7 @@
 /* CTS "Change track" control.
    Appears (bottom-left, screen only) once a student has registered, letting them
    switch between Certificate of Ministry / Associate of Divinity / Master of Divinity
-   / Master of Theology / JTS Transfer Associate (2 Dec 2026) at any time. Writes cts_track using the token this page expects
+   / Master of Theology / JTS Transfer Associate (2 Dec 2026) / MINTS Bachelor Transfer (proposed, 15 Dec 2026) at any time. Writes cts_track using the token this page expects
    (handles mth/thm). Associate of Divinity is certificate-level study toward a 25-course
    degree, so it sets the certificate rigor and records the goal (cts_goal); the other
    choices clear that goal. Then reloads so the new rigor and certificate routing take effect. */
@@ -13,11 +13,14 @@
      kept here too because the course pages that carry a JTS choice load this
      file and not that one. On the seminary's own address the choice is removed. */
   var JTS_OPEN = !/^(www\.)?chapalaseminary\.org$/.test(location.hostname || "");
+  /* The proposed MINTS Bachelor Transfer: the same rule, until the MINTS
+     agreement is signed (15 Dec 2026). */
+  var MINTS_OPEN = JTS_OPEN;
   function dropJts() {
-    var n = document.querySelectorAll('option[value="jts"]');
+    var n = document.querySelectorAll((JTS_OPEN ? '' : 'option[value="jts"]') + (!JTS_OPEN && !MINTS_OPEN ? ',' : '') + (MINTS_OPEN ? '' : 'option[value="mints"]'));
     for (var i = 0; i < n.length; i++) if (n[i].parentNode) n[i].parentNode.removeChild(n[i]);
   }
-  if (!JTS_OPEN) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dropJts); else dropJts(); }
+  if (!JTS_OPEN || !MINTS_OPEN) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dropJts); else dropJts(); }
 
   function studentTrack() {
     try {
@@ -61,10 +64,10 @@
     return l.slice(0, 2);
   }
   var LABELS = {
-    es: { tg: "Cambiar plan", cert: "Certificado de Ministerio", assoc: "Asociado en Divinidad", mdiv: "Maestr\u00eda en Divinidad", thm: "Maestr\u00eda en Teolog\u00eda", jts: "Asociado de Transferencia JTS" },
-    fr: { tg: "Changer de parcours", cert: "Certificat de minist\u00e8re", assoc: "Dipl\u00f4me associ\u00e9 en th\u00e9ologie", mdiv: "Master en th\u00e9ologie pastorale (M.Div.)", thm: "Master en th\u00e9ologie (Th.M.)", jts: "Associ\u00e9 de transfert JTS" },
-    sw: { tg: "Badilisha programu", cert: "Cheti", assoc: "Shahada ya Mshiriki", mdiv: "Shahada ya Uzamili ya Huduma ya Kiungu (M.Div.)", thm: "Shahada ya Uzamili ya Teolojia (Th.M.)", jts: "Shahada ya Mshiriki ya Uhamisho ya JTS" },
-    en: { tg: "Change track", cert: "Certificate of Ministry", assoc: "Associate of Divinity", mdiv: "Master of Divinity", thm: "Master of Theology", jts: "JTS Transfer Associate" }
+    es: { tg: "Cambiar plan", cert: "Certificado de Ministerio", assoc: "Asociado en Divinidad", mdiv: "Maestr\u00eda en Divinidad", thm: "Maestr\u00eda en Teolog\u00eda", jts: "Asociado de Transferencia JTS", mints: "Transferencia a la Licenciatura MINTS" },
+    fr: { tg: "Changer de parcours", cert: "Certificat de minist\u00e8re", assoc: "Dipl\u00f4me associ\u00e9 en th\u00e9ologie", mdiv: "Master en th\u00e9ologie pastorale (M.Div.)", thm: "Master en th\u00e9ologie (Th.M.)", jts: "Associ\u00e9 de transfert JTS", mints: "Transfert vers la licence MINTS" },
+    sw: { tg: "Badilisha programu", cert: "Cheti", assoc: "Shahada ya Mshiriki", mdiv: "Shahada ya Uzamili ya Huduma ya Kiungu (M.Div.)", thm: "Shahada ya Uzamili ya Teolojia (Th.M.)", jts: "Shahada ya Mshiriki ya Uhamisho ya JTS", mints: "Uhamisho wa Shahada ya Kwanza ya MINTS" },
+    en: { tg: "Change track", cert: "Certificate of Ministry", assoc: "Associate of Divinity", mdiv: "Master of Divinity", thm: "Master of Theology", jts: "JTS Transfer Associate", mints: "MINTS Bachelor Transfer" }
   };
   function labels() { return LABELS[pageLang()] || LABELS.en; }
   /* The labels follow the page's language switch; they were fixed at load, so
@@ -103,6 +106,7 @@
         '<button data-t="mdiv">' + L.mdiv + '</button>' +
         '<button data-t="thm">' + L.thm + '</button>' +
         (JTS_OPEN ? '<button data-t="jts">' + L.jts + '</button>' : '') +
+        (MINTS_OPEN ? '<button data-t="mints">' + L.mints + '</button>' : '') +
       '</div>';
     document.body.appendChild(wrap);
     if (typeof MutationObserver !== "undefined")

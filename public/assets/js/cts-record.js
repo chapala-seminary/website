@@ -21,6 +21,7 @@
  *   cts_thm_done_codes /
  *   cts_mdiv_done_codes /
  *   cts_jts_done_codes        the code again, at the level it was earned on
+ *   cts_mints_done_codes      (the same, for the proposed MINTS track)
  *                             (the degree pages count by level: cts-degrees.js)
  *   cts_degree_courses        the course name, for reading
  *   (the seminary is told by the Worker when the sync brings the completion)
@@ -106,7 +107,7 @@
     if (l.flag) { var v = get(l.flag(n)); if (v === "1" || v === "true" || v === "passed") return true; }
     if (l.state) { var st = json(l.state, {}) || {}; if (st[n] && st[n].passed) return true; }
     if (l.completion) {
-      var ks = ["", "_cert", "_mdiv", "_thm", "_jts"];
+      var ks = ["", "_cert", "_mdiv", "_thm", "_jts", "_mints"];
       for (var i = 0; i < ks.length; i++) if (json("cts_genesis_u" + n + "_completion" + ks[i], null)) return true;
     }
     return false;
@@ -126,7 +127,7 @@
      and not for a course the student record held as a master's completion
      before it: the Worker says so, and cts-sync.js keeps it here as
      cts_textbook_<slug>_exempt. The browser never decides that by itself. */
-  function mastersTrack(c) { var t = trackToken(c); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts"; }
+  function mastersTrack(c) { var t = trackToken(c); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts" || t === "mints"; }
   function textbookPassed(slug) { return !!get("cts_textbook_" + slug + "_passed"); }
   /* A test is passed by its own pass, or by a pass on an earlier test it
      accepts (`accepts`, from worker/catalog.json: the textbook this one
@@ -240,6 +241,7 @@
     if (t === "mdiv") add("cts_mdiv_done_codes", code);
     else if (t === "thm" || t === "mth") add("cts_thm_done_codes", code);
     else if (t === "jts") add("cts_jts_done_codes", code);     // a track of its own (2 Dec 2026)
+    else if (t === "mints") add("cts_mints_done_codes", code); // likewise (proposed, 15 Dec 2026)
     else if (goalIsAssoc()) add("cts_assoc_done_codes", code);
     notify(c);
     return "new";

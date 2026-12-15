@@ -17,6 +17,7 @@
       if (t === "mdiv" || t === "m.div" || t === "m.div.") return "Master of Divinity (M.Div.)";
       if (t === "thm" || t === "mth" || t === "m.th" || t === "m.th.") return "Master of Theology (Th.M.)";
       if (t === "jts") return "JTS Transfer Associate";
+      if (t === "mints") return "MINTS Bachelor Transfer";
     } catch (e) {}
     return "Certificate of Ministry";
   }
@@ -128,6 +129,12 @@
         var jt = JSON.parse(localStorage.getItem("cts_jts_done_codes") || "[]");
         if (!Array.isArray(jt)) jt = [];
         if (jt.indexOf(code) === -1) { jt.push(code); localStorage.setItem("cts_jts_done_codes", JSON.stringify(jt)); }
+      }
+      // The proposed MINTS Bachelor Transfer, likewise (15 Dec 2026).
+      if (track() === "MINTS Bachelor Transfer") {
+        var mi = JSON.parse(localStorage.getItem("cts_mints_done_codes") || "[]");
+        if (!Array.isArray(mi)) mi = [];
+        if (mi.indexOf(code) === -1) { mi.push(code); localStorage.setItem("cts_mints_done_codes", JSON.stringify(mi)); }
       }
     } catch (e) {}
   }

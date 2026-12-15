@@ -107,7 +107,7 @@
   function masters() {
     var st = {}; try { st = JSON.parse(lsGet("cts_student") || "null") || {}; } catch (e) {}
     var tr = String(lsGet("cts_track") || st.track || st.program || "").toLowerCase();
-    return tr === "mdiv" || tr === "thm" || tr === "mth" || tr === "jts" || /master/.test(tr);
+    return tr === "mdiv" || tr === "thm" || tr === "mth" || tr === "jts" || tr === "mints" || /master/.test(tr);
   }
   var practice = !degree && !masters();
   say(document.getElementById("or-eyebrow"), t(practice ? W.eyebrowPractice : W.eyebrow));

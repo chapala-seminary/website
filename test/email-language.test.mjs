@@ -47,6 +47,9 @@ assert.equal(awardTitle({level:'thm',title:'Master of Theology'},'fr'),PROGRAM_N
 // The JTS Transfer Associate (2 Dec 2026): its own name, in the award and in a course title
 assert.equal(awardTitle({level:'jts',title:'JTS Transfer Associate'},'fr'),PROGRAM_NAMES.jts.fr);
 assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — JTS Transfer Associate'},'pt'),`${catalog.courses.nt.title.pt} — ${PROGRAM_NAMES.jts.pt}`);checks+=2;
+// The proposed MINTS Bachelor Transfer (15 Dec 2026), likewise
+assert.equal(awardTitle({level:'mints',title:'MINTS Bachelor Transfer'},'fr'),PROGRAM_NAMES.mints.fr);
+assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — MINTS Bachelor Transfer'},'pt'),`${catalog.courses.nt.title.pt} — ${PROGRAM_NAMES.mints.pt}`);checks+=2;
 assert.equal(awardTitle({level:'course',course:'nt',title:'New Testament Survey — Certificate of Ministry'},'es'),'New Testament Survey — Certificate of Ministry');
 assert.equal(awardTitle({level:'course',course:'nope',title:'Kept'},'fr'),'Kept');checks+=5;
 assert.equal(languageLink(site,'fr/x.html','fr'),site+'/fr/x.html?cts_lang=fr');assert.equal(languageLink(site,'x.html','de'),site+'/x.html');checks+=2;
