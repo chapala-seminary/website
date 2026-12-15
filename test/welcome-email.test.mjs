@@ -24,9 +24,9 @@ const CODE = 'CTS-ABCD-EFGH-TEST';
 
 /* ---- the message --------------------------------------------------------- */
 for (const [lang, hello, unitLink, subject] of [
-  ['en', 'Dear Maria,', `${site}/CTSUnit1.html`, 'Welcome to Chapala Theological Seminary'],
-  ['es', 'Estimado/a Maria:', `${site}/es/CTSUnit1.html?cts_lang=es`, 'Bienvenido/a al Seminario Teológico de Chapala'],
-  ['fr', 'Bonjour Maria,', `${site}/fr/CTSUnit1.html?cts_lang=fr`, 'Bienvenue au Séminaire théologique de Chapala'],
+  ['en', 'Dear Maria,', `${site}/CTSNTUnit1.html`, 'Welcome to Chapala Theological Seminary'],
+  ['es', 'Estimado/a Maria:', `${site}/es/CTSNTUnit1.html?cts_lang=es`, 'Bienvenido/a al Seminario Teológico de Chapala'],
+  ['fr', 'Bonjour Maria,', `${site}/fr/CTSNTUnit1.html?cts_lang=fr`, 'Bienvenue au Séminaire théologique de Chapala'],
 ]) {
   const m = welcomeNote({ id: CODE, name: 'Maria  Lopez', lang }, { stopUrl, site });
   ok(m.subject === subject, `${lang}: subject`, m.subject);

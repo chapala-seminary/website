@@ -27,7 +27,7 @@ for(const lang of ['en','es','fr']){
   const m=note(kind,{name:'Test',lang,last_unit:'nt 3'},{site,stopUrl:site+'/stop-notes/TEST'});
   assert.ok(m.text.includes('/stop-notes/TEST'));assert.ok(!m.text.includes('----'));assert.ok(!m.text.includes('/'+lang+'/stop-notes'));checks+=3;
   if(kind==='quiet'){assert.ok(m.text.includes(`(${catalog.courses.nt.title[lang]}, `),`${lang}: course name`);assert.ok(m.text.includes(`/${prefix}CTSNTUnit4.html${query}`),`${lang}: next unit link`);checks+=2;}
-  else{assert.ok(m.text.includes(`/${prefix}CTSUnit1.html${query}`));checks++;}
+  else{assert.ok(m.text.includes(`/${prefix}CTSNTUnit1.html${query}`));checks++;}
   if(lang==='fr'){
    for(const t of enTitles)assert.ok(!m.text.includes(t),`fr ${kind}: English course name ${t}`);
    for(const term of ['Dear','Unit ','Survey','Wayne Cook at','prêt ','arrêté','inscrit ','empêché','bloqué'])assert.ok(!m.text.includes(term),`fr ${kind}: ${term}`);
@@ -35,8 +35,8 @@ for(const lang of ['en','es','fr']){
   }
  }
 }
-// The French welcome note names Old Testament Survey as the catalog does.
-assert.ok(note('not_started',{name:'T',lang:'fr'},{site,stopUrl:'x'}).text.includes(`le ${catalog.courses.ots.title.fr}`));checks++;
+// The French welcome note names New Testament Survey as the catalog does.
+assert.ok(note('not_started',{name:'T',lang:'fr'},{site,stopUrl:'x'}).text.includes(`le ${catalog.courses.nt.title.fr}`));checks++;
 // A quiet student with no unit on record still gets a French catalog link.
 assert.ok(note('quiet',{name:'T',lang:'fr',last_unit:null},{site,stopUrl:'x'}).text.includes(`${site}/fr/index.html?cts_lang=fr#catalog`));checks++;
 assert.equal(whereTheyWere('ots 2','fr').course,catalog.courses.ots.title.fr);checks++;
