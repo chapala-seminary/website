@@ -366,7 +366,7 @@ function certificate(prefix, slug, title, unitTitles) {
 const promptPasses = [];
 if (isMain) main();
 function main() {
-const codes = rest.length ? rest : fs.readdirSync(SRC).filter((d) => /^[A-E]-C[1-5]$/.test(d)).sort();
+const codes = rest.length ? rest : fs.readdirSync(SRC).filter((d) => /^[A-E]-C[1-9]$/.test(d)).sort();
 const problems = [];
 const ignoreAdd = [];
 for (const code of codes) {
