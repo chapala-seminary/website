@@ -286,6 +286,16 @@ eq([v.ok.get('q1')?.verdict, v.ok.get('q1')?.record?.quote_dropped], ['partly', 
     reply(good('q1', 'partly', [pt('a', false), pt('b', true), pt('c', false)]))]);
   r = await gradeBatch(t.env, 'sa', 'en', one);
   eq([r.results.get('q1')?.verdict, r.results.get('q1')?.feedback], ['partly', 'ok'], 'repair: made:false on repair is the model\'s decision; its feedback stands');
+  // the repair reply lists only the point it was asked about: the other points keep their good claims
+  t = mkEnv([reply(good('q1', 'met', [pt('a', true, 'stitched words never written'), pt('b', true), pt('c', false)])),
+    reply(good('q1', 'met', [pt('a', true, 'The Word was with God')]))]);
+  r = await gradeBatch(t.env, 'sa', 'en', one);
+  eq([r.results.get('q1')?.verdict, r.results.get('q1')?.points.map((p) => p.made)], ['met', [true, true, false]], 'repair: a reply naming only the repaired point keeps the points it was not asked about');
+  // and a repair reply cannot quietly add a claim to a point it was not asked about
+  t = mkEnv([reply(good('q1', 'partly', [pt('a', true, 'stitched words never written'), pt('b', true), pt('c', false)])),
+    reply(good('q1', 'met', [pt('a', true, 'The Word was with God'), pt('b', true), pt('c', true, 'The Word was with God')]))]);
+  r = await gradeBatch(t.env, 'sa', 'en', one);
+  eq(r.results.get('q1')?.points.map((p) => p.made), [true, true, false], 'repair: points not asked about keep the first reply\'s decision');
   // a repair call that throws changes nothing but the count
   t = mkEnv([reply(good('q1', 'met', [pt('a', true, 'stitched words never written'), pt('b', true), pt('c', false)])), () => { throw new Error('boom'); }]);
   r = await gradeBatch(t.env, 'sa', 'en', one);
