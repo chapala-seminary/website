@@ -65,11 +65,12 @@ const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--conte
 /* ISLAM: the core course Defending the Christian Faith in Conversation with
    Islam (tools/import-islam.mjs) uses the same room and test layout. */
 const ISLAM = CODE === 'ISLAM';
-if (!CODE || !(ISLAM || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
+if (!CODE || !(ISLAM || /^[A-E]-C[1-9]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'reading room and reading test');
 const CONTENT = path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content'), CODE);
-const LANGS = ['en', 'es', 'fr'];
-const NUM = ['one', 'two', 'three', 'four', 'five'];
+const NUM = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+let LANGS = ['en', 'es', 'fr'];
+let FR = true;
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const writeJson = (f, d, indent = 1) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(d, null, indent) + '\n'); };
 const fails = [];
@@ -99,6 +100,12 @@ for (const f of ['readings.json', 'bank.json', 'accept.json']) if (!fs.existsSyn
 const readings = readJson(path.join(CONTENT, 'readings.json'));
 const bank = readJson(path.join(CONTENT, 'bank.json'));
 const accept = readJson(path.join(CONTENT, 'accept.json'));
+/* A new course may come in English and Spanish first, its French to follow
+   (CTSElecRef6, Dec 2026): with no French digest the room and the test are
+   written in en and es, the room's French store is not written, and running
+   this again once the French is added completes it. */
+FR = Array.isArray(readings) && readings.some((r) => r.digest?.fr);
+if (!FR) { LANGS = ['en', 'es']; console.log('no French in the content: the room and the test are written in English and Spanish only'); }
 if (!Array.isArray(readings) || readings.length !== 5 || readings.some((r, i) => r.n !== i + 1)) fail('readings.json: five readings, n = 1 to 5, in order');
 const pairs = new Map();          // leafKey(English) -> French innerHTML
 const unwrapped = [];
@@ -111,6 +118,7 @@ const fitTagsTo = (en, fr, where) => {
   return r.fr;
 };
 const addPair = (en, fr, where) => {
+  if (!FR) return;
   if (!fr || !String(fr).trim()) { fail(`${where}: no French`); return; }
   fr = frenchSpaces(fitTagsTo(en, fr, where));
   const k = leafKey(en);
@@ -122,16 +130,16 @@ for (const r of readings) {
     for (const l of LANGS) if (typeof r[f]?.[l] !== 'string' || !r[f][l].trim()) fail(`reading ${r.n}: no ${l} ${f}`);
   if (fails.length) continue;
   const h2 = LANGS.map((l) => (r.digest[l].match(/<h2\b/g) || []).length);
-  if (new Set(h2).size !== 1) fail(`reading ${r.n}: the digest has ${h2.join(' / ')} h2 headings in en / es / fr`);
+  if (new Set(h2).size !== 1) fail(`reading ${r.n}: the digest has ${h2.join(' / ')} h2 headings in ${LANGS.join(' / ')}`);
   for (const l of LANGS) if (!/^<header class="dg-doc">/.test(r.digest[l].trim()) || !/<\/footer>$/.test(r.digest[l].trim())) fail(`reading ${r.n} ${l}: the digest is not a dg-doc (header … footer)`);
   if (/<(script|style|iframe)\b/i.test(LANGS.map((l) => r.digest[l]).join(''))) fail(`reading ${r.n}: a digest carries a script, style or frame`);
   const L = Object.fromEntries(LANGS.map((l) => [l, bodyLeaves(r.digest[l]).list.filter(translatable)]));
   const tags = (l) => L[l].map((e) => e.tagName).join(',');
-  if (tags('fr') !== tags('en') || tags('es') !== tags('en')) { fail(`reading ${r.n}: the digest's leaves do not pair (${L.en.length} en, ${L.es.length} es, ${L.fr.length} fr, or their tags differ)`); continue; }
-  L.en.forEach((leaf, i) => addPair(leaf.innerHTML, L.fr[i].innerHTML, `reading ${r.n} digest leaf ${i + 1}`));
+  if ((FR && tags('fr') !== tags('en')) || tags('es') !== tags('en')) { fail(`reading ${r.n}: the digest's leaves do not pair (${LANGS.map((l) => `${L[l].length} ${l}`).join(', ')}, or their tags differ)`); continue; }
+  if (FR) L.en.forEach((leaf, i) => addPair(leaf.innerHTML, L.fr[i].innerHTML, `reading ${r.n} digest leaf ${i + 1}`));
 }
 if (bank.questions?.length !== 40) fail(`bank.json: ${bank.questions?.length} questions, not 40`);
-for (const q of bank.questions || []) if (!q.fr || !q.answer_fr) fail(`bank.json #${q.id}: no French prompt or answer`);
+if (FR) for (const q of bank.questions || []) if (!q.fr || !q.answer_fr) fail(`bank.json #${q.id}: no French prompt or answer`);
 stop();
 
 /* ---- the room's own text, in three languages ---- */
@@ -141,12 +149,15 @@ const elective = fs.existsSync(ELECTIVES) ? readJson(ELECTIVES) : { _: 'The deno
 const prior = elective.tests.find((t) => t.code === CODE) || {};
 /* What the room says about its digests; a course may say more in
    src/data/elective-readings.json (onsite), which is kept. */
-const onsite = prior.onsite || {
+const onsite = prior.onsite || (!FR ? {
+  en: '<strong>On this site:</strong> Each of the five readings is a Chapala Theological Seminary digest, written by CTS, available in English and Spanish here on the site (French to follow) — every one opens directly from this page, with nothing to download. Each card names the work its digest is made from.',
+  es: '<strong>En este sitio:</strong> Cada una de las cinco lecturas es un resumen del Seminario Teológico de Chapala, escrito por el STC, disponible en inglés y español aquí en el sitio (el francés vendrá después) — cada una se abre directamente desde esta página, sin nada que descargar. Cada tarjeta nombra la obra de la que se hizo su resumen.',
+} : {
   en: '<strong>On this site:</strong> Each of the five readings is a Chapala Theological Seminary digest, written by CTS, available in English, Spanish and French here on the site — every one opens directly from this page, with nothing to download. Each card names the work its digest is made from.',
   es: '<strong>En este sitio:</strong> Cada una de las cinco lecturas es un resumen del Seminario Teológico de Chapala, escrito por el STC, disponible en inglés, español y francés aquí en el sitio — cada una se abre directamente desde esta página, sin nada que descargar. Cada tarjeta nombra la obra de la que se hizo su resumen.',
   fr: '<strong>Sur ce site :</strong> chacune des cinq lectures est un résumé du STC, rédigé par le STC et disponible en anglais, en espagnol et en français ici sur le site — tous s’ouvrent directement depuis cette page, sans rien à télécharger. Chaque carte nomme l’œuvre dont son résumé est tiré.',
-};
-const tagline = prior.tagline || { en: title.en, es: title.es, fr: title.fr };
+});
+const tagline = prior.tagline || { en: title.en, es: title.es, ...(title.fr ? { fr: title.fr } : {}) };
 const row = { code: CODE, slug, page, course: prefix,
   title: { en: `${title.en}: Required Readings`, es: `${title.es}: Lecturas Requeridas` },
   room: { en: `the five readings in the ${title.en} Reading Room`, es: `las cinco lecturas de ${title.es}` },
@@ -224,7 +235,7 @@ if (done) addPair(`Chapala Theological Seminary &middot; ${done.name} &middot; p
   `Séminaire théologique de Chapala · ${title.fr} · présentez ou imprimez cette page comme attestation de votre lecture pour la mention.`, 'attestation record line');
 stop();
 if (unwrapped.length) console.log(`French italics dropped to match the English tags (${unwrapped.length}):\n  ${unwrapped.join('\n  ')}`);
-if (!WRITE) { console.log(`PASS — ${CODE}: five readings pair in three languages; ${pairs.size} French passages ready. Run with --write.`); process.exit(0); }
+if (!WRITE) { console.log(`PASS — ${CODE}: five readings pair in ${LANGS.length} languages; ${pairs.size} French passages ready. Run with --write.`); process.exit(0); }
 
 /* ---- 1. the private bank and the test row ---- */
 const keys = resolveKeysRoot('.');
@@ -252,6 +263,8 @@ writeJson(roomsFile, rooms, 1);
 console.log(`2. ${roomFile}; ${run(['tools/room-test-notices.mjs', '--write'])}; ${run(['tools/reading-rooms.mjs'])}`);
 
 /* ---- 3. the room's French ---- */
+if (!FR) console.log('3. no French yet: the room\'s French store is not written');
+else {
 const built = fs.readFileSync(roomFile, 'utf8');
 const storePath = storeFile('room', page);
 const { files } = loadStore();
@@ -285,6 +298,7 @@ const memory = new Map(others); for (const [k, e] of Object.entries(entries)) me
 const check = augmentHtml(built, memory);
 if (check.missing) { console.error(`3. ${check.missing} English block(s) would stay English on the French room page`); process.exit(1); }
 console.log(`3. ${storePath}: ${Object.keys(entries).length} French passages (${check.inserted} French blocks on the room page, none left in English)`);
+}
 
 /* ---- 4. the units link the room ---- */
 const partials = 'src/lib/partials.ts';

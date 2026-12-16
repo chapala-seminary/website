@@ -96,6 +96,7 @@ export const READING_ROOM: Record<string, string> = {
   CTSElecAng3: "CTSElecAng3Readings.html",
   CTSElecAng5: "CTSElecAng5Readings.html",
   CTSElecAng4: "CTSElecAng4Readings.html",
+  CTSElecRef6: "CTSElecRef6Readings.html",
 };
 
 /* The honours-readings box. It showed English and Spanish together, English

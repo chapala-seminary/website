@@ -451,6 +451,20 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": "2026-10-28T06:00:00Z"
   }
  ],
+ "CTSELECREF6": [
+  {
+   "slug": "elecrefsix",
+   "page": "CTSTextbookElecRefSix",
+   "kind": "textbook",
+   "requiredFrom": null
+  },
+  {
+   "slug": "elecrefsixreadings",
+   "page": "CTSElecRef6Readings",
+   "kind": "reading",
+   "requiredFrom": null
+  }
+ ],
  "CTSELECREF3": [
   {
    "slug": "elecrefthree",
@@ -1514,6 +1528,21 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "course": "elecref5"
   }
  ],
+ "CTSELECREF6": [
+  {
+   "slug": "elecref6paper",
+   "page": "CTSElecRef6Paper",
+   "kind": "paper",
+   "requiredFrom": null
+  },
+  {
+   "slug": "oral-ctselecref6",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": null,
+   "course": "elecref6"
+  }
+ ],
  "CTSELECWES1": [
   {
    "slug": "elecwes1paper",
@@ -2031,15 +2060,6 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "kind": "oral",
    "requiredFrom": "2027-01-01T06:00:00Z",
    "course": "wr"
-  }
- ],
- "CTSELECREF6": [
-  {
-   "slug": "oral-ctselecref6",
-   "page": "CTSOralExam",
-   "kind": "oral",
-   "requiredFrom": null,
-   "course": "elecref6"
   }
  ],
  "CTSST2": [

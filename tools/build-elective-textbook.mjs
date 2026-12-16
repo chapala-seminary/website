@@ -55,11 +55,10 @@ const WRITE = argv.includes('--write');
 const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
 const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--content');
 const ISLAM = CODE === 'ISLAM';   // the core course CTSIslam (tools/import-islam.mjs), same layout
-if (!CODE || !(ISLAM || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-textbook.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
+if (!CODE || !(ISLAM || /^[A-E]-C[1-9]$/.test(CODE))) { console.error('usage: node tools/build-elective-textbook.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'textbook');
 const DIR = path.join(path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content')), CODE, 'textbook');
-const LANGS = ['en', 'es', 'fr'];
-const NUM = ['one', 'two', 'three', 'four', 'five'];
+const NUM = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const writeJson = (f, d) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(d, null, 1) + '\n'); };
 const fails = [];
@@ -88,14 +87,20 @@ const bankFile = readJson(path.join(DIR, 'bank.json'));
 const bank = Array.isArray(bankFile) ? bankFile : bankFile.questions;
 const accept = readJson(path.join(DIR, 'accept.json'));
 const meta = readJson(path.join(DIR, 'meta.json'));
+/* A new course may come in English and Spanish first, its French to follow
+   (CTSElecRef6, Dec 2026): when no chapter has French the book is written in
+   en and es only, and running this again once the French is added completes it. */
+const FR = Array.isArray(chapters) && chapters.some((c) => c.paragraphs?.fr);
+const LANGS = FR ? ['en', 'es', 'fr'] : ['en', 'es'];
+if (!FR) console.log('no French in the content: the book and its test are written in English and Spanish only');
 for (const f of ['title', 'subtitle', 'credits']) for (const l of LANGS) if (typeof meta[f]?.[l] !== 'string' || !meta[f][l].trim()) fail(`meta.json: no ${l} ${f}`);
 if (!Array.isArray(chapters) || chapters.length !== 5 || chapters.some((c, i) => c.n !== i + 1)) fail('chapters.json: five chapters, n = 1 to 5, in order');
 const INLINE = /<(?!\/?(em|strong)>)[^>]*>/;
 for (const c of chapters || []) {
   for (const f of ['title', 'source']) for (const l of LANGS) if (typeof c[f]?.[l] !== 'string' || !c[f][l].trim()) fail(`chapter ${c.n}: no ${l} ${f}`);
-  if (c.note && LANGS.some((l) => typeof c.note[l] !== 'string' || !c.note[l].trim())) fail(`chapter ${c.n}: the note is not in all three languages`);
+  if (c.note && LANGS.some((l) => typeof c.note[l] !== 'string' || !c.note[l].trim())) fail(`chapter ${c.n}: the note is not in all of ${LANGS.join(', ')}`);
   const n = LANGS.map((l) => c.paragraphs?.[l]?.length ?? 0);
-  if (!n[0] || new Set(n).size !== 1) fail(`chapter ${c.n}: ${n.join(' / ')} paragraphs in en / es / fr`);
+  if (!n[0] || new Set(n).size !== 1) fail(`chapter ${c.n}: ${n.join(' / ')} paragraphs in ${LANGS.join(' / ')}`);
   // The text is HTML: a bare ampersand (old printing's "&c.") is written &amp;.
   // Anything that is a character reference (&mdash;, &#8212;) stays, and the check below refuses it.
   for (const l of LANGS) if (Array.isArray(c.paragraphs?.[l])) c.paragraphs[l] = c.paragraphs[l].map((p) => (typeof p === 'string' ? p.replace(/&(?![a-zA-Z][a-zA-Z0-9]*;|#[0-9]+;|#x[0-9a-fA-F]+;)/g, '&amp;') : p));
@@ -124,7 +129,7 @@ stop();
 const dropped = [];
 // stored French is French-spaced (« », ; : ? !), as tools/french-readings.mjs stores it and the pages show it
 const fit = (en, fr, where) => { const r = fitFrench(en, fr); r.dropped.forEach((d) => dropped.push(`${where}: ${d}`)); if (r.problem) fail(`${where}: the French ${r.problem}`); return frenchSpaces(r.fr); };
-for (const c of chapters) {
+if (FR) for (const c of chapters) {
   for (const f of ['title', 'source', 'note']) if (c[f]) c[f] = { ...c[f], fr: fit(c[f].en, c[f].fr, `chapter ${c.n} ${f}`) };
   c.paragraphs = { ...c.paragraphs, fr: c.paragraphs.fr.map((p, i) => fit(c.paragraphs.en[i], p, `chapter ${c.n} ¶${i + 1}`)) };
 }
@@ -145,27 +150,28 @@ const keyed = bank.map((q) => {
 // in chapter order, so the question ids (tb:<slug>/fill/<i>) follow the book
 keyed.sort((a, b) => a.chapter - b.chapter);
 const stamps = questionStamps(keyed);
-keyed.forEach((q, i) => { q.tr = { fr: { status: 'machine', from: stamps[i] } }; });
+if (FR) keyed.forEach((q, i) => { q.tr = { fr: { status: 'machine', from: stamps[i] } }; });
 const previous = fs.existsSync(out) ? readJson(out) : null;
 const numbers = fs.readdirSync('src/content/textbooks').filter((f) => f.endsWith('.json') && f !== `${slug}.json`).map((f) => readJson(`src/content/textbooks/${f}`).number);
 const number = previous?.number ?? Math.max(0, ...numbers) + 1;
 const machine = (en) => ({ fr: { status: 'machine', from: hash(en) } });
 const book = {
   slug, page, course: prefix, number,
-  title: { en: meta.title.en, es: meta.title.es, fr: frenchSpaces(meta.title.fr) },
-  subtitle: { ...meta.subtitle, fr: frenchSpaces(meta.subtitle.fr) }, credits: { ...meta.credits, fr: frenchSpaces(meta.credits.fr) },
+  title: { en: meta.title.en, es: meta.title.es, ...(meta.title.fr ? { fr: frenchSpaces(meta.title.fr) } : {}) },
+  subtitle: FR ? { ...meta.subtitle, fr: frenchSpaces(meta.subtitle.fr) } : { en: meta.subtitle.en, es: meta.subtitle.es },
+  credits: FR ? { ...meta.credits, fr: frenchSpaces(meta.credits.fr) } : { en: meta.credits.en, es: meta.credits.es },
   edition: meta.edition || 'Public-domain original / CTS interim elective edition 2026',
   files: { excerpts: true },
   requiredFrom: null,
   keys: 'private',
-  tr: { subtitle: machine(meta.subtitle.en), credits: machine(meta.credits.en), body: machine(body.en) },
+  ...(FR ? { tr: { subtitle: machine(meta.subtitle.en), credits: machine(meta.credits.en), body: machine(body.en) } } : {}),
   body,
   test: { draw: 20, pass: 18, perChapter: 4, questions: keyed.map((q) => ({ prompt: q.prompt, chapter: q.chapter })) },
 };
 const leaks = privateReadingLeaks(book, out);
 if (leaks.length) { leaks.forEach((m) => console.error(m)); process.exit(1); }
 const words = Object.fromEntries(LANGS.map((l) => [l, body[l].replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length]));
-console.log(`book ${number}: ${chapters.length} chapters, ${words.en} / ${words.es} / ${words.fr} words (en / es / fr); test 40 questions, 8 per chapter${meta.rights ? '; meta.json has a rights note' : ''}`);
+console.log(`book ${number}: ${chapters.length} chapters, ${LANGS.map((l) => words[l]).join(' / ')} words (${LANGS.join(' / ')}); test 40 questions, 8 per chapter${meta.rights ? '; meta.json has a rights note' : ''}`);
 if (!WRITE) { console.log(`PASS — ${CODE}: the textbook and its test are sound. Run with --write.`); process.exit(0); }
 
 const keys = resolveKeysRoot('.');
