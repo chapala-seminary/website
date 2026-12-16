@@ -131,6 +131,34 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
   ok(hrow?.heard === 'ai', 'the JSON keeps the stored key', JSON.stringify(hrow?.heard));
 }
 
+/* ---- the overview page ------------------------------------------------------- */
+{
+  const r = await staff('/staff/overview');
+  const page = await r.text();
+  ok(r.status === 200 && r.headers.get('cache-control') === 'no-store', `the overview opens for a signed-in person (${r.status})`);
+  ok((await fetch(BASE + '/staff/overview')).status === 403, 'the overview is refused without a sign-in');
+  ok(/Mexico City time/.test(page) && /finished at least one unit/.test(page) && /Copy for church/.test(page) && /How students found CTS/.test(page), 'the overview has its sections');
+  const big = (label) => { const m = new RegExp(`<b>(\\d+)%?</b><span>${label}`).exec(page); return m && +m[1]; };
+  const roster = await (await staff('/staff/students.json')).json();
+  ok(big('students') === roster.length, `the overview counts the same students as the roster (${big('students')} vs ${roster.length})`);
+  ok(big('new in 24 hours') >= 1 && big('new in 7 days') >= big('new in 24 hours'), 'a student who just registered is counted as new');
+  ok(big('countries') === new Set(roster.map((x) => x.country).filter((c) => c && c !== 'OT')).size, 'countries are distinct and leave out Other');
+  const mt = /<h2[^>]*>Master's students<\/h2>[\s\S]*?<\/table>/.exec(page);
+  ok(mt && page.indexOf("Master's students") < page.indexOf('class="hero"'), "the master's section comes first, above the course finishers");
+  const mrow = (name) => { const m = new RegExp(`<tr[^>]*><td>${name}</td><td>(\\d+)</td><td>(\\d+)</td><td>(\\d+)</td>`).exec(mt && mt[0]); return m && [+m[1], +m[2], +m[3]]; };
+  const wantTh = roster.filter((x) => x.program === 'Master of Theology (Th.M.)').length, wantMd = roster.filter((x) => x.program === 'Master of Divinity (M.Div.)').length;
+  ok(mrow('Master of Theology \\(Th\\.M\\.\\)')?.[0] === wantTh && wantTh >= 1, `the master's table counts the Th.M. students (${mrow('Master of Theology \\(Th\\.M\\.\\)')} vs ${wantTh})`);
+  ok(mrow('Master of Divinity \\(M\\.Div\\.\\)')?.[0] === wantMd && wantMd >= 1, `and the M.Div. students (${mrow('Master of Divinity \\(M\\.Div\\.\\)')} vs ${wantMd})`);
+  const church = (/<pre id="church">([\s\S]*?)<\/pre>/.exec(page)?.[1] || '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  ok(/^Master's students: \d+/.test(church.split('\n')[1] || ''), "and the church text starts with a master's line", church.split('\n').slice(0, 2).join(' | '));
+  const hero = /<div class="hero"><b>(\d+)<\/b><span>Students who have finished at least one course/.exec(page);
+  ok(hero && page.indexOf('class="hero"') < page.indexOf('class="bigs"'), 'students who finished a course is the first, largest figure');
+  ok(hero && +hero[1] === roster.filter((x) => x.courses_done > 0).length && +hero[1] >= 1, `and counts the seeded student who finished courses (${hero && hero[1]})`);
+  ok(/\d+ completions in the last 7 days · \d+ in the last 30 days · \d+% of the \d+ students who started/.test(page) && /Students who have finished at least one course: \d+/.test(page), 'with recent completions, the share of starters, and the church text');
+  ok(!page.includes('Course Tester') && !page.includes(QUIET) && !page.includes(quietCode) && !page.includes('@example.test'), 'the overview has no names, emails or codes');
+  ok(/<td>MX<\/td><td>\d+<\/td><td>\d+<\/td>/.test(page), 'the countries table lists Mexico with its counts');
+}
+
 /* ---- who gets a note, and when ------------------------------------------------ */
 const run = async (days) => (await (await staff(`/staff/notes/run?asOf=${later(days)}`, { method: 'POST' })).json());
 const mine = (res) => res.results.filter((x) => x.student.includes(tag) || x.student === NOMAIL);
