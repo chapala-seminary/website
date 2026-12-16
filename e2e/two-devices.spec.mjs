@@ -50,8 +50,8 @@ test('a student\'s work follows them between devices, and the device that fell b
   });
 
   await test.step('back on the laptop, which last saw unit 1, finishes the course', async () => {
-    // Units 3 to 9, as if done on the phone over the following weeks.
-    priorUnits(code, CH.course, [3, 4, 5, 6, 7, 8, 9]);
+    // Units 3 to the one before the last, as if done on the phone over the following weeks.
+    priorUnits(code, CH.course, Array.from({ length: CH.units - 3 }, (_, i) => i + 3));
     await takeUnit(laptop.page, { ...CH, n: CH.units });
     await expect(laptop.page.locator('body')).toContainText(PASSED);
     await expect.poll(() => lsJson(laptop.page, 'cts_done_codes', []), { message: 'the laptop records the course as done' }).toContain(CH.code);
