@@ -22,6 +22,12 @@ export async function overviewData(env, asOf = new Date()) {
     WHERE c.revoked_at IS NULL AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
   const comps = await q(`SELECT c.completed_at FROM course_completions c JOIN student_activity a ON a.student_id = c.student_id
     WHERE c.source IN ('server','legacy') AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
+  const work = async (sql) => new Set((await q(sql, TESTER_EMAIL)).map((r) => r.student_id));
+  const passedBy = (prefix) => work(`SELECT DISTINCT t.student_id FROM attempts t JOIN student_activity a ON a.student_id = t.student_id
+    WHERE t.status = 'passed' AND t.shadow = 0 AND t.scope LIKE '${prefix}%' AND lower(COALESCE(a.email, '')) <> ?`);
+  const readingsPassed = await passedBy('rd:'), finalsPassed = await passedBy('fn:');
+  const papers = await work(`SELECT DISTINCT t.student_id FROM assignments t JOIN student_activity a ON a.student_id = t.student_id
+    WHERE lower(COALESCE(a.email, '')) <> ?`);
   const ago = (d) => new Date(asOf.getTime() - d * DAY).toISOString();
   const total = rows.length;
   const joined = (d) => rows.filter((r) => r.created_at >= ago(d)).length;
@@ -35,8 +41,21 @@ export async function overviewData(env, asOf = new Date()) {
   const started = rows.filter((r) => r.units_passed > 0).length;
   const lang = sorted(tally(rows.map((r) => r.lang || ''))).map(([k, n]) => ({ label: k ? LANGS[k] || k : 'Not given', students: n }));
   const program = sorted(tally(rows.map((r) => PROGRAM_NAMES[programLevel(r.track, r.goal)].en))).map(([k, n]) => ({ label: k, students: n }));
+  // Master's students: Th.M., M.Div., JTS, and any other track the site starts to record.
+  const CERT = new Set(['', 'cert', 'certificate', 'assoc', 'associate']);
+  const trackOf = (r) => { const t = String(r.track || '').toLowerCase(); return t === 'mth' ? 'thm' : t; };
+  const mine = rows.filter((r) => !CERT.has(trackOf(r)));
+  const label = (t) => (['thm', 'mdiv', 'jts'].includes(t) ? PROGRAM_NAMES[t].en : t.toUpperCase());
+  const order = (t) => ['thm', 'mdiv', 'jts'].indexOf(t) < 0 ? 9 : ['thm', 'mdiv', 'jts'].indexOf(t);
+  const line = (name, list) => ({ name, registered: list.length, new7: list.filter((r) => r.created_at >= recent).length,
+    started: list.filter((r) => r.units_passed > 0).length, active30: list.filter((r) => r.last_unit_at && r.last_unit_at >= ago(30)).length,
+    finishedCourse: list.filter((r) => r.courses_done > 0).length,
+    readings: list.filter((r) => readingsPassed.has(r.student_id)).length, papers: list.filter((r) => papers.has(r.student_id)).length,
+    finals: list.filter((r) => finalsPassed.has(r.student_id)).length });
+  const tracks = [...new Set(mine.map(trackOf))].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+  const masters = [...tracks.map((t) => line(label(t), mine.filter((r) => trackOf(r) === t))), line('All master\'s', mine)];
   return {
-    asOf: asOf.toISOString(), total, countries: countryList.length,
+    masters, asOf: asOf.toISOString(), total, countries: countryList.length,
     new24h: rows.filter((r) => r.created_at >= ago(1)).length, new7: joined(7), new30: joined(30),
     finishedUnit: started, finishedUnitPct: pct(started, total),
     finishedCourse: rows.filter((r) => r.courses_done > 0).length,
@@ -53,7 +72,10 @@ const mexicoTime = (iso) => new Intl.DateTimeFormat('en-US', { timeZone: 'Americ
 
 export function churchText(d, date) {
   const top = d.countryList.slice(0, 10).map((c) => `${c.code} ${c.students}`).join(', ');
+  const m = d.masters[d.masters.length - 1];
+  const per = d.masters.slice(0, -1).map((x) => `${x.name} ${x.registered}`).join(', ');
   return `Chapala Theological Seminary, as of ${date}\n`
+    + `Master's students: ${m.registered}${per ? ` (${per})` : ''}; ${m.started} started, ${m.finishedCourse} finished a course, ${m.active30} active in the last 30 days\n`
     + `Students who have finished at least one course: ${d.finishedCourse} (${d.finishedCoursePct}% of those who started a unit)\n`
     + `Course completions: ${d.completions7} in the last 7 days, ${d.completions30} in the last 30 days\n`
     + `Students: ${d.total}\nCountries: ${d.countries}\nTop countries: ${top || 'none yet'}\n`
@@ -74,6 +96,9 @@ export async function overviewPage(env, user, { esc, html, STYLE }, asOf = new D
 h2{font-size:1.05rem;color:#4A1E3A;margin:18px 0 4px}td:nth-child(n+2){text-align:right}</style></head><body>
 <h1>CTS overview</h1>
 <p>As of ${esc(when)} (Mexico City time). Signed in as ${esc(user)}. <a href="/staff/students">Roster</a> · <a href="/staff/overview">Refresh</a></p>
+<h2 style="margin-top:8px">Master's students</h2>
+${table(['Track', 'Registered', 'New in 7 days', 'Started', 'Active in 30 days', 'Finished a course', 'Readings test passed', 'Ministry paper submitted', 'Final passed'],
+  d.masters.map((m, i) => `<tr${i === d.masters.length - 1 ? ' style="font-weight:bold"' : ''}><td>${esc(m.name)}</td><td>${m.registered}</td><td>${m.new7}</td><td>${m.started}</td><td>${m.active30}</td><td>${m.finishedCourse}</td><td>${m.readings}</td><td>${m.papers}</td><td>${m.finals}</td></tr>`).join(''))}
 <div class="hero"><b>${d.finishedCourse}</b><span>Students who have finished at least one course</span>
 <small>${d.completions7} completions in the last 7 days · ${d.completions30} in the last 30 days · ${d.finishedCoursePct}% of the ${d.finishedUnit} students who started (finished a unit) went on to finish a course</small></div>
 <div class="bigs">${big(d.total, 'students')}${big(d.countries, 'countries')}${big(d.new24h, 'new in 24 hours')}${big(d.new7, 'new in 7 days')}${big(d.new30, 'new in 30 days')}
