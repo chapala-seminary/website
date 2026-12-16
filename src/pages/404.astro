@@ -1,0 +1,90 @@
+---
+/* The page a reader gets when an address is not on the site. The Worker
+ * (worker/index.js) answers every missing .html address with this one file
+ * and the "not found" status, whatever language folder the address was in.
+ *
+ * It wears the site's own furniture: cts.css, and the skip link, masthead and
+ * footer copied from src/layouts/Room.astro (copied, not imported, so the
+ * reading rooms cannot be changed from here). It has no .cts-nav bar and does
+ * not load cts-lang.js: both would save a language choice or redirect, and
+ * this page must do neither. tools/inject-lang.mjs and
+ * tools/language-pages.mjs skip it for the same reason.
+ *
+ * Part 1 (TWEB-1) is English only. The masthead and footer words sit in
+ * data-nf-lang spans, and the English content in a section marked
+ * data-role="first", so part 2 (TWEB-4) can add the other five languages and
+ * the small script that puts the reader's language first.
+ */
+import { version } from '../lib/version';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Chapala Theological Seminary</title>
+    <meta name="robots" content="noindex,follow">
+    <link rel="canonical" href="https://chapalaseminary.org/404.html" />
+    <link rel="stylesheet" href={version('/assets/css/cts.css')} />
+    <style is:inline>
+      /* Page-only styles. Everything else is cts.css. */
+      .skip{position:absolute;left:-9999px}
+      .skip:focus{left:var(--s3);top:var(--s3);z-index:10}
+      /* Oxblood, as on the home page: this page belongs to no course (Robert, 1 Dec 2026). */
+      .cts-masthead{background:#6d2233}
+      /* A short page reads best in a narrow column; the shell stays cts.css's. */
+      main.nf{max-width:46rem}
+      .nf-lead{font-size:1.14rem;line-height:1.65;max-width:60ch}
+      .nf-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 0}
+      .nf-actions .btn{min-height:48px;padding:11px 20px;font-size:1rem;line-height:1.25;
+        flex-wrap:wrap;gap:2px 10px;text-align:center}
+      .nf-actions .btn:hover{background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+      .nf-actions .btn.solid:hover{background:color-mix(in srgb,var(--accent) 86%,#000)}
+      .nf-help{font-size:1rem;margin:var(--s4) 0 0;padding-top:var(--s3);border-top:1px solid var(--rule-soft)}
+      .nf-help a{font-weight:600;overflow-wrap:anywhere}
+      @media (max-width:560px){
+        /* A shorter masthead, so the first button shows without scrolling. */
+        .cts-masthead .wrap{padding-block:var(--s5) var(--s4)}
+        .nf-actions .btn{flex:1 1 100%}
+      }
+    </style>
+  </head>
+  <body>
+    <a class="btn skip" href="#content"><span data-nf-lang="en">Skip to the content</span></a>
+
+    <header class="cts-masthead">
+      <div class="wrap">
+        <div class="eyebrow"><span data-nf-lang="en">Chapala Theological Seminary</span></div>
+        <h1><span data-nf-lang="en">This page is not here</span></h1>
+      </div>
+    </header>
+
+    <main class="wrap nf" id="content">
+      <div class="nf-top">
+        <section class="card nf-lang" lang="en" data-role="first" aria-label="English">
+          <p class="nf-lead">The address may come from an old course link or a printed handout, or it may have a small typing mistake. Your lessons are still here, and nothing in your student record has changed.</p>
+          <div class="nf-actions">
+            <a class="btn solid" href="/index.html#catalog"><span lang="en">Course catalog</span></a>
+            <a class="btn" href="/index.html"><span lang="en">Home page</span></a>
+          </div>
+          <p class="nf-help">Still can’t find your course? Write to <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a> and include the address you tried.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="cts-foot">
+      <div class="wrap">
+        <span>
+          <span data-nf-lang="en">Chapala Theological Seminary · Free theological training in six languages.</span>
+        </span>
+        <span>
+          <a href="/index.html#catalog"><span data-nf-lang="en">All courses</span></a>
+          &nbsp;·&nbsp;
+          <a href="/CTSPrivacy.html"><span data-nf-lang="en">Your information</span></a>
+          &nbsp;·&nbsp;
+          <a href="/CTSSupport.html"><span data-nf-lang="en">Support our ministry</span></a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

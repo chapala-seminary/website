@@ -14,7 +14,9 @@ const TAG = '<script src="/cts-lang.js"></script>';
 export function injectLang(dir) {
   let added = 0;
   for (const f of fs.readdirSync(dir)) {
-    if (!f.endsWith('.html')) continue;
+    // The miss page (src/pages/404.astro) is one page for every language and
+    // must never save a language or redirect, which cts-lang.js does.
+    if (!f.endsWith('.html') || f === '404.html') continue;
     const file = path.join(dir, f);
     const html = fs.readFileSync(file, 'utf8');
     if (html.includes('cts-lang.js')) continue;
