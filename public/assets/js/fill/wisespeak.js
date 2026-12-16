@@ -551,6 +551,14 @@ window.CTS_FILL_DATA["wisespeak"] = {
    "answer": {
     "en": "Preparation",
     "es": "Preparación"
+   },
+   "accept": {
+    "en": [
+     "preparations"
+    ],
+    "es": [
+     "preparaciones"
+    ]
    }
   },
   {
