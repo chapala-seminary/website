@@ -131,6 +131,22 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
   ok(hrow?.heard === 'ai', 'the JSON keeps the stored key', JSON.stringify(hrow?.heard));
 }
 
+/* ---- the overview page ------------------------------------------------------- */
+{
+  const r = await staff('/staff/overview');
+  const page = await r.text();
+  ok(r.status === 200 && r.headers.get('cache-control') === 'no-store', `the overview opens for a signed-in person (${r.status})`);
+  ok((await fetch(BASE + '/staff/overview')).status === 403, 'the overview is refused without a sign-in');
+  ok(/Mexico City time/.test(page) && /finished at least one unit/.test(page) && /Copy for church/.test(page) && /How students found CTS/.test(page), 'the overview has its sections');
+  const big = (label) => { const m = new RegExp(`<b>(\\d+)%?</b><span>${label}`).exec(page); return m && +m[1]; };
+  const roster = await (await staff('/staff/students.json')).json();
+  ok(big('students') === roster.length, `the overview counts the same students as the roster (${big('students')} vs ${roster.length})`);
+  ok(big('new in 24 hours') >= 1 && big('new in 7 days') >= big('new in 24 hours'), 'a student who just registered is counted as new');
+  ok(big('countries') === new Set(roster.map((x) => x.country).filter((c) => c && c !== 'OT')).size, 'countries are distinct and leave out Other');
+  ok(!page.includes('Course Tester') && !page.includes(QUIET) && !page.includes(quietCode) && !page.includes('@example.test'), 'the overview has no names, emails or codes');
+  ok(/<td>MX<\/td><td>\d+<\/td><td>\d+<\/td>/.test(page), 'the countries table lists Mexico with its counts');
+}
+
 /* ---- who gets a note, and when ------------------------------------------------ */
 const run = async (days) => (await (await staff(`/staff/notes/run?asOf=${later(days)}`, { method: 'POST' })).json());
 const mine = (res) => res.results.filter((x) => x.student.includes(tag) || x.student === NOMAIL);
