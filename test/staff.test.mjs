@@ -143,6 +143,10 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
   ok(big('students') === roster.length, `the overview counts the same students as the roster (${big('students')} vs ${roster.length})`);
   ok(big('new in 24 hours') >= 1 && big('new in 7 days') >= big('new in 24 hours'), 'a student who just registered is counted as new');
   ok(big('countries') === new Set(roster.map((x) => x.country).filter((c) => c && c !== 'OT')).size, 'countries are distinct and leave out Other');
+  const hero = /<div class="hero"><b>(\d+)<\/b><span>Students who have finished at least one course/.exec(page);
+  ok(hero && page.indexOf('class="hero"') < page.indexOf('class="bigs"'), 'students who finished a course is the first, largest figure');
+  ok(hero && +hero[1] === roster.filter((x) => x.courses_done > 0).length && +hero[1] >= 1, `and counts the seeded student who finished courses (${hero && hero[1]})`);
+  ok(/\d+ completions in the last 7 days · \d+ in the last 30 days · \d+% of the \d+ students who started/.test(page) && /Students who have finished at least one course: \d+/.test(page), 'with recent completions, the share of starters, and the church text');
   ok(!page.includes('Course Tester') && !page.includes(QUIET) && !page.includes(quietCode) && !page.includes('@example.test'), 'the overview has no names, emails or codes');
   ok(/<td>MX<\/td><td>\d+<\/td><td>\d+<\/td>/.test(page), 'the countries table lists Mexico with its counts');
 }

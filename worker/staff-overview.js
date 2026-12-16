@@ -20,6 +20,8 @@ export async function overviewData(env, asOf = new Date()) {
     FROM student_activity a WHERE lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
   const certs = await q(`SELECT DISTINCT c.student_id, c.verify_code FROM certificates c JOIN student_activity a ON a.student_id = c.student_id
     WHERE c.revoked_at IS NULL AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
+  const comps = await q(`SELECT c.completed_at FROM course_completions c JOIN student_activity a ON a.student_id = c.student_id
+    WHERE c.source IN ('server','legacy') AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
   const ago = (d) => new Date(asOf.getTime() - d * DAY).toISOString();
   const total = rows.length;
   const joined = (d) => rows.filter((r) => r.created_at >= ago(d)).length;
@@ -38,6 +40,9 @@ export async function overviewData(env, asOf = new Date()) {
     new24h: rows.filter((r) => r.created_at >= ago(1)).length, new7: joined(7), new30: joined(30),
     finishedUnit: started, finishedUnitPct: pct(started, total),
     finishedCourse: rows.filter((r) => r.courses_done > 0).length,
+    finishedCoursePct: pct(rows.filter((r) => r.courses_done > 0).length, started),
+    completions7: comps.filter((c) => c.completed_at >= ago(7)).length,
+    completions30: comps.filter((c) => c.completed_at >= ago(30)).length,
     certificates: new Set(certs.map((c) => c.verify_code)).size,
     active30: rows.filter((r) => r.last_unit_at && r.last_unit_at >= ago(30)).length,
     heard, countryList, lang, program,
@@ -49,6 +54,8 @@ const mexicoTime = (iso) => new Intl.DateTimeFormat('en-US', { timeZone: 'Americ
 export function churchText(d, date) {
   const top = d.countryList.slice(0, 10).map((c) => `${c.code} ${c.students}`).join(', ');
   return `Chapala Theological Seminary, as of ${date}\n`
+    + `Students who have finished at least one course: ${d.finishedCourse} (${d.finishedCoursePct}% of those who started a unit)\n`
+    + `Course completions: ${d.completions7} in the last 7 days, ${d.completions30} in the last 30 days\n`
     + `Students: ${d.total}\nCountries: ${d.countries}\nTop countries: ${top || 'none yet'}\n`
     + `Finished at least one unit: ${d.finishedUnitPct}%`;
 }
@@ -61,13 +68,16 @@ export async function overviewPage(env, user, { esc, html, STYLE }, asOf = new D
   const text = churchText(d, when + ' (Mexico City)');
   return html(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>CTS overview</title><style>${STYLE}
+.hero{background:#4A1E3A;color:#fff;border-radius:8px;padding:14px;max-width:600px;margin:8px 0}.hero b{display:block;font-size:3.2rem;line-height:1}.hero span{font-size:1.05rem;font-weight:600}.hero small{display:block;margin-top:6px}
 .bigs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:600px;margin:8px 0 16px}
 .big{background:#fff;border:1px solid #e7d8e4;border-radius:8px;padding:10px}.big b{display:block;font-size:2rem;color:#4A1E3A}.big span{font-size:.8rem}
 h2{font-size:1.05rem;color:#4A1E3A;margin:18px 0 4px}td:nth-child(n+2){text-align:right}</style></head><body>
 <h1>CTS overview</h1>
 <p>As of ${esc(when)} (Mexico City time). Signed in as ${esc(user)}. <a href="/staff/students">Roster</a> · <a href="/staff/overview">Refresh</a></p>
+<div class="hero"><b>${d.finishedCourse}</b><span>Students who have finished at least one course</span>
+<small>${d.completions7} completions in the last 7 days · ${d.completions30} in the last 30 days · ${d.finishedCoursePct}% of the ${d.finishedUnit} students who started (finished a unit) went on to finish a course</small></div>
 <div class="bigs">${big(d.total, 'students')}${big(d.countries, 'countries')}${big(d.new24h, 'new in 24 hours')}${big(d.new7, 'new in 7 days')}${big(d.new30, 'new in 30 days')}
-${big(d.finishedUnitPct + '%', `finished at least one unit (${d.finishedUnit})`)}${big(d.finishedCourse, 'finished at least one course')}${big(d.certificates, 'certificates issued')}${big(d.active30, 'active in the last 30 days')}</div>
+${big(d.finishedUnitPct + '%', `finished at least one unit (${d.finishedUnit})`)}${big(d.certificates, 'certificates issued')}${big(d.active30, 'active in the last 30 days')}</div>
 <h2>How students found CTS</h2>
 ${table(['Answer', 'Students', 'Share'], d.heard.map((h) => `<tr><td>${esc(h.label)}</td><td>${h.students}</td><td>${h.share}%</td></tr>`).join(''))}
 <h2>Countries</h2>
