@@ -2033,6 +2033,15 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "course": "wr"
   }
  ],
+ "CTSELECREF6": [
+  {
+   "slug": "oral-ctselecref6",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": null,
+   "course": "elecref6"
+  }
+ ],
  "CTSST2": [
   {
    "slug": "oral-ctsst2",

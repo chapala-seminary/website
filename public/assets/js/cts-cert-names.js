@@ -372,6 +372,16 @@ window.CTS_CERT_NAMES = {
    "cook"
   ]
  },
+ "ctselecref6certificate.html": {
+  "en": "History and Development of Presbyterianism in Mexico",
+  "es": "Historia y desarrollo del presbiterianismo en México",
+  "fr": "Histoire et développement du presbytérianisme au Mexique",
+  "pt": "História e Desenvolvimento do Presbiterianismo no México",
+  "authors": [
+   "Esaú Reyes",
+   "cook"
+  ]
+ },
  "ctselecwes1certificate.html": {
   "en": "John Wesley and the History of Methodism",
   "es": "John Wesley y la historia del metodismo",
@@ -1099,6 +1109,12 @@ window.CTS_COURSE_NAMES = {
   "es": "Ministerio pastoral, predicación y misiones reformados",
   "fr": "Le ministère pastoral réformé, la prédication et les missions",
   "pt": "Ministério Pastoral, Pregação e Missões Reformados"
+ },
+ "CTSELECREF6": {
+  "en": "History and Development of Presbyterianism in Mexico",
+  "es": "Historia y desarrollo del presbiterianismo en México",
+  "fr": "Histoire et développement du presbytérianisme au Mexique",
+  "pt": "História e Desenvolvimento do Presbiterianismo no México"
  },
  "CTSELECWES1": {
   "en": "John Wesley and the History of Methodism",

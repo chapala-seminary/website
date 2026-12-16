@@ -7,7 +7,9 @@ _24 Oct 2026; Anglican added 11 Dec 2026._ There are twenty-five interim electiv
 | Pentecostal–Charismatic | 5 | `CTSElecPC1`–`5` | A-C1–A-C5 |
 | Baptist–Congregational | 5 | `CTSElecBap1`–`5` | B-C1–B-C5 |
 | Methodist–Wesleyan–Nazarene | 5 | `CTSElecWes1`–`5` | C-C1–C-C5 |
-| Reformed–Presbyterian | 5 | `CTSElecRef1`–`5` | D-C1–D-C5 |
+| Reformed–Presbyterian | 5 (+1) | `CTSElecRef1`–`5` (and `CTSElecRef6`) | D-C1–D-C5 (and D-C6) |
+
+**CTSElecRef6** (D-C6, added 15 Dec 2026), *History and Development of Presbyterianism in Mexico*, was made with MINTS International Seminary's permission and materials; Dr. Esaú Reyes (MINTS) is contributing scholar and reviews it before it goes live. It has English and Spanish only so far (French and the other languages to follow), and no textbook, reading room or master's materials yet.
 
 Each course has 10 units in English, Spanish and French. The Spanish and French are marked as machine translations. The short names (`elecpc1` …) and completion codes (`CTSELECPC1` …) are permanent.
 
