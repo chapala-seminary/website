@@ -95,7 +95,7 @@ export async function overviewPage(env, user, { esc, html, STYLE }, asOf = new D
 .big{background:#fff;border:1px solid #e7d8e4;border-radius:8px;padding:10px}.big b{display:block;font-size:2rem;color:#4A1E3A}.big span{font-size:.8rem}
 h2{font-size:1.05rem;color:#4A1E3A;margin:18px 0 4px}td:nth-child(n+2){text-align:right}</style></head><body>
 <h1>CTS overview</h1>
-<p>As of ${esc(when)} (Mexico City time). Signed in as ${esc(user)}. <a href="/staff/students">Roster</a> · <a href="/staff/overview">Refresh</a></p>
+<p>As of ${esc(when)} (Mexico City time). <a href="/staff/students">Roster</a> · <a href="/staff/overview">Refresh</a></p>
 <h2 style="margin-top:8px">Master's students</h2>
 ${table(['Track', 'Registered', 'New in 7 days', 'Started', 'Active in 30 days', 'Finished a course', 'Readings test passed', 'Ministry paper submitted', 'Final passed'],
   d.masters.map((m, i) => `<tr${i === d.masters.length - 1 ? ' style="font-weight:bold"' : ''}><td>${esc(m.name)}</td><td>${m.registered}</td><td>${m.new7}</td><td>${m.started}</td><td>${m.active30}</td><td>${m.finishedCourse}</td><td>${m.readings}</td><td>${m.papers}</td><td>${m.finals}</td></tr>`).join(''))}
