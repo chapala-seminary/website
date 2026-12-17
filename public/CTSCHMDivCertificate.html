@@ -151,7 +151,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   </div>
   <div class="actions">
     <button id="print-btn" type="button"><span class="en-only">Print Certificate</span><span class="es-only">Imprimir Certificado</span><span class="fr-only">Imprimer le certificat</span></button>
-    <button id="back-btn" type="button"><span class="en-only">Back to Unit 10</span><span class="es-only">Volver a Unidad 10</span><span class="fr-only">Retour à l’unité 10</span></button>
+    <button id="back-btn" type="button"><span class="en-only">Back to Unit 11</span><span class="es-only">Volver a Unidad 11</span><span class="fr-only">Retour à l’unité 11</span></button>
   </div>
 </div>
 
@@ -252,7 +252,8 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
 
   let progress={};
   try{ progress=JSON.parse(localStorage.getItem('cts_ch_progress')||'{}'); }catch(e){ progress={}; }
-  const allDone=[1,2,3,4,5,6,7,8,9,10].every(n=>progress['unit'+n]);
+  // Unit 11 was added in Dec 2026: a course completion already recorded with units 1-10 keeps the course (src/data/unit-legacy.json).
+  const allDone = [1,2,3,4,5,6,7,8,9,10,11].every(n => progress['unit' + n]) || (function(){var c=[];['cts_done_codes','cts_mdiv_done_codes','cts_thm_done_codes'].forEach(function(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(a))c=c.concat(a);}catch(e){}});return c.map(String).map(function(x){return x.toUpperCase();}).indexOf('CTSCH')!==-1&&[1,2,3,4,5,6,7,8,9,10].every(function(n){return progress['unit'+n];});})();
 
   let student=null;
   try{ student=JSON.parse(localStorage.getItem('cts_student')||'null'); }catch(e){ student=null; }
@@ -270,13 +271,13 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
     }
   }catch(e){}
 
-  document.getElementById('back-btn').addEventListener('click',()=>{ window.location.href='CTSCHUnit10.html'; });
+  document.getElementById('back-btn').addEventListener('click',()=>{ window.location.href='CTSCHUnit11.html'; });
   document.getElementById('print-btn').addEventListener('click',()=>{ window.print(); });
 
   if(!allDone){
     partialMsg.style.display='block';
     const statusDiv=document.getElementById('units-status');
-    for(let n=1;n<=10;n++){
+    for(let n=1;n<=11;n++){
       const pill=document.createElement('div');
       pill.className='unit-pill';
       if(progress['unit'+n]){ pill.classList.add('done'); pill.textContent='U'+n+' ✓'; }
@@ -284,7 +285,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
       statusDiv.appendChild(pill);
     }
     let firstUndone=1;
-    for(let n=1;n<=10;n++){ if(!progress['unit'+n]){ firstUndone=n; break; } }
+    for(let n=1;n<=11;n++){ if(!progress['unit'+n]){ firstUndone=n; break; } }
     document.getElementById('go-btn').addEventListener('click',()=>{ window.location.href='CTSCHUnit'+firstUndone+'.html'; });
     return;
   }
@@ -341,7 +342,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   <script src="cts-track.js" defer></script>
   <script src="cts-curriculum.js?v=20260915a" defer></script>
 <script src="assets/js/cts-sync.js" defer></script>
-<script src="assets/js/cts-required-tests.js?v=d4a045a28b" defer></script>
+<script src="assets/js/cts-required-tests.js?v=1be375c0a4" defer></script>
 <script src="assets/js/cts-textbook-gate.js" defer></script>
 <script src="assets/js/cts-certify.js" defer></script>
 <script src="assets/js/cts-cert-pdf.js" defer></script>

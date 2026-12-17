@@ -7,7 +7,7 @@
  * without it, the screen covers the 20 electives as before.
  *
  * Two layouts:
- *  - packages (handoff/book-sources): books/<A-C1..D-C5>/textbook.md and reading-1..5.md;
+ *  - packages (handoff/book-sources): books/<A-C1..E-C5>/textbook.md and reading-1..5.md;
  *  - the site (beta, --beta, or automatically when there is no books/ folder):
  *    each elective's textbook text (src/content/textbooks/<slug>.json, body.en)
  *    and the five English digests in its reading room (src/body/rooms/<page>.html).
@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const CODES = ['A', 'B', 'C', 'D'].flatMap(letter =>
+const CODES = ['A', 'B', 'C', 'D', 'E'].flatMap(letter =>
   Array.from({ length: 5 }, (_, index) => `${letter}-C${index + 1}`));
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);

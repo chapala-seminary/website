@@ -1079,7 +1079,8 @@ criteria), so adding or changing the French changes nothing in grading.
 
 ## 17. The oral exam (Dr. Cook, 5 Dec 2026)
 
-For the M.Div. and Th.M. tracks (and the JTS track once it exists). Purpose:
+Required of the M.Div., Th.M. and JTS tracks from 1 January 2027 (below);
+optional practice for every other track (Dr. Cook, 12 Dec 2026). Purpose:
 make it hard to pass with AI-written answers, and show the student has
 learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
 `worker/grading/oral.js`, `public/assets/js/cts-oral.js`; staff:
@@ -1106,9 +1107,25 @@ learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
   open, a slow start, a typed answer, an ungraded follow-up, and a written
   unit answer to the same question that met the standard when the spoken one
   did not. All on `/staff/grading/oral` with the transcripts.
-- A pass is written to `textbook_results` as `oral-<pages>`. Not yet a
-  requirement of any credential: `worker/awards.js` does not list it until
-  Dr. Cook sets a date. No camera.
+- A pass is written to `textbook_results` as `oral-<pages>` (and kept in
+  the browser as `cts_textbook_oral-<pages>_passed`). No camera.
+- Who sits it (Dr. Cook, 12 Dec 2026): any track may sit a course oral. For
+  a Certificate or Associate student it is optional practice: the page says
+  so, it counts toward nothing and holds nothing. A unit page whose course is
+  finished links to it ("Try the oral exam (optional practice)"). The degree
+  oral (`od:`) stays master's/JTS only (`oralAllowed(track, type)`).
+- Required on the master's tracks from `2027-01-01T06:00:00Z` (midnight in
+  Mexico City), for every unit course (68; the single-page courses Counseling,
+  Narrative Preaching, Preaching and Ethics have none). The catalog carries
+  each as `assessments["oral-<pages>"]`, kind `"oral"`, `requiredFrom` from
+  `src/data/required-from.json` (`tools/gen-worker-catalog.mjs`). It follows
+  the ministry paper's rule exactly (`worker/awards.js` `assessmentsFor`,
+  `testCounts`, `exemptBefore`): a master's completion the record held before
+  the moment stays valid without it; anything completed after needs a pass;
+  a pass recorded at any time, before the date too, counts. The server's
+  shortfall reads `oral exam not recorded as passed: oral-<pages>`; the unit,
+  textbook-test and certificate pages say so in the student's language with a
+  link to `/CTSOralExam.html?course=<slug>`. Test: `test/oral-required.test.mjs`.
 - Only this page may use the microphone (`worker/index.js` permissions-policy).
 
 ### The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates)

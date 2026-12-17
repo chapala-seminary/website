@@ -244,6 +244,9 @@ node test/unit-legacy.test.mjs
 # shipped; once a pilot paper is dated, a master's course needs it, except a
 # master's completion from before the date. Never the final (Dr. Cook, 12 Nov 2026).
 node test/masters-assessments.test.mjs
+# The course oral exam (Dr. Cook, 12 Dec 2026): practice for every track, required
+# of master's completions from 1 Jan 2027, a pass made at any time counting.
+node test/oral-required.test.mjs
 # The World Religions Spanish readers (Oct 2026): each page is what its
 # translation gives, and every Spanish answer of the revised bank is in its
 # reading's reader -- for every reading, once the revised bank is in force.

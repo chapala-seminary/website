@@ -255,7 +255,13 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
       if (!a.slug || a.slug !== f.replace(/\.json$/, '') || !/^[a-z0-9]{2,40}$/.test(a.slug)) { console.error(`${where}: slug must be the file name (a-z, 0-9)`); process.exit(2); }
       if (!code || !completions[code]) { console.error(`${where}: course ${a.course} is neither a unit course nor a single-page course with a completion code`); process.exit(2); }
       if (textbooks[a.slug] || assessments[a.slug]) { console.error(`${where}: slug ${a.slug} is already a test`); process.exit(2); }
-      if (Object.values(assessments).some((x) => x.code === code && x.kind === kind)) { console.error(`${where}: ${a.course} already has a ${kind}; a course has one`); process.exit(2); }
+      /* One current final and one paper per course. A final rewritten after its
+         questions were published gets a new slug (stored grades are matched by
+         question id); the old file says replacedBy: <new slug>, keeps its page
+         and its grading rows, and is no longer linked (Dr. Cook's readings v2,
+         11 Dec 2026). It does not count as the course's final. */
+      if (a.replacedBy !== undefined && (kind !== 'final' || !/^[a-z0-9]{2,40}$/.test(a.replacedBy) || a.replacedBy === a.slug)) { console.error(`${where}: replacedBy names the slug of the final that replaced this one`); process.exit(2); }
+      if (!a.replacedBy && Object.values(assessments).some((x) => x.code === code && x.kind === kind && !x.replacedBy)) { console.error(`${where}: ${a.course} already has a ${kind}; a course has one`); process.exit(2); }
       /* null: not a requirement. A date only on a pilot paper, and only as
          tools/activate-required.mjs records it in src/data/required-from.json
          (#318): a stray date would hold master's students for no reason. A
@@ -278,6 +284,7 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
         }
         if (!(a.pass?.fill >= 1 && a.pass.fill <= a.fill.length && a.pass?.sa >= 1 && a.pass.sa <= a.sa.length)) { console.error(`${where}: pass must give fill and sa marks within the question counts`); process.exit(2); }
         entry.pass = a.pass; entry.maxChars = a.maxChars;
+        if (a.replacedBy) entry.replacedBy = a.replacedBy;
       } else {
         const sum = (a.criteria || []).reduce((n, c) => n + c.points, 0);
         if (sum !== 100 || (a.criteria || []).some((c) => !/^[a-z]{2,20}$/.test(c.id) || !Number.isInteger(c.points) || !c.name?.en || !c.look?.en)) { console.error(`${where}: criteria need ids, whole points adding to 100, and English names`); process.exit(2); }
@@ -289,6 +296,30 @@ const PAPER_PILOT = new Set(JSON.parse(fs.readFileSync('src/data/paper-pilot.jso
       }
       assessments[a.slug] = entry;
     }
+  }
+  /* The course oral exam (worker/grading/oral.js; Dr. Cook, 12 Dec 2026): one
+     per unit course whose units hold at least five short-answer questions
+     (the oral draws five), slug oral-<pages lower-case>, the slug a pass is
+     recorded under in textbook_results. On the master's tracks it holds a
+     course's completion from its requiredFrom moment, exactly as a dated
+     paper does; it must be the moment recorded in src/data/required-from.json,
+     or null. The single-page courses have no course oral. */
+  const ORAL_QUESTIONS = 5;
+  for (const [slug, c] of Object.entries(courses)) {
+    let sa = 0;
+    for (const u of c.units) sa += (JSON.parse(fs.readFileSync(path.join(UNITS, c.pages, `${u}.json`), 'utf8')).sa || []).length;
+    if (sa < ORAL_QUESTIONS) continue;
+    const oral = `oral-${c.pages.toLowerCase()}`;
+    if (textbooks[oral] || assessments[oral]) { console.error(`${slug}: slug ${oral} is already a test`); process.exit(2); }
+    const at = REQUIRED_SCHEDULE[oral] ?? null;
+    if (at !== null && Number.isNaN(Date.parse(at))) { console.error(`src/data/required-from.json: ${oral} is not a date and time`); process.exit(2); }
+    assessments[oral] = { code: c.code, course: slug, page: 'CTSOralExam', kind: 'oral', requiredFrom: at };
+  }
+  // a replaced final names a current final of the same course
+  for (const [slug, a] of Object.entries(assessments)) {
+    if (!a.replacedBy) continue;
+    const to = assessments[a.replacedBy];
+    if (!to || to.kind !== 'final' || to.replacedBy || to.code !== a.code) { console.error(`src/content/finals/${slug}.json: replacedBy "${a.replacedBy}" must name a current final of the same course`); process.exit(2); }
   }
 }
 
@@ -304,9 +335,12 @@ for (const [slug, t] of Object.entries(textbooks)) {
 // A course's ministry paper, apart (#318): it holds a master's certificate
 // only once a requiredFrom date is set, as worker/awards.js assessmentsFor.
 // Finals are never listed: they are not a requirement (Dr. Cook, 12 Nov 2026).
+// The course oral (kind "oral", from 1 Jan 2027) follows the paper, under the same rule.
 const requiredAssessments = {};
-for (const [slug, t] of Object.entries(assessments).filter(([, t]) => t.kind === 'paper').sort(([a], [b]) => (a < b ? -1 : 1)))
-  (requiredAssessments[t.code] ??= []).push({ slug, page: t.page, kind: t.kind, requiredFrom: t.requiredFrom });
+const KIND_ORDER = { paper: 0, oral: 1 };
+for (const [slug, t] of Object.entries(assessments).filter(([, t]) => t.kind in KIND_ORDER)
+  .sort(([a, x], [b, y]) => (KIND_ORDER[x.kind] - KIND_ORDER[y.kind]) || (a < b ? -1 : 1)))
+  (requiredAssessments[t.code] ??= []).push({ slug, page: t.page, kind: t.kind, requiredFrom: t.requiredFrom, ...(t.kind === 'oral' ? { course: t.course } : {}) });
 const REQUIRED_OUT = 'public/assets/js/cts-required-tests.js';
 const requiredText = '/* Generated by tools/gen-worker-catalog.mjs from worker/catalog.json -- do not edit.\n' +
   ' * The tests each course requires on the M.Div. and Th.M. tracks, by completion\n' +
@@ -315,7 +349,8 @@ const requiredText = '/* Generated by tools/gen-worker-catalog.mjs from worker/c
   ' * master\'s completion the student record held before it is not held by it.\n' +
   ' * Read by cts-textbook-gate.js and cts-record.js. */\n' +
   'window.CTS_REQUIRED_TESTS = ' + JSON.stringify(required, null, 1) + ';\n' +
-  '/* Each course\'s ministry paper: required on the M.Div. and Th.M. tracks\n' +
+  '/* Each course\'s ministry paper, then its oral exam (kind "oral", page\n' +
+  ' * CTSOralExam.html?course=<course>): required on the M.Div. and Th.M. tracks\n' +
   ' * only once dated (requiredFrom null: not in force). Finals are never required. */\n' +
   'window.CTS_REQUIRED_ASSESSMENTS = ' + JSON.stringify(requiredAssessments, null, 1) + ';\n';
 /* The certificate pages are hand-written HTML in public/, outside the build's

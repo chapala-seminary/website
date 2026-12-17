@@ -5,7 +5,8 @@
 //
 //   API_BASE=http://127.0.0.1:8798 STATE=.wrangler-local node test/oral-exam.api.mjs
 //
-// Pins: master's tracks only; five questions from five different units; four
+// Pins: a course oral open to every track (12 Dec 2026), the degree oral
+// master's only; five questions from five different units; four
 // must meet the standard; an answer must be the server's own transcript or be
 // marked typed; three recordings a question; the 30-minute sitting; a pass
 // written as oral-<pages>; a fail waits 24 hours; nothing banked; no browser
@@ -46,10 +47,14 @@ if (!keyed) {
   process.exit(0);
 }
 
-// Only the master's tracks
+// A course oral is open to every track: optional practice below the master's
+// level (Dr. Cook, 12 Dec 2026). The degree oral stays master's-only (below).
 const cert = await student('cert');
 let a = await post('/api/attempt', { code: cert, scope: 'or:CTSST', lang: 'en' });
-ok(a.status === 403, 'a Certificate student cannot open the oral exam', a);
+ok(a.status === 200 && (a.body?.items?.sa || []).length === 5, 'a Certificate student can open a course oral, as practice', a);
+ok((await post('/api/attempt', { code: cert, scope: 'od:thm', lang: 'en' })).status === 403, 'but not the degree oral');
+const assoc = await student('ad');
+ok((await post('/api/attempt', { code: assoc, scope: 'or:CTSST', lang: 'en' })).status === 200, 'an Associate student can open a course oral too');
 ok((await post('/api/attempt', { code: cert, scope: 'or:NoSuchCourse', lang: 'en' })).status === 400, 'an unknown course is not an oral exam');
 
 // A pass
@@ -103,14 +108,15 @@ fw = await follow(code, id, items[1], 'not_met');
 ok(fw.g?.body?.verdict === 'not_met', 'a follow-up that shows no understanding is not met', fw.g);
 
 // an excused student may type
+// (student 3: the M.Div. student above; 1 and 2 are the Certificate and Associate students)
 const sidOf = (c) => q(`SELECT id FROM students WHERE email = 'oral-${RUN}-${c}@example.test'`)[0].id;
-q(`INSERT INTO oral_exemptions (student_id, granted_by, note, granted_at) VALUES ('${sidOf(2)}', 'test', 'speech impairment', '${new Date().toISOString()}')`);
+q(`INSERT INTO oral_exemptions (student_id, granted_by, note, granted_at) VALUES ('${sidOf(3)}', 'test', 'speech impairment', '${new Date().toISOString()}')`);
 g = await post('/api/grade', { code, attemptId: id, items: [{ qid: items[2], answer: answer(2, 'met'), typed: true }] });
 ok(g.status === 200 && g.body.items[0].verdict === 'met', 'once CTS excuses the student, a typed answer is graded', g);
 ok(q(`SELECT mode FROM oral_takes WHERE attempt_id = '${id}' AND qid = '${items[2]}'`).map((r) => r.mode).join() === 'typed', 'and kept as typed');
 fw = await follow(code, id, items[2], 'met', { typed: true });
 ok(fw.g?.body?.verdict === 'met', 'and the follow-up too', fw.g);
-q(`DELETE FROM oral_exemptions WHERE student_id = '${sidOf(2)}'`);
+q(`DELETE FROM oral_exemptions WHERE student_id = '${sidOf(3)}'`);
 
 t = await say(code, id, items[3], 'Too short to grade.');
 g = await post('/api/grade', { code, attemptId: id, items: [{ qid: items[3], answer: t.body?.transcript }] });
@@ -255,9 +261,9 @@ const st3 = (await call('GET', `/api/student/${cert}`)).body;
 ok(!st3?.textbooks?.some((x) => x.textbook === 'oral-ctsst'), 'a browser cannot claim an oral pass', st3?.textbooks);
 
 // Delete My Record removes the transcripts
-const before = q(`SELECT COUNT(*) AS n FROM oral_takes WHERE student_id = (SELECT id FROM students WHERE email = 'oral-${RUN}-2@example.test')`)[0].n;
+const before = q(`SELECT COUNT(*) AS n FROM oral_takes WHERE student_id = (SELECT id FROM students WHERE email = 'oral-${RUN}-3@example.test')`)[0].n;
 ok(before >= 6, 'the transcripts are on the record', before);
-const sid = q(`SELECT id FROM students WHERE email = 'oral-${RUN}-2@example.test'`)[0].id;
+const sid = q(`SELECT id FROM students WHERE email = 'oral-${RUN}-3@example.test'`)[0].id;
 ok((await fetch(`${BASE}/api/student/${code}`, { method: 'DELETE' })).status === 200, 'Delete My Record');
 ok(q(`SELECT COUNT(*) AS n FROM oral_takes WHERE student_id = '${sid}'`)[0].n === 0, 'removes every transcript');
 ok(q(`SELECT COUNT(*) AS n FROM oral_followups WHERE student_id = '${sid}'`)[0].n === 0, 'and every follow-up');
@@ -266,4 +272,4 @@ if (fails.length) {
   console.error(`FAIL — ${fails.length} of ${checks} oral-exam checks:\n  ${fails.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`PASS — ${checks} oral-exam checks: master's only, five units, follow-ups, four to pass, spoken (typed only if excused), three takes, two hours, flags, a day's wait, no claim, deleted with the record.`);
+console.log(`PASS — ${checks} oral-exam checks: course oral open to every track, degree oral master's only, five units, follow-ups, four to pass, spoken (typed only if excused), three takes, two hours, flags, a day's wait, no claim, deleted with the record.`);

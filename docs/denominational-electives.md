@@ -1,6 +1,6 @@
 # Denominational electives
 
-_24 Oct 2026._ There are twenty interim electives, five for each of four traditions:
+_24 Oct 2026; Anglican added 11 Dec 2026._ There are twenty-five interim electives, five for each of five traditions (the fifth, Anglican, is letter E, `CTSElecAng1`–`5`); the first twenty were:
 
 | Group | Courses | Page prefix | Drive code |
 |---|---|---|---|

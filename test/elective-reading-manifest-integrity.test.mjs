@@ -31,6 +31,11 @@ const courses = [
   ['elecrefthreereadings', 'CTSElecRef3'],
   ['elecreffourreadings', 'CTSElecRef4'],
   ['elecreffivereadings', 'CTSElecRef5'],
+  ['elecangonereadings', 'CTSElecAng1'],
+  ['elecangtworeadings', 'CTSElecAng2'],
+  ['elecangthreereadings', 'CTSElecAng3'],
+  ['elecangfourreadings', 'CTSElecAng4'],
+  ['elecangfivereadings', 'CTSElecAng5'],
 ];
 
 // Known, OPEN translation debt as of 2026-10-29, tracked in issue #201.
@@ -43,9 +48,10 @@ const courses = [
 const knownMissing = [
   // elecrefonereadings:24 and elecwestworeadings:27 fixed in #201 (Nov 2026).
   // Baptist readings v2 Swahili landed Nov 2026 (launch first, native review after).
+  // Anglican electives: Swahili complete (#599 and #609, Dec 2026).
 ].sort();
 
-test('all 20 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
+test('all 25 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
   const missing = [];
   const errors = [];
   const seen = new Set();
