@@ -50,15 +50,15 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
 
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
-   database and the certificate names all use it. Exactly 67, no two alike,
+   database and the certificate names all use it. Exactly 72, no two alike,
    and every list of courses names only those. */
 {
   const cat = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
   const ids = Object.keys(cat.completions);
-  ok(ids.length === 67 && new Set(ids).size === 67, `the Worker knows exactly 67 course IDs, none repeated (${ids.length})`);
+  ok(ids.length === 72 && new Set(ids).size === 72, `the Worker knows exactly 72 course IDs, none repeated (${ids.length})`);
   const names = new Function('window', fs.readFileSync('public/assets/js/cts-cert-names.js', 'utf8') + '; return window.CTS_COURSE_NAMES;')({});
-  ok(Object.keys(names).length === 67 && Object.keys(names).every((c) => cat.completions[c]),
-    'the certificate names use the same 67 IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
+  ok(Object.keys(names).length === 72 && Object.keys(names).every((c) => cat.completions[c]),
+    'the certificate names use the same 72 IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
   const unitCodes = Object.values(cat.courses).map((c) => c.code);
   ok(unitCodes.every((c) => cat.completions[c]) && new Set(unitCodes).size === unitCodes.length,
     'every course with unit pages has one of those IDs, and no two share one');
@@ -66,7 +66,7 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
   ok([...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].every((c) => cat.completions[c]), 'the JTS required courses and elective pool name only those IDs',
     [...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].filter((c) => !cat.completions[c]).join(' '));
   const names2 = new Set(Object.values(cat.completions).map((c) => c.name));
-  ok(names2.size === 67, 'and no two courses share a name', `${names2.size} distinct names`);
+  ok(names2.size === 72, 'and no two courses share a name', `${names2.size} distinct names`);
 }
 
 /* ---- the boundaries ------------------------------------------------------- */

@@ -128,6 +128,16 @@
      cts_textbook_<slug>_exempt. The browser never decides that by itself. */
   function mastersTrack(c) { var t = trackToken(c); return t === "mdiv" || t === "thm" || t === "mth" || t === "jts"; }
   function textbookPassed(slug) { return !!get("cts_textbook_" + slug + "_passed"); }
+  /* A test is passed by its own pass, or by a pass on an earlier test it
+     accepts (`accepts`, from worker/catalog.json: the textbook this one
+     replaced -- Dr. Cook, 17 Oct 2026). The Worker applies the same rule
+     (worker/awards.js testPassed). */
+  function testPassed(t) {
+    if (textbookPassed(t.slug)) return true;
+    var a = t.accepts || [];
+    for (var i = 0; i < a.length; i++) if (textbookPassed(a[i])) return true;
+    return false;
+  }
   function testsOf(c) {
     if (!c) return [];
     var map = window.CTS_REQUIRED_TESTS, code = String(c.code || "").toUpperCase();
@@ -158,7 +168,7 @@
   // the tests still standing between a master's student and this course, in order
   function pendingTests(c) {
     if (!c || !mastersTrack(c)) return [];
-    return testsOf(c).concat(assessmentsOf(c)).filter(function (t) { return t && t.slug && testCounts(t) && !textbookPassed(t.slug); });
+    return testsOf(c).concat(assessmentsOf(c)).filter(function (t) { return t && t.slug && testCounts(t) && !testPassed(t); });
   }
   function textbookHolds(c) { return pendingTests(c).length > 0; }
 

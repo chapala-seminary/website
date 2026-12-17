@@ -17,7 +17,9 @@
  * not yet in force), and not where the student record held a master's
  * completion of the course before it (cts_textbook_<slug>_exempt, kept by
  * cts-sync.js from what the Worker says). Without that script the page's own
- * data-textbook attributes are the one test, as before.
+ * data-textbook attributes are the one test, as before. The course oral exam
+ * (kind "oral", from 1 Jan 2027) holds the diploma the same way; when it is
+ * the last thing left the note is in the reader's language (seven).
  */
 (function () {
   "use strict";
@@ -53,7 +55,12 @@
     if (isNaN(from) || Date.now() < from) return false;
     return !get("cts_textbook_" + t.slug + "_exempt");
   }
-  function pending() { return tests.filter(function (t) { return counts(t) && !get("cts_textbook_" + t.slug + "_passed"); }); }
+  /* Passed by its own pass, or by a pass on an earlier test it accepts
+     (`accepts`: the textbook this one replaced; worker/awards.js testPassed). */
+  function passed(t) {
+    return [t.slug].concat(t.accepts || []).some(function (s) { return !!get("cts_textbook_" + s + "_passed"); });
+  }
+  function pending() { return tests.filter(function (t) { return counts(t) && !passed(t); }); }
   function track() {
     var s = {}; try { s = JSON.parse(get("cts_student") || "null") || {}; } catch (e) {}
     return String(get("cts_track") || s.track || s.program || "").toLowerCase();
@@ -111,8 +118,27 @@
     shown = state;
     note.style.display = hold ? "" : "none";
     if (!hold) return;
+    var orals = left.filter(function (t) { return t.kind === "oral"; });
     var finalPaper = left.filter(function (t) { return t.kind === "final" || t.kind === "paper"; });
-    left = left.filter(function (t) { return t.kind !== "final" && t.kind !== "paper"; });
+    left = left.filter(function (t) { return t.kind !== "final" && t.kind !== "paper" && t.kind !== "oral"; });
+    /* Only the course oral exam is left (required on the master's tracks from
+       1 Jan 2027; Dr. Cook, 12 Dec 2026): said in the reader's language. */
+    if (!left.length && !finalPaper.length && orals.length) {
+      var ORAL_HOLD = {
+        en: ["The oral exam is still to pass.", "On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when its oral exam is passed as well.", "Take the oral exam"],
+        es: ["Falta el examen oral.", "En los trayectos M.Div. y Th.M. este curso se completa, y su certificado se emite, cuando también se aprueba el examen oral.", "Presentar el examen oral"],
+        fr: ["L’examen oral reste à réussir.", "Dans les parcours M.Div. et Th.M., ce cours est terminé, et son certificat délivré, quand l’examen oral est aussi réussi.", "Passer l’examen oral"],
+        sw: ["Mtihani wa mdomo bado haujafaulu.", "Katika programu za M.Div. na Th.M. kozi hii inakamilika, na cheti chake kutolewa, mtihani wake wa mdomo ukifaulu pia.", "Fanya mtihani wa mdomo"],
+        pt: ["Falta o exame oral.", "Nos programas M.Div. e Th.M. este curso se conclui, e seu certificado é emitido, quando o exame oral também é aprovado.", "Fazer o exame oral"],
+        ta: ["வாய்மொழித் தேர்வு இன்னும் தேர்ச்சி பெறவில்லை.", "M.Div., Th.M. பாதைகளில் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் இந்தப் பாடநெறி நிறைவடைந்து சான்றிதழ் வழங்கப்படும்.", "வாய்மொழித் தேர்வை எழுதுங்கள்"],
+        ht: ["Egzamen oral la poko pase.", "Nan pwogram M.Div. ak Th.M. yo, kou sa a fini, e yo bay sètifika li, lè egzamen oral li pase tou.", "Pase egzamen oral la"]
+      };
+      var ol = isEs() ? "es" : String(get("cts_lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+      var w = ORAL_HOLD[ol] || ORAL_HOLD.en;
+      note.innerHTML = "<strong>" + w[0] + "</strong> " + w[1] + ' <a href="/CTSOralExam.html?course=' + encodeURIComponent(orals[0].course || "") + '">' + w[2] + "</a>";
+      return;
+    }
+    var oralLink = orals.length ? ' &nbsp;·&nbsp; <a href="/CTSOralExam.html?course=' + encodeURIComponent(orals[0].course || "") + '">' + (isEs() ? "El examen oral (también obligatorio)" : "The oral exam (also required)") + "</a>" : "";
     if (!left.length) {
       var fin = finalPaper.filter(function (t) { return t.kind === "final"; })[0], pap = finalPaper.filter(function (t) { return t.kind === "paper"; })[0];
       var es = isEs(), links = [];
@@ -121,6 +147,7 @@
       note.innerHTML = es
         ? "<strong>" + (fin && pap ? "Faltan el examen final y la tarea ministerial." : fin ? "Falta el examen final de síntesis." : "Falta la tarea ministerial.") + "</strong> En los trayectos M.Div. y Th.M. este curso se completa, y su certificado se emite, cuando también se aprueba" + (fin && pap ? "n ambos" : "") + ". " + links.join(" &nbsp;·&nbsp; ")
         : "<strong>" + (fin && pap ? "The final exam and the ministry paper are still to pass." : fin ? "The final synthesis exam is still to pass." : "The ministry paper is still to pass.") + "</strong> On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when " + (fin && pap ? "both are" : "it is") + " passed as well. " + links.join(" &nbsp;·&nbsp; ");
+      note.innerHTML += oralLink;
       return;
     }
     if (left.length > 1) {
@@ -131,6 +158,7 @@
           '<a href="' + tb.page + 'Test.html">Examen del libro</a> &nbsp;·&nbsp; <a href="' + rd.page + 'Test.html">Examen de lecturas requeridas</a>'
         : "<strong>Two tests are still to pass.</strong> On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when the textbook test and the required-reading test are both passed as well; each is passed on its own. " +
           '<a href="' + tb.page + 'Test.html">The textbook test</a> &nbsp;·&nbsp; <a href="' + rd.page + 'Test.html">The required-reading test</a>';
+      note.innerHTML += oralLink;
       return;
     }
     reading = left[0].kind === "reading";
@@ -146,6 +174,7 @@
         '<a href="' + page + 'Test.html">Presentar el examen del libro</a> &nbsp;·&nbsp; <a href="' + page + '.html">Leer el libro</a>'
       : "<strong>The textbook test is still to pass.</strong> On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when the textbook test is passed as well. " +
         '<a href="' + page + 'Test.html">Take the textbook test</a> &nbsp;·&nbsp; <a href="' + page + '.html">Read the textbook</a>';
+    note.innerHTML += oralLink;
   }
   function start() {
     gate();

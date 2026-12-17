@@ -6,7 +6,7 @@
  *   node tools/build-elective-textbook.mjs <CODE> --write
  *     [--content DIR]   default $ELECTIVE_CONTENT or ../elective-content (beside this repo)
  *
- * CODE is A-C1 … D-C5; the course is tools/import-electives.mjs prefixOf(CODE)
+ * CODE is A-C1 … E-C5; the course is tools/import-electives.mjs prefixOf(CODE)
  * (A-C1 -> CTSElecPC1). The book's slug and page are letters only, as
  * cts-sync.js and the textbook routes require: elec<tag><one..five> and
  * CTSTextbookElec<Tag><One..Five> (elecpcone, CTSTextbookElecPCOne).
@@ -59,7 +59,7 @@ const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--conte
 const CORE = { ISLAM: { prefix: 'CTSIslam', slug: 'islamtext', page: 'CTSTextbookIslam' },
                ST2: { prefix: 'CTSST2', slug: 'sttwotext', page: 'CTSTextbookSTTwo' } }[CODE];
 const ISLAM = !!CORE;   // a core course, not an elective
-if (!CODE || !(ISLAM || /^[A-D]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-textbook.mjs <A-C1 … D-C5 | ISLAM | ST2> [--write] [--content DIR]'); process.exit(2); }
+if (!CODE || !(ISLAM || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-textbook.mjs <A-C1 … E-C5 | ISLAM | ST2> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'textbook');
 const DIR = path.join(path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content')), CODE, 'textbook');
 const LANGS = ['en', 'es', 'fr'];

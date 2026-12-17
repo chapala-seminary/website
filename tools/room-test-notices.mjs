@@ -32,6 +32,12 @@ const tbNotice = (b, reading = true) => {
   reading = reading
     ? { en: ' It is separate from the reading test on the five digests below: passing one does not pass the other. On the M.Div. and Th.M. tracks both tests are being introduced; each test\'s page says whether it is in force yet. Until then any student may take them, and a pass is kept in your record.', es: ' Es distinto del examen de lecturas sobre los cinco resúmenes que siguen: aprobar uno no aprueba el otro. En los trayectos M.Div. y Th.M. ambos exámenes se están introduciendo; la página de cada examen indica si ya está en vigor. Mientras tanto cualquier estudiante puede presentarlos, y su aprobación queda en su expediente.' }
     : { en: " On the M.Div. and Th.M. tracks this test is being introduced; its page says whether it is in force yet. Until then any student may take it, and a pass is kept in your record.", es: ' En los trayectos M.Div. y Th.M. este examen se está introduciendo; su página indica si ya está en vigor. Mientras tanto cualquier estudiante puede presentarlo, y su aprobación queda en su expediente.' };
+  /* An earlier textbook this one replaced (countsAs, src/content.config.ts):
+     optional reading now; its test stays open and a pass on either counts. */
+  const earlier = books.filter((x) => x.countsAs === b.slug).map((o) => ({
+    en: ` The earlier textbook, <a href="/${o.page}.html">${o.title.en}</a>, is now optional reading. <a href="/${o.page}Test.html">Its test</a> is still open: a pass on either textbook test counts, so a student who passed the earlier test keeps that credit.`,
+    es: ` El libro de texto anterior, <a href="/${o.page}.html">${o.title.es}</a>, es ahora lectura opcional. <a href="/${o.page}Test.html">Su examen</a> sigue abierto: cuenta la aprobación de cualquiera de los dos exámenes del libro de texto, de modo que el estudiante que aprobó el examen anterior conserva ese crédito.` }));
+  reading = { en: (reading.en ?? '') + earlier.map((e) => e.en).join(''), es: (reading.es ?? '') + earlier.map((e) => e.es).join('') };
   return `<!-- CTS-TEXTBOOK-TEST (tools/room-test-notices.mjs) -->
 <div class="notice" id="cts-textbook"><span class="lang-en block"><strong>The Master's textbook test:</strong> read <a href="/${b.page}.html">${b.title.en}</a>, then take <a href="/${b.page}Test.html">its test</a>: ${kind.en}, drawn from forty; eighteen right passes. Each answer is marked right or wrong at once. Correct answers and explanations are available after the attempt passes.${reading.en ?? ''}</span><span class="lang-es block"><strong>El examen del libro de texto de maestría:</strong> lea <a href="/${b.page}.html">${b.title.es}</a> y luego presente <a href="/${b.page}Test.html">su examen</a>: ${kind.es}, tomadas de cuarenta; se aprueba con dieciocho. Cada respuesta se marca como correcta o incorrecta en seguida. Las respuestas correctas y las explicaciones están disponibles después de aprobar el intento.${reading.es ?? ''}</span></div>
 <!-- /CTS-TEXTBOOK-TEST -->
@@ -50,7 +56,7 @@ for (const r of readings.filter((x) => 'requiredFrom' in x)) {
   s = s.replace(/^<!-- [^\n]*textbook exam[^\n]*-->\n<div class="notice cts-textbook-test-pilot">\n[\s\S]*?\n<\/div>\n/m, '');
   s = s.replace(/ A separate required textbook exam has not been activated\./, '').replace(/ Todavía no se ha activado un examen obligatorio de este libro\./, '');
   s = s.replace(/<!-- CTS-TEXTBOOK-TEST [^\n]*-->\n[\s\S]*?<!-- \/CTS-TEXTBOOK-TEST -->\n/, '');
-  const b = books.find((x) => x.course === r.course && 'requiredFrom' in x);
+  const b = books.find((x) => x.course === r.course && 'requiredFrom' in x && !x.countsAs);
   if (b) s = tbNotice(b) + s;
   // an existing reading-test notice is left as it is (Pentecostalism's pilot wording)
   if (/<div class="notice" id="cts-required">/.test(s)) { /* keep */ }
@@ -62,7 +68,7 @@ for (const r of readings.filter((x) => 'requiredFrom' in x)) {
 }
 /* A course with a new textbook test but no reading test yet: the textbook
    notice goes at the top of the course's reading room, <course>Readings. */
-for (const b of books.filter((x) => 'requiredFrom' in x && !readings.some((r) => r.course === x.course && 'requiredFrom' in r))) {
+for (const b of books.filter((x) => 'requiredFrom' in x && !x.countsAs && !readings.some((r) => r.course === x.course && 'requiredFrom' in r))) {
   const file = `src/body/rooms/${b.course}Readings.html`;
   if (!fs.existsSync(file)) { console.log(`${b.slug}: no room ${file}; the units and the book page carry the test`); continue; }
   const before = fs.readFileSync(file, 'utf8');

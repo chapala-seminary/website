@@ -86,9 +86,11 @@ async function startAttempt(request, env, h) {
   const scope = await loadScope(env, String(b.scope || ''));
   if (!scope) throw new h.HttpError(400, 'unknown test: its answer keys may not be on the server yet');
   const lang = LANGS.includes(b.lang) ? b.lang : LANGS.includes(student.lang) ? student.lang : 'en';
-  // The oral exam is for the master's tracks (and the JTS track): worker/grading/oral.js.
-  if (isOralScope(scope) && !oralAllowed(trackOf(student)))
-    return h.json({ error: "the oral exam is for students on a master's track", track: trackOf(student) }, 403);
+  // The degree oral is for the master's tracks (and the JTS track); a course oral
+  // is open to every track, as optional practice below the master's level
+  // (Dr. Cook, 12 Dec 2026): worker/grading/oral.js oralAllowed.
+  if (isOralScope(scope) && !oralAllowed(trackOf(student), scope.type))
+    return h.json({ error: "the degree oral exam is for students on a master's track", track: trackOf(student) }, 403);
   // The degree oral opens once the degree's courses are on the record.
   if (scope.type === 'od') {
     const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];

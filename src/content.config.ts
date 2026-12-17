@@ -303,6 +303,12 @@ const textbooks = defineCollection({
     // course completion is held by it. Omitted means old mandatory textbook.
     requiredFrom: z.string().refine((v) => /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v)),
       { message: 'requiredFrom must be an ISO date/time' }).nullable().optional(),
+    /* An earlier textbook of the course, replaced by the one named here (its
+       slug). Its test stays open, and a pass on it counts as a pass on the
+       new book's test, so no student loses credit (Dr. Cook, 17 Oct 2026:
+       Christian Education, Trumbull -> Jones). It is no longer a requirement
+       of its own: tools/gen-worker-catalog.mjs, worker/awards.js. */
+    countsAs: z.string().regex(/^[a-z]+$/).optional(),
     // a further language (fr) is the English markup with its words translated
     body: z.object({ en: bookHtml, es: bookHtml }).catchall(bookHtml),
     tr: fieldTranslations.optional(),
@@ -433,6 +439,12 @@ const finals = defineCollection({
     keys: z.literal('private'),
     pass: z.object({ fill: z.number().int().positive(), sa: z.number().int().positive() }),
     maxChars: z.number().int().min(4000).max(12000),
+    /* A final rewritten after its questions were published: the slug of the
+       final that replaced it (a new slug, since stored grades are matched by
+       question id). Its page stays reachable but is no longer linked; a
+       final is never a requirement, so nothing else changes
+       (tools/gen-worker-catalog.mjs; readings v2, 11 Dec 2026). */
+    replacedBy: z.string().regex(/^[a-z0-9]+final$/).optional(),
     fill: z.array(finalPrompt.refine((q) => Object.values(q.prompt).every(oneBlank), { message: `a fill-in prompt must contain exactly one blank, written ${BLANK}` })).min(1),
     sa: z.array(finalPrompt).min(1),
   }).strict(),

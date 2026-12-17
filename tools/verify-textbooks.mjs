@@ -119,6 +119,8 @@ for (const b of books) {
     }
   }
   // the course links to its book: every unit of a unit course, or the single page
+  // (not a replaced textbook, countsAs: the reading room offers it as optional reading)
+  if (b.countsAs) continue;
   const card = courses[b.course];
   const unitList = units[b.course];
   const pages = unitList ? unitList.map((n) => `${b.course}Unit${n}.html`) : [card.entry];

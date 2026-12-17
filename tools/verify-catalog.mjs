@@ -103,13 +103,13 @@ const ADDED = [
 ];
 /* The lead spells the course count out in words; the reference says forty-four. */
 const COUNT = [
-  ["Forty-four courses", "Sixty-seven courses"],  // 45 on 3 Oct, 65 on 24 Oct, 66 on 7 Nov, 67 on 8 Dec 2026
-  ["Cuarenta y cuatro cursos", "Sesenta y siete cursos"],
+  ["Forty-four courses", "Seventy-two courses"],  // 45 on 3 Oct, 65 on 24 Oct, 66 on 7 Nov, 67 on 8 Dec, 72 on 11 Dec 2026
+  ["Cuarenta y cuatro cursos", "Setenta y dos cursos"],
   /* 13 Oct 2026: the site is in three languages, so the lead no longer says "bilingual". */
   /* 3 Nov 2026: English and Spanish, with French and Swahili translations still being reviewed. */
   /* 26 Nov 2026: Portuguese and Tamil added to the list of translations. */
-  ["each complete and bilingual.", "each complete, in English and Spanish, with French, Swahili, Portuguese and Tamil translations being reviewed."],
-  ["cada uno completo y bilingüe.", "cada uno completo, en inglés y español, con traducciones al francés, al suajili, al portugués y al tamil en revisión."],
+  ["each complete and bilingual.", "each complete, in English and Spanish, with French, Swahili, Portuguese, Tamil and Haitian Creole translations being reviewed."],
+  ["cada uno completo y bilingüe.", "cada uno completo, en inglés y español, con traducciones al francés, al suajili, al portugués, al tamil y al criollo haitiano en revisión."],
 ];
 
 const [origFile = REF, builtFile = 'dist/index.html'] = process.argv.slice(2);
@@ -162,6 +162,7 @@ for (const [key, after] of ADDED) {
    five, after the last original group. */
 const ADDED_GROUPS = [
   'pentecostal-charismatic-electives', 'baptist-electives', 'wesleyan-electives', 'reformed-electives',
+  'anglican-electives',   // 11 Dec 2026: five Anglican electives, a fifth group
 ];
 {
   const groups = JSON.parse(fs.readFileSync('src/data/catalog-groups.json', 'utf8'));

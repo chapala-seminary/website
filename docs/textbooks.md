@@ -101,6 +101,30 @@ Flood was probably not global); Machen, *The Literature and History of New
 Testament Times* (CTSNT); Bruce, *The Training of the Twelve* (CTSLOC);
 Trumbull, *Teaching and Teachers* (CTSCE).
 
+### A replaced textbook: either test counts (Christian Education, Dec 2026)
+
+Dr. Cook decided on 17 Oct 2026 (confirmed 10 Dec) that Christian Education's
+textbook is Karen E. Jones, *Curriculum Development for Christian Ministry*
+(PALNI Open Press, 2025, CC BY 4.0), read as a CTS digest of chapters 1, 2, 3,
+5 and 7 (`curriculumjones`, `CTSTextbookCurriculumJones`). Trumbull stays on
+the site as optional reading, with its page, its test and its slug
+(`teaching`), so no URL breaks and no recorded pass is touched.
+
+`src/content/textbooks/teaching.json` says `"countsAs": "curriculumjones"`.
+That one field means: this book is no longer a requirement of its own, and a
+pass on its test is a pass on the named book's test. `tools/gen-worker-catalog.mjs`
+leaves the old slug out of the course's `tests` and writes
+`accepts: ["teaching"]` on the new book, in `worker/catalog.json` and in
+`cts-required-tests.js`. The Worker (`worker/awards.js` `testPassed`) and the
+browser (`cts-record.js`, `cts-textbook-gate.js`) then take a pass on either
+slug. Nothing is copied or rewritten in `textbook_results`. The new test
+takes the old one's place under the activation default
+(`worker/test-activation.js`). `test/either-textbook.test.mjs` holds the rule.
+
+Jones's text is CC BY 4.0: the page credits her, links the license and says
+the digest is CTS's summary and translation. Her book's illustrations are
+© Dennis Jones under CC BY-NC-SA and are not used.
+
 Six more (11 Oct): Torrey, *How to Study the Bible* (CTSHermeneutics);
 Fisher, *The Grounds of Theistic and Christian Belief*, 1902 (CTSApol);
 Taylor, *The Ministry of the Word* (CTSEvanPreach); Allen, *Missionary

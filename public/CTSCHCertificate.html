@@ -149,7 +149,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   </div>
   <div class="actions">
     <button id="print-btn" type="button"><span class="en-only">Print Certificate</span><span class="es-only">Imprimir Certificado</span><span class="fr-only">Imprimer le certificat</span></button>
-    <button id="back-btn" type="button" class="secondary"><span class="en-only">Back to Unit 10</span><span class="es-only">Volver a Unidad 10</span><span class="fr-only">Retour à l’unité 10</span></button>
+    <button id="back-btn" type="button" class="secondary"><span class="en-only">Back to Unit 11</span><span class="es-only">Volver a Unidad 11</span><span class="fr-only">Retour à l’unité 11</span></button>
   </div>
 </div>
 
@@ -248,7 +248,8 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
         <li>Unit 7 &mdash; The Reformation (1517&ndash;1600) &mdash; Sixteenth Great Century of Preaching</li>
         <li>Unit 8 &mdash; Post-Reformation, Puritanism, Pietism, First Great Awakening (1600&ndash;1750)</li>
         <li>Unit 9 &mdash; The Missionary Century and the Pulpit Princes (1792&ndash;1900) &mdash; Nineteenth Great Century of Preaching</li>
-        <li>Unit 10 &mdash; The Twentieth and Twenty-First Centuries (Capstone)</li>
+        <li>Unit 10 &mdash; The Twentieth and Twenty-First Centuries</li>
+        <li>Unit 11 &mdash; The Church of the Global South (Capstone)</li>
       </ol>
       <ol class="es-only">
         <li>Unidad 1 &mdash; &iquest;Por qu&eacute; la Historia de la Iglesia? La Era Apost&oacute;lica (30&ndash;100 d.C.)</li>
@@ -260,7 +261,8 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
         <li>Unidad 7 &mdash; La Reforma (1517&ndash;1600) &mdash; Siglo Diecis&eacute;is de la Predicaci&oacute;n</li>
         <li>Unidad 8 &mdash; Post-Reforma, Puritanismo, Pietismo, Primer Gran Avivamiento (1600&ndash;1750)</li>
         <li>Unidad 9 &mdash; El Siglo Misionero y los Pr&iacute;ncipes del P&uacute;lpito (1792&ndash;1900) &mdash; Diecinueve Gran Siglo de la Predicaci&oacute;n</li>
-        <li>Unidad 10 &mdash; Los Siglos Veinte y Veintiuno (Capstone)</li>
+        <li>Unidad 10 &mdash; Los Siglos Veinte y Veintiuno</li>
+        <li>Unidad 11 &mdash; La Iglesia del Sur Global (Capstone)</li>
       </ol><ol class="fr-only">
         <li>Unité 1 &mdash; Pourquoi l’histoire de l’Église&#8239;? L’âge apostolique (30&ndash;100 apr. J.-C.)</li> <li>Unité 2 &mdash; Pères apostoliques, persécutions et apologistes (100&ndash;313)</li> <li>Unité 3 &mdash; Hérésies, conciles et christianisme impérial (313&ndash;451) &mdash; quatrième grand siècle de la prédication</li> <li>Unité 4 &mdash; Augustin, le monachisme et la chute de Rome (354&ndash;500)</li> <li>Unité 5 &mdash; L’Église médiévale (600&ndash;1300)</li> <li>Unité 6 &mdash; La crise de la fin du Moyen Âge et les précurseurs (1300&ndash;1500)</li> <li>Unité 7 &mdash; La Réforme (1517&ndash;1600) &mdash; seizième grand siècle de la prédication</li> <li>Unité 8 &mdash; Post-Réforme, puritanisme, piétisme et le Premier Grand Réveil (1600&ndash;1750)</li> <li>Unité 9 &mdash; Le siècle missionnaire et les princes de la chaire (1792&ndash;1900) &mdash; dix-neuvième grand siècle de la prédication</li> <li>Unité 10 &mdash; Les XX<sup>e</sup> et XXI<sup>e</sup> siècles (synthèse finale)</li>
       </ol>
@@ -299,7 +301,8 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   // Read progress
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem('cts_ch_progress') || '{}'); } catch(e) { progress = {}; }
-  const allDone = [1,2,3,4,5,6,7,8,9,10].every(n => progress['unit' + n]);
+  // Unit 11 was added in Dec 2026: a course completion already recorded with units 1-10 keeps the course (src/data/unit-legacy.json).
+  const allDone = [1,2,3,4,5,6,7,8,9,10,11].every(n => progress['unit' + n]) || (function(){var c=[];['cts_done_codes','cts_mdiv_done_codes','cts_thm_done_codes'].forEach(function(k){try{var a=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(a))c=c.concat(a);}catch(e){}});return c.map(String).map(function(x){return x.toUpperCase();}).indexOf('CTSCH')!==-1&&[1,2,3,4,5,6,7,8,9,10].every(function(n){return progress['unit'+n];});})();
 
   // Read student name
   let student = null;
@@ -311,7 +314,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
 
   // Back button (always to U10)
   document.getElementById('back-btn').addEventListener('click', () => {
-    window.location.href = 'CTSCHUnit10.html';
+    window.location.href = 'CTSCHUnit11.html';
   });
 
   // Print button
@@ -324,7 +327,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
     partialMsg.style.display = 'block';
     const statusDiv = document.getElementById('units-status');
     let firstUndone = 1;
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= 11; n++) {
       const pill = document.createElement('div');
       pill.className = 'unit-pill';
       pill.textContent = 'U' + n;
@@ -340,7 +343,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
       statusDiv.appendChild(pill);
     }
     // Find first undone for the Continue button
-    for (let n = 1; n <= 10; n++) {
+    for (let n = 1; n <= 11; n++) {
       if (!progress['unit' + n]) { firstUndone = n; break; }
     }
     document.getElementById('go-btn').addEventListener('click', () => {
@@ -416,7 +419,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   <script src="cts-track.js" defer></script>
   <script src="cts-curriculum.js?v=20260915a" defer></script>
 <script src="assets/js/cts-sync.js" defer></script>
-<script src="assets/js/cts-required-tests.js?v=3e63a52b82" defer></script>
+<script src="assets/js/cts-required-tests.js?v=1be375c0a4" defer></script>
 <script src="assets/js/cts-textbook-gate.js" defer></script>
 <script src="assets/js/cts-certify.js" defer></script>
 <script src="assets/js/cts-cert-pdf.js" defer></script>

@@ -12,7 +12,7 @@ assert.ok(begin !== -1 && end > begin, 'liveSubmit source is present');
 const create = new Function('state', 'with (state) {\n' + source.slice(begin, end) + '\nreturn liveSubmit;\n}');
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
-function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectAt = 0 } = {}) {
+function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectAt = 0, shortQids = [], doomed = false } = {}) {
   const log = { grades: [], submit: 0, errors: [], saves: 0, result: null };
   const fill = Array.from({ length: fillCount }, (_, i) => ({ qid: 'fill-' + i }));
   const sa = Array.from({ length: saCount }, (_, i) => ({ qid: 'sa-' + i }));
@@ -23,6 +23,7 @@ function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectA
     saAnswers: new Array(saCount).fill('A synthetic answer with many words used only to test that the transport acknowledges the answer.'),
     unitPassed: false,
     lockedMinutes: () => 0,
+    cannotPass: () => (doomed ? { en: 'synthetic' } : null),
     saCounts: () => true,
     renderQuestions: () => {},
     saveState: () => { log.saves++; },
@@ -40,6 +41,8 @@ function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectA
         const n = log.grades.push(items.map((it) => it.qid));
         if (n === rejectAt) throw new Error('synthetic interrupted grade request');
         if (n === failAt) return { ok: false, status: 503, data: { error: 'synthetic outage' } };
+        const tooShort = items.filter((it) => shortQids.includes(it.qid)).map((it) => it.qid);
+        if (tooShort.length) return { ok: false, status: 422, data: { error: 'short', needsExpansion: tooShort } };
         const sent = n === omitAt ? items.slice(0, -1) : items;
         return { ok: true, status: 200, data: { items: sent.map((it) => ({
           qid: it.qid, verdict: it.qid.startsWith('sa-') ? 'met' : 'right'
@@ -108,4 +111,23 @@ test('twenty mixed written answers preserve ordering, five per server request', 
   assert.equal(x.log.submit, 1);
   assert.equal(Object.keys(x.state.live.fillRes).length, 10);
   assert.equal(Object.keys(x.state.live.saRes).length, 10);
+});
+
+test('an attempt that cannot pass is recorded even when a written answer is too short to grade', async () => {
+  const x = scenario({ doomed: true, shortQids: ['sa-1', 'sa-7'] });
+  x.run(); await x.wait();
+  assert.equal(x.log.errors.length, 0);
+  assert.equal(x.log.submit, 1);
+  // the long answers are still graded (and kept for a retake); the short ones are left out
+  assert.equal(Object.keys(x.state.live.saRes).length, 8);
+  assert.ok(!('sa-1' in x.state.live.saRes) && !('sa-7' in x.state.live.saRes));
+  assert.equal(x.state.saAnswers[1].length > 0, true, 'the student text is kept');
+});
+
+test('an attempt that can still pass asks for the short answer to be expanded, and is not submitted', async () => {
+  const x = scenario({ doomed: false, shortQids: ['sa-1'] });
+  x.run(); await x.wait();
+  assert.equal(x.log.submit, 0);
+  assert.equal(x.log.errors.length, 1);
+  assert.equal(x.log.errors[0].status, 422);
 });

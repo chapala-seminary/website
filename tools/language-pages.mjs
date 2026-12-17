@@ -247,7 +247,7 @@ export function buildLanguagePages(dir) {
       if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
         if (!h.querySelector('meta[name="robots"]')) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
-        b.insertAdjacentHTML('afterbegin', '<aside class="cts-translation-pending" lang="fr">Traduction provisoire publiée pour relecture. Des corrections peuvent encore être apportées ; cochez « Afficher l’anglais » pour voir le texte de référence. Une traduction à améliorer ? Écrivez-nous à <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a>.' + (asks ? ' Vos réponses sont acceptées en français ou en anglais.' : '') + '</aside>');
+        b.insertAdjacentHTML('afterbegin', '<aside class="cts-translation-pending" lang="fr">Traduction provisoire préparée avec l’aide de l’IA et encore en cours de relecture. Si un terme vous semble peu clair, cochez « Afficher l’anglais » ou comparez avec l’espagnol, et écrivez-nous à <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a>.' + (asks ? ' Vos réponses sont acceptées en français ou en anglais.' : '') + '</aside>');
       }
       if (notice) { const main = root.querySelector('main'); if (main) main.insertAdjacentHTML('afterbegin', notice); else b.insertAdjacentHTML('afterbegin', notice); }
       // Language script must run before any legacy page initialization.

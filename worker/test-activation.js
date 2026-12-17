@@ -43,6 +43,7 @@ export function activatedTests(env, tests = catalog.textbooks) {
   const date = env.MASTER_TESTS_ACTIVE_FROM || env.MASTER_TESTS_ACTIVATION;
   if (!date || Number.isNaN(Date.parse(date)) || Date.parse(date) > Date.now()) return {};
   return Object.fromEntries(Object.entries(tests)
-    .filter(([slug, t]) => t.requiredFrom === null && !PENDING_FACULTY_REVIEW.has(slug) && !ELECTIVE_TESTS_PENDING.has(slug) && !NEW_COURSE_TESTS_PENDING.has(slug))
+    // (a replaced textbook, countsAs, is never required: its pass counts for the book that replaced it)
+    .filter(([slug, t]) => t.requiredFrom === null && !t.countsAs && !PENDING_FACULTY_REVIEW.has(slug) && !ELECTIVE_TESTS_PENDING.has(slug) && !NEW_COURSE_TESTS_PENDING.has(slug))
     .map(([slug]) => [slug, date]));
 }

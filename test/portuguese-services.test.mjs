@@ -34,7 +34,7 @@ test('Portuguese messages keep language, query and fragment across devices', () 
   }
   assert.match(messages[1].text, /\/pt\/cts-backup.html\?cts_lang=pt/);
   assert.match(messages[2].text, /\/pt\/verify\/0123456789/);
-  assert.match(messages[3].text, /\/pt\/CTSUnit1.html\?cts_lang=pt/);
+  assert.match(messages[3].text, /\/pt\/CTSNTUnit1.html\?cts_lang=pt/);
   assert.match(messages[4].text, /Panorama do Antigo Testamento, Unidade 1/);
   assert.match(messages[6].text, /Agora você concluiu o curso/);
   assert.match(messages[6].text, /Comentário de teste/);

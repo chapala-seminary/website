@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooks in the Mind — Part II — CTS Reading / Lectura CTS</title>
+<style>
+  :root{--ink:#20242b; --soft:#5a6270; --line:#e0ddd4; --paper:#fbf9f4; --accent:#20492e; --chip:#eef1ee; --chipink:#3d5540; --note:#eef2ec;}
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.62; font-size:18px; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:44rem; margin:0 auto; padding:2rem 1.25rem 4rem;}
+  header.doc{border-bottom:2px solid var(--line); padding-bottom:1.1rem; margin-bottom:1.4rem;}
+  h1{font-size:1.7rem; line-height:1.25; margin:.2rem 0 .5rem;}
+  .sub{color:var(--soft); font-style:italic; margin:0 0 .8rem; font-size:1.02rem;}
+  .src{font-size:.9rem; color:var(--soft); margin:.2rem 0;}
+  .chips{margin:.7rem 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.4rem;}
+  .chips li{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:.74rem; letter-spacing:.02em; background:var(--chip); color:var(--chipink); border:1px solid #d6ddd6; border-radius:999px; padding:.2rem .6rem;}
+  .note{background:var(--note); border-left:3px solid var(--accent); padding:.9rem 1rem; margin:1.4rem 0; font-size:.96rem; line-height:1.55;}
+  .note b{color:var(--accent);}
+  h2{font-size:1.18rem; margin:2rem 0 .5rem; padding-top:.3rem; border-top:1px solid var(--line);}
+  h2 .n{color:var(--accent); font-weight:normal; margin-right:.4rem;}
+  p{margin:0 0 1rem;}
+  blockquote{margin:1.2rem 0; padding:.2rem 0 .2rem 1rem; border-left:3px solid var(--line); font-style:italic; color:#333; font-size:1.05rem;}
+  .reflect{background:#eef2ec; padding:.9rem 1rem; border-radius:6px; margin:1.3rem 0;}
+  footer.doc{margin-top:2.4rem; padding-top:1rem; border-top:2px solid var(--line); font-size:.84rem; color:var(--soft); line-height:1.5;}
+  .toggle{position:sticky; top:0; z-index:5; background:var(--paper); padding:.5rem 0 .6rem; margin:-.5rem 0 1rem; border-bottom:1px solid var(--line); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:none;}
+  .toggle button{font:inherit; font-size:.85rem; cursor:pointer; border:1px solid #cfd4cb; background:#fff; color:var(--ink); padding:.35rem .9rem; border-radius:999px; margin-right:.4rem;}
+  .toggle button[aria-pressed="true"]{background:var(--accent); color:#fff; border-color:var(--accent);}
+  .lang-es{border-top:3px double var(--line); margin-top:2.5rem; padding-top:1rem;}
+  body.js .toggle{display:block;}
+  body.js .lang-es{border-top:none; margin-top:0; padding-top:0;}
+  body.js.show-en .lang-es{display:none;}
+  body.js.show-es .lang-en{display:none;}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <div class="toggle" role="group" aria-label="Language / Idioma">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="es" aria-pressed="false">Español</button>
+  </div>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <div class="lang lang-en">
+    <header class="doc">
+      <h1>Hooks in the Mind — Part II</h1>
+      <p class="sub">A Chapala Theological Seminary reading — a master’s-level continuation: Charles Simeon on what to preach, from Paul’s resolve to know nothing but Christ crucified</p>
+      <p class="src">A study compiled by AI under the supervision of Chapala Theological Seminary, Part II, anchored in Charles Simeon, <em>Horae Homileticae</em>, discourse 1933, on 1 Corinthians 2:2, “Christ Crucified, or Evangelical Religion Described,” public domain, and in Scripture.</p>
+      <ul class="chips">
+        <li>Anglican Pastoral Ministry, Preaching and Mission in Africa</li>
+        <li>Master’s level</li>
+      </ul>
+    </header>
+
+    <div class="note">
+      <b>For master’s students.</b> This continues the reading of the same name in the Reading Room. Read Part I there first.
+    </div>
+
+    <h2><span class="n">1.</span>From How to What</h2>
+    <p>Ryle taught <em>how</em> to preach so that people understand. But he ended with a warning: all simplicity is useless unless Christ crucified has His rightful place in the sermon. This Part II turns to <em>what</em> we preach, through a sermon by Charles Simeon (1759–1836), for fifty years vicar of Holy Trinity Church, Cambridge, and one of the founders of the Church Missionary Society. Unit 3 met Simeon’s three tests of a sermon. Here we read his great sermon on 1 Corinthians 2:2: “I determined not to know any thing among you, save Jesus Christ, and him crucified.” It is printed in his collected sermon outlines, the <em>Horae Homileticae</em>, under the title “Christ Crucified, or Evangelical Religion Described.”</p>
+
+    <h2><span class="n">2.</span>Test the Preacher by the Word</h2>
+    <p>Simeon begins with the means God uses. Since the Bible was completed, God teaches mainly “through the written word,” explained by those He has called to preach. God sent Philip to the Ethiopian and Peter to Cornelius, so that the ministry might be honoured. But this places a duty on everyone. If we drink daily from a well, we must make sure its water is pure. So hearers must test preachers “by the touchstone of the written word,” and preachers carry “an awful responsibility” to give the people “the sincere unadulterated milk of the word.” The question for all is the same: what is the truth that ministers must preach?</p>
+
+    <h2><span class="n">3.</span>Two Sides of the Cross</h2>
+    <p>Simeon explains that preaching Christ crucified does not mean always describing the painful scene of the crucifixion. It means preaching the doctrine of the cross “in all its bearings and connexions.” Paul, he says, spoke of Christ’s death in two ways: “as the ground of our hopes, and as the motive to our obedience.”</p>
+    <p>First, the cross is the only ground of hope. All people are under sin and condemned by the law; we are justified only through faith in Christ’s blood (Romans 3:25). Paul was so jealous for this that he cursed any other gospel (Galatians 1:8). Simeon walks through Ephesians 1, where every blessing is “in Christ”: chosen, adopted, accepted, redeemed, sealed. Second, the cross is the motive for holiness. “The love of Christ constraineth us” (2 Corinthians 5:14). Believers are not under the law as a way of salvation, yet they are “under the law to Christ.”</p>
+    <p>Simeon insists that both parts belong together. Without the first, the preacher builds on sand. Without the second, he would deserve the charge of an “antinomian spirit,” teaching that grace frees people to sin. Paul “forgot neither the foundation nor the superstructure.”</p>
+
+    <h2><span class="n">4.</span>What “Evangelical” Means</h2>
+    <p>In Simeon’s day the word “evangelical” was often used as an insult. He does not want to fight about a word or defend a party. But he defines the word from Scripture. Preaching is truly evangelical when Christ is set forth “as the only foundation of a sinner’s hope,” when holiness in all its branches is pressed, and when Christ’s love in dying for us is taught as “the main-spring and motive of all our obedience.” He adds a generous qualification: there are “different degrees of clearness” in different ministers, and he does not limit the word to any one system. People are evangelical in the degree that they follow Paul’s pattern.</p>
+    <p>This matters for African Anglicans, many of whom stand in the evangelical tradition of the CMS, and others in the Anglo-Catholic tradition. Simeon’s definition is not a party badge. It is a test every Anglican preacher can apply: is Christ crucified the foundation and the motive of what I preach?</p>
+
+    <h2><span class="n">5.</span>Why Paul Knew Nothing Else</h2>
+    <p>Simeon gives three reasons for Paul’s resolve. First, the cross “contained all that he was commissioned to declare”: the ministry of reconciliation (2 Corinthians 5:18). Second, it “contained all that could conduce to the happiness of man.” A person crushed by guilt, calamity or the nearness of death cannot be comforted by being told of his good works, for he never knows if they are enough. But tell him of Christ who casts out none who come, and “he wants nothing else.” Third, “nothing could be added to it without weakening or destroying its efficacy.” Even circumcision, given by God, made Christ of no profit when added as a ground of acceptance (Galatians 5:2). And even dressing up the gospel in “the enticing words of man’s wisdom” can “make the cross of Christ of none effect” (1 Corinthians 1:17). This is the deepest reason for Ryle’s simplicity.</p>
+
+    <h2><span class="n">6.</span>Know It, Adopt It, Live It</h2>
+    <p>Simeon ends with three counsels. Let us make sure we truly know Christ crucified, for many raised in a Christian land know His name but not “the nature of his office, the extent of his work, and the excellency of his salvation.” Let us adopt Paul’s resolve, studying our callings diligently but making Christ our one great pursuit. And let us show its wisdom “by the holiness of our lives,” relying not on ourselves but on Christ’s fulness, for “without him we can do nothing.”</p>
+    <p>Simeon’s words fit many African parishes, full of baptized members who know the name of Christ. Like Unit 4’s call to reach baptized members who do not yet believe, Simeon asks whether we, and they, truly know the crucified Lord.</p>
+
+    <div class="reflect">
+      <b>For reflection.</b>
+      <ol>
+        <li>Simeon says hearers must test preachers “by the touchstone of the written word.” How can you teach your congregation to do this without making them suspicious of every preacher?</li>
+        <li>Take your last three sermons. Was Christ’s death presented both “as the ground of our hopes, and as the motive to our obedience”? Which side was weaker?</li>
+        <li>Compare Simeon’s definition of “evangelical” with the way the word is used in your country today. Is his definition useful for the whole Anglican family?</li>
+        <li>Simeon says adding anything to the cross weakens it. What things are commonly added to the gospel in your area, and how would you preach against them with love?</li>
+      </ol>
+    </div>
+
+    <footer class="doc">
+      <p><b>Source.</b> A Chapala Theological Seminary study (Part II), anchored in Charles Simeon (1759–1836), <em>Horae Homileticae</em>, discourse 1933, on 1 Corinthians 2:2, “Christ Crucified, or Evangelical Religion Described,” read in the online transcription at bibliaplus.org, which is in the public domain. This is CTS-authored teaching in plain English, compiled by AI under the supervision of Chapala Theological Seminary.</p>
+      <p><b>Reading claims carefully.</b> Short quotations were checked against the transcription. Simeon’s dates, his long incumbency at Holy Trinity, Cambridge, and his part in founding the Church Missionary Society come from general reference. A sermon of Simeon’s titled “Evangelical Religion” was also printed separately; it was not opened for this study, so whether its text matches this discourse is not confirmed.</p>
+    </footer>
+  </div>
+
+  <!-- ============================ ESPAÑOL ============================ -->
+  <div class="lang lang-es" lang="es">
+    <header class="doc">
+      <h1>Ganchos en la mente — Segunda parte</h1>
+      <p class="sub">Una lectura del Seminario Teológico de Chapala — continuación para el nivel de maestría: Charles Simeon sobre qué predicar, a partir de la resolución de Pablo de no saber nada sino a Cristo crucificado</p>
+      <p class="src">Un estudio compilado por IA bajo la supervisión del Seminario Teológico de Chapala, segunda parte, basado en Charles Simeon, <em>Horae Homileticae</em>, discurso 1933, sobre 1 Corintios 2:2, “Christ Crucified, or Evangelical Religion Described”, de dominio público, y en la Escritura.</p>
+      <ul class="chips">
+        <li>Ministerio pastoral anglicano, predicación y misión en África</li>
+        <li>Nivel de maestría</li>
+      </ul>
+    </header>
+
+    <div class="note">
+      <b>Para estudiantes de maestría.</b> Esta lectura continúa la del mismo nombre en la Sala de Lectura. Lea primero allí la primera parte.
+    </div>
+
+    <h2><span class="n">1.</span>Del cómo al qué</h2>
+    <p>Ryle enseñó <em>cómo</em> predicar para que la gente entienda. Pero terminó con una advertencia: toda la sencillez es inútil si Cristo crucificado no tiene su lugar legítimo en el sermón. Esta segunda parte se vuelve hacia <em>qué</em> predicamos, por medio de un sermón de Charles Simeon (1759–1836), durante cincuenta años vicario de la iglesia de la Santísima Trinidad en Cambridge y uno de los fundadores de la Sociedad Misionera de la Iglesia. La Unidad 3 presentó las tres pruebas de Simeon para un sermón. Aquí leemos su gran sermón sobre 1 Corintios 2:2: “Me propuse no saber entre vosotros cosa alguna sino a Jesucristo, y a este crucificado”. Está impreso en su colección de bosquejos de sermones, las <em>Horae Homileticae</em>, con el título “Cristo crucificado, o la religión evangélica descrita”.</p>
+
+    <h2><span class="n">2.</span>Probar al predicador por la Palabra</h2>
+    <p>Simeon comienza con los medios que Dios usa. Desde que se completó la Biblia, Dios enseña principalmente “por la palabra escrita”, explicada por aquellos a quienes ha llamado a predicar. Dios envió a Felipe al etíope y a Pedro a Cornelio, para que el ministerio fuera honrado. Pero esto pone un deber sobre todos. Si bebemos cada día de un pozo, debemos asegurarnos de que su agua es pura. Así los oyentes deben probar a los predicadores “con la piedra de toque de la palabra escrita”, y los predicadores llevan “una responsabilidad tremenda” de dar al pueblo “la leche pura y sin adulterar de la palabra”. La pregunta para todos es la misma: ¿cuál es la verdad que los ministros deben predicar?</p>
+
+    <h2><span class="n">3.</span>Las dos caras de la cruz</h2>
+    <p>Simeon explica que predicar a Cristo crucificado no significa describir siempre la escena dolorosa de la crucifixión. Significa predicar la doctrina de la cruz “en todas sus relaciones y conexiones”. Pablo, dice, hablaba de la muerte de Cristo de dos maneras: “como el fundamento de nuestra esperanza, y como el motivo de nuestra obediencia”.</p>
+    <p>Primero, la cruz es el único fundamento de la esperanza. Todos están bajo pecado y condenados por la ley; somos justificados solo por la fe en la sangre de Cristo (Romanos 3:25). Pablo era tan celoso de esto que maldijo cualquier otro evangelio (Gálatas 1:8). Simeon recorre Efesios 1, donde toda bendición está “en Cristo”: escogidos, adoptados, aceptos, redimidos, sellados. Segundo, la cruz es el motivo de la santidad. “El amor de Cristo nos constriñe” (2 Corintios 5:14). Los creyentes no están bajo la ley como camino de salvación, pero están “bajo la ley de Cristo”.</p>
+    <p>Simeon insiste en que ambas partes van juntas. Sin la primera, el predicador edifica sobre arena. Sin la segunda, merecería la acusación de un “espíritu antinomiano”, que enseña que la gracia libera para pecar. Pablo “no olvidó ni el fundamento ni el edificio”.</p>
+
+    <h2><span class="n">4.</span>Qué significa “evangélico”</h2>
+    <p>En tiempos de Simeon la palabra “evangélico” se usaba a menudo como insulto. Él no quiere pelear por una palabra ni defender un partido. Pero define la palabra desde la Escritura. La predicación es verdaderamente evangélica cuando Cristo es presentado “como el único fundamento de la esperanza del pecador”, cuando se insiste en la santidad en todas sus ramas, y cuando el amor de Cristo al morir por nosotros se enseña como “el resorte principal y el motivo de toda nuestra obediencia”. Añade una matización generosa: hay “diferentes grados de claridad” en diferentes ministros, y no limita la palabra a ningún sistema. Las personas son evangélicas en la medida en que siguen el modelo de Pablo.</p>
+    <p>Esto importa para los anglicanos africanos, muchos de los cuales están en la tradición evangélica de la CMS, y otros en la tradición anglocatólica. La definición de Simeon no es una insignia de partido. Es una prueba que todo predicador anglicano puede aplicar: ¿es Cristo crucificado el fundamento y el motivo de lo que predico?</p>
+
+    <h2><span class="n">5.</span>Por qué Pablo no sabía otra cosa</h2>
+    <p>Simeon da tres razones de la resolución de Pablo. Primera, la cruz “contenía todo lo que se le había encargado declarar”: el ministerio de la reconciliación (2 Corintios 5:18). Segunda, “contenía todo lo que podía contribuir a la felicidad del hombre”. Una persona aplastada por la culpa, la desgracia o la cercanía de la muerte no puede ser consolada hablándole de sus buenas obras, porque nunca sabe si bastan. Pero háblele de Cristo, que no echa fuera a nadie que viene a Él, y “no necesita nada más”. Tercera, “nada podía añadírsele sin debilitar o destruir su eficacia”. Aun la circuncisión, dada por Dios, hacía que Cristo de nada aprovechara cuando se añadía como fundamento de aceptación (Gálatas 5:2). Y aun adornar el evangelio con “palabras persuasivas de humana sabiduría” puede “hacer vana la cruz de Cristo” (1 Corintios 1:17). Esta es la razón más profunda de la sencillez de Ryle.</p>
+
+    <h2><span class="n">6.</span>Conocerlo, adoptarlo, vivirlo</h2>
+    <p>Simeon termina con tres consejos. Asegurémonos de conocer de verdad a Cristo crucificado, porque muchos criados en una tierra cristiana conocen su nombre pero no “la naturaleza de su oficio, el alcance de su obra y la excelencia de su salvación”. Adoptemos la resolución de Pablo, estudiando con diligencia nuestras vocaciones pero haciendo de Cristo nuestra única gran búsqueda. Y mostremos su sabiduría “con la santidad de nuestra vida”, confiando no en nosotros mismos sino en la plenitud de Cristo, porque “separados de él nada podemos hacer”.</p>
+    <p>Las palabras de Simeon encajan en muchas parroquias africanas, llenas de miembros bautizados que conocen el nombre de Cristo. Como el llamado de la Unidad 4 a alcanzar a los miembros bautizados que todavía no creen, Simeon pregunta si nosotros, y ellos, conocemos de verdad al Señor crucificado.</p>
+
+    <div class="reflect">
+      <b>Para reflexionar.</b>
+      <ol>
+        <li>Simeon dice que los oyentes deben probar a los predicadores “con la piedra de toque de la palabra escrita”. ¿Cómo puede enseñar a su congregación a hacerlo sin volverla desconfiada de todo predicador?</li>
+        <li>Tome sus tres últimos sermones. ¿Se presentó la muerte de Cristo a la vez “como el fundamento de nuestra esperanza y como el motivo de nuestra obediencia”? ¿Qué cara fue más débil?</li>
+        <li>Compare la definición de “evangélico” de Simeon con la manera en que se usa la palabra en su país hoy. ¿Es útil su definición para toda la familia anglicana?</li>
+        <li>Simeon dice que añadir algo a la cruz la debilita. ¿Qué cosas se añaden comúnmente al evangelio en su zona, y cómo predicaría contra ellas con amor?</li>
+      </ol>
+    </div>
+
+    <footer class="doc">
+      <p><b>Fuente.</b> Un estudio del Seminario Teológico de Chapala (segunda parte), basado en Charles Simeon (1759–1836), <em>Horae Homileticae</em>, discurso 1933, sobre 1 Corintios 2:2, “Christ Crucified, or Evangelical Religion Described”, leído en la transcripción en línea de bibliaplus.org, que es de dominio público. Esta es enseñanza escrita por CTS en lenguaje sencillo, compilada por IA bajo la supervisión del Seminario Teológico de Chapala.</p>
+      <p><b>Leer las afirmaciones con cuidado.</b> Las citas breves se cotejaron con la transcripción y aquí se traducen. Las fechas de Simeon, su largo ministerio en la Santísima Trinidad de Cambridge y su parte en la fundación de la Sociedad Misionera de la Iglesia vienen de obras de referencia generales. Un sermón de Simeon titulado “Evangelical Religion” se imprimió también aparte; no se abrió para este estudio, así que no se ha confirmado si su texto coincide con este discurso.</p>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+  (function(){
+    var body = document.body;
+    body.classList.add('js','show-en');
+    var btns = document.querySelectorAll('.toggle button');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var lang = b.getAttribute('data-lang');
+        body.classList.remove('show-en','show-es');
+        body.classList.add(lang === 'es' ? 'show-es' : 'show-en');
+        btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        window.scrollTo(0,0);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -34,6 +34,17 @@ ok(A.courseShortfall('elecref1', all, 'cert', [], ctx([])) === null, 'all 12 uni
 ok(/units not recorded/.test(A.courseShortfall('elecref1', ten.slice(1), 'cert', [], ctx(before)) || ''), 'the legacy list still needs every one of its units');
 ok(A.legacyUnits('ots', ctx(before)) === null, 'other courses have no legacy list');
 
+// Church History went from 10 to 11 units (Unit 11, The Church of the Global South, Dec 2026).
+const ch = catalog.courses.ch;
+ok(ch && ch.totalUnits === 11 && ch.units.length === 11 && ch.legacy && ch.legacy.units.length === 10, 'Church History has 11 units and keeps its 10-unit list');
+const chBefore = [{ code: 'CTSCH', track: 'cert', completed_at: '2026-12-10 10:00:00' }];
+ok(A.courseShortfall('ch', ten, 'cert', [], ctx(chBefore)) === null, 'Church History completed with 10 units: the certificate stands');
+ok(/units not recorded as passed: 11/.test(A.courseShortfall('ch', ten, 'cert', [], ctx([])) || ''), 'Church History with no earlier completion: Unit 11 is required');
+for (const f of ['CTSCHCertificate', 'CTSCHMDivCertificate', 'CTSCHThMCertificate']) {
+  const page = fs.readFileSync(`public/${f}.html`, 'utf8');
+  ok(page.includes('[1,2,3,4,5,6,7,8,9,10,11].every') && page.includes("indexOf('CTSCH')"), `${f} counts 11 units and honours a recorded 10-unit completion`);
+}
+
 // The reading order: every stored unit appears once, and the pages that use it agree.
 const order = JSON.parse(fs.readFileSync('src/data/unit-order.json', 'utf8')).CTSElecRef1;
 ok(JSON.stringify([...order].sort((a, b) => a - b)) === JSON.stringify(all), 'the reading order lists units 1-12 once each');

@@ -29,11 +29,12 @@ export async function getStaticPaths() {
 const { final, course, accent } = Astro.props;
 const entry = (catalog as any).assessments?.[final.slug];
 if (!entry || entry.kind !== 'final') throw new Error(`worker/catalog.json does not carry the final ${final.slug}: run node tools/gen-worker-catalog.mjs`);
-const masters = final.page.replace(/Final$/, 'Masters');
+// a rewritten final's page (CTS<Course>V2Final) goes back to the same course's pages
+const masters = final.page.replace(/(?:V\d+)?Final$/, 'Masters');
 // A course without a master's page yet (Islam) links back to its first unit, as its paper page does.
 const back = existsSync(`public/${masters}.html`)
   ? { href: `/${masters}.html`, en: "Master's requirements", es: 'Requisitos de maestría', fr: 'Exigences du master' }
-  : { href: `/${final.page.replace(/Final$/, 'Unit1')}.html`, en: 'The course', es: 'El curso', fr: 'Le cours' };
+  : { href: `/${final.page.replace(/(?:V\d+)?Final$/, 'Unit1')}.html`, en: 'The course', es: 'El curso', fr: 'Le cours' };
 const scope = `fn:${final.slug}`;
 /* Wording only: never an answer, a model answer or a rubric (tools/verify-no-keys.mjs). */
 const data = JSON.stringify({
