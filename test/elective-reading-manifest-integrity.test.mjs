@@ -48,9 +48,7 @@ const courses = [
 const knownMissing = [
   // elecrefonereadings:24 and elecwestworeadings:27 fixed in #201 (Nov 2026).
   // Baptist readings v2 Swahili landed Nov 2026 (launch first, native review after).
-  // Anglican electives: Swahili added by DeepSeek in #599 (16 Dec 2026);
-  // one prompt (Anglican 2, question 22) is still open debt.
-  'elecangtworeadings:22:sw',
+  // Anglican electives: Swahili complete (#599 and #609, Dec 2026).
 ].sort();
 
 test('all 25 denominational reading manifests: identity, distribution, translated blanks or disclosed English draft', () => {
