@@ -280,8 +280,20 @@ async function repair(env, model, kind, lang, items, version, parsed0, repairs, 
     await addUsage(env, model, { calls: 1, errors: 1 });
   }
   repairs.forEach((x, k) => {
-    const r2 = again.get(x.qid);
+    let r2 = again.get(x.qid);
     let res = null;
+    if (r2 && Array.isArray(r2.points)) {
+      // The repair message asks only about the failed points, and the model often
+      // answers with only those. A point it was not asked about keeps the first
+      // reply's claim (its quote is checked again below); without this, every
+      // point whose quote was already good was lost and "met" became "partly".
+      const asked = new Set(x.ids);
+      const byId = new Map(r2.points.filter((p) => p && typeof p.id === 'string').map((p) => [p.id, p]));
+      const first = new Map((Array.isArray(x.r.points) ? x.r.points : []).filter((p) => p && typeof p.id === 'string').map((p) => [p.id, p]));
+      const points = x.ins.rub.points.map((rp) => (asked.has(rp.id) ? byId.get(rp.id) : first.get(rp.id) || byId.get(rp.id)))
+        .filter(Boolean);
+      r2 = { ...r2, points };
+    }
     if (r2) {
       const ins2 = inspectItem(r2, sent[k]);
       if (!ins2.bad) {
