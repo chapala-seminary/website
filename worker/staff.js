@@ -10,6 +10,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  * seminary has sent -- as a page, a CSV and JSON.
  *
  *   GET  /staff/students            the roster (?show=quiet | not_started | all)
+ *   GET  /staff/overview            live counts for a phone: students, countries, progress
  *   GET  /staff/students.csv        the same, for a spreadsheet or the tracker
  *   GET  /staff/students.json
  *   GET  /staff/notes               who the next daily run would write to, and
@@ -51,6 +52,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
 import catalog from './catalog.json';
 import { handleGrading } from './staff-grading.js';
 import { handleStaffGroups } from './coord.js';
+import { overviewPage } from './staff-overview.js';
 import { confirmInvitePage, runConfirmInvites, sendSample } from './confirm-invite.js';
 import { candidates, runOutreach, digest, sendDigest, note, welcomeNote, programLevel, PROGRAM_NAMES, QUIET_DAYS, NOT_STARTED_DAYS } from './outreach.js';
 
@@ -219,7 +221,7 @@ function rosterPage(rows, show, user) {
 <h1>CTS students</h1>
 <p>${rows.length} students: ${count('active')} active in the last ${QUIET_DAYS} days, ${count('quiet')} quiet, ${count('not started')} not started, ${count('new')} registered this week.
 ${rows.filter((r) => r.email_verified).length} of ${rows.length} have confirmed their email (${rows.filter((r) => r.email && !r.email_verified).length} gave an address and have not confirmed it). Confirmation is recorded only when the student opens the link or enters the six-digit code. An unconfirmed address is a real address that was not confirmed, not a column the report failed to load.
-Signed in as ${esc(user)}. <a href="/staff/students.csv">Download CSV</a> · <a href="/staff/notes">Notes to students</a> · <a href="/staff/confirm-invite">Confirm-registration note</a></p>
+Signed in as ${esc(user)}. <a href="/staff/overview"><b>Overview (live numbers)</b></a> · <a href="/staff/students.csv">Download CSV</a> · <a href="/staff/notes">Notes to students</a> · <a href="/staff/confirm-invite">Confirm-registration note</a></p>
 <p><small>Country is an ISO code (US, MX, CU). Typed names such as USA, EEUU, and Estados Unidos are counted as the same country. OT is Other / prefer not to say.</small></p>
 <p><small>"Last progress" is the last unit passed or course completed. A returning student's history from the old site arrives dated the day of their first visit to the new one, so their clock starts then.</small></p>
 <details><summary>How students found the seminary (${rows.filter((r) => heardKey(r.heard)).length} of ${rows.length} answered)</summary>
@@ -283,6 +285,7 @@ export async function handleStaff(request, env) {
       'content-disposition': `attachment; filename="cts-students-${new Date().toISOString().slice(0, 10)}.csv"`, ...NOSTORE } });
   if (method === 'GET' && path === '/staff/students.json') return json(await roster(env));
   if (method === 'GET' && path === '/staff/heard.json') return json(heardSummary(await roster(env)));
+  if (method === 'GET' && path === '/staff/overview') return overviewPage(env, user, { esc, html, STYLE }, asOfParam(url));
   if (method === 'GET' && path === '/staff/notes') return notesPage(env, user);
   if (method === 'GET' && path === '/staff/confirm-invite') return confirmInvitePage(env, user, { esc, html, STYLE });
 
