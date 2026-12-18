@@ -29,10 +29,10 @@ if (!fs.existsSync(UNITS)) {
 const LETTERS = 'ABCD';
 let judged = 0, other = 0;
 const problems = [];
-for (const course of fs.readdirSync(UNITS).sort()) {
+for (const course of fs.readdirSync(UNITS).sort((a, b) => a.localeCompare(b))) {
   const dir = path.join(UNITS, course);
   if (!fs.statSync(dir).isDirectory()) continue;
-  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))) {
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10))) {
     let unit;
     try { unit = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { continue; }
     const mc = unit.mc || [];
