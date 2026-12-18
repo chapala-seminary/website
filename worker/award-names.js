@@ -17,6 +17,8 @@ export const PROGRAM_NAMES = {
   mdiv: { en: 'Master of Divinity (M.Div.)', es: 'Maestría en Divinidad (M.Div.)', fr: 'Master en théologie pastorale (M.Div.)', pt: 'Mestrado em Divindade (M.Div.)' },
   // es/fr/pt: drafts for Dr. Cook to approve (2 Dec 2026)
   jts: { en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS', pt: 'Associado de Transferência JTS' },
+  // proposed, beta only until the MINTS agreement is signed (15 Dec 2026); fr/pt drafts
+  mints: { en: 'MINTS Bachelor Transfer', es: 'Transferencia a la Licenciatura MINTS', fr: 'Transfert vers la licence MINTS', pt: 'Transferência para o Bacharelado MINTS' },
 };
 
 /* The title of record, built on the server from the award and the student's
@@ -27,8 +29,8 @@ export const PROGRAM_NAMES = {
  *   degree  -> "Master of Theology"
  *   course  -> "1 Peter Intensive — Master of Theology" (the student's program)
  * null when the course is unknown. */
-const PROGRAM_TITLE = { cert: 'Certificate of Ministry', assoc: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate' };
-const DEGREE_TITLE = { certificate: 'Certificate of Ministry', associate: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate' };
+const PROGRAM_TITLE = { cert: 'Certificate of Ministry', assoc: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate', mints: 'MINTS Bachelor Transfer' };
+const DEGREE_TITLE = { certificate: 'Certificate of Ministry', associate: 'Associate of Divinity', thm: 'Master of Theology', mdiv: 'Master of Divinity', jts: 'JTS Transfer Associate', mints: 'MINTS Bachelor Transfer' };
 export function officialTitle(level, course, program) {
   if (level !== 'course') return DEGREE_TITLE[level] || null;
   const name = courseTitle(course, 'en');
@@ -48,6 +50,7 @@ export function courseTitle(course, lang) {
 function programIn(title) {
   const t = String(title || '');
   if (/jts (?:transfer associate|associate track)/i.test(t)) return 'jts';
+  if (/mints bachelor transfer/i.test(t)) return 'mints';
   if (/master of divinity/i.test(t)) return 'mdiv';
   if (/master of theology/i.test(t)) return 'thm';
   if (/associate of divinity/i.test(t)) return 'associate';

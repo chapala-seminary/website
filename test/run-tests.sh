@@ -51,6 +51,8 @@ node --test test/track-adopt-poll.test.mjs
 node --test test/degree-count-dedupe.test.mjs
 # Higher-level re-assessment of units already passed at a lower level (#351).
 node --test test/level-gate.test.mjs
+# JTS and MINTS stay off the live site until their agreements are signed.
+node --test test/partner-gate.test.mjs
 node test/eight-optional.test.mjs
 node test/grading-mode.test.mjs
 # Synthetic end-to-end submit choreography: receipts, chunked grading and safe retry.
@@ -351,6 +353,8 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/staf
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/earned-level.test.mjs
 # The JTS Transfer Associate (2 Dec 2026): its own track and level, never over another.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/jts-track.api.mjs
+# The proposed MINTS Bachelor Transfer (15 Dec 2026): the same rules as JTS.
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/mints-track.api.mjs
 
 # The student tracker: the staff roster behind Cloudflare Access, and the notes
 # to students who have gone quiet (worker/staff.js, worker/outreach.js).

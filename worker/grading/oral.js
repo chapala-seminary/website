@@ -80,7 +80,7 @@ const WHISPER_TIMEOUT_MS = 45000;
  *  2026) -- for a Certificate or Associate student it is optional practice
  *  that counts toward nothing and holds nothing (worker/awards.js asks for it
  *  only at a master's level). Without a type, the degree rule. */
-export const oralAllowed = (track, type = 'od') => type === 'or' || isMasters(track) || track === 'jts';
+export const oralAllowed = (track, type = 'od') => type === 'or' || isMasters(track) || track === 'jts' || track === 'mints';
 
 /** The completion slug an oral pass is recorded under (textbook_results). */
 export const oralSlug = (pages) => `oral-${String(pages).toLowerCase()}`;

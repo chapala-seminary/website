@@ -21,7 +21,7 @@ import { chromium } from 'playwright';
 // replaced by the same data.
 const awardsSrc = fs.readFileSync('worker/awards.js', 'utf8').replace(
   /import catalog from '\.\/catalog\.json';/, `const catalog = ${fs.readFileSync('worker/catalog.json', 'utf8')};`);
-const { DEGREES, FOUNDATION, MDIV_CORE, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
+const { DEGREES, FOUNDATION, MDIV_CORE, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES, MINTS_REQUIRED, MINTS_MASTERS_COURSES, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8798';
 const CHROME = process.env.CHROME_PATH;
@@ -47,6 +47,15 @@ ok(DEGREES.jts.courses === JTS_REQUIRED.length + JTS_ELECTIVES && JTS_REQUIRED.l
   `the JTS award is 23 required courses, no electives (${JTS_REQUIRED.length} + ${JTS_ELECTIVES} = ${DEGREES.jts.courses})`);
 ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.levels) === '["jts"]' : !d.levels.includes('jts')),
   'JTS work counts only toward the JTS award, and only JTS work counts toward it');
+// The proposed MINTS Bachelor Transfer (15 Dec 2026): its own list, in both copies.
+// The list may grow (20 to 30 courses) once the agreement is signed; the count is its length.
+ok(JSON.stringify(client.MINTS_REQUIRED) === JSON.stringify(MINTS_REQUIRED), 'the MINTS courses are the same in the browser and the Worker');
+ok(JSON.stringify(client.MINTS_MASTERS_COURSES) === JSON.stringify(MINTS_MASTERS_COURSES), 'the MINTS master\'s courses are the same in the browser and the Worker');
+ok(DEGREES.mints.courses === MINTS_REQUIRED.length && MINTS_REQUIRED.length >= 20 && MINTS_REQUIRED.length <= 30 && new Set(MINTS_REQUIRED).size === MINTS_REQUIRED.length,
+  `the MINTS award is its list of 20 to 30 distinct courses (${MINTS_REQUIRED.length})`);
+ok(MINTS_MASTERS_COURSES.every((c) => !MINTS_REQUIRED.includes(c)), 'no MINTS master\'s course is also on the MINTS bachelor\'s list');
+ok(Object.entries(DEGREES).every(([k, d]) => k === 'mints' ? JSON.stringify(d.levels) === '["mints"]' : !d.levels.includes('mints')),
+  'MINTS work counts only toward the MINTS award, and only MINTS work counts toward it');
 
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
@@ -65,6 +74,8 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
   ok([...FOUNDATION, ...MDIV_CORE].every((c) => cat.completions[c]), 'the foundation and M.Div. core name only those IDs');
   ok([...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].every((c) => cat.completions[c]), 'the JTS required courses and elective pool name only those IDs',
     [...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].filter((c) => !cat.completions[c]).join(' '));
+  ok([...MINTS_REQUIRED, ...MINTS_MASTERS_COURSES].every((c) => cat.completions[c]), 'the MINTS course lists name only those IDs',
+    [...MINTS_REQUIRED, ...MINTS_MASTERS_COURSES].filter((c) => !cat.completions[c]).join(' '));
   const names2 = new Set(Object.values(cat.completions).map((c) => c.name));
   ok(names2.size === 72, 'and no two courses share a name', `${names2.size} distinct names`);
 }
@@ -150,13 +161,34 @@ for (const [label, list, want] of JTS_CASES) {
     'and not as master\'s work');
 }
 
+/* ---- the MINTS Bachelor Transfer (proposed, 15 Dec 2026) ----
+   every listed course, all at level mints. */
+const MINTS_OTHER = ALL.filter((c) => !MINTS_REQUIRED.includes(c));
+const MINTS_CASES = [
+  ['MINTS: every listed course at mints', at([...MINTS_REQUIRED], 'mints'), true],
+  ['MINTS: one listed course missing', at(MINTS_REQUIRED.slice(1), 'mints'), false],
+  ['MINTS: one listed course swapped for another at mints', at([...MINTS_REQUIRED.slice(1), MINTS_OTHER[0]], 'mints'), false],
+  ['MINTS: the same courses at the M.Div. level', at([...MINTS_REQUIRED], 'mdiv'), false],
+  ['MINTS: the same courses at jts', at([...MINTS_REQUIRED], 'jts'), false],
+];
+for (const [label, list, want] of MINTS_CASES) {
+  const why = degreeShortfall('mints', list, 'mints');
+  ok((why === null) === want, `Worker — ${label}: ${want ? 'earned' : 'not earned'}`, why || '');
+}
+{
+  const mintsAll = at(ALL, 'mints');
+  for (const d of ['certificate', 'associate', 'thm', 'mdiv', 'jts'])
+    ok(degreeShortfall(d, mintsAll, 'mints') !== null, `MINTS-level courses do not make the ${d} award`);
+  ok(degreeShortfall('mints', MINTS_REQUIRED.map((code) => ({ code, track: null })), 'mints') !== null, 'unlevelled completions never count toward MINTS');
+}
+
 /* ---- in the browser: the same cases, and each diploma page ---------------- */
 const browser = await chromium.launch(CHROME ? { executablePath: CHROME } : {});
-const LIST = { cert: 'cts_done_codes', assoc: 'cts_assoc_done_codes', thm: 'cts_thm_done_codes', mdiv: 'cts_mdiv_done_codes', jts: 'cts_jts_done_codes' };
+const LIST = { cert: 'cts_done_codes', assoc: 'cts_assoc_done_codes', thm: 'cts_thm_done_codes', mdiv: 'cts_mdiv_done_codes', jts: 'cts_jts_done_codes', mints: 'cts_mints_done_codes' };
 function seedFor(list, track = 'cert', goal) {
   const s = { cts_student: JSON.stringify({ name: 'Case Student', track, ...(goal ? { goal } : {}) }), cts_track: track,
-              cts_done_codes: JSON.stringify(list.map((c) => c.code)), cts_assoc_done_codes: '[]', cts_thm_done_codes: '[]', cts_mdiv_done_codes: '[]', cts_jts_done_codes: '[]' };
-  for (const lv of ['assoc', 'thm', 'mdiv', 'jts']) s[LIST[lv]] = JSON.stringify(list.filter((c) => c.track === lv).map((c) => c.code));
+              cts_done_codes: JSON.stringify(list.map((c) => c.code)), cts_assoc_done_codes: '[]', cts_thm_done_codes: '[]', cts_mdiv_done_codes: '[]', cts_jts_done_codes: '[]', cts_mints_done_codes: '[]' };
+  for (const lv of ['assoc', 'thm', 'mdiv', 'jts', 'mints']) s[LIST[lv]] = JSON.stringify(list.filter((c) => c.track === lv).map((c) => c.code));
   // the names list a real browser also carries, which the pages once counted
   s.cts_degree_courses = JSON.stringify(list.map((c) => catalog.completions[c.code].name));
   return s;
@@ -203,6 +235,21 @@ for (const [label, list, want] of JTS_CASES) {
   ok(r && r.earned === want && r.printable === want, `browser — ${label}: ${want ? 'earned and printable' : 'not earned, cannot be printed'}`, JSON.stringify(r));
   ok(r && r.shown && !r.note, 'CTSJTSCertificate.html — shown off the live site, with no elective note', JSON.stringify(r));
   ok(!errs.length, 'CTSJTSCertificate.html: no page errors', errs.join(' | '));
+  await ctx.close();
+}
+/* The MINTS page: the same cases; prints exactly when the Worker would grant it. */
+for (const [label, list, want] of MINTS_CASES) {
+  const { ctx, p, errs } = await open('CTSMINTSCertificate.html', seedFor(list, 'mints'));
+  const r = await p.evaluate(() => {
+    const D = window.CTSDegrees;
+    if (!D) return null;
+    const st = D.status('mints');
+    const main = document.querySelector('main');
+    return { earned: st.earned, count: st.count, shown: !!main && !main.hidden, printable: !document.getElementById('printBtn').disabled };
+  });
+  ok(r && r.earned === want && r.printable === want, `browser — ${label}: ${want ? 'earned and printable' : 'not earned, cannot be printed'}`, JSON.stringify(r));
+  ok(r && r.shown, 'CTSMINTSCertificate.html — shown off the live site', JSON.stringify(r));
+  ok(!errs.length, 'CTSMINTSCertificate.html: no page errors', errs.join(' | '));
   await ctx.close();
 }
 /* A JTS completion is in the gating list too; it is not Certificate work. */

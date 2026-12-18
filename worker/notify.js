@@ -27,6 +27,7 @@ function trackLabel(track, goal) {
   if (t === 'mdiv') return 'Master of Divinity (M.Div.)';
   if (t === 'thm' || t === 'mth') return 'Master of Theology (Th.M.)';
   if (t === 'jts') return 'JTS Transfer Associate';
+  if (t === 'mints') return 'MINTS Bachelor Transfer';
   if (String(goal || '').toLowerCase() === 'assoc' || t === 'ad' || t === 'associate') return 'Associate of Divinity';
   return 'Certificate of Ministry';
 }
@@ -35,6 +36,7 @@ const LEVEL_NAMES = {
   certificate: 'Certificate of Ministry', associate: 'Associate of Divinity',
   thm: 'Master of Theology (Th.M.)', mdiv: 'Master of Divinity (M.Div.)',
   jts: 'JTS Transfer Associate',
+  mints: 'MINTS Bachelor Transfer',
 };
 
 /* The message for one notice. `student` is the row from `students`;

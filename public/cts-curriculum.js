@@ -274,8 +274,14 @@
             if (!Array.isArray(jt)) jt = [];
             if (jt.indexOf(code) === -1) { jt.push(code); localStorage.setItem("cts_jts_done_codes", JSON.stringify(jt)); }
           }
+          // the proposed MINTS Bachelor Transfer's own list (15 Dec 2026)
+          if (tr === "mints") {
+            var mi = JSON.parse(localStorage.getItem("cts_mints_done_codes") || "[]");
+            if (!Array.isArray(mi)) mi = [];
+            if (mi.indexOf(code) === -1) { mi.push(code); localStorage.setItem("cts_mints_done_codes", JSON.stringify(mi)); }
+          }
           // the Associate's level (cts-degrees.js): MC and fill-ins passed on the Associate path
-          if (tr !== "mdiv" && tr !== "thm" && tr !== "jts" && assocGoal()) {
+          if (tr !== "mdiv" && tr !== "thm" && tr !== "jts" && tr !== "mints" && assocGoal()) {
             var as = JSON.parse(localStorage.getItem("cts_assoc_done_codes") || "[]");
             if (!Array.isArray(as)) as = [];
             if (as.indexOf(code) === -1) { as.push(code); localStorage.setItem("cts_assoc_done_codes", JSON.stringify(as)); }
@@ -460,9 +466,9 @@
         tk = String(localStorage.getItem("cts_track") || (st && st.track) || "cert").toLowerCase();
         if (String(localStorage.getItem("cts_goal") || (st && st.goal) || "").toLowerCase() === "assoc" || tk === "ad") tk = "assoc";
       } catch (e) {}
-      var TN = es ? { cert: "Certificado", assoc: "Asociado", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS" }
-             : fr ? { cert: "Certificat", assoc: "Diplôme associé", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS" }
-                  : { cert: "Certificate", assoc: "Associate", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS" };
+      var TN = es ? { cert: "Certificado", assoc: "Asociado", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS", mints: "MINTS" }
+             : fr ? { cert: "Certificat", assoc: "Diplôme associé", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS", mints: "MINTS" }
+                  : { cert: "Certificate", assoc: "Associate", mdiv: "M.Div.", thm: "Th.M.", mth: "Th.M.", jts: "JTS", mints: "MINTS" };
       var tn = TN[tk] || TN.cert;
       d.textContent = es ? "Modo prueba activo \u2014 se califica como " + tn + " \u2014 el progreso de la unidad se reinicia en cada carga \u2014 toque para salir"
                     : fr ? "Mode test activé \u2014 corrigé comme " + tn + " \u2014 la progression de l\u2019unité est remise à zéro à chaque chargement \u2014 touchez pour quitter"

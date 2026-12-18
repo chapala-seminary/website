@@ -26,7 +26,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  */
 
 import { activationEnvironment } from './test-activation.js';
-import { jtsOpen } from './jts-gate.js';
+import { jtsOpen, mintsOpen } from './jts-gate.js';
 import { testContext, browserRequiredFrom } from './test-context.js';
 import { gradingRoute } from './grading/routes.js';
 import { assignmentRoute } from './assignments.js';
@@ -42,7 +42,7 @@ import { notify, notifyBatch, retryFailed } from './notify.js';
 import { awardTitle, officialTitle } from './award-names.js';
 
 const MAX = { name: 120, email: 160, country: 80, track: 24, goal: 400, heard: 40, title: 200, course: 64, code: 40 };
-const TRACKS = new Set(['cert', 'certificate', 'associate', 'thm', 'mdiv', 'jts']);
+const TRACKS = new Set(['cert', 'certificate', 'associate', 'thm', 'mdiv', 'jts', 'mints']);
 // Older pages store some tracks under short names (the unit-page sign-up saves
 // Associate as "ad"). Accept them and record the full name, so those students
 // still reach the seminary record instead of being refused.
@@ -51,7 +51,7 @@ const trackName = (t) => TRACK_ALIAS[t] || t;
 // The language a student reads in, from the language switch (cts_lang). Anything
 // else is dropped rather than refused: it is a preference, not a record.
 const lang = (v) => (SITE_LANGUAGES.includes(v) ? v : null);
-const LEVELS = new Set(['course', 'certificate', 'associate', 'thm', 'mdiv', 'jts']);
+const LEVELS = new Set(['course', 'certificate', 'associate', 'thm', 'mdiv', 'jts', 'mints']);
 
 /* Crockford base32 without I, L, O and U: no character can be confused with
  * another when a student reads a code off one screen and types it into
@@ -240,13 +240,15 @@ function progressRows(id, raw) {
  * lists mean. A browser that sends no map at all predates it (or the sync
  * client is older), and there the student's own track is the best answer.
  * 'jts' (the JTS Transfer Associate, cts_jts_done_codes) ranks with the master's
- * levels: it is done to the same standard. */
-const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
+ * levels: it is done to the same standard. 'mints' (the proposed MINTS Bachelor
+ * Transfer, cts_mints_done_codes, 15 Dec 2026) is a track of its own in the same way. */
+const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2, mints: 2 };
+const OWN_TRACK = new Set(['jts', 'mints']);
 function completionRows(id, raw, tracks, studentTrack) {
   if (!Array.isArray(raw)) return [];
   const sent = tracks && typeof tracks === 'object';
   const t = sent ? tracks : {};
-  const fallback = !sent && (studentTrack === 'thm' || studentTrack === 'mdiv' || studentTrack === 'jts') ? studentTrack : 'cert';
+  const fallback = !sent && (studentTrack === 'thm' || studentTrack === 'mdiv' || OWN_TRACK.has(studentTrack)) ? studentTrack : 'cert';
   const out = new Map();
   for (const c of raw.slice(0, 500)) {
     const code = str(c, MAX.code, { field: 'done code' });
@@ -255,11 +257,11 @@ function completionRows(id, raw, tracks, studentTrack) {
     const up = canonicalCode(code);
     if (!up) continue;
     const declared = String(t[code.toUpperCase()] ?? t[code] ?? t[up] ?? '').toLowerCase();
-    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || declared === 'jts' ? declared : fallback;
+    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || OWN_TRACK.has(declared) ? declared : fallback;
     const named = certificateLevel(code);      // CTSOTSTHMCERTIFICATE was earned on the Th.M.
     if (named && RANK[named] > RANK[track]) track = named;
     const had = out.get(up);                   // an old and a new code for one course: keep the higher level
-    if (had && (RANK[had[2]] > RANK[track] || (RANK[had[2]] === RANK[track] && had[2] !== 'jts'))) continue;
+    if (had && (RANK[had[2]] > RANK[track] || (RANK[had[2]] === RANK[track] && !OWN_TRACK.has(had[2])))) continue;
     out.set(up, [id, up, track, now()]);
   }
   return [...out.values()];
@@ -273,6 +275,7 @@ async function register(request, env, ctx) {
   const track = trackName((str(b.track, MAX.track, { required: true, field: 'track' }) || '').toLowerCase());
   if (!TRACKS.has(track)) throw new HttpError(400, 'track must be one of: ' + [...TRACKS].join(', '));
   if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
+  if (track === 'mints' && !mintsOpen(env)) throw new HttpError(400, 'the MINTS track is not open yet');
 
   /* Registering twice (Wayne, 5 Oct 2026: six students had two records).
      Email is optional again (Wayne, 19 Oct 2026): a student with no address
@@ -344,6 +347,7 @@ async function sync(request, env) {
     const track = trackName((str(s.track, MAX.track, { field: 'track' }) || '').toLowerCase()) || null;
     if (track && !TRACKS.has(track)) throw new HttpError(400, 'unknown track: ' + track);
     if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
+    if (track === 'mints' && !mintsOpen(env)) throw new HttpError(400, 'the MINTS track is not open yet');
     // The track and goal change only when the student chose them on purpose
     // (Change track, the sign-up form: trackChange). Every routine save resends
     // the browser's copy, and an old device's "Certificate" used to overwrite a
@@ -420,7 +424,8 @@ async function sync(request, env) {
   // work). A stale device reporting a lower level changes nothing.
   // A JTS completion is a different track, not a higher level (Dr. Cook,
   // 2 Dec 2026): 'jts' is written only for a course the record does not hold,
-  // never over an existing row, and a 'jts' row is never changed.
+  // never over an existing row, and a 'jts' row is never changed. The same
+  // holds for 'mints' (the proposed MINTS Bachelor Transfer, 15 Dec 2026).
   // An old device's track is not the student's (#298): only a chosen change counts.
   const trackNow = (s && typeof s === 'object' && s.trackChange === true && String(s.track || '').toLowerCase()) || exists.track;
   let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow) : [];
@@ -452,12 +457,12 @@ async function sync(request, env) {
     statements.push(env.DB.prepare(
       `INSERT INTO course_completions (student_id, code, track, completed_at) VALUES (?, ?, ?, ?)
        ON CONFLICT(student_id, code) DO UPDATE SET track = CASE
-         WHEN excluded.track = 'jts' THEN course_completions.track
+         WHEN excluded.track IN ('jts', 'mints') THEN course_completions.track
          WHEN course_completions.track IS NULL THEN excluded.track
          WHEN course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv') THEN excluded.track
          WHEN course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv') THEN excluded.track
          ELSE course_completions.track END
-       WHERE excluded.track IS NOT 'jts' AND (
+       WHERE excluded.track NOT IN ('jts', 'mints') AND (
              (course_completions.track IS NULL AND excluded.track IS NOT NULL)
           OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
           OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`).bind(...row));

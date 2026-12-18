@@ -34,16 +34,18 @@
  * server never turns a course the record already holds into a JTS completion
  * (worker/api.js, worker/grading/attempts.js). So a JTS student is not sent
  * back over a course already held at any level: a fresh attempt could not
- * change the record.
+ * change the record. The proposed MINTS Bachelor Transfer ('mints', 15 Dec
+ * 2026) is the same.
  */
 (function (root) {
   "use strict";
 
-  var RANK = { cert: 0, assoc: 1, thm: 2, jts: 2 };
+  var RANK = { cert: 0, assoc: 1, thm: 2, jts: 2, mints: 2 };
 
   function norm(level) {
     var t = String(level == null ? "" : level).toLowerCase();
     if (t === "jts") return "jts";
+    if (t === "mints") return "mints";
     if (t === "mdiv" || t === "thm" || t === "mth" || t === "mtheol" || /master/.test(t)) return "thm";
     if (t === "assoc" || t === "associate" || t === "ad") return "assoc";
     if (t === "cert" || t === "certificate") return "cert";
@@ -53,12 +55,12 @@
   // the level a student studies at now: track, then the Associate goal
   function currentLevel(track, goal) {
     var t = norm(track);
-    if (t === "thm" || t === "jts") return t;
+    if (t === "thm" || t === "jts" || t === "mints") return t;
     if (t === "assoc" || norm(goal) === "assoc") return "assoc";
     return "cert";
   }
 
-  // lists: { done, assoc, thm, mdiv, jts } arrays of codes as stored
+  // lists: { done, assoc, thm, mdiv, jts, mints } arrays of codes as stored
   function courseLevel(code, lists) {
     var want = String(code || "").toUpperCase();
     if (!want || !lists) return null;
@@ -77,6 +79,7 @@
     if (namedMasters(lists.done) || namedMasters(lists.assoc) || namedMasters(lists.thm) || namedMasters(lists.mdiv)) return "thm";
     if (has(lists.assoc)) return "assoc";
     if (has(lists.jts)) return "jts";
+    if (has(lists.mints)) return "mints";
     if (has(lists.done)) return "cert";
     return null;
   }
@@ -94,7 +97,7 @@
     o = o || {};
     var now = currentLevel(o.track, o.goal);
     var held = recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
-    if (now === "jts" && held) return true;     // a course already held: JTS never replaces it
+    if ((now === "jts" || now === "mints") && held) return true;     // a course already held: JTS / MINTS never replaces it
     var at = norm(o.stored) || held;
     if (!at) return true;                       // unknown: honoured, as before
     return RANK[at] >= RANK[now];

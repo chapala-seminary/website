@@ -14,7 +14,8 @@ export const HOURLY_CAP = 150;        // graded written items per student per ho
 export const OPEN_APPEALS_MAX = 3;
 
 // The JTS Transfer Associate is held to the full master's standard (Dr. Cook, 2 Dec 2026).
-export const isMasters = (track) => track === 'thm' || track === 'mdiv' || track === 'jts';
+// The proposed MINTS Bachelor Transfer (15 Dec 2026) is held to the same standard.
+export const isMasters = (track) => track === 'thm' || track === 'mdiv' || track === 'jts' || track === 'mints';
 /* Master's tests (Dr. Cook, 1 Dec 2026): a Th.M. or M.Div. must mean the work
    was done. A unit test cannot be submitted sooner than 15 minutes after it
    opened (a textbook or readings test, 10), only one such test is open at a

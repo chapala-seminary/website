@@ -14,10 +14,12 @@
  *   thm/mdiv a master's track (+ short answer) all four
  *   jts      the JTS Transfer Associate (master's  the JTS Transfer Associate only
  *            standard)
+ *   mints    the MINTS Bachelor Transfer        the MINTS Bachelor Transfer only
+ *            (proposed, 15 Dec 2026; master's standard)
  *
  * The browser keeps the level in lists beside cts_done_codes:
  * cts_assoc_done_codes (since 29 Sept), cts_thm_done_codes, cts_mdiv_done_codes,
- * cts_jts_done_codes (2 Dec 2026).
+ * cts_jts_done_codes (2 Dec 2026), cts_mints_done_codes (15 Dec 2026).
  * Courses are counted by code, never by name: the names have varied ("Romans |",
  * "Preaching (WiseSpeak)"), the codes have not.
  */
@@ -36,12 +38,20 @@
   var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2", "CTSLA", "CTSGENESIS"];
   var JTS_ELECTIVE_POOL = [];
   var JTS_ELECTIVES = 0;
+  /* The MINTS Bachelor Transfer (proposed, 15 Dec 2026): the same list as
+     worker/awards.js MINTS_REQUIRED (Part 1 of Appendix A of the draft MINTS
+     agreement). The pages count from its length, so the list can grow (20 to
+     30 courses) with no other change. MINTS_MASTERS_COURSES is Part 2: shown
+     on the MINTS page only, not a track. */
+  var MINTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSGENESIS", "CTSPSALMS", "CTSJOHN", "CTSROMANS", "CTSHERMENEUTICS", "CTSST", "CTSST2", "CTSELECREF2", "CTSELECREF3", "CTSAPOL", "CTSCH", "CTSELECREF1", "CTSPM", "WISESPEAK", "CTSEVANGELISM", "CTSMISSIONS", "CTSWORSHIP", "CTSELECREF4"];
+  var MINTS_MASTERS_COURSES = ["CTSMATT", "CTSACTS", "CTSGALATIANS", "ETHICS", "CTSELECREF5", "CTSAL", "COUNSELING"];
   var DEGREES = {
     certificate: { courses: 12, core: FOUNDATION, levels: ["cert", "assoc", "thm", "mdiv"] },
     associate:   { courses: 25, core: FOUNDATION, levels: ["assoc", "thm", "mdiv"] },
     thm:         { courses: 15, core: FOUNDATION, levels: ["thm", "mdiv"] },
     mdiv:        { courses: 30, core: MDIV_CORE,  levels: ["thm", "mdiv"] },
-    jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ["jts"] }
+    jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ["jts"] },
+    mints:       { courses: MINTS_REQUIRED.length, core: MINTS_REQUIRED, pool: [], poolNeeded: 0, levels: ["mints"] }
   };
 
   var mem = {};
@@ -89,6 +99,12 @@
     list("cts_jts_done_codes").forEach(function (raw) { var c = canonical(raw); if (c) out[c.code] = true; });
     return out;
   }
+  /* The MINTS list, likewise a track of its own. */
+  function mintsCodes() {
+    var out = {};
+    list("cts_mints_done_codes").forEach(function (raw) { var c = canonical(raw); if (c) out[c.code] = true; });
+    return out;
+  }
   function canonical(raw) {
     var up = String(raw || "").trim().toUpperCase().replace(/\.HTML$/, "");
     var m = /(MDIV|THM|MTH)CERTIFICATE$/.exec(up);
@@ -104,13 +120,13 @@
     /* A JTS completion is in the gating list too, but it is not Certificate
        work: on the record it is level jts, which counts toward the JTS award
        only. It counts here only if a ranked list also holds it. */
-    var jts = jtsCodes();
+    var jts = jtsCodes(), mints = mintsCodes();
     [["cts_done_codes", "cert"], ["cts_assoc_done_codes", "assoc"],
      ["cts_thm_done_codes", "thm"], ["cts_mdiv_done_codes", "mdiv"]].forEach(function (p) {
       list(p[0]).forEach(function (raw) {
         var c = canonical(raw);
         if (!c) return;
-        if (p[1] === "cert" && jts[c.code] && !c.level) return;
+        if (p[1] === "cert" && (jts[c.code] || mints[c.code]) && !c.level) return;
         var lv = c.level && RANK[c.level] > RANK[p[1]] ? c.level : p[1];
         if (!(c.code in out) || RANK[lv] >= RANK[out[c.code]]) out[c.code] = lv;
       });
@@ -156,6 +172,7 @@
     var d = DEGREES[degree];
     if (!d) return null;
     if (degree === "jts") return jtsStatus(d);
+    if (degree === "mints") return mintsStatus(d);
     var lv = levels(), have = {}, count = 0;
     Object.keys(lv).forEach(function (c) { if (d.levels.indexOf(lv[c]) !== -1) { have[c] = true; count++; } });
     var plan = degree === "thm" ? studyPlan() : null;
@@ -188,9 +205,24 @@
     };
   }
 
+  /* The MINTS award: every listed course, recorded in cts_mints_done_codes. */
+  function mintsStatus(d) {
+    var have = mintsCodes();
+    var missing = d.core.filter(function (c) { return !have[c]; });
+    var count = d.core.length - missing.length;
+    shown.mints = sig(count, missing.length);
+    return {
+      degree: "mints", count: count, required: d.courses, have: have,
+      core: d.core, coreDone: count, missing: missing,
+      pool: [], poolSet: true, electives: 0, electivesNeeded: 0,
+      earned: missing.length === 0
+    };
+  }
+
   window.CTSDegrees = {
     FOUNDATION: FOUNDATION, MDIV_CORE: MDIV_CORE, DEGREES: DEGREES,
     JTS_REQUIRED: JTS_REQUIRED, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
+    MINTS_REQUIRED: MINTS_REQUIRED, MINTS_MASTERS_COURSES: MINTS_MASTERS_COURSES, mintsCodes: mintsCodes,
     studyPlan: studyPlan, grandfather: grandfather, levels: levels, status: status, goalIsAssoc: goalIsAssoc
   };
 })();
