@@ -47,6 +47,13 @@ jobs:
             exit 1
           fi
       - run: npm run build
+      # Issue #626 (Dr. Cook, 17 Dec 2026): no broken internal links in dist/,
+      # and a report of multiple-choice keys that break the 5/5/5/5 standard
+      # (report only for now; add --strict once the catalog passes).
+      - name: Broken internal links
+        run: node tools/verify-internal-links.mjs dist
+      - name: Multiple-choice key balance (report)
+        run: node tools/verify-mc-balance.mjs
       - run: npm test
   # The journey suite (e2e/, docs/e2e-journeys.md): whole student and staff
   # journeys across devices on the built site, beside the feature tests above.
