@@ -62,8 +62,8 @@ for (const page of pages) {
 console.log(`verify-internal-links: ${pages.length} pages, ${checked} internal links checked.`);
 if (!broken.size) { console.log('No broken internal links.'); process.exit(0); }
 console.log(`${broken.size} missing target(s):`);
-for (const [target, from] of [...broken].sort()) {
-  const list = [...from].sort();
+for (const [target, from] of [...broken].sort(([a], [b]) => a.localeCompare(b))) {
+  const list = [...from].sort((a, b) => a.localeCompare(b));
   console.log(`  /${target}  <- ${list.slice(0, 5).join(', ')}${list.length > 5 ? ` and ${list.length - 5} more` : ''}`);
 }
 process.exit(1);
