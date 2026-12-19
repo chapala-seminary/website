@@ -215,9 +215,9 @@
       fr: "Nous n’avons pas pu confirmer le résultat de la correction. Vérifiez votre connexion et réessayez. Vos réponses sont conservées."
     },
     tooSoon: {
-      en: "On the master's tracks a unit test cannot be submitted until 15 minutes after it opened (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
-      es: "En los programas de maestría un examen de unidad no puede enviarse hasta 15 minutos después de abrirlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
-      fr: "Dans les programmes de master, un examen d’unité ne peut être envoyé que 15 minutes après son ouverture (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton."
+      en: "You can submit this test at {time}, in {minutes}. <span style=\"font-weight:400\">On the master's tracks a unit test opens for submission 15 minutes after your first answer (a textbook or readings test, 10 minutes after you open it). Your answers are saved.</span>",
+      es: "Podrá enviar este examen {article} {time}, dentro de {minutes}. <span style=\"font-weight:400\">En los programas de maestría un examen de unidad puede enviarse 15 minutos después de su primera respuesta (un examen del libro de texto o de lecturas, 10 minutos después de abrirlo). Sus respuestas están guardadas.</span>",
+      fr: "Vous pourrez envoyer cet examen à {time}, dans {minutes}. <span style=\"font-weight:400\">Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après votre première réponse (un test du manuel ou des lectures, 10 minutes après son ouverture). Vos réponses sont conservées.</span>"
     },
     otherOpen: {
       en: "On the master's tracks only one test may be open at a time. Finish and submit the test you already started, then come back to this one.",
@@ -301,10 +301,26 @@
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
     if (r.status === 429) return "throttled";
-    if (r.status === 425 && r.data && r.data.earliest) return "tooSoon";
+    if (r.status === 425 && r.data && r.data.earliest && !isNaN(Date.parse(r.data.earliest))) return "tooSoon";
     if (r.status === 409 && r.data && r.data.otherOpen) return "otherOpen";
     if (r.status === 404 || r.status === 401 || r.status === 403) return "unknownStudent";
     return "serverError";
+  }
+
+  function tooSoonText(earliest) {
+    var date = new Date(Date.parse(earliest));
+    var minutes = Math.max(1, Math.ceil((date.getTime() - Date.now()) / 60000));
+    var result = {};
+    ["en", "es", "fr"].forEach(function (lang) {
+      var browserLang = (navigator.language || "");
+      var locale = browserLang.toLowerCase().split("-")[0] === lang ? browserLang : lang;
+      var time = new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(date);
+      var timeHtml = '<time datetime="' + date.toISOString() + '" style="font-variant-numeric:tabular-nums">' + esc(time) + '</time>';
+      var unit = lang === "es" ? (minutes === 1 ? "minuto" : "minutos") : (minutes === 1 ? "minute" : "minutes");
+      result[lang] = S.tooSoon[lang].replace("{article}", /^(0?1)[:.]/.test(time) ? "a la" : "a las")
+        .replace("{time}", timeHtml).replace("{minutes}", minutes + " " + unit);
+    });
+    return result;
   }
 
   /* A notice with a retry button. `bi` renders a language map as the screen
@@ -312,7 +328,7 @@
   function troubleHtml(r, bi, attrs) {
     var key = troubleKey(r);
     return '<div class="cts-grade-trouble" role="alert" style="margin:12px 0;padding:12px 16px;border-left:4px solid #8a1f1f;background:rgba(138,31,31,.06);color:#8a1f1f;font-weight:600">' +
-      bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
+      bi(key === "tooSoon" ? tooSoonText(r.data.earliest) : S[key]) + (key === "register" || key === "unknownStudent" ? "" :
         ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(S.retry) + "</button>") + "</div>";
   }
 
