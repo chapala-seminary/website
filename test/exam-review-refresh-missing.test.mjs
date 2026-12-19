@@ -233,7 +233,7 @@ test('refresh false throws Review context changed when a pinned extra passage is
 
     assert.throws(
       () => makeReview(dist, { write: false, refresh: false }),
-      new RegExp(`^Error: Review context changed: ${SLUG}@${REVISION}/ht/1$`),
+      { name: 'Error', message: `Review context changed: ${SLUG}@${REVISION}/ht/1` },
     );
   });
 });
@@ -245,7 +245,34 @@ test('refresh false throws Review context changed when a pinned extra passage fi
 
     assert.throws(
       () => makeReview(dist, { write: false, refresh: false }),
-      new RegExp(`^Error: Review context changed: ${SLUG}@${REVISION}/ht/1$`),
+      { name: 'Error', message: `Review context changed: ${SLUG}@${REVISION}/ht/1` },
+    );
+  });
+});
+
+test('refresh false still throws when a pinned main passage is missing or a pin is absent', () => {
+  withFixture(({ dist, writeRoom, readRefs }) => {
+    const revisedMain =
+      'Reformed confessional teaching declares that saving faith rests entirely upon the covenant grace revealed in Christ our Mediator.';
+    writeRoom('en', [revisedMain, EXTRA_PASSAGES.en]);
+
+    assert.throws(
+      () => makeReview(dist, { write: false, refresh: false }),
+      { name: 'Error', message: `${SLUG}/en/Q1: no assigned teaching passage` },
+    );
+
+    writeRoom('en', [MAIN_PASSAGES.en, EXTRA_PASSAGES.en]);
+    const withoutPin = Object.fromEntries(
+      Object.entries(readRefs()).filter(([key]) => key !== `${SLUG}@${REVISION}/en/1`),
+    );
+    fs.writeFileSync(
+      path.join(process.env.ASSESSMENT_KEYS, 'exam-review-references.json'),
+      `${JSON.stringify(withoutPin, null, 1)}\n`,
+    );
+
+    assert.throws(
+      () => makeReview(dist, { write: false, refresh: false }),
+      { name: 'Error', message: `Review reference needs editorial refresh: ${SLUG}@${REVISION}/en/1` },
     );
   });
 });
