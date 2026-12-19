@@ -218,15 +218,18 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
         if(!chosen) throw new Error(`Genesis origin explanation missing in ${lang}`);
         best = chosen;
       }
+      const unpinnedBest = best;
       const referenceKey = `${record.slug}${record.keyRevision ? `@${record.keyRevision}` : ''}/${lang}/${i+1}`;
       const questionHash = fingerprint(JSON.stringify({prompt:q.prompt[lang] || q.prompt.en, answer:q.answer[lang] || q.answer.en}));
       const pinned = references[referenceKey];
       let fresh = refresh === true || (refresh === 'missing' && !(pinned && pinned.question === questionHash));
+      let pinnedExtra = null;
       if(!fresh) {
         if(!pinned || pinned.question !== questionHash) throw new Error(`Review reference needs editorial refresh: ${referenceKey}`);
         best = ranked.find(r => r.p.page.file === pinned.file && fingerprint(r.p.text) === pinned.paragraph);
-        // 'missing' also re-pins a question whose pinned passage is gone (its text was revised); the others stay as they are
-        if(!best && refresh === 'missing') { fresh = true; best = ranked[0]; }
+        if(pinned.extra) pinnedExtra = pool.find(other => other.page.file === pinned.file && fingerprint(other.text) === pinned.extra);
+        // 'missing' also re-pins a question whose pinned passage or extra passage is gone (its text was revised); the others stay as they are
+        if((!best || (pinned.extra && !pinnedExtra)) && refresh === 'missing') { fresh = true; best = unpinnedBest; }
       }
       if (!best) throw new Error(`${record.slug}/${lang}/Q${i+1}: no assigned teaching passage`);
       // Keep the source author's actual explanation intact; never manufacture
@@ -235,7 +238,7 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
       if (write) { p.node.setAttribute('id',p.id); p.page.changed=true; }
       let extra = p.text.length < 160 ? pool.find(other => other.page === p.page && other.group === p.group && other.lang === p.lang && other.text.length > 240 && other !== p) : null;
       if(!fresh && pinned.extra) {
-        extra = pool.find(other => other.page.file === pinned.file && fingerprint(other.text) === pinned.extra);
+        extra = pinnedExtra;
         if(!extra) throw new Error(`Review context changed: ${referenceKey}`);
       } else if(!fresh) extra = null;
       if(fresh) { repinned.push(referenceKey); references[referenceKey] = {question:questionHash,file:p.page.file,paragraph:fingerprint(p.text),...(extra ? {extra:fingerprint(extra.text)} : {})}; }

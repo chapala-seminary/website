@@ -66,6 +66,7 @@ node test/catalog-landing.test.mjs
 node --test test/ot-survey-offline-books.test.mjs
 node --test test/donation.test.mjs
 node test/review-assets.test.mjs
+node --test test/exam-review-refresh-missing.test.mjs
 node test/single-completion.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
