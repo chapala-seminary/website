@@ -1280,6 +1280,7 @@
   }
 
   function trouble(r, retry) {
+    if (G && G.attemptGone && G.attemptGone(r)) retry = liveStart;   // #289: never resend to a closed attempt
     live.working = ""; live.trouble = { r: r, retry: retry }; renderQuestions();
     if (G) G.showExpansion(r, sa.map(function (q, i) { return { qid: q.qid, field: document.querySelector('textarea[data-sa="' + i + '"]') }; }));
   }

@@ -120,7 +120,7 @@ export class GradingStub {
     this.log.push({ method: req.method(), path: p, body });
     if (this.offline) return route.abort('failed');
     if (this.delay[p]) await sleep(this.delay[p]);
-    if (this.failNext) { const status = this.failNext; this.failNext = null; return route.fulfill({ status, json: { error: 'stub failure' } }); }
+    if (this.failNext) { const f = this.failNext; this.failNext = null; return typeof f === 'object' ? route.fulfill(f) : route.fulfill({ status: f, json: { error: 'stub failure' } }); }
     let r;
     try { r = this.route(req.method(), p, url, body); } catch (e) { r = { status: e.status || 500, json: { error: String(e.message) } }; }
     return route.fulfill({ status: r.status || 200, json: r.json });

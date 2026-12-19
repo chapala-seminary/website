@@ -229,6 +229,14 @@
       es: "El servicio de calificación tuvo un problema. Sus respuestas están guardadas; inténtelo de nuevo para comprobar el resultado.",
       fr: "Le service de correction a rencontré un problème. Vos réponses sont conservées ; réessayez pour vérifier le résultat."
     },
+    // The attempt this page holds was submitted or replaced elsewhere (another
+    // tab or device). Sending again cannot succeed: reload it from the record.
+    attemptGone: {
+      en: "This test was already submitted or changed in another tab or on another device. Press the button to load where it stands now in your record.",
+      es: "Este examen ya se envió o se cambió en otra pestaña o en otro dispositivo. Pulse el botón para cargar cómo está ahora en su registro.",
+      fr: "Cet examen a déjà été envoyé ou modifié dans un autre onglet ou sur un autre appareil. Appuyez sur le bouton pour charger son état actuel dans votre dossier."
+    },
+    reload: { en: "Load it again", es: "Volver a cargar", fr: "Recharger" },
     throttled: {
       en: "Too many answers were checked in a short time. Please wait a few minutes and try again.",
       es: "Se comprobaron demasiadas respuestas en poco tiempo. Espere unos minutos e inténtelo de nuevo.",
@@ -295,8 +303,14 @@
   function plain(bi, key) { return bi(S[key]); }
 
   /* What to say for a call that did not succeed, from { ok:false, ... }. */
+  /* A call about an attempt the server has closed (409 closed) or does not
+     hold for this student (404 gone). Retrying the same call cannot succeed,
+     so the page must start again from the record (#289). */
+  function attemptGone(r) { return !!(r && r.data && (r.data.closed === true || r.data.gone === true)); }
+
   function troubleKey(r) {
     if (r.unregistered) return "register";
+    if (attemptGone(r)) return "attemptGone";
     if (r.status === 422 && r.data && r.data.needsExpansion) return "expansion";
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
@@ -313,7 +327,7 @@
     var key = troubleKey(r);
     return '<div class="cts-grade-trouble" role="alert" style="margin:12px 0;padding:12px 16px;border-left:4px solid #8a1f1f;background:rgba(138,31,31,.06);color:#8a1f1f;font-weight:600">' +
       bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
-        ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(S.retry) + "</button>") + "</div>";
+        ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(key === "attemptGone" ? S.reload : S.retry) + "</button>") + "</div>";
   }
 
   // Use the server's question IDs; the browser does not duplicate word rules.
@@ -433,7 +447,7 @@
     poll: poll,
     S: S, plain: plain, esc: esc,
     showExpansion: showExpansion, clearExpansion: clearExpansion,
-    troubleHtml: troubleHtml, troubleKey: troubleKey, registerHtml: registerHtml,
+    troubleHtml: troubleHtml, troubleKey: troubleKey, attemptGone: attemptGone, registerHtml: registerHtml,
     appeal: { html: appealHtml, remember: appealRemember, onChange: function (fn) { redraw = fn; } }
   };
 })();

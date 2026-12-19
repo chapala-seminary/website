@@ -59,6 +59,11 @@ async function studentFor(env, h, raw) {
 const noStudent = (h) => h.fail(404, 'no record for that student code');
 
 /* An attempt the student owns. A missing one and somebody else's look alike. */
+/* A page holding an attempt that is gone or already submitted (another tab or
+   device) must reload, not resend: the flags tell the page so (#289). */
+const attemptGone = (h) => h.json({ error: 'no such attempt', gone: true }, 404);
+const attemptClosed = (h) => h.json({ error: 'this attempt is already submitted', closed: true }, 409);
+
 async function ownAttempt(env, h, student, attemptId) {
   const a = await loadAttempt(env, attemptId);
   return a && a.student_id === student.id ? a : null;
@@ -117,7 +122,7 @@ async function startAttempt(request, env, h) {
     await env.DB.prepare("UPDATE attempts SET lang = ?, track = ? WHERE id = ? AND status = 'open'").bind(lang, track, attempt.id).run();
     // A simultaneous submission may have closed it while the profile loaded.
     attempt = await loadAttempt(env, attempt.id);
-    if (!attempt) return h.fail(404, 'no such attempt');
+    if (!attempt) return attemptGone(h);
   }
   // Master's tracks: one unit, textbook or readings test open at a time. A sitting
   // left open longer than the window no longer blocks (it was abandoned).
@@ -147,8 +152,8 @@ async function answerMC(request, env, h) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, b.attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
-  if (attempt.status !== 'open') throw new h.HttpError(409, 'this attempt is already submitted');
+  if (!attempt) return attemptGone(h);
+  if (attempt.status !== 'open') return attemptClosed(h);
   const qid = String(b.qid || '');
   const choice = b.choice;
   if (!Number.isInteger(choice) || choice < 0 || choice > 9) throw new h.HttpError(400, 'choice must be a whole number');
@@ -183,8 +188,8 @@ async function gradeAnswers(request, env, h) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, b.attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
-  if (attempt.status !== 'open') throw new h.HttpError(409, 'this attempt is already submitted');
+  if (!attempt) return attemptGone(h);
+  if (attempt.status !== 'open') return attemptClosed(h);
   if (!Array.isArray(b.items) || b.items.length < 1 || b.items.length > MAX_ITEMS) throw new h.HttpError(400, `send 1 to ${MAX_ITEMS} items`);
   const scope = await loadScope(env, attempt.scope);
   if (!scope) throw new h.HttpError(409, 'the test is no longer on the server');
@@ -261,7 +266,7 @@ async function submit(request, env, h, attemptId) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
+  if (!attempt) return attemptGone(h);
   if (attempt.status !== 'open') return h.json(await view(env, attempt));
   const scope = await loadScope(env, attempt.scope);
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
@@ -282,7 +287,7 @@ async function collect(request, env, h, attemptId) {
   const student = await studentFor(env, h, url.searchParams.get('code'));
   if (!student) return noStudent(h);
   let attempt = await ownAttempt(env, h, student, attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
+  if (!attempt) return attemptGone(h);
   if (attempt.status === 'pending') {
     // A pending item may have been graded by a person since: settle if nothing is left waiting.
     const scope = await loadScope(env, attempt.scope);
