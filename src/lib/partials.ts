@@ -91,6 +91,7 @@ export const READING_ROOM: Record<string, string> = {
   CTSElecPC3: "CTSElecPC3Readings.html",
   CTSElecPC5: "CTSElecPC5Readings.html",
   CTSIslam: "CTSIslamReadings.html",
+  CTSST2: "CTSST2Readings.html",
   CTSElecAng1: "CTSElecAng1Readings.html",
   CTSElecAng2: "CTSElecAng2Readings.html",
   CTSElecAng3: "CTSElecAng3Readings.html",
