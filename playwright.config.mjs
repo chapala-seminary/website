@@ -22,7 +22,7 @@ const CI = !!process.env.CI;
 // /api/sync, while two-devices seeded a finished course). The production D1
 // has no second writer, so these run on their own, after everything else.
 // A new spec that calls db() belongs in this list.
-const SEEDS_D1 = /two-devices\.spec\.mjs$/;
+const SEEDS_D1 = /(two-devices|degree-oral)\.spec\.mjs$/;
 
 export default defineConfig({
   testDir: 'e2e',
