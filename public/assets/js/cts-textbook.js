@@ -464,7 +464,7 @@
       else { lsDel(KEY.lock); delete state.redrawAt; }
       save();
     }
-    function liveTrouble(r, retry) { L.working = ""; L.trouble = { r: r, retry: retry }; renderStatus(); }
+    function liveTrouble(r, retry) { if (G && G.attemptGone && G.attemptGone(r)) retry = liveStart; L.working = ""; L.trouble = { r: r, retry: retry }; renderStatus(); }
 
     function renderLiveStatus() {
       var when = passedOn(), m = lockRemaining(), h = "";

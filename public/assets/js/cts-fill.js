@@ -308,7 +308,7 @@
       o.save(); render();
       G.calls.grade(LV.attemptId(), [{ qid: q.qid, answer: value }]).then(function (r) {
         delete busy[q.qid];
-        if (!r.ok || !r.data) { trouble = { r: r, retry: function () { liveCheck(i, value); } }; render(); return; }
+        if (!r.ok || !r.data) { trouble = { r: r, retry: G.attemptGone && G.attemptGone(r) ? function () { location.reload(); } : function () { liveCheck(i, value); } }; render(); return; }
         absorb(r.data.items);
         o.save(); render();
         if (LV.onChecked) LV.onChecked();
@@ -337,7 +337,7 @@
           chunk.forEach(function (c) { busy[c.qid] = true; }); render();
           return G.calls.grade(LV.attemptId(), chunk).then(function (r) {
             chunk.forEach(function (c) { delete busy[c.qid]; });
-            if (!r.ok || !r.data) { trouble = { r: r, retry: function () { sendUnchecked().then(function (ok2) { if (ok2 && LV.onChecked) LV.onChecked(true); }); } }; render(); return false; }
+            if (!r.ok || !r.data) { trouble = { r: r, retry: G.attemptGone && G.attemptGone(r) ? function () { location.reload(); } : function () { sendUnchecked().then(function (ok2) { if (ok2 && LV.onChecked) LV.onChecked(true); }); } }; render(); return false; }
             absorb(r.data.items); o.save(); render();
             return true;
           });
