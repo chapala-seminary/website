@@ -59,6 +59,7 @@ Start-up takes about three minutes, most of it loading the 35,000 grading keys.
 | `degree-oral.spec.mjs` | A Th.M. and an M.Div. student whose courses are on the record are refused the degree until the degree oral; each sits it on the page (ten questions, each with a follow-up), and the degree is then issued. Seeds the record, so it runs in the `seeded` project. |
 | `spanish-student.spec.mjs` | Sign-up, an exam answered in Spanish and a restore, all on the Spanish pages. |
 | `page-health.spec.mjs` | Three pages of every kind (unit, certificates, degree pages, reading rooms and tests, textbook tests, finals, papers, course pages, digests, front and help pages) in English, Spanish, French and Swahili: no script error, console error, failed file or empty title. `E2E_SWEEP=all` opens every page. |
+| `french-reading-rooms.spec.mjs` | A French reader opens the reading room of each of the 25 denominational electives (Pentecostal first), opens all five digests in place, and finds each a full French text (over 1,200 words, not English), no English showing until "Afficher l'anglais", and a French readings test behind the room's link (#188). |
 
 Every device in every test also fails the test on any script error, unexpected
 dialog, page or file of the site that fails to load, or a 500 from the Worker
