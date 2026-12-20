@@ -3,7 +3,9 @@
 // course pages: a new English field with no Portuguese beside it fails here, so a
 // Portuguese student never meets an English sentence in the middle of a course.
 // Not checked: file paths/hashes (`files`), the legacy en/es `unitTitles` list,
-// and anything private (keys live in assessment-keys).
+// and test questions. A question's prompt may only gain a language together
+// with its answer keys, which live in the private assessment-keys repo; the
+// build (src/content.config.ts completeQuestionLanguages) enforces that pairing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,6 +14,8 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIRS = ['lessons', 'units-public', 'textbooks', 'readings', 'papers', 'finals', 'courses'];
 const SKIP_KEYS = new Set(['files', 'unitTitles']);
+// Question text: translated only together with its private keys (see above).
+const QUESTION_KEYS = new Set(['stem', 'prompt', 'options', 'why', 'answer', 'accept', 'keywords', 'model']);
 
 function* jsonFiles(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -29,7 +33,7 @@ function missing(node, where, out) {
     const pt = node.pt;
     if (!(typeof pt === 'string' ? pt.trim() : Array.isArray(pt) && pt.length)) out.push(where);
   }
-  for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k)) missing(v, `${where}.${k}`, out);
+  for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k) && !QUESTION_KEYS.has(k)) missing(v, `${where}.${k}`, out);
 }
 
 test('every public English course field has Portuguese', () => {
