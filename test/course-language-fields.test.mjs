@@ -1,7 +1,8 @@
-// Every public course text that has English also has Portuguese (sprint #631 item 6).
-// Lessons, public unit questions, textbooks, reading tests, papers, finals and
-// course pages: a new English field with no Portuguese beside it fails here, so a
-// Portuguese student never meets an English sentence in the middle of a course.
+// Every public course text that has English also has Portuguese, French and
+// Swahili (sprint #631 items 6 and 7).
+// Lessons, public unit pages, textbooks, reading tests, papers, finals and
+// course pages: a new English field with none of these beside it fails here, so
+// those students never meet an English sentence in the middle of a course.
 // Not checked: file paths/hashes (`files`), the legacy en/es `unitTitles` list,
 // and test questions. A question's prompt may only gain a language together
 // with its answer keys, which live in the private assessment-keys repo; the
@@ -25,30 +26,31 @@ function* jsonFiles(dir) {
   }
 }
 
-function missing(node, where, out) {
-  if (Array.isArray(node)) { node.forEach((v, i) => missing(v, `${where}[${i}]`, out)); return; }
+const has = (v) => (typeof v === 'string' ? v.trim() : Array.isArray(v) && v.length);
+
+function missing(node, where, out, lang) {
+  if (Array.isArray(node)) { node.forEach((v, i) => missing(v, `${where}[${i}]`, out, lang)); return; }
   if (!node || typeof node !== 'object') return;
   const en = node.en;
   if ((typeof en === 'string' && en.trim()) || (Array.isArray(en) && en.length)) {
-    const pt = node.pt;
-    if (!(typeof pt === 'string' ? pt.trim() : Array.isArray(pt) && pt.length)) out.push(where);
+    if (!has(node[lang])) out.push(where);
   }
-  for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k) && !QUESTION_KEYS.has(k)) missing(v, `${where}.${k}`, out);
+  for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k) && !QUESTION_KEYS.has(k)) missing(v, `${where}.${k}`, out, lang);
 }
 
-test('every public English course field has Portuguese', () => {
-  const gaps = [];
-  for (const d of DIRS) {
-    const dir = path.join(ROOT, 'src/content', d);
-    if (!fs.existsSync(dir)) continue;
-    for (const f of jsonFiles(dir)) {
-      const json = JSON.parse(fs.readFileSync(f, 'utf8'));
+const files = DIRS.map((d) => path.join(ROOT, 'src/content', d)).filter((d) => fs.existsSync(d))
+  .flatMap((d) => [...jsonFiles(d)]).map((f) => [path.relative(ROOT, f), JSON.parse(fs.readFileSync(f, 'utf8'))]);
+
+for (const [lang, name] of [['pt', 'Portuguese'], ['fr', 'French'], ['sw', 'Swahili']]) {
+  test(`every public English course field has ${name}`, () => {
+    const gaps = [];
+    for (const [rel, json] of files) {
       // A pinned reading page (keyRevision) changes only through a new release in
       // assessment-keys; the release tests prove it byte-for-byte. The Baptist and
       // Pentecostal 2-5 titles await such a release.
-      if (d === 'readings' && json.keyRevision) continue;
-      missing(json, path.relative(ROOT, f), gaps);
+      if (json.keyRevision && rel.includes('/readings/')) continue;
+      missing(json, rel, gaps, lang);
     }
-  }
-  assert.deepEqual(gaps, [], `English with no Portuguese:\n  ${gaps.slice(0, 40).join('\n  ')}`);
-});
+    assert.deepEqual(gaps, [], `English with no ${name}:\n  ${gaps.slice(0, 40).join('\n  ')}`);
+  });
+}
