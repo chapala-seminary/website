@@ -2002,6 +2002,21 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "course": "romans"
   }
  ],
+ "CTSST2": [
+  {
+   "slug": "st2paper",
+   "page": "CTSST2Paper",
+   "kind": "paper",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsst2",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "st2"
+  }
+ ],
  "CTSST": [
   {
    "slug": "stpaper",
@@ -2045,15 +2060,6 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "kind": "oral",
    "requiredFrom": "2027-01-01T06:00:00Z",
    "course": "wr"
-  }
- ],
- "CTSST2": [
-  {
-   "slug": "oral-ctsst2",
-   "page": "CTSOralExam",
-   "kind": "oral",
-   "requiredFrom": "2027-01-01T06:00:00Z",
-   "course": "st2"
   }
  ]
 };

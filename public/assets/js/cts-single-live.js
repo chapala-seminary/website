@@ -148,6 +148,7 @@
     }
 
     function trouble(r, retry) {
+      if (G && G.attemptGone && G.attemptGone(r)) retry = c.start;   // #289: never resend to a closed attempt
       c.working = ""; c.trouble = { r: r, retry: retry }; cfg.draw();
       var fields = [];
       for (var i = 0; i < cfg.n.sa; i++) fields.push({ qid: qid("sa", i), field: cfg.saField(i) });

@@ -574,6 +574,31 @@ if (want(15)) {
   await ctx.close();
 }
 
+// 16. An attempt submitted in another tab or on another device (#289): the
+// page says so and reloads the attempt; it never resends to a closed attempt.
+if (want(16)) {
+  const stub = new GradingStub();
+  const { ctx, p, errs } = await open(stub);
+  await ready(p);
+  for (const [status, json] of [[409, { error: 'this attempt is already submitted', closed: true }], [404, { error: 'no such attempt', gone: true }]]) {
+    stub.failNext = { status, json };
+    await p.locator('input[data-fill="0"]').fill(bank.fill[0].answer.en);
+    await p.locator('button[data-fill-check="0"]').click();
+    ok(await waitText(p, 'This test was already submitted or changed in another tab'), `${status}: the page says the test was submitted elsewhere`);
+    ok(!(await body(p)).includes('The grading service had a problem'), `${status}: not reported as a server error`);
+    ok(!(await body(p)).includes('could not find your student record'), `${status}: not reported as a missing student record`);
+    ok(await has(p, '[data-cts-retry]', 'Load it again'), `${status}: the button offers to load the test again`);
+    const grades = stub.calls('/grade').length, starts = attemptCalls(stub).length;
+    await p.locator('[data-cts-retry]').click();
+    ok(await waitGone(p, 'This test was already submitted'), `${status}: the notice clears once the test is loaded again`);
+    ok(attemptCalls(stub).length === starts + 1, `${status}: the button asks the server for the attempt again`);
+    ok(stub.calls('/grade').length === grades, `${status}: the button does not resend the answer to the closed attempt`);
+    await p.reload({ waitUntil: 'load' }); await ready(p);
+  }
+  ok(errs.length === 0, 'no browser errors when an attempt is gone', errs[0]);
+  await ctx.close();
+}
+
 await browser.close();
 if (fails.length) {
   console.error(`FAIL — ${fails.length} of ${checks} checks:`);

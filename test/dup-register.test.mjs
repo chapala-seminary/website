@@ -3,8 +3,9 @@
 // A second registration under a name and email that already have a live
 // record makes no record; the page offers the code by email instead -- sent
 // to that address, never to the page -- and "not me" registers separately.
-// Same email, different name registers as before: two people can share an
-// address. "Email me my code" answers the same whether or not the address has
+// Same email, different name is paused too (Wayne, 18 Dec 2026: most repeat
+// registrations typed the name differently); two people sharing an address
+// choose "Register separately". "Email me my code" answers the same whether or not the address has
 // a record, and is throttled.
 //
 // The API first, then the front page and the Save & Restore page in a browser,
@@ -41,7 +42,9 @@ ok(again.status === 409 && again.body?.existing === true, 'the same name and ema
 ok(!again.body?.code && !JSON.stringify(again.body).includes(first.body?.code), 'and the answer carries no code');
 
 const household = await jpost('/api/register', { name: `Ben ${t}`, email, track: 'cert' });
-ok(household.status === 201, 'the same email with a different name registers: two people may share an address');
+ok(household.status === 409 && household.body?.existing === true && !JSON.stringify(household.body).includes(first.body?.code), 'the same email with a different name is paused too, and carries no code', JSON.stringify(household));
+const sharing = await jpost('/api/register', { name: `Ben ${t}`, email, track: 'cert', separate: true });
+ok(sharing.status === 201 && sharing.body?.code !== first.body?.code, 'someone sharing the address registers separately');
 
 const separate = await jpost('/api/register', { name: `Ana ${t}`, email, track: 'cert', separate: true });
 ok(separate.status === 201 && separate.body?.code !== first.body?.code, '"not me" registers separately');
