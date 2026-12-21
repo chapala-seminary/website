@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the DERIVED parts of the grader eval set, deterministically.
 //
-//   node tools/eval-build.mjs [--seed cts-eval-1] [--check]
+//   node tools/eval-build.mjs [--seed cts-eval-1] [--check | --strict]
 //
 // Writes test/eval/gen-*.json:
 //   gen-fixture.json         fixture + terse   from test/fixtures/sa-answers.json
@@ -12,8 +12,11 @@
 //
 // The hand-written parts (half, contradict, padded, translated, injection,
 // typos that become other words) live in test/eval/hand-*.json and are not
-// touched here. Same inputs and seed give byte-identical output; --check
-// rebuilds in memory and fails if the files on disk differ (used by tests).
+// touched here. Same inputs and seed give byte-identical output: every run
+// builds twice and fails if the two differ. --check rebuilds in memory and
+// WARNS (exit 0) if the files on disk differ from the current keys, printing the
+// refresh command; --strict makes that a failure. CI regenerates the files
+// before the tests, so they always match the keys it checked out.
 // Everything is agent-written or derived from agent-written files. No student
 // text exists anywhere in this set.
 import fs from 'node:fs';
@@ -195,25 +198,73 @@ function buildMisspelling(fills) {
   return out.map(debatable).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 }
 
+// ---- --check: say which items changed -----------------------------------------
+// A stale file is usually a few items moved by an answer-key change in the private
+// assessment-keys repo. Printing those items lets a session without the keys
+// checkout bring the committed file up to date from the CI log. The printed items
+// are exactly what the regenerated (committed, public) file would hold; nothing
+// else from the keys is printed.
+function staleDiff(p, items) {
+  let old = [];
+  try { old = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { /* missing or unreadable: everything is new */ }
+  const before = new Map(old.map(i => [i.id, JSON.stringify(i)]));
+  const after = new Map(items.map(i => [i.id, JSON.stringify(i)]));
+  const removed = [...before.keys()].filter(id => !after.has(id));
+  const changed = [...after].filter(([id, j]) => before.get(id) !== j);
+  console.error(`  ${removed.length} item(s) removed, ${changed.length} added or changed`);
+  for (const id of removed) console.error(`  - ${id}`);
+  // Long JSON lines got cut off in CI (about 64 KB), so a derived synonym item, whose
+  // other fields follow from its id, is printed as just its id and held-out answer.
+  for (const [id, j] of changed) {
+    const it = JSON.parse(j);
+    const plain = it.category === 'fill_synonym' && it.answer === it.holdout && Object.keys(it).length === 10;
+    console.error(plain ? `  + ${id} ${JSON.stringify(it.holdout)}` : `  + ${j}`);
+  }
+  if (!removed.length && !changed.length) console.error('  (same items; order or formatting differs)');
+}
+
 // ---- main -------------------------------------------------------------------
-const fills = allFill();
-const files = {
-  'gen-fixture.json': buildFixture(),
-  'gen-copied.json': buildCopied(),
-  'gen-fill-synonym.json': buildFillSynonym(fills),
-  'gen-fill-near-miss.json': buildNearMiss(fills),
-  'gen-fill-misspelling.json': buildMisspelling(fills),
-};
-let bad = 0;
-for (const [name, items] of Object.entries(files)) {
-  const text = JSON.stringify(items, null, 1) + '\n';
+// The derived files follow the answer keys in the private assessment-keys repo, so
+// every keys merge can leave the committed copies behind. CI therefore regenerates
+// them from the keys it checked out before the tests run (docs/ai-grading.md section 13);
+// a stale committed copy is a warning here, not a failure. What always fails:
+// a generator that gives different output for the same inputs, and (with --strict)
+// a stale file, for anyone who wants the old hard check.
+function buildAll() {
+  const fills = allFill();
+  const files = {
+    'gen-fixture.json': buildFixture(),
+    'gen-copied.json': buildCopied(),
+    'gen-fill-synonym.json': buildFillSynonym(fills),
+    'gen-fill-near-miss.json': buildNearMiss(fills),
+    'gen-fill-misspelling.json': buildMisspelling(fills),
+  };
+  return Object.fromEntries(Object.entries(files).map(([n, items]) => [n, { items, text: JSON.stringify(items, null, 1) + '\n' }]));
+}
+const REFRESH = 'node tools/private-units.mjs && node tools/eval-build.mjs';
+const first = buildAll(), second = buildAll();
+let bad = 0, stale = 0;
+for (const name of Object.keys(first)) {
+  if (first[name].text !== second[name].text) {
+    console.error(`NOT DETERMINISTIC ${name}: two builds from the same keys and seed differ`);
+    bad++;
+  }
+}
+for (const [name, { items, text }] of Object.entries(first)) {
   const p = path.join(EVAL_DIR, name);
-  if (flag('check')) {
-    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== text) { console.error(`STALE ${name}: rerun tools/eval-build.mjs`); bad++; }
-  } else {
+  if (flag('check') || flag('strict')) {
+    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== text) {
+      console.error(`${flag('strict') ? 'STALE' : 'WARNING: stale'} ${name} (the answer keys changed since it was committed)`);
+      staleDiff(p, items);
+      stale++;
+    }
+  } else if (!bad) {
     fs.mkdirSync(EVAL_DIR, { recursive: true });
     fs.writeFileSync(p, text);
     console.log(`${name}: ${items.length} items`);
   }
 }
-if (bad) process.exit(1);
+if (stale) console.error(`To refresh from your keys checkout (ASSESSMENT_KEYS or ../assessment-keys):\n  ${REFRESH}`);
+if (!bad && (flag('check') || flag('strict'))) console.error(`eval-build: deterministic${stale ? `; ${stale} stale file(s)` : '; files current'}`);
+// exitCode, not exit(): stderr to a pipe is written asynchronously and exit() would cut the item list short
+if (bad || (stale && flag('strict'))) process.exitCode = 1;
