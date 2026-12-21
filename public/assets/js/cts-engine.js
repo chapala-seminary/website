@@ -500,6 +500,37 @@
       var n = parseInt(links[i].getAttribute("data-unit"), 10);
       if (n !== U.unit && progress["unit" + n]) links[i].classList.add("done");
     }
+    renderEarlierUnpassed(links);
+  }
+
+  /* The unit numbers open any unit (Robert's decision, 1 Oct 2026), so a
+     student can move on past a unit that was never passed without being told
+     (Heleine's Unit 4, Dec 2026). Say so at the top of a later unit. Only for
+     a student with some progress here, so visitors browsing are not nagged. */
+  function renderEarlierUnpassed(links) {
+    var old = el("cts-earlier-unpassed");
+    if (old) old.remove();
+    var g = greetEl();
+    if (!g || !g.parentNode || !links || !passedCount()) return;
+    var missing = [];
+    for (var i = 0; i < links.length; i++) {
+      var n = parseInt(links[i].getAttribute("data-unit"), 10);
+      if (n === U.unit) break;
+      if (!progress["unit" + n]) missing.push({ href: links[i].getAttribute("href"), label: (links[i].textContent || String(n)).trim() });
+    }
+    if (!missing.length) return;
+    var names = missing.map(function (m) { return '<a href="' + attr(m.href) + '">' + m.label + "</a>"; }).join(", ");
+    var p = document.createElement("p");
+    p.id = "cts-earlier-unpassed";
+    p.setAttribute("role", "status");
+    p.style.cssText = "margin:0 0 16px;padding:10px 14px;border-left:4px solid #8a5a00;background:#fbf6ec";
+    p.innerHTML = bi({
+      en: (missing.length > 1 ? "Earlier units not passed yet: " : "An earlier unit is not passed yet: Unit ") + names + ". You may keep studying here, but the course certificate needs every unit passed.",
+      es: (missing.length > 1 ? "Unidades anteriores aún no aprobadas: " : "Una unidad anterior aún no está aprobada: Unidad ") + names + ". Puede seguir estudiando aquí, pero el certificado del curso requiere todas las unidades aprobadas.",
+      fr: (missing.length > 1 ? "Unités précédentes pas encore réussies : " : "Une unité précédente n’est pas encore réussie : unité ") + names + ". Vous pouvez continuer ici, mais le certificat du cours exige que toutes les unités soient réussies.",
+      pt: (missing.length > 1 ? "Unidades anteriores ainda não aprovadas: " : "Uma unidade anterior ainda não foi aprovada: Unidade ") + names + ". Você pode continuar estudando aqui, mas o certificado do curso exige todas as unidades aprovadas."
+    });
+    g.parentNode.insertBefore(p, g.nextSibling);
   }
 
   /* A passed unit says so plainly, with where to go next (Dr. Cook's beta
@@ -1750,6 +1781,21 @@
       var block = "";
       if (!split) block += "<h3>" + bi({ en: "Short Answer", es: "Respuesta Corta", fr: "Réponse courte" }) + "</h3>";
       block += '<p class="small cts-ai-note">' + bi(saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      /* On a retake, say plainly how many written answers were kept and how
+         many still have to be rewritten (Heleine's Unit 4, Dec 2026: kept
+         answers marked "Meets the standard" read as all ten passing). */
+      if (saCounts() && !unitPassed) {
+        var nKept = sa.filter(function (q) { var r = live.saRes[q.qid]; return r && r.banked; }).length;
+        if (nKept && nKept < sa.length) {
+          var nLeft = sa.length - nKept, nNeed = needSA();
+          block += '<p class="small cts-sa-retake" role="status" style="border-left:3px solid #8a5a00;padding-left:.6em;font-weight:bold">' + bi({
+            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. This unit is not passed yet: rewrite the other " + nLeft + " and press Submit. You need " + nNeed + " of " + sa.length + " to pass.",
+            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Esta unidad aún no está aprobada: vuelva a escribir las otras " + nLeft + " y pulse Enviar. Necesita " + nNeed + " de " + sa.length + " para aprobar.",
+            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cette unité n’est pas encore réussie : réécrivez les " + nLeft + " autres et appuyez sur Envoyer. Il en faut " + nNeed + " sur " + sa.length + " pour réussir.",
+            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Esta unidade ainda não foi aprovada: reescreva as outras " + nLeft + " e pressione Enviar. Você precisa de " + nNeed + " de " + sa.length + " para ser aprovado."
+          }) + "</p>";
+        }
+      }
       sa.forEach(function (q, i) {
         var res = live.saRes[q.qid], banked = !!(res && res.banked);
         var closed = !!res || live.status !== "ready" || !!lockedMinutes() || unitPassed;
