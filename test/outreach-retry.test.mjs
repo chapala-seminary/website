@@ -78,6 +78,22 @@ const rows = db(`SELECT kind, status FROM outreach WHERE student_id IN ('${newCo
 ok(rows.filter((r) => r.status === 'failed').length === 2 && rows.filter((r) => r.status === 'sent').length === 2,
   'the record keeps both the failed attempts and the notes that went out', JSON.stringify(rows));
 
+// After MAX_FAILED_SENDS (2) failures the note is not tried again (21 Dec 2026):
+// the same dozen bad addresses were failing every day.
+const STUCK = `Retry Stuck ${tag}`;
+const stuckCode = await reg({ name: STUCK, email: `retry-stuck-${tag}@example.test`, track: 'cert' });
+db(`INSERT INTO outreach (student_id, kind, status, error, sent_at) VALUES
+  ('${stuckCode}', 'not_started', 'failed', 'test: mail service refused', '${later(8)}'),
+  ('${stuckCode}', 'not_started', 'failed', 'test: mail service refused', '${later(9)}')`);
+const third = await runUntil(24, [STUCK]);
+ok(!third[STUCK], 'a note that has failed twice is not tried a third time', JSON.stringify(third[STUCK]));
+await fetch(`${BASE}/api/student/${stuckCode}`, { method: 'DELETE' });
+
+// An address with a typing slip like "gmail..com" is refused at sign-up.
+const bad = await fetch(BASE + '/api/register', { method: 'POST', headers: json,
+  body: JSON.stringify({ name: `Retry Typo ${tag}`, email: `retry-typo-${tag}@gmail..com`, track: 'cert' }) });
+ok(bad.status === 400, 'an address with ".." is refused at registration', String(bad.status));
+
 await fetch(`${BASE}/api/student/${newCode}`, { method: 'DELETE' });
 await fetch(`${BASE}/api/student/${quietCode}`, { method: 'DELETE' });
 
