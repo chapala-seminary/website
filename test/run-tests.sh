@@ -78,6 +78,7 @@ node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
+node --test test/paste-check-note.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs
