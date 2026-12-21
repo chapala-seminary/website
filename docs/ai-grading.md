@@ -803,6 +803,23 @@ accepted and rejected) but is **excluded from the bar**. Hand-written files
 are edited in place; the generated files (`gen-*.json`) are changed through
 `tools/eval-build.mjs`, so `node tools/eval-build.mjs --check` stays green.
 
+**The generated files follow the keys (21 Dec 2026).** The `gen-*.json` files
+are derived from the answer keys in the private assessment-keys repo, so every
+keys merge can leave the committed copies stale. The CI workflows
+(`pr-checks.yml`, `beta.yml`, `production.yml`) therefore run
+`node tools/eval-build.mjs` after the build and before `npm test`, from the keys
+they checked out, and in CI the eval test runs `eval-build --strict`, which fails
+if the files do not match those keys (the regenerate step is missing) or if two
+builds from the same keys differ (the generator is not deterministic); production
+then restores the committed copies so its clean-checkout check still holds.
+Every academic check on the items (valid ids, every qid resolves, hold-outs
+removed from the key, no "wrong" fill-in is an accepted form, the dry-run grader
+and the bar) runs on the regenerated set, so nothing is skipped. Locally,
+`node tools/eval-build.mjs --check` still fails on a non-deterministic build but
+reports a stale file only as a warning, listing the changed items and the refresh
+command, `node tools/private-units.mjs && node tools/eval-build.mjs`; commit the
+refreshed files when convenient, though CI no longer depends on it.
+
 **See the prompt first (no network).**
 
     node tools/eval-grader.mjs --print-prompt "u:CTSJohn/1/sa/9" --lang es
