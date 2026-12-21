@@ -54,6 +54,11 @@ jobs:
         run: node tools/verify-internal-links.mjs dist
       - name: Multiple-choice key balance (report)
         run: node tools/verify-mc-balance.mjs
+      # The grader eval set (test/eval/gen-*.json) is derived from the answer keys;
+      # regenerate it from the keys checked out above so a keys merge cannot leave
+      # it stale. The test then runs eval-build --strict (deterministic and current).
+      - name: Regenerate the grader eval set from the checked-out keys
+        run: node tools/eval-build.mjs
       - run: npm test
   # The journey suite (e2e/, docs/e2e-journeys.md): whole student and staff
   # journeys across devices on the built site, beside the feature tests above.
