@@ -45,6 +45,17 @@ for (const env of [{}, undefined, { JTS_TRACK: '' }, { JTS_TRACK: 'closed' }, { 
   const page = fs.readFileSync('public/CTSJTSCertificate.html', 'utf8');
   check(/location\.replace\("index\.html#tracks"\)/.test(page.slice(0, page.indexOf('<meta'))), 'CTSJTSCertificate.html sends live-site visitors to Programs before anything is drawn');
   check(/<main data-jts hidden>/.test(page), 'and its content is hidden until the gate shows it');
+  // The transfer-and-fees note (Dr. Cook, 13 Dec; shown on beta for JTS's review,
+  // Wayne 21 Dec) lives only inside that hidden block, never before the MOU on the live site.
+  const inMain = (s) => { const m = /<main\b[^>]*\bdata-jts\b[^>]*\bhidden\b[^>]*>/.exec(s), n = s.indexOf('id="jts-transfer-note"'); return !!m && n > m.index && n < s.indexOf('</main>', m.index); };
+  check(inMain(page), 'the JTS transfer-and-fees note is inside the hidden JTS block');
+  const fees = /JTS[’']s registration, tuition/;
+  const elsewhere = ['src/body/index/head.html', 'src/body/index/tail.html', 'public/FreeOnlineSeminary.html'].filter((f) => fs.existsSync(f) && fees.test(fs.readFileSync(f, 'utf8')));
+  check(elsewhere.length === 0, 'the fees wording appears on no other page', elsewhere);
+  for (const f of ['dist/CTSJTSCertificate.html', ...['es', 'fr', 'sw', 'pt', 'ta', 'ht'].map((l) => `dist/${l}/CTSJTSCertificate.html`)].filter((f) => fs.existsSync(f))) {
+    const s = fs.readFileSync(f, 'utf8');
+    check(inMain(s) && s.includes('.test(location.hostname)) location.replace("index.html#tracks")'), `${f}: the note is in the hidden block and live-site visitors are sent away`);
+  }
 }
 if (fs.existsSync('dist/index.html')) {
   // Every built page (all languages) that offers the jts choice or a JTS block loads a gate.
