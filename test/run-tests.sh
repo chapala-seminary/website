@@ -22,6 +22,8 @@ node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
 node --test test/legacy-reminder.test.mjs
+# The one-time fairer-grading notice to master's students: selection, versions, 7 languages, once only.
+node --test test/fair-grading-notice.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
