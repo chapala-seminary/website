@@ -135,13 +135,14 @@ async function loadState(env, id) {
     'SELECT id, name, email, email_verified_at, country, track, goal, heard, bachelor, lang, created_at, updated_at FROM students WHERE id = ?')
     .bind(id).first();
   if (!student) return null;
-  const [progress, completions, certs, textbooks, honors] = await Promise.all([
+  const [progress, completions, certs, textbooks, honors, unitPasses] = await Promise.all([
     env.DB.prepare('SELECT course, unit, completed_at FROM unit_progress WHERE student_id = ? ORDER BY course, unit').bind(id).all(),
     env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
     env.DB.prepare('SELECT verify_code, level, course, title, issued_at, revoked_at FROM certificates WHERE student_id = ? ORDER BY issued_at').bind(id).all(),
     env.DB.prepare('SELECT textbook, passed_at FROM textbook_results WHERE student_id = ? ORDER BY textbook').bind(id).all(),
     // before migration 0020 is applied there is no table: no honors, not a failed load
     env.DB.prepare('SELECT course, data, recorded_at FROM honors_readings WHERE student_id = ? ORDER BY course').bind(id).all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT scope, track FROM attempts WHERE student_id = ? AND status = 'passed' AND shadow = 0 AND scope >= 'u:' AND scope < 'u;'").bind(id).all(),
   ]);
   // Each completion carries the track it was earned on and the course name
   // the certificate page wrote, so a device restored from a code can rebuild
@@ -174,7 +175,28 @@ async function loadState(env, id) {
     // (worker/awards.js exemptBefore). The browser keeps them so its pages say
     // what the record says (cts-sync.js). Never a pass: passes are above.
     exemptions: exemptionsFor(done, testContext(env, done)),
+    // The highest level each unit was passed at live, Associate and above
+    // (#298): a new device, or one from before the pages stored it, would
+    // otherwise take the course's level for every unit and reopen units the
+    // student already passed at the master's level (cts-level-gate.js).
+    unitLevels: unitLevelsOf(unitPasses.results ?? []),
   };
+}
+
+const UNIT_RANK = { assoc: 1, thm: 2, mdiv: 2, jts: 2 };
+const SLUG_OF_PAGES = new Map(Object.entries(catalog.courses || {}).map(([slug, c]) => [c.pages, slug]));
+function unitLevelsOf(rows) {
+  const best = new Map();
+  for (const r of rows) {
+    const m = /^u:([^/]+)\/(\d+)$/.exec(String(r.scope || ''));
+    const course = m && SLUG_OF_PAGES.get(m[1]);
+    const level = studentLevel(r.track);
+    const rank = UNIT_RANK[level];
+    if (!course || !rank) continue;
+    const key = `${course}/${m[2]}`;
+    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
+  }
+  return [...best.values()];
 }
 
 /* Honors readings the browser holds (cts_honors_v1:<course>). They are the
