@@ -436,7 +436,14 @@ Notes on the routes (as built):
     joined by `...` or `…`, each segment at least 3 words and found in order;
     or (3) it has at least 4 words, at least 90% of them appear in the answer
     in the same order (longest common subsequence), and no word it adds is a
-    negation ("not", "no", "nunca", "pas" ...). A quote whose words are not
+    negation ("not", "no", "nunca", "pas" ...); or (4) it has at least 7
+    words, no `...`, and at least 80% of them appear in order inside one
+    stretch of the answer no longer than 1.5 times the quote (plus 2 words),
+    with no unmatched negation and no negation in that stretch that the quote
+    leaves out -- a sentence copied a little loosely (Dec 2026 appeals: 646
+    answers the model graded "met" had been lowered to "partly" by dropped
+    quotes; this rule recovers 80 of them; true paraphrases are still
+    refused, and those past grades were not changed). A quote whose words are not
     the student's matches none of these, so the model can never credit words
     the student did not write. (Before 15 Oct 2026, prompt `.2`, only (1)
     existed and without folding; the loss of one point to a stitched or

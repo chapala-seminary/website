@@ -248,6 +248,14 @@ ok(!qf('Jésus est seulement un prophète et non Dieu', FR), 'adversarial: an in
 ok(!qf('The Word was with God from the beginning and is not himself fully God, not a creature.', ANS), 'adversarial: an inserted "not" is never covered by the 90% tolerance');
 ok(!qf('a b c d e f g h i j', ANS), 'adversarial: words that are nowhere in the answer');
 ok(!qf('', ANS) && !qf('...', ANS), 'quote: empty is refused');
+// rule 4 (Dec 2026 appeals): a 7+ word quote copied a little loosely from one place is the student's words
+const LB = 'Un nombre se registra aquí únicamente a través de la fe en la sangre derramada de Jesucristo, no por las obras.';
+ok(qf('Un nombre se registra únicamente por la fe en la sangre derramada de Jesucristo', LB), 'quote: one word dropped and one bridged in a 13-word quote from one place is accepted (near)');
+eq(quoteFound('he was young and felt he was too inexperienced to lead', hayOf('Jeremiah said he was young and he felt he was far too inexperienced to lead the people.')).how, 'fuzzy', 'quote: a loose copy still passes by the 90% rule where it can');
+ok(qf('God called him while he was young and felt inexperienced to lead', 'Jeremiah objected that he was young; God called him anyway, while he felt too inexperienced to lead the nation.') === false, 'quote: words scattered over a long stretch are refused');
+ok(!qf('Un nombre se registra por la fe y no por la sangre de Jesucristo', LB), 'adversarial: a near quote that adds a "no" is refused');
+ok(!qf('El nombre se escribe allí solo por fe en la sangre de Jesús', LB), 'quote: a true paraphrase (other words) is still refused');
+ok(!qf('The Word was merely with God', ANS), 'adversarial: short quotes still need every word (rule 4 starts at 7 words)');
 // the same checks through validate(): a made point stands only on a good quote
 v = validate('sa', { items: [good('q1', 'met', [pt('a', true, 'The Word was with God ... himself fully God'), pt('b', true, 'the word was with god from the beginning and is himself fully god not a creature'), pt('c', false)]), good('q2')] }, items);
 eq(v.ok.get('q1')?.verdict, 'met', 'validate: "..." quote and a full-sentence quote both stand');

@@ -133,12 +133,22 @@ export function deriveVerdict(rubricPoints, points, contradicts) {
  *      each found in order;
  *   3. at least 90% of its words (it has 4 or more) appear in the answer in the
  *      same order (longest common subsequence), and no unmatched word is a
- *      negation, so a model cannot slip a "not" into the student's sentence.
+ *      negation, so a model cannot slip a "not" into the student's sentence;
+ *   4. a longer quote (7 or more words, no "...") whose words are at least 80%
+ *      found in order inside one short stretch of the answer (at most 1.5 times
+ *      the quote's length), with no unmatched negation and no negation in that
+ *      stretch that the quote leaves out. This is the model copying a sentence
+ *      a little loosely (a word swapped or dropped); before it, such quotes
+ *      lost a point the student had made (Dec 2026 appeals: 646 answers graded
+ *      "met" by the model were lowered to "partly" this way).
  * A quote whose words are not in the student's text matches none of these. */
 export const QUOTE_MIN_SEGMENT_WORDS = 3;
 export const QUOTE_FUZZY_MIN_WORDS = 4;
 export const QUOTE_FUZZY_SHARE = 0.9;
-const NEGATIONS = new Set(['not', 'no', 'never', 'nor', 'neither', 'cannot', 'cant', 'dont', 'doesnt', 'isnt', 'arent', 'wasnt', 'wont', 'nunca', 'jamas', 'ni', 'tampoco', 'nada', 'ningun', 'ninguno', 'ninguna', 'sin', 'pas', 'ne', 'jamais', 'aucun', 'aucune', 'rien', 'plus', 'sans']);
+export const QUOTE_NEAR_MIN_WORDS = 7;
+export const QUOTE_NEAR_SHARE = 0.8;
+export const QUOTE_NEAR_SPAN = 1.5;
+const NEGATIONS = new Set(['not', 'no', 'never', 'nor', 'neither', 'cannot', 'cant', 'dont', 'doesnt', 'isnt', 'arent', 'wasnt', 'wont', 'nunca', 'jamas', 'ni', 'tampoco', 'nada', 'ningun', 'ninguno', 'ninguna', 'sin', 'pas', 'ne', 'jamais', 'aucun', 'aucune', 'rien', 'plus', 'sans', 'nao', 'nem', 'nenhum', 'nenhuma']);
 const wordsOf = (s) => normalise(fold(s)).trim().split(' ').filter(Boolean);
 
 function findRun(hay, seg, from) {
@@ -179,6 +189,17 @@ export function quoteFound(quote, hay) {
     const hit = lcsMatched(hay, q);
     const found = hit.filter(Boolean).length;
     if (found >= Math.ceil(QUOTE_FUZZY_SHARE * q.length) && !q.some((w, i) => !hit[i] && NEGATIONS.has(w))) return { ok: true, how: 'fuzzy' };
+  }
+  if (segs.length === 1 && q.length >= QUOTE_NEAR_MIN_WORDS && q.length < 80) {
+    const span = Math.ceil(q.length * QUOTE_NEAR_SPAN) + 2, need = Math.ceil(QUOTE_NEAR_SHARE * q.length);
+    for (let i = 0, last = Math.max(0, hay.length - span); i <= last; i++) {
+      const win = hay.slice(i, i + span);
+      const hit = lcsMatched(win, q);
+      if (hit.filter(Boolean).length < need) continue;
+      if (q.some((w, k) => !hit[k] && NEGATIONS.has(w))) continue;
+      if (win.some((w) => NEGATIONS.has(w) && !q.includes(w))) continue;
+      return { ok: true, how: 'near' };
+    }
   }
   return { ok: false, how: 'missing' };
 }
