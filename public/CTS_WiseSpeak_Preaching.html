@@ -451,12 +451,8 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
     <input type="text" id="studentName" placeholder="Full Name / Nombre Completo" aria-label="Full Name / Nombre Completo">
     <input type="email" id="studentEmail" placeholder="Email" aria-label="Email">
     <input type="text" id="studentCountry" placeholder="Country / País" aria-label="Country / País">
-    <select id="programTrack" aria-label="programTrack">
-      <option value="cert">Certificate of Ministry</option>
-      <option value="mtheol">Master of Theology</option>
-      <option value="mdiv">Master of Divinity</option>
-      <option value="jts">JTS Transfer Associate</option>
-    </select>
+    <!-- The program is chosen only with "Change track" (Dr. Cook, 21 Dec 2026): cts-track.js shows it here. -->
+    <span class="cts-track-here" data-cts-track-here></span>
     <button id="saveRegBtn">
       <span class="lang-en">Save</span>
       <span class="lang-es">Guardar</span>
@@ -2118,21 +2114,19 @@ function ctsRecordTrack(){
     return 'cert';
   }catch(e){ return null; }
 }
-// Saving this form updates the shared record. The track goes with it only when
-// the student picked another one here, and then on purpose, like Change track
-// (cts_track_change, #298); otherwise the record's own token is kept (Associate
-// is "ad", which this form cannot show).
-function ctsSaveSharedRegistration(name, email, country, track){
+// Saving this form updates the shared record's name, email and country, never
+// its program: "Change track" is the only place to switch programs (Dr. Cook,
+// 21 Dec 2026). A first registration here starts at Certificate of Ministry.
+function ctsSaveSharedRegistration(name, email, country){
   const shared = JSON.parse(localStorage.getItem('cts_student') || 'null') || {};
-  const before = ctsRecordTrack();
-  if(before === track){
-    localStorage.setItem('cts_student', JSON.stringify({...shared, name, email, country}));
-    return;
+  const next = {...shared, name, email, country};
+  if(!localStorage.getItem('cts_track') && !shared.track){
+    next.track = 'cert';
+    localStorage.setItem('cts_track', 'cert');
   }
-  const sharedTrack = track === 'mtheol' ? 'thm' : track;
-  localStorage.setItem('cts_student', JSON.stringify({...shared, name, email, country, track: sharedTrack}));
-  localStorage.setItem('cts_track', sharedTrack);
-  if(before) localStorage.setItem('cts_track_change', '1');
+  localStorage.setItem('cts_student', JSON.stringify(next));
+  // the "Change track" control appears once there is a program to change
+  if(window.CTSTrack && window.CTSTrack.refresh) window.CTSTrack.refresh();
 }
 function ctsAdoptRecordTrack(){
   const t = ctsRecordTrack();
@@ -2191,14 +2185,13 @@ function renderRegStatus(){
     document.getElementById('studentName').value = state.registration.name;
     document.getElementById('studentEmail').value = state.registration.email || '';
     document.getElementById('studentCountry').value = state.registration.country;
-    document.getElementById('programTrack').value = state.registration.track;
   }
 }
 document.getElementById('saveRegBtn').addEventListener('click',()=>{
   const name = document.getElementById('studentName').value.trim();
   const email = document.getElementById('studentEmail').value.trim();
   const country = document.getElementById('studentCountry').value.trim();
-  const track = document.getElementById('programTrack').value;
+  const track = ctsRecordTrack() || 'cert';   // only Change track changes the program
   if(!name||!country){
     alert(document.body.classList.contains('spanish')?'Escriba su nombre y su país. El correo es opcional.':'Enter your name and country. Email is optional.');
     return;
@@ -2211,7 +2204,7 @@ document.getElementById('saveRegBtn').addEventListener('click',()=>{
   saveState();
   // Keep this legacy form connected to the shared recoverable student record.
   try {
-    ctsSaveSharedRegistration(name, email, country, track);
+    ctsSaveSharedRegistration(name, email, country);
     if(window.CTS_SYNC) window.CTS_SYNC.sync();
   } catch(e) {}
   renderRegStatus();
