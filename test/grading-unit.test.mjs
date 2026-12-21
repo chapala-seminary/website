@@ -441,6 +441,21 @@ eq([m2.expected, m2.expected_language], ['Genèse', 'French'], 'fill-in: the exp
   ok(MIN_SA_WORDS + MASTERS_EXTRA_SA_WORDS === 25, "master's short answers need 25 words");
 }
 
+/* Scripture references are never required unless the question asks (Dr. Cook, 21 Dec 2026):
+   the short-answer grader's standing instructions say so, in every language's call. */
+{
+  const sys = (lang) => buildMessages('sa', lang, [{ qid: 'q', key: { prompt: { en: 'Q' }, model: { en: 'M' } }, answer: 'A' }], 'v')[0].content;
+  for (const lang of ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht']) {
+    const s = sys(lang);
+    ok(/Scripture references are never required unless the question asks for them/.test(s), `${lang}: the grader is told Scripture references are not required`);
+    ok(/unless the question itself explicitly asks for the reference/.test(s), `${lang}: only a question that asks for the reference may require it`);
+    ok(/quoting or paraphrasing the verse, or describing the passage or event, makes the point/.test(s), `${lang}: quoting, paraphrasing or describing counts the same as citing`);
+    ok(!/Bible reference or reason is not grounds/.test(s), `${lang}: a rubric point naming a reference no longer makes the number itself required`);
+  }
+  ok(!/Scripture references are never required/.test(buildMessages('fill', 'en', [{ qid: 'f', key: { prompt: { en: 'S ____' }, answer: { en: 'x' } }, answer: 'x' }], 'v')[0].content),
+    'fill-ins are unchanged: a blank that asks for a reference still needs it');
+}
+
 console.log(`${checks} assertions on the grading rules`);
 if (!fails.length) console.log('PASS — the grading rules hold.');
 else { console.log(`FAIL — ${fails.length}:`); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }
