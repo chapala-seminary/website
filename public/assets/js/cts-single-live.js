@@ -98,6 +98,18 @@
     function idxOf(a) { return typeof a === "number" ? a : typeof a === "string" && /^\d+$/.test(a) ? +a : -1; }
     c.lockedMin = function () { var l = cfg.lock(); return l > Date.now() ? Math.max(1, Math.ceil((l - Date.now()) / 60000)) : 0; };
     c.saCounts = function () { return c.S && c.S.needs ? !!c.S.needs.sa : cfg.guess().sa; };
+    /* A real attempt at a short answer: ten words and fifty characters
+       (Dr. Cook, 2 Oct 2026), as cts-engine.js and the server count it. */
+    function attempted(t) { t = String(t || "").trim().replace(/\s+/g, " "); return t.length >= 50 && t.split(" ").length >= 10; }
+    c.attempted = attempted;
+    /* The student's own short answers where they are not graded, { qid: text }.
+       The server sends a model answer only beside one of these (#631). */
+    function writtenOwn() {
+      if (c.saCounts()) return null;
+      var out = {}, any = false;
+      for (var i = 0; i < (cfg.n.sa || 0); i++) if (attempted(cfg.getSa(i))) { out[qid("sa", i)] = String(cfg.getSa(i)); any = true; }
+      return any ? out : null;
+    }
     c.fillCounts = function () { return c.S && c.S.needs ? !!c.S.needs.fill : cfg.guess().fill; };
 
     function absorb(ans) {
@@ -126,7 +138,7 @@
 
     function applyAttempt(S) {
       c.S = S; c.attemptId = S.attemptId || null;
-      c.mcRes = {}; c.saRes = {}; c.busy = {}; c.fillAns = {};
+      c.mcRes = {}; c.saRes = {}; c.busy = {}; c.fillAns = {}; c.models = null;
       var same = lsGet(cfg.keys.attempt) === c.attemptId;
       if (!same) cfg.resetAnswers();          // a new attempt: choices and fill-ins start empty, typed text stays
       lsSet(cfg.keys.attempt, c.attemptId);
@@ -256,7 +268,7 @@
         }).then(function (good) {
           if (!good) return;
           c.working = "submitting"; cfg.draw();
-          return G.calls.submit(c.attemptId).then(function (r) {
+          return G.calls.submit(c.attemptId, writtenOwn()).then(function (r) {
             if (!r.ok || !r.data) return trouble(r, function () { c.trouble = null; c.submit(); });
             c.working = "";
             c.applyResult(r.data, false);
@@ -267,7 +279,7 @@
 
     c.applyResult = function (R, quiet) {
       absorb(G.verdictsOf(R));
-      if (R.models) c.models = R.models;
+      c.models = R.models || null;
       var st = String(R.status || "");
       if (st === "passed") return c.pass(R, quiet);
       if (st === "failed") return c.fail(R, quiet);
@@ -282,6 +294,12 @@
       cfg.markPassed(R);
       cfg.say(bi(T.passed), C_GOOD, "pass");
       cfg.draw();
+      // a pass reached by polling or on opening the page: ask for the model answers of what was written
+      var w = R && !R.models && R.attemptId ? writtenOwn() : null;
+      if (w && G.calls.review) G.calls.review(R.attemptId, w).then(function (r) {
+        if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed") return;
+        c.models = r.data.models || null; cfg.draw();
+      }, function () {});
     };
 
     function part(name, sc, counts) {
@@ -520,7 +538,7 @@
           if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
           else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
           sh += c.verdict("sa", c.qid("sa", i), res, i);
-          if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
+          if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
           sh += "</div>";
         });
         saHost.innerHTML = sh; saHost.style.display = "block";
@@ -654,7 +672,7 @@
         if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
         else sh += '<textarea class="kw-answer" rows="3" data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
         sh += c.verdict("sa", c.qid("sa", i), res, i).replace(/class="feedback /, 'class="feedback-text ');
-        if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
+        if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
         sh += "</div>";
       });
       var tail = document.createElement("div"); tail.id = "cts-live-sa"; tail.innerHTML = sh; box.appendChild(tail);

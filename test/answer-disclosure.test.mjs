@@ -59,6 +59,10 @@ async function student(track, extra = {}) {
 const start = (code, scope, lang = 'en') => post('/api/attempt', { code, scope, lang });
 const submit = (code, id) => post(`/api/attempt/${id}/submit`, { code });
 const view = (code, id) => get(`/api/attempt/${id}?code=${code}`);
+const review = (code, id, written) => post(`/api/attempt/${id}/review`, { code, written });
+/* A reflection in the student's own words: well over ten words and fifty characters. */
+const own = (i) => `In my own words, reflection number ${i}: this lesson showed me how I should live, pray and serve the people around me this week.`;
+const writtenFor = (qids) => Object.fromEntries(qids.map((q, i) => [q, own(i)]));
 
 /* ---- what may not be in a reply -------------------------------------------------- */
 const KEY_FIELDS = new Set(['answer', 'why', 'correctAnswer', 'models', 'reviews', 'model', 'accept', 'keywords', 'rubric']);
@@ -148,6 +152,7 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   const st = (await view(code, a.attemptId)).body;
   eq([st.status, st.disclosure], ['open', 'verdict'], '1: the status of an open attempt');
   none(st, S, '1: the status of an open attempt reveals nothing');
+  none((await review(code, a.attemptId, writtenFor(resumed.items.sa || []))).body, S, '1: asking to review an open attempt, with written answers, reveals nothing');
 }
 
 /* ---- 2. a failed submit, its later views, and the retake after it ------------------------------------ */
@@ -161,6 +166,7 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   eq([sub.status, sub.disclosure], ['failed', 'verdict'], '2: 16 of 20 fails, and a failed attempt discloses verdicts only', sub.status);
   none(sub, S, '2: the failed submit reveals no key, explanation, answer wanted or model answer');
   ok(!sub.models, '2: no model answers after a failed Certificate attempt');
+  none((await review(code, a.attemptId, writtenFor(a.items.sa))).body, S, '2: nor after it, even with the student\'s own answers sent');
   none((await view(code, a.attemptId)).body, S, '2: the status of the failed attempt reveals nothing');
   none((await submit(code, a.attemptId)).body, S, '2: submitting the failed attempt again reveals nothing');
   const locked = await start(code, 'u:CTSJohn/2');
@@ -191,7 +197,11 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   await post('/api/grade', { code, attemptId: a.attemptId, items: [{ qid: wf, answer: 'zzzz nothing' }, { qid: a.items.fill[1], answer: 'near [[wrong]]' }] });
   const open = (await start(code, 'u:CTSJohn/3')).body;
   none(open, S, '3: until it is submitted, the attempt reveals nothing');
-  const sub = (await submit(code, a.attemptId)).body;
+  // Exams: model answers only after the student submits their own answer (#631).
+  // The page sends the reflections it holds; the server keeps none of them.
+  const [w0, w1, w2, w3] = a.items.sa;
+  const written = { [w0]: own(0), [w1]: 'too short to count', [w2]: bank.sa[idx(w2)].prompt.en };
+  const sub = (await post(`/api/attempt/${a.attemptId}/submit`, { code, written })).body;
   eq([sub.status, sub.disclosure, sub.unitDone], ['passed', 'review', true], '3: 19 of 20 passes, the credit is written, and the answers may be reviewed');
   const m = sub.answered[missed];
   eq([m.choice, m.answer], [wrongOf(bank, missed), rightOf(bank, missed)], '3: the missed question shows the choice made and the right option');
@@ -199,10 +209,18 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   ok(sub.answered[a.items.mc[1].qid].why, '3: a question answered right has its explanation too');
   eq(sub.answered[wf].correctAnswer, bank.fill[idx(wf)].answer.en, '3: a wrong fill-in shows the answer wanted');
   ok(sub.answered[a.items.fill[1]].feedback, '3: the AI\'s feedback on a wrong fill-in is shown after the pass', sub.answered[a.items.fill[1]]);
-  // models: only for short answers the student wrote? the server sends every model of a reflection track
-  ok(sub.models && Object.keys(sub.models).length === bank.sa.length, '3: the model answers are sent after a Certificate pass', sub.models && Object.keys(sub.models));
+  eq(Object.keys(sub.models || {}), [w0], '3: after a Certificate pass, a model answer only beside a real answer the student wrote: not beside a blank, a few words, or the question pasted back');
+  ok(sub.models && JSON.stringify(sub.models[w0]) === JSON.stringify(bank.sa[idx(w0)].model), '3: ...and it is that question\'s model answer');
+  const leaked = leaks({ ...sub, models: undefined }, { long: bank.sa.filter((q, i) => i !== idx(w0)).flatMap((q) => strings(q.model).filter((t) => t.length >= 25)), short: [] });
+  ok(leaked.length === 0, '3: no other model answer is anywhere in the reply', leaked);
+  const bare = (await submit(code, a.attemptId)).body;
+  ok(!bare.models, '3: a submit that sends no answers of the student\'s gets no model answer (#631: a Certificate pass with nothing written used to receive them all)', bare.models && Object.keys(bare.models));
   const again = (await view(code, a.attemptId)).body;
-  eq([again.status, again.answered[missed].answer, !!again.models], ['passed', rightOf(bank, missed), true], '3: the passed attempt can be reviewed later');
+  eq([again.status, again.answered[missed].answer, !!again.models], ['passed', rightOf(bank, missed), false], '3: the passed attempt can be reviewed later; GET carries no model answer');
+  const later = (await review(code, a.attemptId, { [w1]: own(1), [w3]: '' })).body;
+  eq([later.status, Object.keys(later.models || {})], ['passed', [w1]], '3: the review route sends the model answer of what was written, and nothing for a blank');
+  eq(Object.keys((await review(code, a.attemptId, { 'u:CTSJohn/9/sa/0': own(9) })).body.models || {}), [], '3: a question from another unit gets nothing');
+  ok(!(await start(code, 'u:CTSJohn/3')).body.models, '3: opening the passed unit again sends no model answer by itself');
   eq((await submit(code, a.attemptId)).body.answered[missed].answer, rightOf(bank, missed), '3: and a repeated submit shows the same review');
 
   // practising a passed unit: a new attempt, open, reveals nothing until it passes

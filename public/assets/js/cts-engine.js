@@ -1228,6 +1228,7 @@
   function applyAttempt(S) {
     live.S = S; live.attemptId = S.attemptId || null;
     live.mcRes = {}; live.fillRes = {}; live.saRes = {}; live.busy = {};
+    live.models = null;          // model answers belong to the passed attempt that earned them
     var banked = S.banked || {}, ans = G.verdictsOf(S), same = !!(savedAttempt && savedAttempt === live.attemptId);
     if (!same) {
       // a new attempt: the multiple choice and fill-ins start empty; written
@@ -1332,10 +1333,11 @@
      the server does not say "passed", nothing is shown. */
   function liveReview() {
     if (!savedAttempt || !G || !G.calls.status) return;
-    G.calls.status(savedAttempt).then(function (r) {
+    var w = writtenOwn();
+    (w && G.calls.review ? G.calls.review(savedAttempt, w) : G.calls.status(savedAttempt)).then(function (r) {
       if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed" || r.data.disclosure !== "review") return;
       absorb(G.verdictsOf(r.data));
-      if (r.data.models) live.models = r.data.models;
+      live.models = r.data.models || null;
       renderQuestions();
     }, function () {});
   }
@@ -1457,6 +1459,27 @@
     liveSubmit();
   }
 
+  /* The student's own short answers on a track where they are not graded,
+     { qid: text }, each a real attempt. The server sends a model answer only
+     beside one of these (#631: a Certificate pass used to send every model
+     answer, and master's students harvested them there). */
+  function writtenOwn() {
+    if (saCounts()) return null;
+    var out = {}, any = false;
+    sa.forEach(function (q, i) { if (q.qid && attempted(saAnswers[i])) { out[q.qid] = String(saAnswers[i]); any = true; } });
+    return any ? out : null;
+  }
+  /* A passed reflection attempt: ask for the model answers of what was written. */
+  function fetchModels(attemptId) {
+    var w = writtenOwn();
+    if (!w || !attemptId || !G.calls.review) return;
+    G.calls.review(attemptId, w).then(function (r) {
+      if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed") return;
+      live.models = r.data.models || null;
+      renderQuestions();
+    }, function () {});
+  }
+
   // ---- Submit: the unchecked fill-ins, the written answers, then the attempt ----
   function liveSubmit() {
     var m = lockedMinutes();
@@ -1527,7 +1550,7 @@
     }).then(function (ok) {
       if (!ok) return;
       live.working = "submitting"; renderQuestions();
-      return G.calls.submit(live.attemptId).then(function (r) {
+      return G.calls.submit(live.attemptId, writtenOwn()).then(function (r) {
         if (!r.ok || !r.data) return trouble(r, again);
         live.working = "";
         applyResult(r.data, false);
@@ -1540,7 +1563,7 @@
     var ans = G.verdictsOf(R);
     absorb(ans);
     var st = String(R.status || "");
-    if (R.models) live.models = R.models;
+    live.models = R.models || null;
     if (st === "passed") return livePass(R, quiet);
     if (st === "failed") return liveFail(R, quiet);
     return livePending(live.attemptId, R);
@@ -1562,6 +1585,7 @@
     if (r) r.innerHTML = passedPanel();
     renderPassedBanner();
     var nb = el("nextUnitBtn"); if (nb) nb.disabled = false;
+    if (R && !R.models && R.attemptId) fetchModels(R.attemptId);
     renderQuestions();
   }
 
@@ -1760,7 +1784,7 @@
         else block += '<textarea data-sa="' + i + '" rows="4" style="width:100%;"' + (closed ? " readonly" : "") + (banked ? " aria-readonly=\"true\"" : "") + ">" +
                  txt.replace(/</g, "&lt;") + "</textarea>";
         if (res) block += verdictLine("sa", res, q);
-        if (live.models && live.models[q.qid] && txt.trim()) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
+        if (live.models && live.models[q.qid] && attempted(txt)) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
         block += "</div>";
       });
       if (split) outSa = block; else out += block;
