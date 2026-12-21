@@ -214,25 +214,31 @@
       es: "No pudimos confirmar el resultado de la calificación. Revise su conexión e inténtelo de nuevo. Sus respuestas están guardadas.",
       fr: "Nous n’avons pas pu confirmer le résultat de la correction. Vérifiez votre connexion et réessayez. Vos réponses sont conservées."
     },
+    // en, es and fr: {when} is "at {time}" (es: "a la/a las"), {n} {minutes} the wait.
+    // {rule} is the clock-start rule, drawn at regular weight. Other languages keep
+    // the older rule text with the tooSoonAt line in front.
     tooSoon: {
-      en: "On the master's tracks a unit test can be submitted 15 minutes after it starts (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
-      es: "En los programas de maestría un examen de unidad puede enviarse 15 minutos después de comenzarlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
-      fr: "Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après son début (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton.",
+      en: "You can submit this test at {time}, in {n} {minutes}. {rule}",
+      es: "Podrá enviar este examen {a} {time}, dentro de {n} {minutes}. {rule}",
+      fr: "Vous pourrez envoyer cet examen à {time}, dans {n} {minutes}. {rule}",
       pt: "Nos programas de mestrado, um teste de unidade pode ser enviado 15 minutos depois de começar (um teste do livro-texto ou das leituras, 10 minutos). Suas respostas estão salvas. Aproveite o tempo para revisá-las e depois pressione o botão novamente.",
       sw: "Katika programu za uzamili, mtihani wa sehemu unaweza kuwasilishwa dakika 15 baada ya kuanza (mtihani wa kitabu cha kiada au wa masomo, dakika 10). Majibu yako yamehifadhiwa. Tumia muda huu kuyapitia, kisha ubonyeze kitufe tena.",
       ta: "முதுநிலைப் படிப்புகளில், ஒரு அலகுத் தேர்வைத் தொடங்கி 15 நிமிடங்களுக்குப் பிறகு சமர்ப்பிக்கலாம் (பாடநூல் அல்லது வாசிப்புத் தேர்வு என்றால் 10 நிமிடங்கள்). உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன. அந்த நேரத்தில் அவற்றைச் சரிபாருங்கள்; பிறகு பொத்தானை மீண்டும் அழுத்துங்கள்.",
       ht: "Nan pwogram metriz yo, ou ka voye yon egzamen inite 15 minit apre li kòmanse (yon egzamen liv kou oswa lekti, 10 minit). Repons ou yo anrejistre. Pwofite tan an pou revize yo, epi peze bouton an ankò."
     },
-    // {time} and {min} are filled from the server's `earliest` (#620).
+    tooSoonRule: {
+      en: "On the master's tracks a unit test opens for submission 15 minutes after your first answer (a textbook or readings test, 10 minutes after you open it). Your answers are saved.",
+      es: "En los programas de maestría un examen de unidad puede enviarse 15 minutos después de su primera respuesta (un examen del libro de texto o de lecturas, 10 minutos después de abrirlo). Sus respuestas están guardadas.",
+      fr: "Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après votre première réponse (un test du manuel ou des lectures, 10 minutes après son ouverture). Vos réponses sont conservées."
+    },
+    // pt, sw, ta, ht: {time} and {min} are filled from the server's `earliest` (#620).
     tooSoonAt: {
-      en: "You can submit this test at {time} (in {min} min).",
-      es: "Podrá enviar este examen a las {time} (dentro de {min} min).",
-      fr: "Vous pourrez envoyer cet examen à {time} (dans {min} min).",
       pt: "Você poderá enviar este teste às {time} (daqui a {min} min).",
       sw: "Utaweza kuwasilisha mtihani huu saa {time} (baada ya dakika {min}).",
       ta: "இந்தத் தேர்வை {time} மணிக்குச் சமர்ப்பிக்கலாம் (இன்னும் {min} நிமிடத்தில்).",
       ht: "Ou ka voye egzamen sa a a {time} (nan {min} minit)."
     },
+    tooSoonMinute: { en: ["minute", "minutes"], es: ["minuto", "minutos"], fr: ["minute", "minutes"] },
     otherOpen: {
       en: "On the master's tracks only one test may be open at a time. Finish and submit the test you already started, then come back to this one.",
       es: "En los programas de maestría solo puede haber un examen abierto a la vez. Termine y envíe el examen que ya comenzó y luego vuelva a este.",
@@ -329,7 +335,7 @@
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
     if (r.status === 429) return "throttled";
-    if (r.status === 425 && r.data && r.data.earliest) return "tooSoon";
+    if (r.status === 425 && r.data && r.data.earliest && isFinite(Date.parse(r.data.earliest))) return "tooSoon";
     if (r.status === 409 && r.data && r.data.otherOpen) return "otherOpen";
     if (r.status === 404 || r.status === 401 || r.status === 403) return "unknownStudent";
     return "serverError";
@@ -340,25 +346,42 @@
   /* When a master's test may be submitted, from the 425 reply's `earliest`
      (ISO): the local clock time and the whole minutes left (at least 1), or
      null when the time is missing or unreadable. */
-  function tooSoonWhen(earliest, now) {
+  function tooSoonWhen(earliest, now, lang) {
     var t = Date.parse(earliest);
     if (!isFinite(t)) return null;
     var ms = t - (now === undefined ? Date.now() : now);
     var time;
-    try { time = new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
-    catch (e) { time = new Date(t).toTimeString().slice(0, 5); }
-    return { time: time, min: Math.max(1, Math.ceil(ms / 60000)) };
+    try {
+      var nav = (typeof navigator !== "undefined" && navigator.language) || "";
+      var loc = lang ? (nav.toLowerCase().split("-")[0] === lang ? nav : lang) : undefined;
+      time = new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit" }).format(new Date(t));
+    } catch (e) { time = new Date(t).toTimeString().slice(0, 5); }
+    return { time: time, min: Math.max(1, Math.ceil(ms / 60000)), iso: new Date(t).toISOString() };
   }
-  function tooSoonLine(r, bi) {
-    var w = r && r.data ? tooSoonWhen(r.data.earliest) : null;
-    if (!w) return "";
-    return bi(S.tooSoonAt).replace(/\{time\}/g, esc(w.time)).replace(/\{min\}/g, String(w.min)) + " ";
+  /* The notice text as a language map, each language with its own time. */
+  function tooSoonMap(earliest) {
+    var out = {};
+    Object.keys(S.tooSoon).forEach(function (lang) {
+      var w = tooSoonWhen(earliest, undefined, lang);
+      if (!S.tooSoonRule[lang]) {
+        out[lang] = S.tooSoonAt[lang].replace(/\{time\}/g, esc(w.time)).replace(/\{min\}/g, String(w.min)) + " " + S.tooSoon[lang];
+        return;
+      }
+      var words = S.tooSoonMinute[lang];
+      out[lang] = S.tooSoon[lang]
+        .replace("{a}", /^0?1[:.]/.test(w.time) ? "a la" : "a las")
+        .replace("{time}", '<time datetime="' + w.iso + '">' + esc(w.time) + "</time>")
+        .replace("{n}", String(w.min))
+        .replace("{minutes}", words[w.min === 1 ? 0 : 1])
+        .replace("{rule}", '<span style="font-weight:400">' + S.tooSoonRule[lang] + "</span>");
+    });
+    return out;
   }
 
   function troubleHtml(r, bi, attrs) {
     var key = troubleKey(r);
     return '<div class="cts-grade-trouble" role="alert" style="margin:12px 0;padding:12px 16px;border-left:4px solid #8a1f1f;background:rgba(138,31,31,.06);color:#8a1f1f;font-weight:600">' +
-      (key === "tooSoon" ? tooSoonLine(r, bi) : "") + bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
+      (key === "tooSoon" ? bi(tooSoonMap(r.data.earliest)) : bi(S[key])) + (key === "register" || key === "unknownStudent" ? "" :
         ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(key === "attemptGone" ? S.reload : S.retry) + "</button>") + "</div>";
   }
 
@@ -479,7 +502,7 @@
     poll: poll,
     S: S, plain: plain, esc: esc,
     showExpansion: showExpansion, clearExpansion: clearExpansion,
-    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonWhen: tooSoonWhen, attemptGone: attemptGone, registerHtml: registerHtml,
+    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonWhen: tooSoonWhen, tooSoonMap: tooSoonMap, attemptGone: attemptGone, registerHtml: registerHtml,
     appeal: { html: appealHtml, remember: appealRemember, onChange: function (fn) { redraw = fn; } }
   };
 })();
