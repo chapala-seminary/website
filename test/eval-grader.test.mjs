@@ -104,10 +104,17 @@ const items = readItemFiles();
 }
 
 // ---- the generator is deterministic and the files are current ------------
+// CI regenerates test/eval/gen-*.json from the keys it checked out before the tests
+// (docs/ai-grading.md section 13), so there --strict must pass: a failure means the regenerate
+// step is missing. Locally a stale file is only a warning with the refresh command.
+// Both modes build twice and fail if the generator is not deterministic.
 {
-  const r = node(['tools/eval-build.mjs', '--check']);
+  const strict = !!process.env.CI;
+  const r = node(['tools/eval-build.mjs', strict ? '--strict' : '--check']);
   assert.equal(r.status, 0, r.stderr);
-  ok('tools/eval-build.mjs --check: generated files are current');
+  assert.match(r.stderr, /eval-build: deterministic/);
+  if (/WARNING: stale/.test(r.stderr)) console.log(r.stderr.split('\n').filter(l => /WARNING|refresh|private-units/.test(l)).map(l => `  warn ${l.trim()}`).join('\n'));
+  ok(`tools/eval-build.mjs ${strict ? '--strict' : '--check'}: deterministic${strict ? ', files current' : ''}`);
 }
 
 // ---- the grader, dry run, no network --------------------------------------

@@ -1,4 +1,5 @@
 import {canonicalReadingScope} from '../src/lib/reading-bank-scope.mjs';
+import { SENDABLE_EMAIL } from './email-address.js';
 import { loadThmStudyPlan } from './study-plans.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { canonicalCountry } from '../src/lib/countries.mjs';
@@ -663,7 +664,7 @@ async function issueCertificate(request, env) {
  * Limits: one send a minute and five a day per student; five wrong guesses
  * per code, after which a new one must be asked for. The code is stored only
  * as a hash and expires in 15 minutes. */
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = SENDABLE_EMAIL;   // no "gmail..com" slips at sign-up (21 Dec 2026)
 const CHALLENGE = { ttlMin: 15, resendSec: 60, perDay: 5, attempts: 5 };
 
 async function hashCode(id, code) {
