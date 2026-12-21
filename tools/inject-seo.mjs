@@ -58,7 +58,14 @@ export function pageHeading(root, lang) {
     if (code === lang || (code === 'en' && !own)) continue;
     for (const el of copy.querySelectorAll(`.lang-${code}`)) el.remove();
   }
-  return copy.text.replace(/\s+/g, ' ').trim().replace(/^[^\p{L}\p{N}]+/u, '').replace(/[^\p{L}\p{M}\p{N}).?!»”'’]+$/u, '').trim();
+  const text = copy.text.replace(/\s+/g, ' ').trim();
+  // drop a leading emoji and trailing punctuation, without a backtracking regex
+  const chars = [...text];
+  let a = 0;
+  while (a < chars.length && !/[\p{L}\p{N}]/u.test(chars[a])) a++;
+  let b = chars.length;
+  while (b > a && !/[\p{L}\p{M}\p{N}).?!»”'’]/u.test(chars[b - 1])) b--;
+  return chars.slice(a, b).join('').trim();
 }
 
 function setAttr(root, selector, name, value) {
@@ -365,11 +372,18 @@ export function finishSeo(dir) {
   const dropped = [];
   if (fs.existsSync(map)) {
     const closed = new Set(pages.filter((p) => !p.indexable).map((p) => p.rel));
-    const xml = fs.readFileSync(map, 'utf8').replace(/\s*<url>\s*<loc>https:\/\/chapalaseminary\.org\/([^<]*)<\/loc>[\s\S]*?<\/url>/g, (block, loc) => {
-      const rel = loc === '' ? 'index.html' : loc.endsWith('/') ? loc + 'index.html' : loc;
-      if (!closed.has(rel)) return block;
-      dropped.push(rel);
-      return '';
+    const LOC = '<loc>https://chapalaseminary.org/';
+    const parts = fs.readFileSync(map, 'utf8').split('</url>');
+    let xml = '';
+    parts.forEach((chunk, i) => {
+      const last = i === parts.length - 1;
+      const at = chunk.indexOf(LOC);
+      if (!last && at >= 0 && chunk.includes('<url>')) {
+        const loc = chunk.slice(at + LOC.length, chunk.indexOf('</loc>', at));
+        const rel = loc === '' ? 'index.html' : loc.endsWith('/') ? loc + 'index.html' : loc;
+        if (closed.has(rel)) { dropped.push(rel); xml += chunk.slice(0, chunk.lastIndexOf('<url>')).trimEnd(); return; }
+      }
+      xml += last ? chunk : chunk + '</url>';
     });
     fs.writeFileSync(map, xml);
   }

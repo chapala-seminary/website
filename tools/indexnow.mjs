@@ -29,7 +29,7 @@ const BATCH = 10000; // the protocol's limit per request
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run');
-const die = (msg) => { console.error(`indexnow: ${msg}`); process.exit(1); };
+const die = (msg) => { console.error(`indexnow: ${String(msg).replace(/[^\x20-\x7e]/g, ' ')}`); process.exit(1); };
 
 if (!args.has('--production'))
   die('refusing to run without --production. IndexNow is only for the live site, never beta.');

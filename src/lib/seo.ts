@@ -301,7 +301,9 @@ const PAGE_SHORT: Record<string, string> = {
    is, in the page's language: the long sentence about the seminary when it
    fits, the short one when it does not. */
 export function describe(lead: string, lang: string, kind: 'lesson' | 'page') {
-  const l = lead.replace(/[\s.:;,…|·—-]+$/u, '');
+  let end = lead.length;
+  while (end > 0 && ' \t\n.:;,…|·—-'.includes(lead[end - 1])) end--;
+  const l = lead.slice(0, end);
   const long = (kind === 'lesson' ? LESSON_TAGLINE : PAGE_TAGLINE)[lang] || PAGE_TAGLINE.en;
   const short = (kind === 'lesson' ? LESSON_SHORT : PAGE_SHORT)[lang] || PAGE_SHORT.en;
   const more = DESCRIPTION_MORE[lang] || DESCRIPTION_MORE.en;

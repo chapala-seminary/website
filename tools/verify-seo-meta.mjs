@@ -14,7 +14,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
 
-const DIST = process.argv[2] || 'dist';
+// The build folder, inside this checkout only.
+const DIST = path.resolve(process.argv[2] || 'dist');
+if (!DIST.startsWith(process.cwd() + path.sep) && DIST !== process.cwd()) {
+  console.error(`verify-seo-meta: ${path.basename(DIST)} is outside this checkout`);
+  process.exit(2);
+}
 const MIN = 110;
 const MAX = 160;
 const STUDENT_NAME_SCRIPTS = /<script[^>]+src="[^"]*(?:cts-certify|cts-completion|cts-genesis-completion|cts-cert-pdf)/i;
