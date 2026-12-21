@@ -226,6 +226,14 @@ export const PAGE_META: Record<string, Record<Lang, Copy>> = {
   },
 };
 
+/* A title that names a course and then what the page is ("· Unit 3", "— Free
+   course"): the course name is shortened so the ending always fits. Clipping
+   the whole string cut the ending off long elective titles, and every unit
+   of those courses then had the same title (Bing, Dec 2026, issue #631). */
+export function fitTitle(name: string, ending: string, max = 60) {
+  return clip(name, Math.max(20, max - ending.length)) + ending;
+}
+
 export function courseLandingMeta(title: { en: string; es: string; fr?: string }, description: { en: string; es: string; fr?: string }, lang: Lang): Copy {
   const t = title[lang] || title.en;
   const d = description[lang] || description.en;
@@ -235,18 +243,100 @@ export function courseLandingMeta(title: { en: string; es: string; fr?: string }
     : lang === 'fr'
       ? ' Cours gratuit en autoformation du Séminaire théologique de Chapala.'
       : ' Free self-study course at Chapala Theological Seminary.';
-  return { title: clip(t + suffix, 60), description: clip(d.replace(/\.$/, '') + '.' + extra, 155) };
+  return { title: fitTitle(t, suffix), description: fullDescription(d.replace(/\.$/, '') + '.' + extra, lang) };
 }
 
-export function unitMeta(courseTitle: string, unit: number, unitTitle: string, lang: Lang): Copy {
-  const unitWord = lang === 'es' ? 'Unidad' : lang === 'fr' ? 'Unité' : 'Unit';
-  const title = clip(`${courseTitle} · ${unitWord} ${unit}`, 60);
-  const desc = lang === 'es'
-    ? `${courseTitle}, ${unitWord.toLowerCase()} ${unit}: ${unitTitle}. Lección de autoestudio gratis en el Seminario Teológico de Chapala.`
-    : lang === 'fr'
-      ? `${courseTitle}, ${unitWord.toLowerCase()} ${unit} : ${unitTitle}. Leçon gratuite en autoformation au Séminaire théologique de Chapala.`
-      : `${courseTitle}, ${unitWord.toLowerCase()} ${unit}: ${unitTitle}. Free self-study lesson at Chapala Theological Seminary.`;
-  return { title, description: clip(desc, 155) };
+/* heading: the unit page's own heading in its language, e.g. "New Testament
+   Survey — Unit 3: Mark: The Action of the Suffering Servant". */
+export function unitMeta(courseTitle: string, unit: number, heading: string, lang: Lang): Copy {
+  const unitWord = UNIT_WORD[lang] || UNIT_WORD.en;
+  const title = fitTitle(courseTitle, ` · ${unitWord} ${unit}`);
+  const named = heading && heading !== courseTitle ? heading : `${courseTitle}, ${unitWord.toLowerCase()} ${unit}`;
+  return { title, description: describe(named, lang, 'lesson') };
+}
+
+export const UNIT_WORD: Record<string, string> = {
+  en: 'Unit', es: 'Unidad', fr: 'Unité', pt: 'Unidade', sw: 'Sehemu', ta: 'அலகு', ht: 'Inite',
+};
+
+/* What every page is, in each language the site is built in: the second
+   sentence of a description, after the page's own heading. */
+export const LESSON_TAGLINE: Record<string, string> = {
+  en: 'A free self-study lesson from Chapala Theological Seminary, a bilingual online seminary you can study on your phone.',
+  es: 'Lección de autoestudio gratis del Seminario Teológico de Chapala, un seminario en línea bilingüe que puede estudiar en su teléfono.',
+  fr: 'Leçon gratuite en autoformation du Séminaire théologique de Chapala, un séminaire en ligne à suivre sur votre téléphone.',
+  pt: 'Lição gratuita de autoestudo do Seminário Teológico de Chapala, um seminário on-line bilíngue que você pode estudar no celular.',
+  sw: 'Somo la bure la kujisomea kutoka Seminari ya Kitheolojia ya Chapala, seminari ya mtandaoni unayoweza kusoma kwenye simu yako.',
+  ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவச சுயகல்விப் பாடம்; உங்கள் கைபேசியிலேயே படிக்கக்கூடிய இணைய இறையியல் கல்லூரி.',
+  ht: 'Yon leson gratis pou etidye poukont ou nan Seminè Teyolojik Chapala, yon seminè sou entènèt ou ka etidye sou telefòn ou.',
+};
+export const PAGE_TAGLINE: Record<string, string> = {
+  en: 'Free study material from Chapala Theological Seminary, a bilingual online seminary you can study on your phone.',
+  es: 'Material de estudio gratis del Seminario Teológico de Chapala, un seminario en línea bilingüe que puede estudiar en su teléfono.',
+  fr: 'Matériel d’étude gratuit du Séminaire théologique de Chapala, un séminaire en ligne à suivre sur votre téléphone.',
+  pt: 'Material de estudo gratuito do Seminário Teológico de Chapala, um seminário on-line bilíngue que você pode estudar no celular.',
+  sw: 'Masomo ya bure kutoka Seminari ya Kitheolojia ya Chapala, seminari ya mtandaoni unayoweza kusoma kwenye simu yako.',
+  ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவசப் பாடப்பொருள்; உங்கள் கைபேசியிலேயே படிக்கக்கூடிய இணைய இறையியல் கல்லூரி.',
+  ht: 'Materyèl etid gratis nan Seminè Teyolojik Chapala, yon seminè sou entènèt ou ka etidye sou telefòn ou.',
+};
+const LESSON_SHORT: Record<string, string> = {
+  en: 'A free self-study lesson from Chapala Theological Seminary.',
+  es: 'Lección gratis del Seminario Teológico de Chapala.',
+  fr: 'Leçon gratuite du Séminaire théologique de Chapala.',
+  pt: 'Lição gratuita do Seminário Teológico de Chapala.',
+  sw: 'Somo la bure kutoka Seminari ya Kitheolojia ya Chapala.',
+  ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவசப் பாடம்.',
+  ht: 'Yon leson gratis nan Seminè Teyolojik Chapala.',
+};
+const PAGE_SHORT: Record<string, string> = {
+  en: 'Free from Chapala Theological Seminary.',
+  es: 'Gratis, del Seminario Teológico de Chapala.',
+  fr: 'Gratuit, du Séminaire théologique de Chapala.',
+  pt: 'Gratuito, do Seminário Teológico de Chapala.',
+  sw: 'Bure, kutoka Seminari ya Kitheolojia ya Chapala.',
+  ta: 'சப்பாலா இறையியல் கல்லூரியிலிருந்து இலவசமாக.',
+  ht: 'Gratis, nan Seminè Teyolojik Chapala.',
+};
+/* A description from what the page is (its heading) and what the seminary
+   is, in the page's language: the long sentence about the seminary when it
+   fits, the short one when it does not. */
+export function describe(lead: string, lang: string, kind: 'lesson' | 'page') {
+  const l = lead.replace(/[\s.:;,…|·—-]+$/u, '');
+  const long = (kind === 'lesson' ? LESSON_TAGLINE : PAGE_TAGLINE)[lang] || PAGE_TAGLINE.en;
+  const short = (kind === 'lesson' ? LESSON_SHORT : PAGE_SHORT)[lang] || PAGE_SHORT.en;
+  const more = DESCRIPTION_MORE[lang] || DESCRIPTION_MORE.en;
+  if (!l) return fullDescription(`${long} ${more}`, lang);
+  const options = [`${l}. ${long}`, `${l}. ${short} ${more}`, `${l}. ${long} ${more}`, `${l}. ${short}`];
+  const fits = options.find((d) => d.length >= DESCRIPTION_MIN && d.length <= DESCRIPTION_MAX);
+  if (fits) return fits;
+  if (options.every((d) => d.length < DESCRIPTION_MIN)) return fullDescription(`${l}. ${long} ${more}`, lang);
+  if (l.length < 80) return clip(`${l}. ${long}`, DESCRIPTION_MAX);
+  return `${clip(l, DESCRIPTION_MAX - short.length - 2).replace(/…$/, '')}… ${short}`;
+}
+
+/* A short last sentence, used only when a description would still be under
+   DESCRIPTION_MIN characters. */
+const DESCRIPTION_MORE: Record<string, string> = {
+  en: 'Study at your own pace.', es: 'Estudie a su propio ritmo.', fr: 'Étudiez à votre rythme.',
+  pt: 'Estude no seu ritmo.', sw: 'Soma kwa kasi yako mwenyewe.', ta: 'உங்கள் வேகத்தில் படியுங்கள்.', ht: 'Etidye nan pwòp ritm ou.',
+};
+/* The language a page is in, added to a title only when another page in a
+   different language would otherwise have exactly the same title. */
+export const LANGUAGE_LABEL: Record<string, string> = {
+  en: 'English', es: 'Español', fr: 'Français', pt: 'Português', sw: 'Kiswahili', ta: 'தமிழ்', ht: 'Kreyòl',
+};
+export const VERSION_WORD: Record<string, string> = {
+  en: 'Version', es: 'Versión', fr: 'Version', pt: 'Versão', sw: 'Toleo', ta: 'பதிப்பு', ht: 'Vèsyon',
+};
+/* Bing asks for descriptions of about 110 to 160 characters; the seo check
+   (tools/verify-seo-meta.mjs) holds every indexable page to this range. */
+export const DESCRIPTION_MIN = 110;
+export const DESCRIPTION_MAX = 160;
+
+export function fullDescription(text: string, lang: string) {
+  let d = clip(text, DESCRIPTION_MAX);
+  if (d.length < DESCRIPTION_MIN) d = clip(`${d} ${DESCRIPTION_MORE[lang] || DESCRIPTION_MORE.en}`, DESCRIPTION_MAX);
+  return d;
 }
 
 export function organizationJsonLd(lang: Lang) {
@@ -383,6 +473,7 @@ export function isCertificatePage(file: string) {
 
 export function isPrivatePage(file: string) {
   return /^(cts-backup|cts-confirm-email|CTS_ARCHIVE_INDEX|START_HERE)\.html$/i.test(file)
+    || /^CTSCertificateOf\w+\.html$/i.test(file) // the Certificate of Ministry page shows a student's name
     || isCertificatePage(file);
 }
 

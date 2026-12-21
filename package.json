@@ -15,6 +15,7 @@
     "deploy:beta": "npm run deploy:beta:publish && node tools/check-beta-activation.mjs",
     "deploy:beta:publish": "node tools/verify-beta-branch.mjs && node tools/private-units.mjs && node tools/verify-worker-config.mjs --deploy --env beta --mode live && node tools/gen-worker-catalog.mjs --check && node tools/prepare-beta-activation.mjs && CTS_GRADING_MODE=live npm run build && node tools/verify-no-keys.mjs dist && node tools/prepare-beta-migrations.mjs && node tools/sync-grading-keys.mjs --env beta --apply-migration && wrangler deploy --env beta",
     "build:shadow": "node tools/private-units.mjs && CTS_GRADING_MODE=shadow node --max-old-space-size=4096 node_modules/astro/bin/astro.mjs build --outDir dist-shadow",
+    "indexnow": "node tools/indexnow.mjs --production",
     "test:correspondence": "node --test correspondence/test/*.test.mjs"
   },
   "dependencies": {
