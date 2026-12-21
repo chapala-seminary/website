@@ -210,7 +210,13 @@ function staleDiff(p, items) {
   const changed = [...after].filter(([id, j]) => before.get(id) !== j);
   console.error(`  ${removed.length} item(s) removed, ${changed.length} added or changed`);
   for (const id of removed) console.error(`  - ${id}`);
-  for (const [, j] of changed) console.error(`  + ${j}`);
+  // Long JSON lines got cut off in CI (about 64 KB), so a derived synonym item, whose
+  // other fields follow from its id, is printed as just its id and held-out answer.
+  for (const [id, j] of changed) {
+    const it = JSON.parse(j);
+    const plain = it.category === 'fill_synonym' && it.answer === it.holdout && Object.keys(it).length === 10;
+    console.error(plain ? `  + ${id} ${JSON.stringify(it.holdout)}` : `  + ${j}`);
+  }
   if (!removed.length && !changed.length) console.error('  (same items; order or formatting differs)');
 }
 
