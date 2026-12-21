@@ -241,9 +241,11 @@ function progressRows(id, raw) {
  * lists mean. A browser that sends no map at all predates it (or the sync
  * client is older), and there the student's own track is the best answer.
  * 'jts' (the JTS Transfer Associate, cts_jts_done_codes) ranks with the master's
- * levels: it is done to the same standard. */
+ * levels: it is done to the same standard. Where the JTS track is closed (the
+ * live site until the JTS agreement is signed, worker/jts-gate.js) a browser
+ * cannot record a course at level jts either: the declared level is ignored. */
 const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
-function completionRows(id, raw, tracks, studentTrack) {
+function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
   if (!Array.isArray(raw)) return [];
   const sent = tracks && typeof tracks === 'object';
   const t = sent ? tracks : {};
@@ -256,7 +258,7 @@ function completionRows(id, raw, tracks, studentTrack) {
     const up = canonicalCode(code);
     if (!up) continue;
     const declared = String(t[code.toUpperCase()] ?? t[code] ?? t[up] ?? '').toLowerCase();
-    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || declared === 'jts' ? declared : fallback;
+    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || (declared === 'jts' && jtsAllowed) ? declared : fallback;
     const named = certificateLevel(code);      // CTSOTSTHMCERTIFICATE was earned on the Th.M.
     if (named && RANK[named] > RANK[track]) track = named;
     const had = out.get(up);                   // an old and a new code for one course: keep the higher level
@@ -426,7 +428,7 @@ async function sync(request, env) {
   // never over an existing row, and a 'jts' row is never changed.
   // An old device's track is not the student's (#298): only a chosen change counts.
   const trackNow = (s && typeof s === 'object' && s.trackChange === true && String(s.track || '').toLowerCase()) || exists.track;
-  let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow) : [];
+  let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow, jtsOpen(env)) : [];
   /* A master's-level completion of a course with a textbook is not recorded
      until the record holds a pass on its textbook test (Dr. Cook, 4 Oct
      2026). The browser reports its completions on every sync, so the course
