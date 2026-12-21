@@ -375,10 +375,31 @@ automatically; they stay escalated for a person).
    the live release gate and switch to live.
 6. **Model summaries:** whether to turn `ai_enabled` on after the shadow week.
 
+## 12a. Fine-tuning, 21 Dec 2026 (#631 item 12)
+
+Still nothing deployed and nothing sent. Policy version `2026-12-21.1`:
+
+- **Partner institutions.** Any message naming JTS, MINTS, accreditation,
+  articulation, an MOU, a convenio or credit recognition is flagged
+  `institution_agreement`: it goes to Wayne, is never answered automatically,
+  and the reply check refuses such words in any automatic reply (Wayne's rule
+  of 29 Oct 2026: he approves the complete email first).
+- **Reply check, new rules:** no phone, WhatsApp or other chat channel (Wayne
+  writes by email only); never "a professor / faculty member graded it" (say
+  "reviewed by CTS"); CTS never offers money, scholarships or stipends.
+- **`validateSupportReply`:** a reply about a technical problem that only says
+  "we are looking into it" is refused unless it also gives the student a safe
+  next step (24 Oct directive).
+- **Languages template** no longer says other languages are unavailable (the
+  site now has Portuguese, Swahili, Tamil and Haitian Creole work under way);
+  its fact stays *proposed* until Wayne confirms the wording.
+- **Bug:** one automatic reply whose sender had no contact row made the whole
+  sending run fail; now it is handled on its own.
+
 ## 13. Tests
 
-`npm run test:correspondence` (also in `test/run-tests.sh`): 59 tests, all
-passing on 12 Nov 2026. Added then: no automatic step after a failed, waiting
+`npm run test:correspondence` (also in `test/run-tests.sh`): 70 tests, all
+passing on 21 Dec 2026 (11 new in `guardrails.test.mjs`); 59 on 12 Nov 2026. Added then: no automatic step after a failed, waiting
 or partial read; Access users not on the roles list are refused; reading and
 sending tokens must carry exactly their one scope. On 23 Oct: 55 (19 new: personal-mail privacy, copies across mailboxes,
 shadow and live sending, approval, superseding answers from any mailbox, never-
