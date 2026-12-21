@@ -2162,6 +2162,54 @@ function saveState(){
     if(state.registration) localStorage.setItem('cts_drakeford_reg', JSON.stringify(state.registration));
   }catch(e){}
 }
+// The seminary record decides the student's track (#298, #312). The track this
+// page's own form saved earlier (cts_*_reg) does not outrank it: a stale one
+// showed and gated a master's student at another level than the record's.
+// Returns this form's token (cert, mtheol, mdiv, jts), or null with no record.
+// Associate students are "cert" here; ctsIsAssociate() tells them apart.
+function ctsRecordTrack(){
+  try{
+    const shared = JSON.parse(localStorage.getItem('cts_student') || 'null');
+    if(!shared || !shared.name) return null;
+    const t = String(localStorage.getItem('cts_track') || shared.track || shared.program || '').toLowerCase();
+    if(t === 'mdiv' || /master of divinity|m\.div/.test(t)) return 'mdiv';
+    if(t === 'thm' || t === 'mth' || t === 'mtheol' || /master of theology|m\.th|th\.m/.test(t)) return 'mtheol';
+    if(t === 'jts') return 'jts';
+    return 'cert';
+  }catch(e){ return null; }
+}
+// Saving this form updates the shared record. The track goes with it only when
+// the student picked another one here, and then on purpose, like Change track
+// (cts_track_change, #298); otherwise the record's own token is kept (Associate
+// is "ad", which this form cannot show).
+function ctsSaveSharedRegistration(name, email, country, track){
+  const shared = JSON.parse(localStorage.getItem('cts_student') || 'null') || {};
+  const before = ctsRecordTrack();
+  if(before === track){
+    localStorage.setItem('cts_student', JSON.stringify({...shared, name, email, country}));
+    return;
+  }
+  const sharedTrack = track === 'mtheol' ? 'thm' : track;
+  localStorage.setItem('cts_student', JSON.stringify({...shared, name, email, country, track: sharedTrack}));
+  localStorage.setItem('cts_track', sharedTrack);
+  if(before) localStorage.setItem('cts_track_change', '1');
+}
+function ctsAdoptRecordTrack(){
+  const t = ctsRecordTrack();
+  if(!t || !state.registration || state.registration.track === t) return false;
+  state.registration.track = t;
+  saveState();
+  return true;
+}
+// The record can arrive after the page opened (a new device): follow it.
+document.addEventListener('cts-sync-applied', function(){
+  try{
+    if(!ctsAdoptRecordTrack()) return;
+    renderRegStatus();
+    Object.keys(state.unitState || {}).forEach(function(n){ renderQuiz(+n); });
+    if(typeof renderUnitNav === 'function') renderUnitNav();
+  }catch(e){}
+});
 function loadState(){
   try{
     const s = localStorage.getItem('cts_drakeford_state');
@@ -2174,6 +2222,7 @@ function loadState(){
     }
     if(r){
       state.registration = JSON.parse(r);
+      ctsAdoptRecordTrack();
     } else {
       // No local registration yet — auto-fill from the site-wide student record
       // (set at the seminary's main registration) so a Masters-track student is
@@ -2223,10 +2272,7 @@ document.getElementById('saveRegBtn').addEventListener('click',()=>{
   saveState();
   // Keep this legacy form connected to the shared recoverable student record.
   try {
-    const shared = JSON.parse(localStorage.getItem('cts_student') || 'null') || {};
-    const sharedTrack = track === 'mtheol' ? 'thm' : track;
-    localStorage.setItem('cts_student', JSON.stringify({...shared, name, email, country, track: sharedTrack}));
-    localStorage.setItem('cts_track', sharedTrack);
+    ctsSaveSharedRegistration(name, email, country, track);
     if(window.CTS_SYNC) window.CTS_SYNC.sync();
   } catch(e) {}
   renderRegStatus();
