@@ -181,7 +181,9 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   const line = fs.readFileSync(new URL('./wrangler.local.jsonc', import.meta.url), 'utf8').split('\n').find((l) => /^\s*"TEST_REQUIRED_FROM":/.test(l));
   let held = {};
   try { held = JSON.parse(JSON.parse(line.trim().replace(/^"TEST_REQUIRED_FROM":\s*/, '').replace(/,$/, ''))); } catch (e) {}
-  const missing = Object.keys(dated).filter((slug) => !(slug in held) || Date.parse(held[slug]) <= Date.now());
+  // pentecostalreadings is the rule's own test case, held active on purpose (below),
+  // also now that it carries a real date (Dr. Cook, 20 Dec 2026: every test required)
+  const missing = Object.keys(dated).filter((slug) => slug !== 'pentecostalreadings' && (!(slug in held) || Date.parse(held[slug]) <= Date.now()));
   ok(!missing.length, 'every dated test is held at "not yet required" in the suite\'s Worker', missing);
   ok(held.pentecostalreadings === '2001-01-01T00:00:00Z', 'and the rule is still tested on pentecostalreadings, active since 2001');
 }
@@ -202,11 +204,13 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   // (#318) sit in the same schedule and are checked in masters-assessments.test.mjs
   const dated = Object.entries(SCHED).filter(([slug]) => catalog.textbooks[slug]);
   const electives = dated.filter(([slug]) => slug.startsWith('elec'));
-  ok(dated.length === 60, 'post-activation: 60 explicitly dated examinations in the academic schedule', dated.length);
+  ok(dated.length === 131, 'post-activation: 131 explicitly dated examinations in the academic schedule', dated.length);
   // ...the eight foundation/core reading tests plus the Islam course's textbook and reading tests (Dr. Cook, 5 Dec 2026);
-  // the Anglican electives' ten were dated on release (Dr. Cook, 12 Dec 2026: required when put online)
-  ok(electives.length === 50 && dated.length - electives.length === 10,
-    'post-activation: 50 elective tests, eight foundation/core reading tests and the two Islam course tests', {
+  // the Anglican electives' ten were dated on release (Dr. Cook, 12 Dec 2026: required when put online);
+  // every other textbook and reading test from 21 Dec 2026 06:00 UTC (Dr. Cook, 20 Dec 2026: required now),
+  // all but the replaced Teaching textbook (countsAs: never required itself)
+  ok(electives.length === 50 && dated.length - electives.length === 81,
+    'post-activation: 50 elective tests and 81 foundation/core tests', {
       elective: electives.length, core: dated.length - electives.length,
     });
 

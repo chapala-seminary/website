@@ -9,7 +9,10 @@ const manifest = JSON.parse(fs.readFileSync('src/data/readings/staged/academic_m
 assert.deepEqual([...PENDING_FACULTY_REVIEW].sort(), manifest.courses.map((c) => c.slug).sort(), 'the optional list matches the faculty-review manifest');
 const cutoff = '2026-10-15T05:17:56.813Z';
 const live = activatedTests({ MASTER_TESTS_ACTIVATION: cutoff });
-assert.equal(Object.keys(live).length, 71, '71 tests required from the production cutoff');
+// Dr. Cook, 20 Dec 2026: the 71 tests this cutoff used to hold now carry their own date
+// (src/data/required-from.json), which the cutoff never overrides; none is left for it.
+assert.equal(Object.keys(live).length, 0, 'no undated test is left for the production cutoff');
+assert.ok(Object.entries(catalog.textbooks).every(([, t]) => t.requiredFrom !== null || t.countsAs), 'every textbook and reading test has a date, save the replaced Teaching textbook');
 assert.ok([...PENDING_FACULTY_REVIEW].every((slug) => !(slug in live)), 'none of the eight is required');
 assert.ok(Object.values(live).every((d) => d === cutoff), 'every other test keeps the production cutoff unchanged');
 assert.deepEqual(activatedTests({}), {}, 'nothing is required without an activation date');
@@ -23,4 +26,4 @@ const withElectives = { ...catalog.textbooks,
 const later = activatedTests({ MASTER_TESTS_ACTIVATION: cutoff }, withElectives);
 assert.ok(!('elecbaponereadings' in later) && !('elecpconebook' in later), 'a new elective reading or textbook test with requiredFrom null is not made required');
 assert.deepEqual(later, live, 'adding elective tests changes nothing else');
-console.log('PASS — the eight tests awaiting faculty review and every elective test (slug "elec…") are optional; 71 keep the 2026-10-15T05:17:56.813Z cutoff.');
+console.log('PASS — the eight tests awaiting faculty review and every elective test (slug "elec…") are optional; the rest carry their own dates.');
