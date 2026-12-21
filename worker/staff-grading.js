@@ -15,6 +15,8 @@
  *   POST /staff/grading/pending/<gradeId>/grade
  *   POST /staff/grading/calibration/mark
  *   POST /staff/grading/rulings/decide
+ *   GET  /staff/grading/regrade            raise past grades only (worker/grading/regrade.js): dry run, then apply
+ *   POST /staff/grading/regrade            mode=dry (default) | apply; ?format=json for the report as JSON
  *
  * Called from worker/staff.js handleStaff() after it has checked the Cloudflare
  * Access token and, for a POST, that the request came from this site. `user` is
@@ -36,11 +38,12 @@ import { appealEmail } from './grading/appeal-email.js';
 import catalog from './catalog.json';
 import { passPaperByFaculty } from './assignments.js';
 import { WATCH_RULES } from './grading/oral.js';
+import { regrade, parseRequest, REASONS, SEND_STUDENT_EMAIL } from './grading/regrade.js';
 
 const DAY = 86400000;
 const WRITTEN = { sa: ['met', 'partly', 'not_met'], fill: ['right', 'wrong'] };
 const LABEL = { met: 'met', partly: 'partly', not_met: 'not met', right: 'right', wrong: 'wrong', pending: 'pending' };
-const TABS = [['appeals', 'Appeals'], ['pending', 'Pending'], ['calibration', 'Calibration'], ['rulings', 'Fill-in rulings'], ['copying', 'Possible copying'], ['papers', 'Papers'], ['oral', 'Oral exams'], ['usage', 'Usage']];
+const TABS = [['appeals', 'Appeals'], ['pending', 'Pending'], ['calibration', 'Calibration'], ['rulings', 'Fill-in rulings'], ['copying', 'Possible copying'], ['papers', 'Papers'], ['oral', 'Oral exams'], ['usage', 'Usage'], ['regrade', 'Re-grade']];
 const FLASH = {
   claimed: 'You have taken this appeal.', released: 'Released.', upheld: 'The first result stands.', overturned: 'Changed.',
   passed: 'The student now passes this test.', course: 'The course is now complete.', emailed: 'The student has been emailed.',
@@ -620,6 +623,64 @@ ${rows.map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.model)}</td><td class="
 </tbody></table></div>`, flash);
 }
 
+/* ---- Re-grade: raise past grades only (Dr. Cook, 21 Dec 2026) ----------------------------- */
+
+function regradeForm(kit, f = {}) {
+  const { esc } = kit;
+  const on = new Set(f.reasons || []);
+  return `<form method="post" action="/staff/grading/regrade">
+${Object.entries(REASONS).map(([k, d]) => `<div class="row"><label><input type="checkbox" name="reason" value="${k}"${on.has(k) ? ' checked' : ''}> <strong>${k}</strong>: ${esc(d)}</label></div>`).join('')}
+<div class="meta">Or a list of your own. Answers to raise to met (answer ids, one per line or separated by commas):</div>
+<textarea name="upgrades" rows="3">${esc(f.upgrades || '')}</textarea>
+<div class="meta">Failed attempts to check again under today's pass rules (attempt ids):</div>
+<textarea name="attempts" rows="2">${esc(f.attempts || '')}</textarea>
+<div class="row">Reason code for the list: <input type="text" name="list_reason" value="${esc(f.listReason || '')}" maxlength="40" placeholder="e.g. rubric-fairness-21dec"></div>
+<div class="row"><button name="mode" value="dry">Dry run (changes nothing)</button></div>
+<div class="row"><label><input type="checkbox" name="confirm" value="yes"> I have read the dry run.</label> <button name="mode" value="apply">Apply</button></div>
+</form>`;
+}
+
+function regradeReport(kit, rep) {
+  const { esc } = kit;
+  const courses = Object.entries(rep.byCourse).sort((a, b) => (b[1].unitsPass - a[1].unitsPass) || (b[1].answers - a[1].answers));
+  const left = Object.entries(rep.left).map(([k, n]) => `${n} ${k}`).join(', ');
+  return `<h2>${rep.mode === 'apply' ? 'Applied' : 'Dry run: nothing was changed'}</h2>
+<p>Answers ${rep.mode === 'apply' ? 'raised to met' : 'that would be raised to met'}: <strong>${rep.mode === 'apply' ? rep.upgraded.length : rep.answers.rule + rep.answers.list}</strong>.
+ Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade now; Apply again)` : ''}.
+ Failed tests that ${rep.mode === 'apply' ? 'now pass' : 'would pass'}: <strong>${rep.attempts.length}</strong>, of them units newly credited: <strong>${rep.attempts.filter((a) => a.newlyCredited).length}</strong> (the rest were passed later; only the record changes).
+ A master's unit now needs ${rep.saRule} of 10 short answers met. Student emails sent: ${rep.studentEmails}.</p>
+${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. Press Apply again until nothing is left.</p>` : ''}
+<table class="plain"><thead><tr><th>Course</th><th class="n">Answers raised</th><th class="n">AI to grade again</th><th class="n">Units newly passed</th><th class="n">Record only</th></tr></thead><tbody>
+${courses.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.answers}</td><td class="n">${v.needAI}</td><td class="n">${v.unitsPass}</td><td class="n">${v.recordOnly}</td></tr>`).join('') || '<tr><td colspan="5">nothing</td></tr>'}
+</tbody></table>
+<h3>By reason</h3><ul>${Object.entries(rep.byReason).map(([k, n]) => `<li>${esc(k)}: ${n}</li>`).join('') || '<li>nothing</li>'}</ul>
+<h3>Left as they are</h3><ul>${Object.entries(rep.skipped).map(([k, n]) => `<li>${esc(k)}: ${n}</li>`).join('') || '<li>nothing</li>'}</ul>
+${rep.refused.length ? `<h3>Refused</h3><ul>${rep.refused.map((r) => `<li>answer ${esc(String(r.gradeId))}: ${esc(r.why)}</li>`).join('')}</ul>` : ''}`;
+}
+
+async function regradeTab(env, kit, user, flash, body = '', f = {}) {
+  return frame(kit, 'regrade', user, await tabCounts(env), `
+<p>Raise past grades where the grading was unfair, as an appeal overturn does, but for many answers at once. It can only raise a short answer to <strong>met</strong> and a failed test to <strong>passed</strong>; it never lowers, deletes or resets anything. Each change records who made it, when and why, and keeps the AI's first verdict. A test that now passes credits the unit and the course. Students are <strong>not</strong> emailed by this page (the fairer-grading notice goes separately).</p>
+<p>Run a dry run first: it shows what would change and writes nothing. Then tick the box and Apply. Apply works in batches; press it again until it says nothing is left. Running it again changes nothing already done.</p>
+${regradeForm(kit, f)}${body}`, flash);
+}
+
+async function regradeAction(env, kit, user, request, url) {
+  const form = await request.formData().catch(() => null);
+  if (!form) return refuse(kit, 400, 'The form could not be read.');
+  const f = {
+    reasons: form.getAll('reason').map(String), upgrades: text(form, 'upgrades', 20000), attempts: text(form, 'attempts', 40000),
+    listReason: text(form, 'list_reason', 40), apply: text(form, 'mode', 10) === 'apply', confirm: text(form, 'confirm', 5) === 'yes',
+  };
+  const asJson = url.searchParams.get('format') === 'json';
+  const opts = parseRequest(f);
+  if (opts.error) return asJson ? kit.json({ error: opts.error }, 400) : refuse(kit, 400, opts.error);
+  if (SEND_STUDENT_EMAIL) throw new Error('a re-grade never emails students');
+  const rep = await regrade(env, opts, { by: user });
+  if (rep.error) return asJson ? kit.json(rep, 503) : refuse(kit, 503, rep.error);
+  return asJson ? kit.json(rep) : await regradeTab(env, kit, user, null, regradeReport(kit, rep), f);
+}
+
 /* ---- the entry point ------------------------------------------------------------------------------ */
 
 export async function handleGrading(request, env, user, url, path, kit) {
@@ -637,6 +698,7 @@ export async function handleGrading(request, env, user, url, path, kit) {
     if (path === '/staff/grading/usage') return await usageTab(env, kit, user, flash);
     if (path === '/staff/grading/papers') return await papersTab(env, kit, user, flash);
     if (path === '/staff/grading/oral') return await oralTab(env, kit, user, flash);
+    if (path === '/staff/grading/regrade') return await regradeTab(env, kit, user, flash);
   }
   if (method === 'POST') {
     if ((m = /^\/staff\/grading\/appeals\/(\d+)\/(claim|release|decide)$/.exec(path))) return await appealAction(env, kit, user, +m[1], m[2], request);
@@ -645,6 +707,7 @@ export async function handleGrading(request, env, user, url, path, kit) {
     if (path === '/staff/grading/rulings/decide') return await rulingDecide(env, kit, user, request);
     if (path === '/staff/grading/oral/exempt') return await oralExempt(env, kit, user, request);
     if (path === '/staff/grading/oral/watch') return await oralWatch(env, kit, user, request);
+    if (path === '/staff/grading/regrade') return await regradeAction(env, kit, user, request, url);
     if ((m = /^\/staff\/grading\/papers\/([^/]+)\/pass$/.exec(path))) {
       const form = await request.formData().catch(() => null);
       const note = form ? text(form, 'note', 500) : '';
