@@ -239,4 +239,5 @@ for (const [name, items] of Object.entries(files)) {
     console.log(`${name}: ${items.length} items`);
   }
 }
-if (bad) process.exit(1);
+// exitCode, not exit(): stderr to a pipe is written asynchronously and exit() would cut the item list short
+if (bad) process.exitCode = 1;
