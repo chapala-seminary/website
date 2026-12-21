@@ -195,6 +195,25 @@ function buildMisspelling(fills) {
   return out.map(debatable).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
 }
 
+// ---- --check: say which items changed -----------------------------------------
+// A stale file is usually a few items moved by an answer-key change in the private
+// assessment-keys repo. Printing those items lets a session without the keys
+// checkout bring the committed file up to date from the CI log. The printed items
+// are exactly what the regenerated (committed, public) file would hold; nothing
+// else from the keys is printed.
+function staleDiff(p, items) {
+  let old = [];
+  try { old = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { /* missing or unreadable: everything is new */ }
+  const before = new Map(old.map(i => [i.id, JSON.stringify(i)]));
+  const after = new Map(items.map(i => [i.id, JSON.stringify(i)]));
+  const removed = [...before.keys()].filter(id => !after.has(id));
+  const changed = [...after].filter(([id, j]) => before.get(id) !== j);
+  console.error(`  ${removed.length} item(s) removed, ${changed.length} added or changed`);
+  for (const id of removed) console.error(`  - ${id}`);
+  for (const [, j] of changed) console.error(`  + ${j}`);
+  if (!removed.length && !changed.length) console.error('  (same items; order or formatting differs)');
+}
+
 // ---- main -------------------------------------------------------------------
 const fills = allFill();
 const files = {
@@ -209,7 +228,11 @@ for (const [name, items] of Object.entries(files)) {
   const text = JSON.stringify(items, null, 1) + '\n';
   const p = path.join(EVAL_DIR, name);
   if (flag('check')) {
-    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== text) { console.error(`STALE ${name}: rerun tools/eval-build.mjs`); bad++; }
+    if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== text) {
+      console.error(`STALE ${name}: rerun tools/eval-build.mjs`);
+      staleDiff(p, items);
+      bad++;
+    }
   } else {
     fs.mkdirSync(EVAL_DIR, { recursive: true });
     fs.writeFileSync(p, text);
