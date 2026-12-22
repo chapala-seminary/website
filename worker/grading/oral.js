@@ -63,12 +63,13 @@ export const ORAL = {
   lockHours: 24,
   maxAudioBytes: 4 * 1024 * 1024,
 };
-/* The degree oral (Dr. Cook, 5 Dec 2026): before a Th.M. or M.Div. is awarded,
+/* The degree oral (Dr. Cook, 5 Dec 2026): before a Th.M., M.Div. or (21 Dec 2026) JTS Transfer Associate is awarded,
    ten questions from across the courses the student completed, with the same
    follow-ups. It applies whenever the degree is awarded, whenever the courses
    were finished. Scope od:<degree>; the draw is kept on the attempt (draw_json). */
 export const DEGREE_ORAL = { questions: 10, pass: 8, minutes: 180 };
-export const DEGREES_WITH_ORAL = ['thm', 'mdiv'];
+/* The JTS Transfer Associate needs the degree oral too (Dr. Cook, 21 Dec 2026). */
+export const DEGREES_WITH_ORAL = ['thm', 'mdiv', 'jts'];
 export const degreeOralSlug = (degree) => `oral-degree-${degree}`;
 export const isOralScope = (scope) => !!scope && (scope.type === 'or' || scope.type === 'od');
 
