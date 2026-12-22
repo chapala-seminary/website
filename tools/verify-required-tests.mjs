@@ -25,8 +25,9 @@
  *   - the last unit's "passed" panel sends a master's student to the first
  *     test still to pass, and passing the reading test with the textbook
  *     still to pass does not complete the course and says so.
- * As shipped, a master's student with the textbook test passed is not held
- * by the reading test.
+ * As shipped, a master's student with the textbook test passed is held by the
+ * reading test only from its own date (21 Dec 2026, Dr. Cook's decision of
+ * 20 Dec; src/data/required-from.json).
  */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -48,6 +49,9 @@ const LAST = `CTSPentecostalUnit${units[units.length - 1]}.html`;
 const shipped = fs.readFileSync('public/assets/js/cts-required-tests.js', 'utf8');
 const activeMap = (() => { const w = {}; new Function('window', shipped)(w); const m = JSON.parse(JSON.stringify(w.CTS_REQUIRED_TESTS));
   for (const t of m[CODE]) if (t.slug === READ) t.requiredFrom = new Date(Date.now() - 365 * 864e5).toISOString(); return m; })();
+// whether the reading test, as shipped, is in force now
+const shippedFrom = JSON.parse(fs.readFileSync('src/data/required-from.json', 'utf8'))[READ];
+const shippedInForce = !!shippedFrom && Date.parse(shippedFrom) <= Date.now();
 ok(activeMap[CODE].length === 2, 'the generated requirements give Pentecostalism two tests', activeMap[CODE]);
 
 async function context({ active = false } = {}) {
@@ -214,11 +218,24 @@ const passPaper = { cts_textbook_pentecostalpaper_passed: '2026-12-01' };
 }
 {
   const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passPaper }, false);
-  ok(r.diploma && !r.note, 'as shipped: the reading test does not hold a master\'s student who passed the textbook test', r);
+  if (shippedInForce) ok(!r.diploma && /required-reading test/i.test(r.note), 'as shipped, in force: the reading test holds a master\'s student who passed the textbook test', r);
+  else ok(r.diploma && !r.note, 'as shipped, not yet in force: the reading test does not hold a master\'s student who passed the textbook test', r);
+}
+{
+  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passRead, ...passPaper }, false);
+  ok(r.diploma && !r.note && r.done.includes(CODE), 'as shipped: everything passed -- the diploma shows and the course is recorded', r);
+}
+{
+  const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook, ...passPaper, cts_textbook_pentecostalreadings_exempt: 'record' }, false);
+  ok(r.diploma && !r.note, 'as shipped: a master\'s completion already on record is not held by the reading test', r);
+}
+{
+  const r = await certFor({ ...who('cert'), ...allUnits() }, false);
+  ok(r.diploma && r.done.includes(CODE), 'as shipped: a Certificate-track student is held by neither test', r);
 }
 {
   const r = await certFor({ ...who('mdiv'), ...allUnits() }, false);
-  ok(!r.diploma && /textbook test/i.test(r.note) && !/two tests/i.test(r.note), 'as shipped: the textbook test still holds, as since 4 Oct', r.note);
+  ok(!r.diploma && (shippedInForce ? /two tests/i.test(r.note) : /textbook test/i.test(r.note) && !/two tests/i.test(r.note)), `as shipped: ${shippedInForce ? 'both tests hold' : 'the textbook test still holds, as since 4 Oct'}`, r.note);
 }
 
 /* ---- the last unit and the test pages, in force -------------------------- */
