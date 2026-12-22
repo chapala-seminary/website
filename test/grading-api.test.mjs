@@ -733,8 +733,28 @@ for (const [prefix, slug, unit] of [
   eq(q1("SELECT COUNT(*) AS n FROM unit_progress WHERE student_id = '"+code+
      "' AND course = '"+slug+"' AND unit = "+unit)[0]?.n,1,
      label+': durable unit credit appears once in local D1');
+  ok(((await progressOf(code)).unitLevels||[]).some((u)=>u.course===slug&&u.unit===unit&&u.track==='thm'),
+     label+': the record tells a new device this unit was passed at the master\u2019s level (#298)');
   const again=await submit(code,a);
   eq(again.body?.status,'passed',label+': duplicate final-submit keeps passed status');
+}
+
+/* ---- a unit credited before live grading, taken again at the master's level (#239, #292; Dr. Cook, 9 Nov 2026) ----
+   The Certificate credit stays, and the master's attempt asks only what the master's level adds:
+   the multiple choice the browser-era pass covered is kept; the fill-ins and short answers are asked. */
+{
+  const code = await student('mdiv');
+  db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ('${code}', 'john', 2, '2026-10-05T00:00:00.000Z', 'legacy')`);
+  const a = (await start(code, SCOPE(2))).body;
+  eq([a.banked?.mc, a.items?.mc?.length], [true, 0], 'legacy unit credit: the master\u2019s attempt keeps its multiple choice');
+  ok(a.items?.fill?.length > 0 && a.items?.sa?.length > 0, 'legacy unit credit: fill-ins and short answers are still asked', a.items);
+  eq(q1(`SELECT source FROM unit_progress WHERE student_id = '${code}' AND course = 'john' AND unit = 2`).map((r) => r.source), ['legacy'], 'legacy unit credit: the earlier credit is untouched');
+  const fresh = (await start(code, SCOPE(3))).body;
+  eq([fresh.banked?.mc, fresh.items?.mc?.length > 0], [false, true], 'a unit with no earlier credit still asks its multiple choice');
+  const cert = await student('cert');
+  db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ('${cert}', 'john', 2, '2026-10-05T00:00:00.000Z', 'legacy')`);
+  const c = await start(cert, SCOPE(2));
+  ok(c.status !== 200 || c.body?.banked?.mc !== true, 'a Certificate student is not given the multiple choice of a legacy unit as banked', c.body);
 }
 
 // These students are not people to write to: leave the daily notes (a capped run) to the suites about them.
