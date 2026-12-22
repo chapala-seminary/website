@@ -104,10 +104,17 @@ const items = readItemFiles();
 }
 
 // ---- the generator is deterministic and the files are current ------------
+// CI regenerates test/eval/gen-*.json from the keys it checked out before the tests
+// (docs/ai-grading.md section 13), so there --strict must pass: a failure means the regenerate
+// step is missing. Locally a stale file is only a warning with the refresh command.
+// Both modes build twice and fail if the generator is not deterministic.
 {
-  const r = node(['tools/eval-build.mjs', '--check']);
+  const strict = !!process.env.CI;
+  const r = node(['tools/eval-build.mjs', strict ? '--strict' : '--check']);
   assert.equal(r.status, 0, r.stderr);
-  ok('tools/eval-build.mjs --check: generated files are current');
+  assert.match(r.stderr, /eval-build: deterministic/);
+  if (/WARNING: stale/.test(r.stderr)) console.log(r.stderr.split('\n').filter(l => /WARNING|refresh|private-units/.test(l)).map(l => `  warn ${l.trim()}`).join('\n'));
+  ok(`tools/eval-build.mjs ${strict ? '--strict' : '--check'}: deterministic${strict ? ', files current' : ''}`);
 }
 
 // ---- the grader, dry run, no network --------------------------------------
@@ -191,7 +198,7 @@ const items = readItemFiles();
 
   let { env, tally } = mk(() => reply(quote));
   let r = await gradeOne({ item: answer, key: skey, env });
-  assert.equal(r.verdict, 'met'); assert.equal(r.via, 'ai'); assert.equal(r.model, '@cf/meta/llama-3.3-70b-instruct-fp8-fast'); assert.equal(r.prompt_version, '2026-10-19.1');
+  assert.equal(r.verdict, 'met'); assert.equal(r.via, 'ai'); assert.equal(r.model, '@cf/meta/llama-3.3-70b-instruct-fp8-fast'); assert.equal(r.prompt_version, '2026-12-21.2');
   assert.equal(calls.length, 1); assert.equal(calls[0].p.temperature, 0); assert.equal(calls[0].p.response_format.type, 'json_schema'); assert.equal(calls[0].p.messages[0].role, 'system');
   assert.equal(tally.input_tokens, 900); assert.equal(tally.output_tokens, 80); assert.equal(tally.byModel['@cf/meta/llama-3.3-70b-instruct-fp8-fast'].calls, 1);
 

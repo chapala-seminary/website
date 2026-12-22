@@ -41,8 +41,8 @@ test('candidates: only while the window is open, cohort and not-seen dates bound
   const rows = [{ student_id: 'a', name: 'A', email: 'a@example.test', lang: 'es' }, { student_id: 'b', name: 'B', email: 'not an address', lang: 'en' }];
   const list = await legacyReminderCandidates({ ...env, ...fakeDb(rows, seen) }, new Date('2026-12-09T17:00:00Z'));
   assert.deepEqual(list.map((c) => [c.kind, c.st.student_id]), [[LEGACY_REMINDER, 'a']]);
-  assert.deepEqual(seen.args, ['tester@chapalaseminary.org', env.LEGACY_SYNC_COHORT_BEFORE, env.LEGACY_SYNC_COHORT_BEFORE, LEGACY_REMINDER]);
-  for (const needed of ['merged_into IS NULL', 'contact_opt_out_at IS NULL', "o.status = 'sent'", 's.created_at < ?', 's.updated_at < ?']) assert.ok(seen.sql.includes(needed), needed);
+  assert.deepEqual(seen.args, ['tester@chapalaseminary.org', env.LEGACY_SYNC_COHORT_BEFORE, env.LEGACY_SYNC_COHORT_BEFORE, LEGACY_REMINDER, LEGACY_REMINDER, 2]);
+  for (const needed of ['merged_into IS NULL', 'contact_opt_out_at IS NULL', "o.status = 'sent'", "o.status = 'failed'", 's.created_at < ?', 's.updated_at < ?']) assert.ok(seen.sql.includes(needed), needed);
   const closed = await legacyReminderCandidates({ ...env, ...fakeDb(rows) }, new Date('2026-12-21T00:00:00Z'));
   assert.deepEqual(closed, []);
 });
