@@ -8,6 +8,7 @@
  *
  * What it may change, and nothing else:
  *   - a short answer from "partly" or "not met" to "met";
+ *   - a fill-in from "wrong" to "right", when it matches the answers accepted now;
  *   - a submitted attempt from "failed" to "passed" (with the credit that follows).
  * It never lowers a verdict, never deletes, never re-opens or resets an attempt,
  * never settles an attempt that is open, pending, passed, shadow or oral. (An answer
@@ -22,6 +23,11 @@
  *                          made fairer: met by rule when every point still missing is no
  *                          longer essential; asked of the AI again (normal grader) when a
  *                          missing essential point was reworded
+ *   fairer-rubrics-22dec   any course: answers graded on an older rubric than the live one
+ *                          (found from the row's rubric_version, no course list); met by
+ *                          rule when every point required now was credited and is worded
+ *                          as it was (regrade-history.json); otherwise asked of the AI again
+ *   fill-forms-22dec       fill-ins marked wrong that the live key accepts exactly
  *   pass-rule-8of10        failed master's unit attempts that pass under the pass rules
  *                          as they are now (worker/grading/rules.js requirements())
  * A staff member may also give a list of answers to raise to "met", or attempts to
@@ -40,9 +46,11 @@
 import { loadKeys, loadScope, standing, settle, nowIso } from './attempts.js';
 import { rubricOf } from './prompt.js';
 import { evaluate, isMasters, requirements } from './rules.js';
-import { SEND_STUDENT_EMAIL, REASONS, LIMITS, BUG_FROM, BUG_TO, isUpgrade, isPassUpgrade, isOral, recheckable, decideBug, decideRubric, upgradeRecord, distinctRounds, parseRequest } from './regrade-rules.js';
+import { SEND_STUDENT_EMAIL, REASONS, LIMITS, BUG_FROM, BUG_TO, isUpgrade, isFillUpgrade, raisedTo, isPassUpgrade, isOral, recheckable, decideBug, decideRubric, decideOlder, upgradeRecord, distinctRounds, parseRequest } from './regrade-rules.js';
 import { gradeBatch, CHUNK } from './model.js';
 import CHANGES from './regrade-changes.json';
+import HISTORY from './regrade-history.json';
+import { exactFill, normAnswer } from './text.js';
 
 export { SEND_STUDENT_EMAIL, REASONS, parseRequest };
 
@@ -75,6 +83,23 @@ async function rubricRows(env) {
   return out;
 }
 
+/* Any course: AI-graded answers whose rubric version is not the live one. */
+async function olderRows(env) {
+  return await all(env, `SELECT ${COLS} FROM answer_grades g JOIN attempts a ON a.id = g.attempt_id JOIN grading_keys k ON k.qid = g.qid
+    WHERE g.kind = 'sa' AND g.verdict IN ('partly', 'not_met') AND g.graded_by = 'ai' AND a.shadow = 0 AND g.rubric_version IS NOT k.rubric_version
+      AND ${NOT_LOGGED} ORDER BY g.id`, 'fairer-rubrics-22dec');
+}
+/* The student's exam accepts this answer today, by the same exact match (no AI). */
+function decideFill(row, key, rejected) {
+  if (rejected.has(`${row.qid}|${row.lang}|${normAnswer(row.answer_text)}`)) return { act: 'skip', why: 'a person ruled it wrong' };
+  return exactFill(key, row.answer_text, row.lang) ? { act: 'rule', why: 'accepted now' } : { act: 'skip', why: 'still not an accepted answer' };
+}
+/* Wrong fill-ins no person has ruled on. */
+async function fillRows(env) {
+  return await all(env, `SELECT ${COLS} FROM answer_grades g JOIN attempts a ON a.id = g.attempt_id
+    WHERE g.kind = 'fill' AND g.verdict = 'wrong' AND g.graded_by != 'human' AND a.shadow = 0 AND ${NOT_LOGGED} ORDER BY g.id`, 'fill-forms-22dec');
+}
+
 /** Every answer the chosen reasons would raise: [{ row, reason, how: 'rule'|'ai'|'list' }], and skips by why. */
 async function plan(env, { reasons, list, listReason }) {
   const items = [], skipped = {}, refused = [];
@@ -83,6 +108,15 @@ async function plan(env, { reasons, list, listReason }) {
   const candidates = [];
   if (reasons.includes('grader-bug-16dec')) for (const r of await bugRows(env)) candidates.push(['grader-bug-16dec', r]);
   if (reasons.includes('rubric-fairness-21dec')) for (const r of await rubricRows(env)) candidates.push(['rubric-fairness-21dec', r]);
+  if (reasons.includes('fairer-rubrics-22dec')) for (const r of await olderRows(env)) {
+    const ch = (CHANGES['rubric-fairness-21dec'] || {})[r.qid];
+    if (!ch || ch.from !== r.rubric_version) candidates.push(['fairer-rubrics-22dec', r]);     // those are the reason above
+  }
+  const rejected = new Set();       // fill-ins a person ruled wrong for good (the Fill-in rulings tab)
+  if (reasons.includes('fill-forms-22dec')) {
+    for (const o of await all(env, `SELECT qid, lang, norm_answer FROM grade_overrides WHERE verdict = 'wrong'`)) rejected.add(`${o.qid}|${o.lang}|${o.norm_answer}`);
+    for (const r of await fillRows(env)) candidates.push(['fill-forms-22dec', r]);
+  }
   const keys = await loadKeys(env, [...new Set(candidates.map(([, r]) => r.qid))]);
   for (const [reason, row] of candidates) {
     if (seen.has(row.id)) continue;
@@ -93,7 +127,10 @@ async function plan(env, { reasons, list, listReason }) {
     const key = keys.get(row.qid)?.key;
     if (!key) { skip(reason, 'no key'); continue; }
     const change = (CHANGES['rubric-fairness-21dec'] || {})[row.qid];
-    const d = reason === 'grader-bug-16dec' ? decideBug(row, rubricOf(key), change) : decideRubric(row, rubricOf(key), change);
+    const d = reason === 'grader-bug-16dec' ? decideBug(row, rubricOf(key), change)
+      : reason === 'fairer-rubrics-22dec' ? decideOlder(row, rubricOf(key), HISTORY[row.qid])
+        : reason === 'fill-forms-22dec' ? decideFill(row, key, rejected)
+          : decideRubric(row, rubricOf(key), change);
     if (d.act === 'skip') { skip(reason, d.why); continue; }
     seen.add(row.id);
     items.push({ row, reason, how: d.act, key });
@@ -136,13 +173,16 @@ async function ruleCandidates(env, extraBy) {
   }).map((a) => a.id);
 }
 
-/** Where a failed attempt stands now, or would with these extra short answers met. */
+/** Where a failed attempt stands now, or would with these extra answers raised. */
 async function wouldStand(env, attempt, scope, extraQids) {
   const st = await standing(env, attempt, scope);
-  const met = new Set([...st.banked.sa, ...st.rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid), ...extraQids]);
+  const met = new Set([...st.banked.sa, ...st.rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid), ...extraQids.filter((q) => !FILL.test(q))]);
+  const right = new Set([...st.banked.fill, ...st.rows.filter((r) => r.kind === 'fill' && r.verdict === 'right').map((r) => r.qid), ...extraQids.filter((q) => FILL.test(q))]);
   const pending = st.rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !met.has(r.qid)).length;
-  return evaluate(st.req, { ...st.state, saMet: met.size, saPending: pending }).status;
+  return evaluate(st.req, { ...st.state, saMet: met.size, saPending: pending, fillRight: right.size }).status;
 }
+
+const FILL = /\/fill\/\d+$/;
 
 /** Run fn over items, a few at a time (a dry run looks at hundreds of attempts). */
 async function pool(items, fn, n = 6) {
@@ -219,7 +259,7 @@ export async function regrade(env, opts, { by }) {
   const course = (r) => (rep.byCourse[courseOf(r.scope)] ||= { answers: 0, needAI: 0, unitsPass: 0, recordOnly: 0 });
   for (const it of items) {
     bump(rep.answers, it.how);
-    bump(rep.byReason, `${it.reason} (${it.how === 'ai' ? 'AI to grade again' : 'raise to met'})`);
+    bump(rep.byReason, `${it.reason} (${it.how === 'ai' ? 'AI to grade again' : `raise to ${raisedTo(it.row.kind)}`})`);
     if (it.how === 'ai') course(it.row).needAI++; else course(it.row).answers++;
   }
 
@@ -230,7 +270,7 @@ export async function regrade(env, opts, { by }) {
   const checkWhy = new Map();      // attempt id -> reason code
   for (const x of sure) if (x.row.a_status === 'failed') checkWhy.set(x.row.attempt_id, x.reason);
   if (opts.reasons.includes('pass-rule-8of10'))
-    for (const id of await ruleCandidates(env, new Map([...extra].map(([k, v]) => [k, v.length])))) if (!checkWhy.has(id)) checkWhy.set(id, 'pass-rule-8of10');
+    for (const id of await ruleCandidates(env, new Map([...extra].map(([k, v]) => [k, v.filter((q) => !FILL.test(q)).length])))) if (!checkWhy.has(id)) checkWhy.set(id, 'pass-rule-8of10');
   for (let i = 0; i < opts.attempts.length; i += 50) {
     const part = opts.attempts.slice(i, i + 50);
     const found = new Map((await all(env, `SELECT id, status, shadow, scope FROM attempts WHERE id IN (${part.map(() => '?').join(',')})`, ...part)).map((a) => [a.id, a]));
@@ -260,7 +300,7 @@ export async function regrade(env, opts, { by }) {
   for (const x of sure) {
     if (n >= LIMITS.upgrades) { bump(rep.left, 'answers'); continue; }
     n++;
-    if (await raise(env, x, { by, t, how: x.how, rubricVersion: x.reason === 'rubric-fairness-21dec' && x.key ? rubricOf(x.key).version : null })) rep.upgraded.push(x.row.id);
+    if (await raise(env, x, { by, t, how: x.how, rubricVersion: ['rubric-fairness-21dec', 'fairer-rubrics-22dec'].includes(x.reason) && x.key ? rubricOf(x.key).version : null })) rep.upgraded.push(x.row.id);
   }
   // ---- answers the AI grades again (normal grader, today's rubric); only a "met" is used
   // One the AI could not grade before goes to the back, so it never blocks the others.
@@ -309,24 +349,25 @@ export async function regrade(env, opts, { by }) {
   return rep;
 }
 
-/* Raise one answer to met, as an overturn does. Guarded in SQL as well, so even a
+/* Raise one answer (a short answer to met, a fill-in to right), as an overturn does. Guarded in SQL as well, so even a
    concurrent change can never be lowered by this. Returns whether it changed. */
 async function raise(env, x, { by, t, how, ai = null, feedback = null, rubricVersion }) {
   const row = x.row;
-  if (!isUpgrade(row.kind, row.verdict, 'met')) return false;
+  const to = raisedTo(row.kind);
+  if (!isUpgrade(row.kind, row.verdict, to) && !(x.reason === 'fill-forms-22dec' && isFillUpgrade(row.kind, row.verdict, to))) return false;
   const record = upgradeRecord(row, { reason: x.reason, how, by, at: t, ...(ai ? { ai } : {}) });
   // the grade and its log row together: a raise is never left unlogged, nor logged when nothing changed
   const [r] = await env.DB.batch([
     env.DB.prepare(
-      `UPDATE answer_grades SET verdict = 'met', feedback = ?, points_json = ?, graded_by = 'human', grader_email = ?, graded_at = ?,
+      `UPDATE answer_grades SET verdict = ?, feedback = ?, points_json = ?, graded_by = 'human', grader_email = ?, graded_at = ?,
          rubric_version = COALESCE(?, rubric_version)
-       WHERE id = ? AND kind = 'sa' AND verdict = ? AND graded_by = ?`)
-      .bind(feedback || null, record, by, t, rubricVersion ?? null, row.id, row.verdict, row.graded_by),
+       WHERE id = ? AND kind = ? AND verdict = ? AND graded_by = ?`)
+      .bind(to, feedback || null, record, by, t, rubricVersion ?? null, row.id, row.kind, row.verdict, row.graded_by),
     env.DB.prepare(
       `INSERT INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at)
-       SELECT ?, id, attempt_id, 'upgraded', ?, 'met', ?, ?, ? FROM answer_grades WHERE id = ? AND verdict = 'met' AND points_json = ?
+       SELECT ?, id, attempt_id, 'upgraded', ?, ?, ?, ?, ? FROM answer_grades WHERE id = ? AND verdict = ? AND points_json = ?
          AND NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.grade_id = answer_grades.id AND l.action = 'upgraded' AND l.reason = ? AND l.decided_at = ?)`)
-      .bind(x.reason, row.verdict, how, by, t, row.id, record, x.reason, t),
+      .bind(x.reason, row.verdict, to, how, by, t, row.id, to, record, x.reason, t),
   ]);
   return !!r.meta?.changes;
 }

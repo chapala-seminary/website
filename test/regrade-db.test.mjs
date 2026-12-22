@@ -174,3 +174,38 @@ test('hundreds of tests: the batches finish, nothing is lost, and each request s
   assert.equal(w.q('SELECT COUNT(*) AS n FROM unit_progress')[0].n, N);
   assert.equal(w.q(`SELECT COUNT(*) AS n FROM regrade_log WHERE action = 'upgraded'`)[0].n, N);
 });
+
+test('any course: an older rubric and newly accepted fill-ins, with no course list', async () => {
+  const HISTORY = JSON.parse(fs.readFileSync(new URL('../worker/grading/regrade-history.json', import.meta.url), 'utf8'));
+  const [qid, h] = Object.entries(HISTORY).find(([q, x]) => !CHANGES[q] && x.essential.length === 1 && x.from[1]?.length === 1);
+  const [, scope, n] = /^(.*)\/sa\/(\d+)$/.exec(qid);
+  const w = world();
+  w.unit(scope, (i) => (i === +n ? { v: h.to, points: [{ id: h.essential[0], essential: true, en: 'P' }, { id: 'zz', essential: false, en: 'Z' }] } : { v: 1, points: [{ id: 'a', essential: true, en: 'A' }] }));
+  w.x('UPDATE grading_keys SET data_json = ? WHERE qid = ?', JSON.stringify({ answer: { en: 'Bres' }, accept: { en: ['Guido de Bres'] } }), `${scope}/fill/9`);
+  const seven = (last) => Array.from({ length: 10 }, (_, i) => (i === +n ? last : (i < +n ? i : i - 1) < 7 ? 'met' : 'not_met'));
+  const old = (made, o = {}) => ({ verdict: 'partly', v: 1, points: [{ id: h.essential[0], made }], text: '[[not_met]] words', ...o });
+  for (const s of ['credited', 'missing', 'wrongfill', 'ruled']) w.student(s);
+  const cred = w.attempt('att-credited', 'credited', scope, seven(old(true)))[+n];
+  const miss = w.attempt('att-missing', 'missing', scope, seven(old(false)))[+n];
+  for (const s of ['wrongfill', 'ruled']) {
+    w.attempt(`att-${s}`, s, scope, sa(8), { fill: 8 });
+    w.x('UPDATE answer_grades SET answer_text = ? WHERE attempt_id = ? AND qid = ?', s === 'ruled' ? 'Bres' : 'guido de brès', `att-${s}`, `${scope}/fill/9`);
+  }
+  w.x(`INSERT INTO grade_overrides (qid, lang, norm_answer, verdict, decided_by, decided_at) VALUES (?, 'en', 'bres', 'wrong', ?, ?)`, `${scope}/fill/9`, BY, WHEN);
+  const reasons = ['fairer-rubrics-22dec', 'fill-forms-22dec'];
+  const before = w.dump();
+  const dry = await w.run({ reasons });
+  assert.equal(w.dump(), before, 'a dry run writes nothing');
+  assert.deepEqual(dry.attempts.map((a) => a.attemptId).sort(), ['att-credited', 'att-wrongfill']);
+  const r = await w.run({ reasons, apply: true });
+  assert.deepEqual(r.attempts.map((a) => a.attemptId).sort(), ['att-credited', 'att-wrongfill']);
+  assert.ok(r.upgraded.includes(cred) && !r.upgraded.includes(miss));
+  const fill = (s) => ({ ...w.q('SELECT verdict, graded_by, grader_email FROM answer_grades WHERE attempt_id = ? AND qid = ?', `att-${s}`, `${scope}/fill/9`)[0] });
+  assert.deepEqual(fill('wrongfill'), { verdict: 'right', graded_by: 'human', grader_email: BY });
+  assert.equal(fill('ruled').verdict, 'wrong', 'a person ruled it wrong: left');
+  assert.equal(w.q(`SELECT rubric_version AS v FROM answer_grades WHERE id = ?`, cred)[0].v, h.to);
+  assert.deepEqual(w.q(`SELECT to_verdict AS t FROM regrade_log WHERE action = 'upgraded' ORDER BY t`).map((x) => x.t), ['met', 'right']);
+  const after = w.dump();
+  await w.run({ reasons, apply: true });
+  assert.equal(w.dump(), after, 'a second Apply changes nothing');
+});

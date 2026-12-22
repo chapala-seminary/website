@@ -640,16 +640,28 @@ ${Object.entries(REASONS).map(([k, d]) => `<div class="row"><label><input type="
 </form>`;
 }
 
-function regradeReport(kit, rep) {
+/* An Apply with work left goes on by itself: the staff member has already confirmed it, and
+   there can be thirty batches. Only while a batch gets something done; Stop ends it safely. */
+function regradeContinue(kit, rep, f) {
+  const { esc } = kit;
+  const did = rep.upgraded.length + rep.aiKept + rep.attempts.length;
+  const hide = (name, value) => `<input type="hidden" name="${name}" value="${esc(value)}">`;
+  return `<form method="post" action="/staff/grading/regrade" id="more" class="row">${(f.reasons || []).map((x) => hide('reason', x)).join('')}
+${hide('upgrades', f.upgrades || '')}${hide('attempts', f.attempts || '')}${hide('list_reason', f.listReason || '')}${hide('confirm', 'yes')}
+<button name="mode" value="apply">Continue</button>${did ? ' <a href="/staff/grading/regrade">Stop</a> <span class="meta">The next batch starts by itself in 5 seconds. Keep this page open.</span>' : ''}</form>
+${did ? "<script>setTimeout(function(){document.querySelector('#more button').click()},5000)</script>" : ''}`;
+}
+
+function regradeReport(kit, rep, f = {}) {
   const { esc } = kit;
   const courses = Object.entries(rep.byCourse).sort((a, b) => (b[1].unitsPass - a[1].unitsPass) || (b[1].answers - a[1].answers));
   const left = Object.entries(rep.left).map(([k, n]) => `${n} ${k}`).join(', ');
   return `<h2>${rep.mode === 'apply' ? 'Applied' : 'Dry run: nothing was changed'}</h2>
-<p>Answers ${rep.mode === 'apply' ? 'raised to met' : 'that would be raised to met'}: <strong>${rep.mode === 'apply' ? rep.upgraded.length : rep.answers.rule + rep.answers.list}</strong>.
+<p>Answers ${rep.mode === 'apply' ? 'raised' : 'that would be raised'}: <strong>${rep.mode === 'apply' ? rep.upgraded.length : rep.answers.rule + rep.answers.list}</strong>.
  Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade now; they are tried again on the next Apply)` : ''}.
  Failed tests that ${rep.mode === 'apply' ? 'now pass' : 'would pass'}: <strong>${rep.attempts.length}</strong>, of them units newly credited: <strong>${rep.attempts.filter((a) => a.newlyCredited).length}</strong> (the rest were passed later; only the record changes).
  A master's unit now needs ${rep.saRule} of 10 short answers met. Student emails sent: ${rep.studentEmails}.</p>
-${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. Press Apply again until nothing is left.</p>` : ''}
+${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. </p>${rep.mode === 'apply' ? regradeContinue(kit, rep, f) : ''}` : ''}
 <table class="plain"><thead><tr><th>Course</th><th class="n">Answers raised</th><th class="n">AI to grade again</th><th class="n">Units newly passed</th><th class="n">Record only</th></tr></thead><tbody>
 ${courses.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.answers}</td><td class="n">${v.needAI}</td><td class="n">${v.unitsPass}</td><td class="n">${v.recordOnly}</td></tr>`).join('') || '<tr><td colspan="5">nothing</td></tr>'}
 </tbody></table>
@@ -660,8 +672,8 @@ ${rep.refused.length ? `<h3>Refused</h3><ul>${rep.refused.map((r) => `<li>${r.gr
 
 async function regradeTab(env, kit, user, flash, body = '', f = {}) {
   return frame(kit, 'regrade', user, await tabCounts(env), `
-<p>Raise past grades where the grading was unfair, as an appeal overturn does, but for many answers at once. It can only raise a short answer to <strong>met</strong> and a failed test to <strong>passed</strong>; it never lowers, deletes or resets anything. Each change records who made it, when and why, and keeps the AI's first verdict. A test that now passes credits the unit and the course. Students are <strong>not</strong> emailed by this page (the fairer-grading notice goes separately).</p>
-<p>Run a dry run first: it shows what would change and writes nothing. Then tick the box and Apply. Apply works in batches; press it again until it says nothing is left. Running it again changes nothing already done.</p>
+<p>Raise past grades where the grading was unfair, as an appeal overturn does, but for many answers at once. It can only raise a short answer to <strong>met</strong>, a fill-in to <strong>right</strong> and a failed test to <strong>passed</strong>; it never lowers, deletes or resets anything. Each change records who made it, when and why, and keeps the AI's first verdict. A test that now passes credits the unit and the course. Students are <strong>not</strong> emailed by this page (the fairer-grading notice goes separately).</p>
+<p>Run a dry run first: it shows what would change and writes nothing. Then tick the box and Apply. Apply works in batches and goes on by itself until nothing is left; you can stop at any time and Apply again later. Running it again changes nothing already done.</p>
 ${regradeForm(kit, f)}${body}`, flash);
 }
 
@@ -678,7 +690,7 @@ async function regradeAction(env, kit, user, request, url) {
   if (SEND_STUDENT_EMAIL) throw new Error('a re-grade never emails students');
   const rep = await regrade(env, opts, { by: user });
   if (rep.error) return asJson ? kit.json(rep, 503) : refuse(kit, 503, rep.error);
-  return asJson ? kit.json(rep) : await regradeTab(env, kit, user, null, regradeReport(kit, rep), f);
+  return asJson ? kit.json(rep) : await regradeTab(env, kit, user, null, regradeReport(kit, rep, f), f);
 }
 
 /* ---- the entry point ------------------------------------------------------------------------------ */

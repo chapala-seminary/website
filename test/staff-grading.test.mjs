@@ -580,6 +580,12 @@ ok((await sget('/staff/grading/calibration/mark')).status === 404, 'a mark canno
   await sleep(2500);
   eq((await mailTo(A.email, 0)).length, mailsBefore, 'and the student is NOT emailed (an overturn would email; the fairer-grading notice goes separately)');
 
+  // the page itself, as a person uses it
+  const pageOf = async (o) => { const x = await fetch(BASE + '/staff/grading/regrade', { method: 'POST', redirect: 'manual', headers: { ...as(WAYNE), 'content-type': 'application/x-www-form-urlencoded', connection: 'close' }, body: form(o) }); return x.text(); };
+  ok(/Dry run: nothing was changed/.test(await pageOf({ reason: 'grader-bug-16dec', mode: 'dry' })), 'the page says a dry run changed nothing');
+  const donePage = await pageOf({ reason: 'grader-bug-16dec', mode: 'apply', confirm: 'yes' });
+  ok(/<h2>Applied/.test(donePage) && !/id="more"/.test(donePage), 'a finished Apply does not go on by itself');
+
   // idempotent
   const again = await run({ reason: 'grader-bug-16dec', mode: 'apply', confirm: 'yes' });
   ok(again.status === 200 && !again.body.upgraded.includes(b1) && !again.body.attempts.some((x) => x.attemptId === A.a.attemptId), 'a second Apply finds nothing more here', again.body);

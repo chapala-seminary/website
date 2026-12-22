@@ -5,7 +5,7 @@
  *   node test/regrade.test.mjs
  */
 import fs from 'node:fs';
-import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, upgradeRecord, parseRequest, distinctRounds,
+import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, decideOlder, isFillUpgrade, upgradeRecord, parseRequest, distinctRounds,
   REASONS, SEND_STUDENT_EMAIL, LIMITS } from '../worker/grading/regrade-rules.js';
 import { aiRecord } from '../worker/grading/review.js';
 
@@ -72,6 +72,30 @@ ok(Object.keys(changes).length >= 20 && Object.keys(changes).every((q) => /^u:(C
 ok(Object.values(changes).every((c) => Number.isInteger(c.from) && c.to > c.from && Array.isArray(c.essentialBefore) && c.demoted.every((d) => c.essentialBefore.includes(d))), 'each says its versions and only demotes points that were essential');
 ok(Object.values(changes).every((c) => ['essentialBefore', 'demoted', 'promoted', 'reworded'].every((k) => c[k].every((id) => /^[A-Za-z0-9_-]{1,12}$/.test(id)))), 'point ids only, no rubric text');
 
+/* ---- (c) any course graded on an older rubric ---------------------------------------- */
+{
+  const live = { version: 2, points: [{ id: 'a', essential: true }, { id: 'b', essential: true }, { id: 'c', essential: false }] };
+  const hist = { to: 2, essential: ['a', 'b'], from: { 1: ['a', 'b'] } };
+  const row = (made, o = {}) => rRow(made, { graded_at: '2026-12-01T00:00:00.000Z', ...o });
+  const act = (made, h = hist, o = {}) => decideOlder(row(made, o), live, h).act;
+  eq(act(['a', 'b']), 'rule', '(c) every point required now was credited, worded as it was: raised');
+  eq(act(['a']), 'skip', '(c) a required point, worded as it was, is missing: left');
+  eq(act(['a', 'b'], { ...hist, from: { 1: ['a'] } }), 'ai', '(c) a credited point was reworded: the AI decides');
+  eq(act(['a'], { ...hist, from: { 1: ['a'] } }), 'ai', '(c) a missing point was reworded: the AI decides');
+  eq(act(['a', 'b'], null), 'ai', '(c) no history: the AI decides');
+  eq(act(['a', 'b'], { ...hist, to: 3 }), 'ai', '(c) a history of another version: the AI decides');
+  eq(act(['a', 'b'], { ...hist, essential: ['a'] }), 'ai', '(c) a history with other essentials: the AI decides');
+  eq(act(['a', 'b'], hist, { graded_at: '2026-10-22T00:00:00.000Z' }), 'ai', '(c) graded before the history begins: the AI decides');
+  eq(act(['a', 'b'], hist, { rubric_version: 2 }), 'skip', '(c) graded on the live rubric: left');
+  eq(act(['a', 'b'], hist, { rubric_version: 3 }), 'skip', '(c) graded on a newer rubric: left');
+  eq(act(['a', 'b'], hist, { graded_by: 'human' }), 'skip', '(c) a person graded it: left');
+  ok(isFillUpgrade('fill', 'wrong', 'right') && !isFillUpgrade('fill', 'right', 'wrong') && !isFillUpgrade('sa', 'wrong', 'right') && !isFillUpgrade('fill', 'pending', 'right'), 'a fill-in only goes from wrong to right');
+  const all = Object.entries(JSON.parse(fs.readFileSync(new URL('../worker/grading/regrade-history.json', import.meta.url), 'utf8')));
+  ok(all.every(([q, h]) => /^u:\w+\/\d+\/sa\/\d+$/.test(q) && Number.isInteger(h.to) && Object.keys(h).join() === 'to,essential,from'
+    && [h.essential, ...Object.values(h.from)].flat().every((id) => /^[A-Za-z0-9_-]{1,12}$/.test(id))
+    && Object.values(h.from).every((l) => l.every((id) => h.essential.includes(id)))), 'the history holds point ids only');
+}
+
 /* ---- the record keeps what the AI said --------------------------------------------- */
 const row = bugRow();
 const rec = JSON.parse(upgradeRecord(row, { reason: 'grader-bug-16dec', how: 'rule', by: 'wayne@example.test', at: '2026-12-22T00:00:00Z' }));
@@ -92,7 +116,7 @@ ok(/reason code/.test(parseRequest({ upgrades: '12' }).error), 'a list needs a r
 ok(/reason code/.test(parseRequest({ upgrades: '12', listReason: 'Bad Reason!' }).error), 'in lower case with dashes');
 eq(parseRequest({ upgrades: '12, 13\n12:met', listReason: 'rubric-fairness-21dec' }).list, [{ gradeId: 12, to: 'met' }, { gradeId: 13, to: 'met' }], 'ids, deduplicated, all to met');
 ok(parseRequest({ attempts: 'bad id;', listReason: 'x-test' }).error, 'attempt ids are checked');
-eq(Object.keys(REASONS), ['grader-bug-16dec', 'rubric-fairness-21dec', 'pass-rule-8of10'], 'the three approved reasons');
+eq(Object.keys(REASONS), ['grader-bug-16dec', 'rubric-fairness-21dec', 'fairer-rubrics-22dec', 'fill-forms-22dec', 'pass-rule-8of10'], 'the reasons');
 
 console.log(`${checks} assertions on the staff re-grade rules`);
 if (!fails.length) console.log('PASS — a re-grade can only raise a grade.');

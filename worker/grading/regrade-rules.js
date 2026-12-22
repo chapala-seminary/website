@@ -8,6 +8,8 @@ export const SEND_STUDENT_EMAIL = false;            // see the header: tested in
 export const REASONS = {
   'grader-bug-16dec': 'The grader bug fixed on 16 Dec: the AI judged the answer "met", but a quote repair dropped good points and it was saved as "partly" (answers graded 22 Oct - 17 Dec).',
   'rubric-fairness-21dec': 'The fairer OT and NT Survey grading guides (keys #269, #270): the point the answer missed is no longer required, or was reworded and the AI grades the answer again.',
+  'fairer-rubrics-22dec': 'Any other course: the answer was graded on an older grading guide than the one in use now. Raised when every point still required was already credited; otherwise the AI grades it again.',
+  'fill-forms-22dec': 'Fill-ins marked wrong that match the answers accepted now.',
   'pass-rule-8of10': 'Failed master\'s unit tests checked again under today\'s pass rules (8 of 10 short answers).',
 };
 export const REASON_CODE = /^[a-z0-9][a-z0-9-]{2,39}$/;
@@ -24,6 +26,12 @@ const RAISABLE = new Set(['partly', 'not_met']);
 export function isUpgrade(kind, from, to) {
   return kind === 'sa' && RAISABLE.has(from) && to === 'met';
 }
+/** True only for a fill-in going from wrong to right (reason fill-forms-22dec only, never a list). */
+export function isFillUpgrade(kind, from, to) {
+  return kind === 'fill' && from === 'wrong' && to === 'right';
+}
+/** What an answer of this kind is raised to. */
+export const raisedTo = (kind) => (kind === 'fill' ? 'right' : 'met');
 /** True only for a failed attempt that now passes. */
 export function isPassUpgrade(was, now) {
   return was === 'failed' && now === 'passed';
@@ -86,6 +94,27 @@ export function decideRubric(row, rubric, change) {
   if (!missing.length) return { act: 'rule', why: 'the missing point is no longer required' };
   if (missing.some((id) => change.reworded.includes(id))) return { act: 'ai', why: 'a missing point was reworded' };
   return { act: 'skip', why: 'a required point is still missing' };
+}
+
+/** (c) any course: graded on an older rubric than the live one. `history` is the question's
+ *  entry in regrade-history.json: which of today's essential points stood word for word in
+ *  each older version. Without it, or when it does not match the live rubric, nothing is
+ *  assumed and the AI grades the answer again. Returns { act: 'rule' | 'ai' | 'skip', why }. */
+export const HISTORY_FROM = '2026-10-26T00:00:00.000Z';      // the rubrics' history begins 25 Oct; earlier grades go to the AI
+export function decideOlder(row, rubric, history) {
+  if (row.kind !== 'sa' || !RAISABLE.has(row.verdict) || row.graded_by !== 'ai') return { act: 'skip', why: 'not an AI partly/not met' };
+  if (!Number.isInteger(rubric.version) || row.rubric_version === rubric.version) return { act: 'skip', why: 'graded on the rubric in use now' };
+  if (row.rubric_version > rubric.version) return { act: 'skip', why: 'graded on a newer rubric than the live one' };
+  const rec = recordOf(row.points_json);
+  if (rec.contradicts) return { act: 'skip', why: 'contradicts' };
+  const essential = rubric.points.filter((p) => p.essential).map((p) => p.id);
+  const known = history && essential.length && history.to === rubric.version && row.graded_at >= HISTORY_FROM
+    && JSON.stringify([...history.essential].sort()) === JSON.stringify([...essential].sort()) ? history.from[row.rubric_version] : null;
+  if (!known) return { act: 'ai', why: 'graded on an older rubric' };
+  const missing = essential.filter((id) => !rec.made.has(id));
+  if (missing.some((id) => known.includes(id))) return { act: 'skip', why: 'a required point is still missing' };
+  if (!missing.length && essential.every((id) => known.includes(id))) return { act: 'rule', why: 'every point still required was credited' };
+  return { act: 'ai', why: 'a required point was reworded' };
 }
 
 /** The upgraded row's points_json: the AI's original verdict and points (as an overturn keeps them), and the re-grade. */
