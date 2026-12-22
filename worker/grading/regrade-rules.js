@@ -109,7 +109,7 @@ export function decideOlder(row, rubric, history) {
   if (rec.contradicts) return { act: 'skip', why: 'contradicts' };
   const essential = rubric.points.filter((p) => p.essential).map((p) => p.id);
   const known = history && essential.length && history.to === rubric.version && row.graded_at >= HISTORY_FROM
-    && JSON.stringify([...history.essential].sort()) === JSON.stringify([...essential].sort()) ? history.from[row.rubric_version] : null;
+    && history.essential.length === essential.length && essential.every((id) => history.essential.includes(id)) ? history.from[row.rubric_version] : null;
   if (!known) return { act: 'ai', why: 'graded on an older rubric' };
   const missing = essential.filter((id) => !rec.made.has(id));
   if (missing.some((id) => known.includes(id))) return { act: 'skip', why: 'a required point is still missing' };

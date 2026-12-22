@@ -35,7 +35,7 @@ for (let at = 0; at < raw.length;) {
 }
 const same = (a, b) => !!a && JSON.stringify(a) === JSON.stringify(b);
 const out = {};
-for (const f of [...now.keys()].sort()) {
+for (const f of now.keys()) {          // in git's own order, which is fixed
   const [, code, unit] = FILE.exec(f);
   units.get(now.get(f)).forEach((rub, i) => {
     if (!rub || !Number.isInteger(rub.v)) return;
