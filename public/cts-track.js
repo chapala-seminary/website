@@ -29,7 +29,7 @@
 
   // Show the control only once a student has registered — the track may be stored
   // as the standalone key OR inside the student record (Joshua, Matthew, etc.).
-  if (!localStorage.getItem(KEY) && !studentTrack()) return;
+  function registered() { try { return !!(localStorage.getItem(KEY) || studentTrack()); } catch (e) { return false; } }
 
   function curr() { return localStorage.getItem(KEY) || studentTrack() || "cert"; }
 
@@ -74,10 +74,42 @@
     var L = labels();
     wrap.querySelector(".tg").textContent = L.tg + " \u25BE";
     Array.prototype.forEach.call(wrap.querySelectorAll(".menu button"), function (b) { b.textContent = L[b.getAttribute("data-t")]; });
+    showHere(wrap);
+  }
+  /* A page's own registration form shows the program where it once offered a
+     choice of track ([data-cts-track-here]: WiseSpeak, Counseling, Narrative
+     Preaching). This control is the only place to switch programs (Dr. Cook,
+     21 Dec 2026); the button there opens it. */
+  function program() {
+    var t = String(curr()).toLowerCase();
+    if (currGoal() === "assoc" || t === "ad" || t === "assoc" || t === "associate") return "assoc";
+    if (t === "mdiv") return "mdiv";
+    if (t === "thm" || t === "mth" || t === "mtheol") return "thm";
+    if (t === "jts") return "jts";
+    return "cert";
+  }
+  function showHere(wrap) {
+    if (typeof document.querySelectorAll !== "function") return;
+    var L = labels();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cts-track-here]"), function (el) {
+      var cur = el.querySelector(".cts-track-cur"), open = el.querySelector(".cts-track-open");
+      if (!cur) {
+        el.innerHTML = '<strong class="cts-track-cur"></strong> <button type="button" class="cts-track-open"></button>';
+        cur = el.querySelector(".cts-track-cur"); open = el.querySelector(".cts-track-open");
+        open.addEventListener("click", function () {
+          var menu = wrap.querySelector(".menu");
+          menu.style.display = "block";
+          var first = menu.querySelector("button.cur") || menu.querySelector("button");
+          if (first) first.focus();
+        });
+      }
+      cur.textContent = L[program()] || L.cert;
+      open.textContent = L.tg + " \u25BE";
+    });
   }
 
   function build() {
-    if (document.getElementById("cts-track-ctl") || !document.body) return;
+    if (document.getElementById("cts-track-ctl") || !document.body || !registered()) return;
     var L = labels();
 
     var st = document.createElement("style");
@@ -105,6 +137,7 @@
         (JTS_OPEN ? '<button data-t="jts">' + L.jts + '</button>' : '') +
       '</div>';
     document.body.appendChild(wrap);
+    showHere(wrap);
     if (typeof MutationObserver !== "undefined")
       new MutationObserver(function () { relabel(wrap); }).observe(document.body, { attributes: true, attributeFilter: ["class", "data-lang"] });
 
@@ -174,6 +207,8 @@
     });
   }
 
+  // A page whose own form has just registered the student shows the control now.
+  window.CTSTrack = { refresh: build };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();

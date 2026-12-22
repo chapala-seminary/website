@@ -16,7 +16,7 @@ import path from 'node:path';
 import { normalise, fold, bare, exactFill, copiedOnly, wordCount, ownWords } from '../worker/grading/text.js';
 import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS, isMasters } from '../worker/grading/rules.js';
 import { requirements, evaluate, need, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
-import { validate, deriveVerdict, quoteFound, gradeBatch } from '../worker/grading/model.js';
+import { validate, deriveVerdict, quoteFound, quoteWords, gradeBatch, parseJson } from '../worker/grading/model.js';
 import { buildMessages, pickText } from '../worker/grading/prompt.js';
 import { fakeAIRun } from '../worker/grading/fake-ai.js';
 import { checkPaperReply, paperMessages, gradePaper, PAPER_INSTRUCTIONS } from '../worker/grading/paper.js';
@@ -225,7 +225,7 @@ v = validate('fill', { items: [{ qid: 'f1', verdict: 'right', points: [], feedba
 ok(v.ok.get('f1')?.verdict === 'right' && !v.ok.has('f2'), 'fill-in verdicts are right, wrong or pending');
 
 /* quote matching (docs/ai-grading.md section 8): accents folded on both sides, "..." joins, 90% in order */
-const hayOf = (s) => normalise(fold(s)).trim().split(' ').filter(Boolean);
+const hayOf = (s) => quoteWords(s);
 const qf = (quote, answer) => quoteFound(quote, hayOf(answer)).ok;
 const ES = 'Él nos santificó por completo; la fe viene por el oír, y el oír por la palabra de Cristo. La orientación constante de la vida diaria nace de la dependencia continua de Él.';
 const FR = 'Dieu est amour. Le Seigneur nous a sauvés par sa grâce, et non par nos œuvres, afin que personne ne se glorifie.';
@@ -258,6 +258,70 @@ eq(v.ok.get('q1')?.record?.quote_dropped, true, 'validate: quote_dropped is set 
 eq(v.ok.get('q1')?.feedback, '', 'validate: the model\'s feedback is kept out then');
 v = validate('sa', { items: [good('q1', 'partly', [pt('a', true, 'Jesus is merely a prophet'), pt('b', true), pt('c', false)]), good('q2')] }, items);
 eq([v.ok.get('q1')?.verdict, v.ok.get('q1')?.record?.quote_dropped], ['partly', undefined], 'validate: no flag when the derived verdict is the model\'s own');
+
+/* 21 Dec 2026: loosely copied quotes, apostrophes, the key's words, and replies broken by quote marks.
+   All texts below are written for these tests; none is a student's. */
+{
+  const EN = 'Fear of sharing the gospel must be overcome through the Holy Spirit, who gives us boldness; the results belong to God.';
+  const ES2 = 'Debemos mantener la pasión evangelística, porque el amor de Cristo nos constriñe y no podemos callar.';
+  const FR2 = "Morija, Dieu pourvut un sacrifice : le bélier pris dans le buisson annonce l’Agneau de Dieu qui ôte le péché du monde.";
+  const PT = 'Os cristãos devem seguir Mateus 18 quando um irmão peca, indo primeiro a ele em particular.';
+  const HT = "Bondye pa janm abandone pèp li a; li kenbe pwomès li yo menm lè yo pa fidèl.";
+  const SW = "Mchungaji mwema huwalisha kondoo na ng'ombe wake, na huwatafuta waliopotea.";
+  const TA = 'தேவன் தம்முடைய வாக்குத்தத்தங்களுக்கு உண்மையுள்ளவர், அவர் தம் ஜனங்களைக் கைவிடவில்லை.';
+  // a few student words left out of one place: accepted ("loose")
+  eq(quoteFound('overcome fear through the Holy Spirit', hayOf(EN)).ok, false, 'loose: word order changed ("fear must be overcome" -> "overcome fear") is still refused');
+  ok(qf('fear must be overcome through the Holy Spirit who gives boldness', EN), 'loose: a quote that leaves out a student word ("us") from one place is accepted');
+  ok(qf('pasión evangelística porque amor de Cristo', ES2), 'loose: Spanish, "el" and "nos constriñe" left out of one place is accepted');
+  eq(quoteFound('deben mantener la pasión evangelística', hayOf(ES2)).how, 'loose', 'loose: Spanish, "debemos" copied as "deben" (same stem) is accepted');
+  eq(quoteFound('Moria, Dieu pourvut un sacrifice', hayOf(FR2)).how, 'loose', 'loose: French, a one-letter slip in a name (Morija / Moria) is accepted');
+  ok(qf("l'Agneau de Dieu qui ôte le péché du monde", FR2), "apostrophe: the student's ’ and the model's ' are the same mark");
+  ok(qf('lʼAgneau de Dieu', FR2), 'apostrophe: ʼ (modifier letter) is the same mark too');
+  ok(qf('segue Mateus 18 quando um irmão peca', PT), 'loose: Portuguese, "seguir" copied as "segue" is accepted');
+  ok(qf("Bondye pa janm abandone pèp li", HT), 'Creole: an exact quote with its accents dropped or kept is accepted');
+  ok(qf('huwalisha kondoo na ngombe wake', SW), "Swahili: ng'ombe without its apostrophe is the same word");
+  ok(qf("huwalisha kondoo na ng’ombe wake", SW), "Swahili: ng’ombe with a curly apostrophe is the same word");
+  ok(qf('தேவன் தம்முடைய வாக்குத்தத்தங்களுக்கு உண்மையுள்ளவர்', TA), 'Tamil: an exact quote is accepted');
+  eq(quoteFound('the results belong to God and are in his hands alone', hayOf(EN)).ok, false, 'loose: a quote that goes on past what the student wrote is refused');
+  // still refused: inserted negations, limiting words, a dropped negation, scattered words, other words
+  ok(!qf('Bondye abandone pèp li a', HT), 'adversarial: Creole, a quote that leaves out the student\'s "pa janm" (never) is refused');
+  ok(!qf('fear must be overcome only through the Holy Spirit who gives us boldness', EN), 'adversarial: an added "only" is refused');
+  ok(!qf('fear must not be overcome through the Holy Spirit', EN), 'adversarial: an added "not" is refused');
+  ok(!qf('fear belongs to God', EN), 'adversarial: words from all over the answer, not one place, are refused');
+  ok(!qf('the growth was Brazilian', 'In 1910 the Lord was calling them to Brazil to preach.'), 'adversarial: a 4-word quote with a long word the student never wrote is refused');
+  ok(!qf('the believer is amoral', 'The believer is moral in Christ.'), 'adversarial: a letter added in front (moral / amoral) is not a slip');
+  ok(!qf('a faithless servant of God', 'Moses was a faithful servant of God.'), 'adversarial: faithful / faithless are different words');
+  ok(!qf('Romans 3:16', 'As Romans 3:23 says, all have sinned.'), 'adversarial: a number is never a slip');
+  // the key's words, not the student's: refused when the quote is closer to the rubric than to the answer
+  const kKey = { prompt: { en: 'Why did David say he sinned against God alone?' }, model: { en: 'Every sin is ultimately against God, who made the law.' },
+    rubric: { v: 1, points: [{ id: 'a', essential: true, en: 'Every sin is ultimately an offense against God.' }, { id: 'b', essential: false, en: 'David repented.' }] } };
+  const kAns = 'David understood that every sin is an offense against God first of all, and he repented with tears.';
+  const kItems = [{ qid: 'k1', key: kKey, answer: kAns }];
+  const kReply = (quoteA) => ({ items: [{ qid: 'k1', contradicts: false, verdict: 'met', feedback: 'ok', points: [{ id: 'a', made: true, quote: quoteA }, { id: 'b', made: true, quote: 'he repented with tears' }] }] });
+  let kv = validate('sa', kReply('every sin is ultimately against God'), kItems);
+  eq([kv.ok.get('k1')?.verdict, kv.ok.get('k1')?.record?.dropped?.[0]?.id], ['partly', 'a'], 'key: a quote that is the model answer\'s words, not the student\'s, earns nothing');
+  kv = validate('sa', kReply('Every sin is ultimately an offense against God.'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'partly', 'key: a quote copied from the rubric point is refused even though most of its words are the student\'s');
+  kv = validate('sa', kReply('every sin is an offense against God'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'met', 'key: the student\'s own words stand, even where they resemble the rubric');
+  kv = validate('sa', kReply('every sin is an offense against God first'), kItems);
+  eq([kv.ok.get('k1')?.verdict, kv.ok.get('k1')?.record?.quote_dropped], ['met', undefined], 'key: the met verdict is saved as met, not partly (16 Dec regression guard)');
+  kv = validate('sa', kReply('David understood every sin is an offense against God'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'met', 'key: a loosely copied student sentence (a word left out) is met');
+}
+/* replies the model broke on quote marks: mended, never guessed */
+{
+  const fr = '{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"l\\\'Agneau de Dieu"}],"verdict":"met","feedback":"Bien."}]}';
+  eq(parseJson(fr)?.items?.[0]?.points?.[0]?.quote, "l'Agneau de Dieu", 'parse: French \\\' in a reply is read as an apostrophe');
+  const inner = '{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"Jesus said "follow me" to them"}],"verdict":"met","feedback":"ok"}]}';
+  eq(parseJson(inner)?.items?.[0]?.points?.[0]?.quote, 'Jesus said "follow me" to them', 'parse: the student\'s own "..." left unescaped inside a quote is mended');
+  const nl = '{"items":[{"qid":"q1","contradicts":false,"points":[],"verdict":"not_met","feedback":"Línea uno\nlínea dos"}]}';
+  eq(parseJson(nl)?.items?.[0]?.feedback, 'Línea uno\nlínea dos', 'parse: a raw line break inside a string is mended');
+  const pt2 = 'Aqui está:\n```json\n{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"d\\\'água viva"}],"verdict":"met","feedback":"ok"}]}\n```';
+  eq(parseJson(pt2)?.items?.[0]?.points?.[0]?.quote, "d'água viva", 'parse: Portuguese reply with text before it and \\\' inside');
+  eq(parseJson('{"items": [ {"qid": "q1" '), null, 'parse: a cut-off reply is still refused');
+  eq(parseJson('not json at all'), null, 'parse: prose is refused');
+}
 
 /* the repair call: ONE more call on the same model for the failed points */
 {

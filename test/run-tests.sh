@@ -22,6 +22,8 @@ node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
 node --test test/legacy-reminder.test.mjs
+# The one-time fairer-grading notice to master's students: selection, versions, 7 languages, once only.
+node --test test/fair-grading-notice.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
@@ -68,6 +70,7 @@ node --test test/donation.test.mjs
 node test/review-assets.test.mjs
 node --test test/exam-review-refresh-missing.test.mjs
 node test/single-completion.test.mjs
+node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
@@ -100,6 +103,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
+node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary
 # folders, then the built test pages of any private bank installed.
 node test/private-readings.test.mjs dist
