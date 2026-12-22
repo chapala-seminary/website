@@ -25,7 +25,7 @@ You are grading SHORT ANSWERS. Each item gives: the question; the rubric points 
 
 For each rubric point, decide whether the student's answer makes it. A point is made when the answer states the point's central claim, even briefly, in the student's own general words. When a point joins a claim with a reason, an example or a second phrase, the central claim is what counts; the supporting part need not be repeated unless the question explicitly asks for it. A missing example, name, date, number, Bible reference or reason is not grounds for "not made" unless the rubric point itself is that item. The quote must itself state the point's claim (or its substance). A quote that only names the topic, a person, a passage or a key term from the point, without saying what the point says about it, does NOT make the point, and restating words from the question does not make a point. Several points may be made by the same sentence. The student's language may differ from the rubric: compare meaning, and quote the student's words in their own language.
 
-If the point is made, set "made" to true and put in "quote" ONE short phrase (at most 15 words) copied letter for letter from a single place in the student's answer, with its own accents and punctuation. Choose the shortest phrase that carries the point. Never join two passages, never use "...", never translate or tidy the words, and never quote the rubric or the model answer. If you cannot find such a phrase, set "made" to false and "quote" to an empty string.
+If the point is made, set "made" to true and put in "quote" ONE short phrase (at most 15 words) copied letter for letter from a single place in the student's answer, with its own accents and punctuation. Choose the shortest phrase that carries the point. Never join two passages, never use "...", never translate or tidy the words, and never quote the rubric, the model answer or the question: the quote must come from "student_answer" even when the student says the point in other words than the rubric. If you cannot find such a phrase, set "made" to false and "quote" to an empty string.
 
 Set "contradicts" to true only if the answer contradicts the teaching of the model answer and rubric, or denies one of the points. Merely leaving something out is not a contradiction.
 
@@ -84,10 +84,12 @@ export function schema(kind) {
 }
 
 /** The message that asks for one repair of quotes that are not the student's words (model.js, section 8).
- *  failed: [{ qid, point_ids }] */
+ *  failed: [{ qid, point_ids, points?: [{ id, point, rejected_quote }], student_answer? }]
+ *  (21 Dec 2026) The student's answer is repeated beside the failed points: the model most
+ *  often failed by quoting the rubric or the model answer instead of the student. */
 export function repairMessage(failed) {
   return JSON.stringify({
-    repair: 'The quote for these points was not found, letter for letter, in the student\'s answer. Reply again in the same JSON shape, for ONLY these items. For each listed point give ONE exact contiguous quote of at most 15 words copied letter for letter from a single place in the student\'s answer, or set "made" to false. Do not join passages and do not use "...".',
+    repair: 'The quote for these points was not found in the student\'s answer. Often the quote was the rubric\'s or the model answer\'s words, not the student\'s: those never count. Reply again in the same JSON shape, for ONLY these items. For each listed point, look again in "student_answer" (repeated below) and give ONE exact contiguous quote of at most 15 words copied letter for letter from it, in the student\'s own language, spelling, accents and apostrophes, even if the student put the idea in other words than the rubric. Never copy from the rubric, the model answer or the question. If the student\'s answer does not state the point, set "made" to false. Do not join passages and do not use "...". Write an apostrophe as it is, never as \\\'.',
     failed,
   });
 }

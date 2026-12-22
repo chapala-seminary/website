@@ -146,7 +146,7 @@ export function drawFor(scope, attemptId) {
    level, one per course. A watched student (worker/grading/oral.js) gets more
    questions, from the courses finished fastest. */
 export async function degreeDraw(env, studentId, attemptId, watched) {
-  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv')").bind(studentId).all()).results ?? [];
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv', 'jts')").bind(studentId).all()).results ?? [];
   const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
   const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
   let pick = courses;
@@ -201,6 +201,18 @@ async function gradesOf(env, attemptId) {
  *  questions each attempt and bank no fill-ins. Real attempts only (the shadow trial banks nothing),
  *  and only attempts before this one and after the last pass: once a unit is
  *  passed, another attempt at it is practice and starts from nothing. */
+const SLUG_BY_PAGES = new Map(Object.entries(catalog.courses || {}).map(([slug, c]) => [c.pages, slug]));
+/** Whether a unit scope (u:<pages>/<n>) is credited in the record from before
+ *  live grading: a unit_progress row whose source is not 'server'. */
+export async function legacyUnitCredit(env, studentId, scope) {
+  const m = /^u:([^/]+)\/(\d+)$/.exec(String(scope || ''));
+  const slug = m && SLUG_BY_PAGES.get(m[1]);
+  if (!slug) return false;
+  const row = await env.DB.prepare('SELECT source FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?')
+    .bind(studentId, slug, Number(m[2])).first();
+  return !!row && row.source !== 'server';
+}
+
 export async function bankedFor(env, studentId, scope, attemptId) {
   // An oral draws new questions and banks nothing: a retake is a new oral.
   if (/^o[rd]:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
@@ -211,9 +223,10 @@ export async function bankedFor(env, studentId, scope, attemptId) {
   const current = attemptId ? await env.DB.prepare('SELECT track FROM attempts WHERE id = ?').bind(attemptId).first() : null;
   const want = current ? (RANK[studentLevel(current.track)] ?? 0) : 0;
   const ids = [];
-  let mc = false;
+  let mc = false, passedBefore = false;
   for (const a of prior) {
     if (a.status === 'passed') {
+      passedBefore = true;
       /* A pass at a lower level than this attempt (Certificate or Associate,
          taken again for the Th.M. or M.Div.) keeps what that level graded:
          its multiple choice, and on the Associate its fill-ins. The student
@@ -230,6 +243,13 @@ export async function bankedFor(env, studentId, scope, attemptId) {
     ids.push(a.id);
     if (a.mc_total > 0 && a.mc_right * 10 >= a.mc_total * 9) mc = true;
   }
+  /* A unit credited before live grading (unit_progress.source other than
+     'server') was passed on its multiple choice in the browser, at the
+     Certificate level, and has no attempt here to bank. Dr. Cook's rule (9 Nov
+     2026): work done at Certificate level keeps its credit, and master's credit
+     asks only the master's-level work still missing. So an attempt above the
+     Certificate level on such a unit keeps its multiple choice too. */
+  if (!mc && !passedBefore && want > RANK.cert) mc = await legacyUnitCredit(env, studentId, scope);
   if (!ids.length) return { mc, sa: [], saText: {}, fill: [], fillText: {} };
   const sa = (await env.DB.prepare(
     `SELECT qid, answer_text FROM answer_grades WHERE kind = 'sa' AND verdict = 'met' AND attempt_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`)
