@@ -118,8 +118,12 @@
       "#cts-track-ctl{position:fixed;left:10px;bottom:10px;z-index:99999;font:13px/1.3 Georgia,serif}" +
       "#cts-track-ctl .tg{background:#4A1E3A;color:#fff;border:0;border-radius:4px;padding:6px 11px;cursor:pointer;opacity:.92;box-shadow:0 1px 4px rgba(0,0,0,.25)}" +
       "#cts-track-ctl .menu{display:none;margin-top:6px;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.18);overflow:hidden;min-width:200px}" +
-      "#cts-track-ctl .menu button{display:block;width:100%;text-align:left;padding:9px 13px;border:0;background:#fff;cursor:pointer;white-space:nowrap;font:inherit}" +
-      "#cts-track-ctl .menu button:hover{background:#f0e8ee}" +
+      // Its own text colour and letter-spacing: a page's plain button{} rule
+      // (WiseSpeak, Counseling, Narrative Preaching: cream text) made the
+      // choices invisible on the white menu (Dr. Cook, 22 Dec 2026).
+      "#cts-track-ctl .menu button{display:block;width:100%;text-align:left;padding:9px 13px;border:0;border-radius:0;background:#fff;color:#2b241e;cursor:pointer;white-space:nowrap;font:inherit;letter-spacing:normal;transform:none}" +
+      "#cts-track-ctl .menu button:hover,#cts-track-ctl .menu button:focus{background:#f0e8ee;color:#2b241e}" +
+      "#cts-track-ctl .menu button:disabled{color:#8a8078;cursor:wait}" +
       "#cts-track-ctl .menu button.cur{font-weight:700;color:#4A1E3A}" +
       "#cts-track-ctl .menu button.cur:after{content:' \\2713'}";
     document.head.appendChild(st);
