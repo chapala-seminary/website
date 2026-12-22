@@ -77,6 +77,8 @@ node test/welcome-email.test.mjs
 # engine's own functions, copied questions, the pass rules per track, which
 # text is held for a person, what the model's reply must satisfy.
 node test/grading-unit.test.mjs
+node test/regrade.test.mjs
+node --test test/regrade-db.test.mjs
 node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
