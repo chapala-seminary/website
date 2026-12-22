@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { normalise, fold, bare, exactFill, copiedOnly, wordCount, ownWords } from '../worker/grading/text.js';
 import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS, isMasters } from '../worker/grading/rules.js';
-import { requirements, evaluate, need, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
+import { requirements, evaluate, need, needSa, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
 import { validate, deriveVerdict, quoteFound, quoteWords, gradeBatch, parseJson } from '../worker/grading/model.js';
 import { buildMessages, pickText } from '../worker/grading/prompt.js';
 import { fakeAIRun } from '../worker/grading/fake-ai.js';
@@ -112,11 +112,11 @@ const unit = { mc: 20, fill: 10, sa: 10 };
 eq(requirements('cert', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 0 }, sa: { total: 10, need: 0 } }, 'Certificate: multiple choice only');
 eq(requirements('assoc', unit, null).fill.need, 9, 'Associate: multiple choice and fill-in');
 eq(requirements('assoc', unit, null).sa.need, 0, 'Associate: not short answer');
-for (const t of ['thm', 'mdiv']) eq(requirements(t, unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, `${t}: all three`);
+for (const t of ['thm', 'mdiv']) eq(requirements(t, unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 8 } }, `${t}: all three (short answers 8 of 10, Dr. Cook 21 Dec 2026)`);
 eq(counts('cert'), { mc: true, fill: false, sa: false }, 'what counts on the Certificate');
 // The JTS Transfer Associate: the full master's standard (Dr. Cook, 2 Dec 2026)
 eq(['cert', 'assoc', 'thm', 'mdiv', 'jts'].map(isMasters), [false, false, true, true, true], 'isMasters: Th.M., M.Div. and the JTS Transfer Associate');
-eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, 'jts: all three, as on the master\'s tracks');
+eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 8 } }, 'jts: all three, as on the master\'s tracks');
 eq(lockMinutes('jts'), 15, 'jts: the master\'s lockout');
 ok(earliestSubmit('jts', 'unit', '2026-01-01T00:00:00Z', Date.parse('2026-01-01T00:01:00Z')) === '2026-01-01T00:15:00.000Z', 'jts: the master\'s pace (15 minutes for a unit)');
 eq(requirements('cert', { mc: 0, fill: 20, sa: 0 }, { pass: 18 }).fill, { total: 20, need: 18 }, 'a textbook test: 18 of 20 on any track');
@@ -127,10 +127,13 @@ const req = requirements('thm', unit, null);
 const st = (o) => evaluate(req, { mcRight: 20, mcBanked: false, mcPending: 0, fillRight: 10, fillPending: 0, saMet: 10, saPending: 0, ...o });
 eq(st({}).status, 'passed', 'everything right passes');
 eq(st({ saMet: 9 }).status, 'passed', '9 of 10 short answers passes');
-eq(st({ saMet: 8 }).status, 'failed', '8 of 10 fails');
-eq(st({ saMet: 8, saPending: 1 }).status, 'pending', '8 met and one pending: it could still pass');
-eq(st({ saMet: 7, saPending: 1 }).status, 'failed', '7 met and one pending cannot pass');
-eq(st({ saMet: 9, saPending: 1 }).status, 'passed', 'a pass does not wait for a pending item it does not need');
+eq(st({ saMet: 8 }).status, 'passed', '8 of 10 short answers passes (Dr. Cook, 21 Dec 2026)');
+eq(st({ saMet: 7 }).status, 'failed', '7 of 10 fails');
+eq(st({ saMet: 7, saPending: 1 }).status, 'pending', '7 met and one pending: it could still pass');
+eq(st({ saMet: 6, saPending: 1 }).status, 'failed', '6 met and one pending cannot pass');
+eq(st({ saMet: 8, saPending: 1 }).status, 'passed', 'a pass does not wait for a pending item it does not need');
+eq([needSa(10), need(10), needSa(5), needSa(4), needSa(0)], [8, 9, 4, 4, 0], 'short answers: 8 of 10; multiple choice and fill-ins stay at 90%');
+eq(requirements('assoc', unit, null).sa.need, 0, 'the 8 of 10 rule does not make short answers count on the Associate');
 eq(st({ mcRight: 17 }).status, 'failed', '17 of 20 multiple choice fails');
 eq(st({ mcRight: 3, mcBanked: true }).status, 'passed', 'banked multiple choice passes');
 eq(st({ fillRight: 8, saMet: 9 }).status, 'failed', 'fill-in short of 9 fails');
@@ -503,6 +506,21 @@ eq([m2.expected, m2.expected_language], ['Genèse', 'French'], 'fill-in: the exp
   ok(earliestSubmit('assoc', 'unit', t0, at(1)) === null, 'Associate: no minimum');
   ok(earliestSubmit('thm', 'fn', t0, at(1)) === null, 'finals are not timed');
   ok(MIN_SA_WORDS + MASTERS_EXTRA_SA_WORDS === 25, "master's short answers need 25 words");
+}
+
+/* Scripture references are never required unless the question asks (Dr. Cook, 21 Dec 2026):
+   the short-answer grader's standing instructions say so, in every language's call. */
+{
+  const sys = (lang) => buildMessages('sa', lang, [{ qid: 'q', key: { prompt: { en: 'Q' }, model: { en: 'M' } }, answer: 'A' }], 'v')[0].content;
+  for (const lang of ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht']) {
+    const s = sys(lang);
+    ok(/Scripture references are never required unless the question asks for them/.test(s), `${lang}: the grader is told Scripture references are not required`);
+    ok(/unless the question itself explicitly asks for the reference/.test(s), `${lang}: only a question that asks for the reference may require it`);
+    ok(/quoting or paraphrasing the verse, or describing the passage or event, makes the point/.test(s), `${lang}: quoting, paraphrasing or describing counts the same as citing`);
+    ok(!/Bible reference or reason is not grounds/.test(s), `${lang}: a rubric point naming a reference no longer makes the number itself required`);
+  }
+  ok(!/Scripture references are never required/.test(buildMessages('fill', 'en', [{ qid: 'f', key: { prompt: { en: 'S ____' }, answer: { en: 'x' } }, answer: 'x' }], 'v')[0].content),
+    'fill-ins are unchanged: a blank that asks for a reference still needs it');
 }
 
 console.log(`${checks} assertions on the grading rules`);

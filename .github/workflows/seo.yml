@@ -37,12 +37,13 @@ jobs:
             exit 1
           fi
       - run: npm run build
-      - name: robots, sitemap, hreflang, llms, JSON-LD, links, HTML
+      - name: robots, sitemap, hreflang, llms, JSON-LD, links, HTML, unique titles, descriptions
         run: |
           node tools/verify-sitemap.mjs dist
           node tools/verify-seo.mjs dist
           node tools/verify-seo-links.mjs dist
           node tools/verify-seo-html.mjs dist
+          node tools/verify-seo-meta.mjs dist
       - name: Lighthouse (mobile)
         run: |
           npx --yes serve dist -l 4173 --no-clipboard &

@@ -75,7 +75,7 @@ for (const [route, lang] of samples) {
   const desc = root.querySelector('meta[name="description"]')?.getAttribute('content') || '';
   ok(root.querySelector('html')?.getAttribute('lang') === lang, `${route}: html lang=${lang}`);
   ok(title.length > 0 && title.length <= 60, `${route}: title ≤60`, `"${title}" (${title.length})`);
-  ok(desc.length > 0 && desc.length <= 155, `${route}: description ≤155`, `"${desc.slice(0, 80)}" (${desc.length})`);
+  ok(desc.length >= 110 && desc.length <= 160, `${route}: description 110–160`, `"${desc.slice(0, 80)}" (${desc.length})`);
   ok(root.querySelectorAll('h1').length === 1, `${route}: one H1`);
   ok(root.querySelector('link[rel="canonical"]'), `${route}: canonical`);
   for (const code of ['en', 'es', 'x-default'])

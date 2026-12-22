@@ -220,7 +220,9 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   const a = (await start(code, 'u:CTSJohn/4')).body;
   for (const m of a.items.mc) await post('/api/mc', { code, attemptId: a.attemptId, qid: m.qid, choice: rightOf(bank, m.qid) });
   await post('/api/grade', { code, attemptId: a.attemptId, items: a.items.fill.map((qid) => ({ qid, answer: fillOf(bank, qid) })) });
-  const sa = await post('/api/grade', { code, attemptId: a.attemptId, items: a.items.sa.map((qid, i) => ({ qid, answer: essay(i === 0 ? 'not_met' : i === 1 ? 'pending' : 'met') })) });
+  const sa = await post('/api/grade', { code, attemptId: a.attemptId, items: a.items.sa.map((qid, i) => ({ qid, answer: essay(i === 0 || i === 3 ? 'not_met' : i === 1 ? 'pending' : 'met') })) });
+  // Seven met, two not met, one pending: the pending answer decides the
+  // attempt under the 8-of-10 rule (Dr. Cook, 21 Dec 2026).
   eq(sa.status, 200, '4: the written answers are graded');
   const nm = sa.body.items[0];
   eq([nm.verdict, nm.feedback], ['not_met', null], '4: the AI\'s feedback on an answer not met is held back while the attempt is open', nm);

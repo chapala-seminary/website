@@ -81,6 +81,7 @@ node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
+node --test test/paste-check-note.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs
@@ -227,6 +228,7 @@ node tools/verify-sitemap.mjs dist
 node tools/verify-seo.mjs dist
 node tools/verify-seo-links.mjs dist
 node tools/verify-seo-html.mjs dist
+node tools/verify-seo-meta.mjs dist
 
 # The Master's textbooks (Oct 2026): each belongs to a course that links to
 # it, its test stands on a page apart from the book, every answer the bank
@@ -359,6 +361,8 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/staf
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/earned-level.test.mjs
 # The JTS Transfer Associate (2 Dec 2026): its own track and level, never over another.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/jts-track.api.mjs
+# ... and held off the live site: the server refuses it where JTS_TRACK is not "open".
+API_BASE="http://127.0.0.1:$PORT" node test/jts-production-hold.api.mjs
 
 # The student tracker: the staff roster behind Cloudflare Access, and the notes
 # to students who have gone quiet (worker/staff.js, worker/outreach.js).

@@ -22,9 +22,10 @@
                     review and do not count.
                     A unit with no fill-ins is graded without them (every unit
                     has ten since 26 Sept 2026; the rule stays for new units).
-     Short answer   Required on the Th.M. and M.Div. tracks, 90% of the
-                    questions, each credited by keyword coverage (to be
-                    replaced by AI grading). On the Certificate of Ministry and
+     Short answer   Required on the Th.M. and M.Div. tracks: 8 of 10 must
+                    meet the standard (Dr. Cook, 21 Dec 2026; it was 90%).
+                    Live pages take the number from the server's reply;
+                    offline pages credit each answer by keyword coverage. On the Certificate of Ministry and
                     the Associate of Divinity the short-answer prompts are for
                     the student's own reflection and do not count; the model
                     answers are shown on submit. (Associate was briefly
@@ -84,7 +85,8 @@
   var G = window.CTSGrading || null;
 
   // ---- policy ------------------------------------------------------------
-  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins and short answer where they count
+  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins where they count
+  var SA_PASS_TENTHS  = 8;      // short answers: 8 of 10 (Dr. Cook, 21 Dec 2026)
   var SA_HIT_MIN      = 3;      // keyword matches needed to credit one answer
   var LOCK_MASTERS_MIN = 15;
   var LOCK_CERT_MIN    = 2;
@@ -505,8 +507,9 @@
 
   /* The unit numbers open any unit (Robert's decision, 1 Oct 2026), so a
      student can move on past a unit that was never passed without being told
-     (Heleine's Unit 4, Dec 2026). Say so at the top of a later unit. Only for
-     a student with some progress here, so visitors browsing are not nagged. */
+     (a master's student's report, Dec 2026). Say so at the top of a later
+     unit. Only for a student with some progress here, so visitors browsing are not nagged.
+     sw, ta, ht are machine translations, not yet reviewed by a speaker. */
   function renderEarlierUnpassed(links) {
     var old = el("cts-earlier-unpassed");
     if (old) old.remove();
@@ -528,7 +531,10 @@
       en: (missing.length > 1 ? "Earlier units not passed yet: " : "An earlier unit is not passed yet: Unit ") + names + ". You may keep studying here, but the course certificate needs every unit passed.",
       es: (missing.length > 1 ? "Unidades anteriores aún no aprobadas: " : "Una unidad anterior aún no está aprobada: Unidad ") + names + ". Puede seguir estudiando aquí, pero el certificado del curso requiere todas las unidades aprobadas.",
       fr: (missing.length > 1 ? "Unités précédentes pas encore réussies : " : "Une unité précédente n’est pas encore réussie : unité ") + names + ". Vous pouvez continuer ici, mais le certificat du cours exige que toutes les unités soient réussies.",
-      pt: (missing.length > 1 ? "Unidades anteriores ainda não aprovadas: " : "Uma unidade anterior ainda não foi aprovada: Unidade ") + names + ". Você pode continuar estudando aqui, mas o certificado do curso exige todas as unidades aprovadas."
+      pt: (missing.length > 1 ? "Unidades anteriores ainda não aprovadas: " : "Uma unidade anterior ainda não foi aprovada: Unidade ") + names + ". Você pode continuar estudando aqui, mas o certificado do curso exige todas as unidades aprovadas.",
+      sw: (missing.length > 1 ? "Sehemu za awali ambazo bado hujafaulu: " : "Kuna sehemu ya awali ambayo bado hujafaulu: Sehemu ya ") + names + ". Unaweza kuendelea kujifunza hapa, lakini cheti cha kozi kinahitaji ufaulu sehemu zote.",
+      ta: (missing.length > 1 ? "இன்னும் தேர்ச்சி பெறாத முந்தைய அலகுகள்: " : "முந்தைய அலகு ஒன்றில் இன்னும் தேர்ச்சி பெறவில்லை: அலகு ") + names + ". நீங்கள் இங்கே தொடர்ந்து படிக்கலாம்; ஆனால் பாடநெறிச் சான்றிதழ் பெற எல்லா அலகுகளிலும் தேர்ச்சி பெற வேண்டும்.",
+      ht: (missing.length > 1 ? "Inite anvan ou poko reyisi: " : "Gen yon inite anvan ou poko reyisi: Inite ") + names + ". Ou ka kontinye etidye isit la, men pou w jwenn sètifika kou a, fòk ou reyisi tout inite yo."
     });
     g.parentNode.insertBefore(p, g.nextSibling);
   }
@@ -986,7 +992,11 @@
   function gradeSA() {
     return sa.filter(function (q, i) { return shortAnswerRight(q, saAnswers[i]); }).length;
   }
-  function needSA() { return Math.ceil(sa.length * PASS_RATIO); }
+  // 8 of 10 (Dr. Cook, 21 Dec 2026); the server's number when there is one (worker/grading/rules.js needSa).
+  function needSA() {
+    if (LIVE && live && live.S && live.S.needs && typeof live.S.needs.sa === "number" && live.S.needs.sa > 0) return live.S.needs.sa;
+    return Math.ceil(sa.length * SA_PASS_TENTHS / 10);
+  }
 
   /* A fill-in is right when the student's words, normalised, are exactly the
      answer or one of the accepted alternatives in the requested languages. Exact, not "contains": typing
@@ -1598,7 +1608,8 @@
 
   function partText(name, sc, counts) {
     if (!sc || !counts) return null;
-    var need = sc.need != null ? sc.need : Math.ceil(sc.total * PASS_RATIO);
+    var need = sc.need != null ? sc.need
+      : name === "sa" ? Math.ceil(sc.total * SA_PASS_TENTHS / 10) : Math.ceil(sc.total * PASS_RATIO);
     if (sc.right >= need) return null;
     var w = { mc: ["multiple choice", "opción múltiple", "choix multiple"], fill: ["fill in the blank", "complete el espacio", "texte à compléter"],
               sa: ["short answer", "respuesta corta", "réponse courte"] }[name];
@@ -1781,18 +1792,35 @@
       var block = "";
       if (!split) block += "<h3>" + bi({ en: "Short Answer", es: "Respuesta Corta", fr: "Réponse courte" }) + "</h3>";
       block += '<p class="small cts-ai-note">' + bi(saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      block += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
       /* On a retake, say plainly how many written answers were kept and how
-         many still have to be rewritten (Heleine's Unit 4, Dec 2026: kept
-         answers marked "Meets the standard" read as all ten passing). */
+         many still have to be rewritten (a master's student's report, Dec
+         2026: kept answers marked "Meets the standard" read as all ten
+         passing). When the kept answers already reach the pass mark (8 of 10
+         since 21 Dec 2026, or another part of the exam failed), nothing has to
+         be rewritten, and the notice says that instead.
+         sw, ta, ht are machine translations, not yet reviewed by a speaker. */
       if (saCounts() && !unitPassed) {
+        var nAll = sa.length;
         var nKept = sa.filter(function (q) { var r = live.saRes[q.qid]; return r && r.banked; }).length;
-        if (nKept && nKept < sa.length) {
-          var nLeft = sa.length - nKept, nNeed = needSA();
-          block += '<p class="small cts-sa-retake" role="status" style="border-left:3px solid #8a5a00;padding-left:.6em;font-weight:bold">' + bi({
-            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. This unit is not passed yet: rewrite the other " + nLeft + " and press Submit. You need " + nNeed + " of " + sa.length + " to pass.",
-            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Esta unidad aún no está aprobada: vuelva a escribir las otras " + nLeft + " y pulse Enviar. Necesita " + nNeed + " de " + sa.length + " para aprobar.",
-            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cette unité n’est pas encore réussie : réécrivez les " + nLeft + " autres et appuyez sur Envoyer. Il en faut " + nNeed + " sur " + sa.length + " pour réussir.",
-            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Esta unidade ainda não foi aprovada: reescreva as outras " + nLeft + " e pressione Enviar. Você precisa de " + nNeed + " de " + sa.length + " para ser aprovado."
+        if (nKept && nKept < nAll) {
+          var nLeft = nAll - nKept, nNeed = needSA();
+          block += '<p class="small cts-sa-retake" role="status" style="border-left:3px solid #8a5a00;padding-left:.6em;font-weight:bold">' + bi(nKept >= nNeed ? {
+            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. That is enough for the written part (" + nNeed + " of " + nAll + "). This unit is not passed yet: complete the other parts of the exam and press Submit.",
+            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Eso basta para la parte escrita (" + nNeed + " de " + nAll + "). Esta unidad aún no está aprobada: complete las demás partes del examen y pulse Enviar.",
+            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cela suffit pour la partie écrite (" + nNeed + " sur " + nAll + "). Cette unité n’est pas encore réussie : terminez les autres parties de l’examen et appuyez sur Envoyer.",
+            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Isso basta para a parte escrita (" + nNeed + " de " + nAll + "). Esta unidade ainda não foi aprovada: complete as outras partes do exame e pressione Enviar.",
+            sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Hayo yanatosha kwa majibu ya maandishi (" + nNeed + " kati ya " + nAll + "). Sehemu hii ya kozi bado haijafaulu: kamilisha maswali mengine ya mtihani kisha ubonyeze Wasilisha.",
+            ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. எழுத்துப் பகுதிக்கு இது போதும் (" + nAll + "-இல் " + nNeed + "). இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: தேர்வின் மற்றப் பகுதிகளை முடித்து «சமர்ப்பி» அழுத்துங்கள்.",
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Sa ase pou pati ekri a (" + nNeed + " sou " + nAll + "). Ou poko reyisi inite sa a: fini lòt pati egzamen an epi peze Soumèt."
+          } : {
+            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. This unit is not passed yet: rewrite the other " + nLeft + " and press Submit. You need " + nNeed + " of " + nAll + " to pass.",
+            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Esta unidad aún no está aprobada: vuelva a escribir las otras " + nLeft + " y pulse Enviar. Necesita " + nNeed + " de " + nAll + " para aprobar.",
+            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cette unité n’est pas encore réussie : réécrivez les " + nLeft + " autres et appuyez sur Envoyer. Il en faut " + nNeed + " sur " + nAll + " pour réussir.",
+            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Esta unidade ainda não foi aprovada: reescreva as outras " + nLeft + " e pressione Enviar. Você precisa de " + nNeed + " de " + nAll + " para ser aprovado.",
+            sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Sehemu hii ya kozi bado haijafaulu: andika upya majibu mengine " + nLeft + " kisha ubonyeze Wasilisha. Unahitaji " + nNeed + " kati ya " + nAll + " ili kufaulu.",
+            ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: மீதமுள்ள " + nLeft + " விடைகளை மீண்டும் எழுதி «சமர்ப்பி» அழுத்துங்கள். தேர்ச்சி பெற " + nAll + "-இல் " + nNeed + " தேவை.",
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Ou poko reyisi inite sa a: reekri lòt " + nLeft + " yo epi peze Soumèt. Ou bezwen " + nNeed + " sou " + nAll + " pou w reyisi."
           }) + "</p>";
         }
       }
