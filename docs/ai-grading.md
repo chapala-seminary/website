@@ -81,6 +81,16 @@ Every short-answer item gets:
 - **Source:** points come from the model answer (and the lesson), never from
   the keyword list alone. Keywords may hint.
 - **`v`** increments whenever a point changes. Every grade records it.
+- **Scripture references are never required unless the question asks**
+  (Dr. Cook, 21 Dec 2026, all courses and languages). Do not write a point,
+  essential or not, whose substance is the chapter-and-verse number itself,
+  unless the question explicitly asks for the reference. Write the point as
+  the verse's content ("Joseph says his brothers meant it for evil but God
+  meant it for good"), not as the citation ("Joseph quotes Genesis 50:20").
+  A reference may stay in a point as a pointer for the grader. The grader's
+  standing instructions (`worker/grading/prompt.js`, `SA_INSTRUCTIONS`) say
+  the same: quoting or paraphrasing the verse, or describing the passage or
+  event, makes the point exactly as citing it would.
 - **Check:** `tools/verify-rubrics.mjs` fails the build if any `sa` item in
   `src/content/units` lacks a valid rubric.
 - **CMS:** `tools/build-cms-config.mjs` declares the field, so that Sveltia
@@ -423,9 +433,10 @@ Notes on the routes (as built):
 - **Models** (variables):
   - `GRADER_MODEL` = `@cf/meta/llama-3.3-70b-instruct-fp8-fast`;
   - `GRADER_MODEL_FALLBACK` = `@cf/openai/gpt-oss-120b`;
-  - `GRADER_PROMPT_VERSION` = `2026-12-21.2` (21 Dec 2026: loose quotes,
-    the key-quote guard, the repair message with the student's answer, and
-    mended replies; see below).
+  - `GRADER_PROMPT_VERSION` = `2026-12-21.3` (21 Dec 2026: `.1` Scripture
+    references are never required unless the question asks for them; `.2`
+    loose quotes, the key-quote guard, the repair message with the student's
+    answer, and mended replies, see below; `.3` both together).
 - **Call:**
   `env.AI.run(model, { messages, response_format: { type: 'json_schema', json_schema }, max_tokens, temperature: 0 })`.
 - **Validation:** the reply must parse, match the schema, and cover exactly
