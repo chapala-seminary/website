@@ -423,7 +423,9 @@ Notes on the routes (as built):
 - **Models** (variables):
   - `GRADER_MODEL` = `@cf/meta/llama-3.3-70b-instruct-fp8-fast`;
   - `GRADER_MODEL_FALLBACK` = `@cf/openai/gpt-oss-120b`;
-  - `GRADER_PROMPT_VERSION` = `2026-10-15.2`.
+  - `GRADER_PROMPT_VERSION` = `2026-12-21.2` (21 Dec 2026: loose quotes,
+    the key-quote guard, the repair message with the student's answer, and
+    mended replies; see below).
 - **Call:**
   `env.AI.run(model, { messages, response_format: { type: 'json_schema', json_schema }, max_tokens, temperature: 0 })`.
 - **Validation:** the reply must parse, match the schema, and cover exactly
@@ -442,6 +444,42 @@ Notes on the routes (as built):
     existed and without folding; the loss of one point to a stitched or
     accent-altered quote was the main cause of false rejects in the eval of
     15 Oct.);
+  - **loosely copied quotes (21 Dec 2026, prompt `2026-12-21.2`).** A review
+    of Evangelism and Pastoral Ministries found 149 of 303 failed short
+    answers had been judged "met" by the model and then lowered because its
+    quote was not the student's exact words. Since then:
+    - apostrophes of every kind (`'` `’` `‘` `ʼ` `` ` `` `´`) are one mark, and
+      one between letters is dropped on both sides (`l’herbe` = `l'herbe`,
+      Swahili `ng'ombe` = `ngombe`);
+    - (4) a quote copied loosely from **one place** passes: a word may differ by
+      a typing slip (one letter in a word of 5+ letters, two in 9+) or by its
+      ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
+      never for a negation or a number, never by letters added in front
+      (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
+      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
+      or fewer; 7+ words may miss a quarter of its words and of its long words;
+    - rules (3) and (4) refuse a missed word that is a negation or a limiting
+      word (`only`, `merely`, `solo`, `seulement`, `somente`, `selman`,
+      `tu` ...), and a matched stretch that holds a negation of the student's
+      the quote leaves out (`Bondye abandone` from `Bondye pa janm abandone`);
+    - **the key's words are refused**: a quote accepted only by (3) or (4) is
+      dropped when it is found more fully in the rubric, model answer or
+      question than in the student's answer -- the model quoting the key earns
+      nothing. An exact copy of the student's words always stands;
+    - the **repair message** repeats each failed item's `student_answer`, the
+      rubric point and the rejected quote, and says the quote must come from
+      the student, never from the rubric, model answer or question;
+    - **replies broken by quote marks** are mended once before they are
+      refused (`parseJson` / `mendJson`): `\'` is read as `'`, a raw line
+      break inside a string is escaped, and a `"` inside a string that is not
+      followed by `,` `}` `]` or `:` is taken as the student's own mark.
+    On the 575 answers in production (all courses, to 21 Dec) that the model
+    said were "met" but were saved lower because of a dropped quote, the new
+    check alone keeps the quote for 94 and would make 90 of them "met"; the
+    rest quoted the rubric or reworded the student, which the repair message
+    now addresses. Past grades are not changed by this (re-grading is the
+    staff upgrade-only action);
   - **one repair call.** If the model claims a point with a quote that is not
     found, the server does not silently downgrade it. It makes ONE more call
     on the same model (the original messages, the model's reply, then a short
@@ -795,6 +833,23 @@ it is graded and shown in the report (`debatable` section: how many the model
 accepted and rejected) but is **excluded from the bar**. Hand-written files
 are edited in place; the generated files (`gen-*.json`) are changed through
 `tools/eval-build.mjs`, so `node tools/eval-build.mjs --check` stays green.
+
+**The generated files follow the keys (21 Dec 2026).** The `gen-*.json` files
+are derived from the answer keys in the private assessment-keys repo, so every
+keys merge can leave the committed copies stale. The CI workflows
+(`pr-checks.yml`, `beta.yml`, `production.yml`) therefore run
+`node tools/eval-build.mjs` after the build and before `npm test`, from the keys
+they checked out, and in CI the eval test runs `eval-build --strict`, which fails
+if the files do not match those keys (the regenerate step is missing) or if two
+builds from the same keys differ (the generator is not deterministic); production
+then restores the committed copies so its clean-checkout check still holds.
+Every academic check on the items (valid ids, every qid resolves, hold-outs
+removed from the key, no "wrong" fill-in is an accepted form, the dry-run grader
+and the bar) runs on the regenerated set, so nothing is skipped. Locally,
+`node tools/eval-build.mjs --check` still fails on a non-deterministic build but
+reports a stale file only as a warning, listing the changed items and the refresh
+command, `node tools/private-units.mjs && node tools/eval-build.mjs`; commit the
+refreshed files when convenient, though CI no longer depends on it.
 
 **See the prompt first (no network).**
 
