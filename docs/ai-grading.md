@@ -662,6 +662,48 @@ adds to or differs from the table above:
   open appeals, m answers with faculty, AI and faculty agree on p% of N marked
   answers over 4 weeks", with "BELOW 85%: Robert decides whether to pause AI
   grading" appended when p is under 85, or "no calibration marks yet".
+- **Re-grade** (`/staff/grading/regrade`, `worker/grading/regrade.js`; Dr. Cook,
+  21 Dec 2026, #631). Raises past grades where the grading was unfair, many at
+  once, the way an appeal overturn raises one. It can only change a short
+  answer from partly or not met to **met**, a fill-in from wrong to **right**
+  (when the live key accepts it), and a failed test to **passed**
+  (`regrade-rules.js`, pinned by `test/regrade.test.mjs`); the SQL update
+  repeats the guard. It never lowers, deletes or resets anything, and never
+  settles an open, pending, passed, shadow or oral attempt (an answer in an
+  open or pending unit test may be raised; that test is scored as usual later).
+  An answer with an open appeal, or in an oral, is left. A raised answer is
+  recorded as an overturn is (`graded_by` human, the staff member's email, the
+  AI's verdict and points kept in `points_json`, plus the reason), and every
+  decision is a row in `regrade_log` (migration 0023). A test that now passes
+  is settled by the same `settle()` an overturn uses, so the unit and course
+  are credited and the seminary's completion notice is recorded as usual. **No
+  student email** is sent (`SEND_STUDENT_EMAIL = false`); the one-time
+  fairer-grading notice is separate (#799). Built-in reasons:
+  `grader-bug-16dec` (the AI said met; a quote repair dropped points it was not
+  asked about, graded 22 Oct–17 Dec; an answer whose missing point's own quote
+  failed is left), `rubric-fairness-21dec` (OT/NT Survey keys #269/#270:
+  met by rule when every missing point is no longer essential; the normal
+  grader asked again when a missing essential point was reworded, and only its
+  "met" is used; the point-id changes are in `regrade-changes.json`, made by
+  `tools/regrade-rubric-changes.mjs`), `fairer-rubrics-22dec` (every other
+  course, with no course list: an answer whose `rubric_version` is older than
+  the live one; met by rule when every point required now was credited and is
+  worded as it was then, left when an unchanged point is missing, otherwise
+  graded again by the AI; `regrade-history.json` holds point ids only, made from
+  the keys' history by `tools/regrade-rubric-history.mjs`, and when it does not
+  match the live rubric the AI decides), `fill-forms-22dec` (wrong fill-ins the
+  live key now accepts by the normal exact match, unless a person ruled them
+  wrong), and `pass-rule-8of10` (failed master's
+  unit tests checked against today's pass rules). A staff member can also list
+  answer ids (to met only) or attempt ids under a reason code of their own.
+  A dry run (the default) writes nothing and reports counts by course and
+  reason; Apply needs a ticked box, works in batches (300 answers, 24 AI
+  re-grades, 60 tests passed per press, units not yet credited first) and goes
+  on to the next batch by itself, with a Stop link, while each one gets
+  something done; pressing it again changes nothing already done. A raised answer
+  counts in the student's later failed attempts at the same unit too, as every
+  met answer does. One AI call never holds two students' answers to the same
+  question, because the grader names its results by question.
 
 ## 10. Privacy
 

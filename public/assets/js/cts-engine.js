@@ -662,14 +662,17 @@
     p.className = "cts-next-step";
     p.setAttribute("role", "status");
     p.style.cssText = "margin:0 0 16px;padding:10px 14px;border-left:4px solid #1f5a2e;background:#f3f7f2";
+    /* The questions are not in view at the end of the lesson: the student
+       ticks the honesty box and presses "Take the exam" (cts-exam-view.js,
+       cts-integrity.js). The button is named here as the page names it. */
     p.textContent = pick({
-      en: "You are registered. Next: read the lesson below, then answer the questions at the end of the page. Take your time; you can come back to this page whenever you like.",
-      es: "Ya está inscrito. Siguiente paso: lea la lección de abajo y luego responda las preguntas al final de la página. Tómese su tiempo; puede volver a esta página cuando quiera.",
-      fr: "Vous êtes inscrit. Étape suivante : lisez la leçon ci-dessous, puis répondez aux questions en bas de la page. Prenez votre temps ; vous pouvez revenir à cette page quand vous voulez.",
-      sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini, kisha jibu maswali yaliyo mwishoni mwa ukurasa. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
-      pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo e depois responda às perguntas no final da página. Não tenha pressa; você pode voltar a esta página quando quiser.",
-      ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படித்து, பக்கத்தின் இறுதியில் உள்ள கேள்விகளுக்குப் பதிலளியுங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
-      ht: "Ou enskri. Pwochen etap: li leson ki anba a, epi reponn kesyon ki nan fen paj la. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
+      en: "You are registered. Next: read the lesson below. At the end of it, tick the box and press “Take the exam” to see the questions. Take your time; you can come back to this page whenever you like.",
+      es: "Ya está inscrito. Siguiente paso: lea la lección de abajo. Al final, marque la casilla y pulse «Presentar el examen» para ver las preguntas. Tómese su tiempo; puede volver a esta página cuando quiera.",
+      fr: "Vous êtes inscrit. Étape suivante : lisez la leçon ci-dessous. À la fin, cochez la case et appuyez sur « Passer l’examen » pour voir les questions. Prenez votre temps ; vous pouvez revenir à cette page quand vous voulez.",
+      sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini. Mwishoni, weka alama kwenye kisanduku na ubonyeze “Fanya mtihani” ili uone maswali. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
+      pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo. No final, marque a caixa e pressione “Fazer o exame” para ver as perguntas. Não tenha pressa; você pode voltar a esta página quando quiser.",
+      ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படியுங்கள். அதன் இறுதியில் பெட்டியில் குறியிட்டு, வினாக்களைக் காண “தேர்வை எழுதுங்கள்” என்பதை அழுத்துங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
+      ht: "Ou enskri. Pwochen etap: li leson ki anba a. Nan fen li, tcheke ti kare a epi peze “Pran egzamen an” pou wè kesyon yo. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
     });
     if (g.parentNode) g.parentNode.insertBefore(p, g.nextSibling);
     try { p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { p.scrollIntoView(); }
@@ -1734,6 +1737,44 @@
     return h;
   }
 
+  /* The last multiple choice is answered (retention, Dec 2026). Below it come
+     up to twenty more questions, and the only words on where the attempt
+     stands were at the top of the exam and beside Submit: students who had too
+     few right to pass, or enough right with other parts still to do, stopped
+     here. Says it at this point in the page. Nothing new is disclosed (each
+     question already says right or wrong), and nothing is submitted: the
+     button only goes to Submit. */
+  function afterChoiceNote() {
+    if (unitPassed || mcPassed || graded || live.status !== "ready" || lockedMinutes() || !mc.length) return "";
+    var right = 0;
+    for (var i = 0; i < mc.length; i++) {
+      var r = live.mcRes[mc[i].qid];
+      if (!r) return "";
+      if (r.right) right++;
+    }
+    var n = mc.length, need = needMC(), wait = lockMinutes(), short = right < need;
+    if (!short && !(fillCounts() && fill.length) && !(saCounts() && sa.length)) return "";
+    var msg = short
+      ? { en: "Multiple choice: " + right + " of " + n + " right, and " + need + " are needed. You may retake the exam. Press Submit at the end; you do not have to finish the other questions first. The exam opens again, empty, after " + wait + " minutes.",
+          es: "Opción múltiple: " + right + " de " + n + " correctas, y se necesitan " + need + ". Puede volver a presentar el examen. Pulse Enviar al final; no tiene que terminar antes las demás preguntas. El examen se abre de nuevo, vacío, después de " + wait + " minutos.",
+          fr: "Choix multiple : " + right + " bonnes réponses sur " + n + " ; il en faut " + need + ". Vous pouvez repasser l’examen. Appuyez sur Envoyer à la fin ; vous n’avez pas à terminer d’abord les autres questions. L’examen s’ouvre de nouveau, vide, après " + wait + " minutes.",
+          pt: "Múltipla escolha: " + right + " de " + n + " corretas, e são necessárias " + need + ". Você pode refazer o exame. Pressione Enviar no final; não é preciso terminar antes as outras perguntas. O exame abre de novo, vazio, depois de " + wait + " minutos.",
+          sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi, na " + need + " yanahitajika. Unaweza kurudia mtihani. Bonyeza Wasilisha mwishoni; si lazima umalize maswali mengine kwanza. Mtihani utafunguka tena, ukiwa mtupu, baada ya dakika " + wait + ".",
+          ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி; " + need + " தேவை. நீங்கள் தேர்வை மீண்டும் எழுதலாம். இறுதியில் உள்ள «சமர்ப்பி» என்பதை அழுத்துங்கள்; மற்ற வினாக்களை முதலில் முடிக்க வேண்டியதில்லை. " + wait + " நிமிடங்களுக்குப் பிறகு தேர்வு வெறுமையாக மீண்டும் திறக்கும்.",
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk, epi fòk ou gen " + need + ". Ou ka repran egzamen an. Peze Soumèt nan fen an; ou pa oblije fini lòt kesyon yo anvan. Egzamen an ap louvri ankò, vid, apre " + wait + " minit." }
+      : { en: "Multiple choice: " + right + " of " + n + " right. That is enough to pass this part. The other parts are below. Your checked answers are saved, so you may stop here and come back to finish.",
+          es: "Opción múltiple: " + right + " de " + n + " correctas. Es suficiente para aprobar esta parte. Las demás partes están abajo. Sus respuestas ya revisadas quedan guardadas; puede detenerse aquí y volver para terminar.",
+          fr: "Choix multiple : " + right + " bonnes réponses sur " + n + ". C’est suffisant pour réussir cette partie. Les autres parties sont ci-dessous. Vos réponses déjà vérifiées sont enregistrées ; vous pouvez vous arrêter ici et revenir pour terminer.",
+          pt: "Múltipla escolha: " + right + " de " + n + " corretas. É o suficiente para passar nesta parte. As outras partes estão abaixo. Suas respostas já verificadas ficam salvas; você pode parar aqui e voltar para terminar.",
+          sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi. Hayo yanatosha kufaulu sehemu hii. Sehemu nyingine ziko hapa chini. Majibu yako yaliyokwisha kukaguliwa yamehifadhiwa; unaweza kusimama hapa na kurudi kumaliza.",
+          ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி. இந்தப் பகுதியில் தேர்ச்சி பெற இது போதும். மற்ற பகுதிகள் கீழே உள்ளன. சரிபார்க்கப்பட்ட உங்கள் விடைகள் சேமிக்கப்பட்டுள்ளன; இங்கே நிறுத்திவிட்டு, பிறகு வந்து முடிக்கலாம்.",
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk. Sa ase pou pase pati sa a. Lòt pati yo anba a. Repons ou ki deja tcheke yo anrejistre; ou ka kanpe la epi retounen pou fini." };
+    var c = short ? C_BAD : C_GOOD;
+    return '<div class="cts-after-mc" role="status" style="margin:16px 0;padding:12px 16px;border-left:4px solid ' + c + '"><p style="margin:0">' + bi(msg) + "</p>" +
+      (short ? '<p style="margin:10px 0 0"><button type="button" class="btn" data-cts-go-submit>' +
+        bi({ en: "Go to Submit", es: "Ir a Enviar", fr: "Aller à Envoyer", pt: "Ir para Enviar", sw: "Nenda kwenye Wasilisha", ta: "«சமர்ப்பி» பகுதிக்குச் செல்லுங்கள்", ht: "Ale nan Soumèt" }) + "</button></p>" : "") + "</div>";
+  }
+
   function renderLive() {
     var hMc = mcHost(), hSa = saHost();
     var split = hSa && hSa !== hMc;
@@ -1786,6 +1827,7 @@
         }
         out += "</div>";
       });
+      out += afterChoiceNote();
     }
 
     if (show && fill.length) {
@@ -1888,6 +1930,14 @@
         b.addEventListener("click", function () {
           var i = +b.dataset.fillCheck, t = node.querySelector('input[data-fill="' + i + '"]');
           liveFill(i, t ? t.value : fillAnswers[i]);
+        });
+      });
+      node.querySelectorAll("[data-cts-go-submit]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = submitEl();
+          if (!s) return;
+          s.scrollIntoView({ block: "center" });
+          s.focus({ preventScroll: true });
         });
       });
       node.querySelectorAll("[data-cts-retry]").forEach(function (b) {
