@@ -20,13 +20,17 @@ const MIN = 110;
 const MAX = 160;
 const STUDENT_NAME_SCRIPTS = /<script[^>]+src="[^"]*(?:cts-certify|cts-completion|cts-genesis-completion|cts-cert-pdf)/i;
 
+// Pages test/run-tests.sh copies into dist for its own checks and removes
+// again; they are never deployed.
+const SUITE_ONLY = new Set(['synctest.html', 'syncdown.html', '_reference-index.html']);
+
 const files = [];
 (function walk(folder, rel) {
   for (const name of fs.readdirSync(folder)) {
     const full = path.join(folder, name);
     const r = rel ? `${rel}/${name}` : name;
     if (fs.statSync(full).isDirectory()) { if (name !== 'admin' && !name.startsWith('_')) walk(full, r); }
-    else if (name.endsWith('.html')) files.push(r);
+    else if (name.endsWith('.html') && !SUITE_ONLY.has(r)) files.push(r);
   }
 })(DIST, '');
 
