@@ -12,13 +12,11 @@ const live = activatedTests({ MASTER_TESTS_ACTIVATION: cutoff });
 // Dr. Cook, 20 Dec 2026: the 71 tests this cutoff used to hold now carry their own date
 // (src/data/required-from.json), which the cutoff never overrides; none is left for it.
 assert.equal(Object.keys(live).length, 0, 'no undated test is left for the production cutoff');
-// Systematic Theology II's two tests arrive undated and optional, until Dr. Cook sets their date.
-const UNDATED = new Set(['sttwotext', 'sttworeadings']);
-assert.ok(Object.entries(catalog.textbooks).every(([slug, t]) => t.requiredFrom !== null || t.countsAs || UNDATED.has(slug)), 'every textbook and reading test has a date, save the replaced Teaching textbook and the two new Systematic Theology II tests');
+assert.ok(Object.entries(catalog.textbooks).every(([, t]) => t.requiredFrom !== null || t.countsAs), 'every textbook and reading test has a date, save the replaced Teaching textbook');
 assert.ok([...PENDING_FACULTY_REVIEW].every((slug) => !(slug in live)), 'none of the eight is required');
 assert.ok(Object.values(live).every((d) => d === cutoff), 'every other test keeps the production cutoff unchanged');
 assert.deepEqual(activatedTests({}), {}, 'nothing is required without an activation date');
-assert.ok([...NEW_COURSE_TESTS_PENDING].every((slug) => slug in catalog.textbooks && !(slug in live)), 'the Islam (8 Nov 2026) and Systematic Theology II (Dec 2026) course tests are in the catalog and optional');
+assert.ok([...NEW_COURSE_TESTS_PENDING].every((slug) => slug in catalog.textbooks && !(slug in live)), 'the Islam (8 Nov 2026) and Systematic Theology II (Dec 2026) course tests are in the catalog and never switched on by the cutoff');
 // The elective tests (Oct 2026): optional when they arrive, whatever the cutoff.
 assert.ok(Object.keys(catalog.textbooks).filter((slug) => ELECTIVE_TESTS_PENDING.has(slug)).every((slug) => !(slug in live)), 'no elective test in the catalog is required');
 assert.ok(ELECTIVE_TESTS_PENDING.has('elecbaponereadings') && ELECTIVE_TESTS_PENDING.has('elecpc') && !ELECTIVE_TESTS_PENDING.has('evangelismreadings') && !ELECTIVE_TESTS_PENDING.has('selecreadings') && !ELECTIVE_TESTS_PENDING.has(undefined), 'the elective set is exactly the slugs that start with "elec"');

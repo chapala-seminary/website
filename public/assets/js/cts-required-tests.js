@@ -941,13 +941,13 @@ window.CTS_REQUIRED_TESTS = {
    "slug": "sttwotext",
    "page": "CTSTextbookSTTwo",
    "kind": "textbook",
-   "requiredFrom": null
+   "requiredFrom": "2027-01-01T06:00:00Z"
   },
   {
    "slug": "sttworeadings",
    "page": "CTSST2Readings",
    "kind": "reading",
-   "requiredFrom": null
+   "requiredFrom": "2027-01-01T06:00:00Z"
   }
  ],
  "CTSHERMENEUTICS": [
