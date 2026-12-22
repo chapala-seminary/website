@@ -223,6 +223,11 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   const later = (await review(code, a.attemptId, { [w1]: own(1), [w3]: '' })).body;
   eq([later.status, Object.keys(later.models || {})], ['passed', [w1]], '3: the review route sends the model answer of what was written, and nothing for a blank');
   eq(Object.keys((await review(code, a.attemptId, { 'u:CTSJohn/9/sa/0': own(9) })).body.models || {}), [], '3: a question from another unit gets nothing');
+  // the review route answers only the student whose attempt it is
+  const theirs = await review(await student('cert'), a.attemptId, writtenFor(a.items.sa));
+  eq(theirs.status, 404, '3: another student\'s code cannot review this attempt');
+  none(theirs.body, S, '3: ...and is told nothing');
+  eq((await post(`/api/attempt/${a.attemptId}/review`, { written: writtenFor(a.items.sa) })).status, 400, '3: nor can a request with no student code');
   ok(!(await start(code, 'u:CTSJohn/3')).body.models, '3: opening the passed unit again sends no model answer by itself');
   eq((await submit(code, a.attemptId)).body.answered[missed].answer, rightOf(bank, missed), '3: and a repeated submit shows the same review');
 
