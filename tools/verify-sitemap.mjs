@@ -26,7 +26,7 @@ if (!fs.existsSync(MAP)) { console.error(`no sitemap at ${MAP} — build first`)
 const EXCLUDE = new Set([
   'cts-confirm-email.html', // private email-confirmation utility
   'cts-backup.html', 'CTS_ARCHIVE_INDEX.html', 'START_HERE.html',
-  'Apologetics_Self_Contained_Unlocked_Preview.html', 'Romans_Digest_01_Haldane_EN.html',
+  'Romans_Digest_01_Haldane_EN.html',
   '404.html',
 ]);
 const isDigest = (f) => /_digest\.html$/i.test(f) || /_Digest_/i.test(f);

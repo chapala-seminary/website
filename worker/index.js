@@ -26,6 +26,7 @@ import { runQueue } from './grading/queue.js';
 import { runPaperQueue } from './assignments.js';
 import { blocksReviewAsset } from './review-assets.js';
 import { jtsOpen, jtsPageRedirect, withoutJts } from './jts-gate.js';
+import { movedPage } from './moved-pages.js';
 
 const GRADING_CRON = '* * * * *';
 async function gradingRun(env) {
@@ -159,6 +160,9 @@ async function route(request, env, ctx) {
   if (blocksReviewAsset(request, env)) return new Response('', { status: 404 });
   let m;
   if ((m = /^\/stop-notes\/([^/]+)$/.exec(path)) && env.DB) return await stopNotes(request, env, decodeURIComponent(m[1]));
+  // A page that was taken down answers with the one that replaced it (worker/moved-pages.js).
+  const moved = movedPage(path);
+  if (moved) return new Response(null, { status: 301, headers: { location: moved } });
   // Until the JTS agreement is signed, no JTS wording leaves the real site (worker/jts-gate.js).
   if (!jtsOpen(env)) {
     const home = jtsPageRedirect(path);
