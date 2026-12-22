@@ -451,10 +451,21 @@ await dm.ctx.close();
   for (const r of grading) {
     if (r.method === 'GET') { if (!/^\?code=CTS-[A-Z0-9-]+$/.test(r.search)) stray.push(`GET ${r.path}${r.search}`); continue; }
     const b = JSON.parse(r.body || '{}');
-    const submit = /^\/api\/attempt\/[^/]+\/submit$/.test(r.path);
-    const want = submit ? ['code'] : allowed[r.path];
+    /* "written" (#805): on a track where short answers are not graded, the
+       student's own reflections, { question id: text }. The server sends the
+       model answer of a passed attempt only beside one of them, checks the text
+       and stores none of it. Submit may carry it, and /review asks again for a
+       pass already recorded. Nowhere else, always in the body and never in the
+       address, and holding nothing but short-answer ids and typed text. */
+    const own = /^\/api\/attempt\/[^/]+\/(submit|review)$/.test(r.path);
+    const want = own ? ['code', 'written'] : allowed[r.path];
     if (!want) { stray.push('unexpected route ' + r.path); continue; }
+    if (r.search) stray.push(`${r.path} has a query string`);
     for (const k of Object.keys(b)) if (!want.includes(k)) stray.push(`${r.path} carries "${k}"`);
+    if (own && 'written' in b) {
+      if (!b.written || typeof b.written !== 'object' || Array.isArray(b.written)) stray.push(`${r.path}: "written" is not { qid: text }`);
+      else for (const [q, t] of Object.entries(b.written)) if (!/^[a-z]+:[^/]+(\/[^/]+)*\/sa\/\d+$/.test(q) || typeof t !== 'string') stray.push(`${r.path}: "written" carries "${q}"`);
+    }
     if (r.path === '/api/grade') for (const it of b.items) for (const k of Object.keys(it)) if (!['qid', 'answer'].includes(k)) stray.push(`/api/grade item carries "${k}"`);
   }
   ok(stray.length === 0, 'no grading request carries anything but the code, the ids and what the student typed or clicked', stray.slice(0, 5));
