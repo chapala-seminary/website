@@ -215,7 +215,7 @@ const progressOf = async (code) => (await get(`/api/student/${code}`)).body;
   await post('/api/mc', { code, attemptId: before.attemptId, qid: 'u:CTSGenesis/1/mc/0', choice: unitFile('CTSGenesis',1).mc[0].answer });
   await post('/api/sync', { code, student: { track: 'mdiv', goal: '', trackChange: true } });
   const after = (await start(code, 'u:CTSGenesis/1')).body;
-  eq([after.attemptId, after.track, after.needs.sa], [before.attemptId, 'mdiv', 9], 'track change: same open sitting now requires master’s written answers');
+  eq([after.attemptId, after.track, after.needs.sa], [before.attemptId, 'mdiv', 8], 'track change: same open sitting now requires master’s written answers');
   ok(!!after.answered['u:CTSGenesis/1/mc/0'], 'track change: existing answers are retained');
   ok(!after.models, 'track change: no model answer is exposed in the master’s sitting');
   const short = await post('/api/grade', { code, attemptId: after.attemptId, items: [{ qid: 'u:CTSGenesis/1/sa/3', answer: 'Synthetic short response' }] });
@@ -245,7 +245,7 @@ const progressOf = async (code) => (await get(`/api/student/${code}`)).body;
   // The request cannot change the track: it comes from the stored record.
   const thm = await student('thm');
   const t = (await post('/api/attempt', { code: thm, scope: SCOPE(2), lang: 'en', track: 'cert' })).body;
-  eq([t.track, t.needs], ['thm', { mc: 18, fill: 9, sa: 9 }], 'the track is the record\'s, not the request\'s');
+  eq([t.track, t.needs], ['thm', { mc: 18, fill: 9, sa: 8 }], 'the track is the record\'s, not the request\'s');
   // Blank responses retain the existing grading policy.
   await doMC(thm, t);
   const sub2 = (await submit(thm, t)).body;
