@@ -1573,7 +1573,8 @@
 
   function partText(name, sc, counts) {
     if (!sc || !counts) return null;
-    var need = sc.need != null ? sc.need : Math.ceil(sc.total * PASS_RATIO);
+    var need = sc.need != null ? sc.need
+      : name === "sa" ? Math.ceil(sc.total * SA_PASS_TENTHS / 10) : Math.ceil(sc.total * PASS_RATIO);
     if (sc.right >= need) return null;
     var w = { mc: ["multiple choice", "opción múltiple", "choix multiple"], fill: ["fill in the blank", "complete el espacio", "texte à compléter"],
               sa: ["short answer", "respuesta corta", "réponse courte"] }[name];
