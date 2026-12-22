@@ -21,7 +21,7 @@ import { chromium } from 'playwright';
 // replaced by the same data.
 const awardsSrc = fs.readFileSync('worker/awards.js', 'utf8').replace(
   /import catalog from '\.\/catalog\.json';/, `const catalog = ${fs.readFileSync('worker/catalog.json', 'utf8')};`);
-const { DEGREES, FOUNDATION, MDIV_CORE, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
+const { DEGREES, FOUNDATION, MDIV_CORE, JTS_REQUIRED, JTS_BRIDGING, JTS_ELECTIVE_POOL, JTS_ELECTIVES, degreeShortfall } = await import('data:text/javascript,' + encodeURIComponent(awardsSrc));
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8798';
 const CHROME = process.env.CHROME_PATH;
@@ -39,6 +39,13 @@ for (const [k, d] of Object.entries(DEGREES))
     `${k}: the same count and levels in the browser and the Worker`);
 // The JTS Transfer Associate (2 Dec 2026): its own lists, in both copies.
 ok(JSON.stringify(client.JTS_REQUIRED) === JSON.stringify(JTS_REQUIRED), 'the JTS required courses are the same in the browser and the Worker');
+{ // src/lib/seo.ts repeats the list for the course pages' labels
+  const m = /export const JTS_REQUIRED = (\[[^\]]*\])/.exec(fs.readFileSync('src/lib/seo.ts', 'utf8'));
+  ok(m && JSON.stringify(JSON.parse(m[1].replace(/'/g, '"'))) === JSON.stringify(JTS_REQUIRED), 'src/lib/seo.ts lists the same JTS required courses as the Worker');
+}
+ok(JSON.stringify(client.JTS_BRIDGING) === JSON.stringify(JTS_BRIDGING), 'the JTS bridging courses are the same in the browser and the Worker');
+ok(JTS_BRIDGING.length === 3 && JTS_BRIDGING.every((c) => JTS_REQUIRED.includes(c)) && JTS_REQUIRED.length - JTS_BRIDGING.length === 20,
+  'the JTS track is 20 courses that transfer to JTS and 3 CTS bridging courses, all required');
 ok(JSON.stringify(client.JTS_ELECTIVE_POOL) === JSON.stringify(JTS_ELECTIVE_POOL), 'the JTS elective pool is the same in the browser and the Worker');
 ok(client.JTS_ELECTIVES === JTS_ELECTIVES && client.DEGREES.jts.poolNeeded === DEGREES.jts.poolNeeded, 'the JTS elective count is the same in the browser and the Worker');
 ok(JSON.stringify(client.DEGREES.jts.core) === JSON.stringify(DEGREES.jts.core) && JSON.stringify(client.DEGREES.jts.pool) === JSON.stringify(DEGREES.jts.pool),

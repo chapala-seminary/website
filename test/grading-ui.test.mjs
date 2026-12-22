@@ -228,9 +228,9 @@ if (want(4)) {
   const { ctx, p } = await open(stub);
   await ready(p);
   await mcAll(p); await fillAll(p);
-  await saAll(p, ['[[met]]', '[[met]]', '[[met]]', '[[pending]]', '[[pending]]']);
+  await saAll(p, ['[[met]]', '[[met]]', '[[met]]', '[[pending]]', '[[pending]]', '[[not_met]]', '[[not_met]]']);
   await p.locator('#submitExamBtn').click();
-  ok(await waitText(p, 'Submitted — grading pending.'), 'one answer pending: the unit is pending');
+  ok(await waitText(p, 'Submitted — grading pending.'), 'six met and two pending (8 of 10 needed): the unit is pending');
   ok(JSON.parse((await ls(p, KEYS.progress)) || '{}').unit1 !== true, 'and gives no credit yet');
   stub.settle([...stub.attempts.keys()][0], 'met');
   ok(await waitText(p, 'Unit 1 passed', 8000), 'the open page polls, and a pass appears');
@@ -253,7 +253,7 @@ if (want(5)) {
   await p.locator('#submitExamBtn').click();
   ok(await waitText(p, 'Not yet'), 'the server said failed: the page says Not yet');
   const t = await body(p);
-  ok(/short answer 5\/10, need 9/.test(t), 'the score line comes from the server\'s scores', t.match(/Not yet[^\n]*/)?.[0]);
+  ok(/short answer 5\/10, need 8/.test(t), 'the score line comes from the server\'s scores', t.match(/Not yet[^\n]*/)?.[0]);
   const lock = Number(await ls(p, KEYS.sa));
   ok(lock > Date.now() && lock < Date.now() + 10000, 'the server\'s lock is mirrored into cts_john_u1_sa_lock (multiple choice kept)');
   ok(await ls(p, KEYS.full) === null, 'and not into the full lock');

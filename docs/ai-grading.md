@@ -81,6 +81,16 @@ Every short-answer item gets:
 - **Source:** points come from the model answer (and the lesson), never from
   the keyword list alone. Keywords may hint.
 - **`v`** increments whenever a point changes. Every grade records it.
+- **Scripture references are never required unless the question asks**
+  (Dr. Cook, 21 Dec 2026, all courses and languages). Do not write a point,
+  essential or not, whose substance is the chapter-and-verse number itself,
+  unless the question explicitly asks for the reference. Write the point as
+  the verse's content ("Joseph says his brothers meant it for evil but God
+  meant it for good"), not as the citation ("Joseph quotes Genesis 50:20").
+  A reference may stay in a point as a pointer for the grader. The grader's
+  standing instructions (`worker/grading/prompt.js`, `SA_INSTRUCTIONS`) say
+  the same: quoting or paraphrasing the verse, or describing the passage or
+  event, makes the point exactly as citing it would.
 - **Check:** `tools/verify-rubrics.mjs` fails the build if any `sa` item in
   `src/content/units` lacks a valid rubric.
 - **CMS:** `tools/build-cms-config.mjs` declares the field, so that Sveltia
@@ -219,7 +229,7 @@ The rules:
   date, number or reason is not grounds for "not made" unless the rubric
   point itself is that item. The model must back each point it claims with
   one short contiguous quote (at most 15 words) of the student's own words;
-  how the server checks it, and the one repair call, are in section 8. "partly" counts as not met. Passing is 9 of 10 met. A "met" answer is banked
+  how the server checks it, and the one repair call, are in section 8. "partly" counts as not met. Passing is 8 of 10 met (Dr. Cook, 21 Dec 2026; it was 9 of 10 until then — `worker/grading/rules.js` `needSa`). A "met" answer is banked
   across attempts, so a retake asks only for the rest.
 - **What each track must pass:**
 
@@ -423,7 +433,10 @@ Notes on the routes (as built):
 - **Models** (variables):
   - `GRADER_MODEL` = `@cf/meta/llama-3.3-70b-instruct-fp8-fast`;
   - `GRADER_MODEL_FALLBACK` = `@cf/openai/gpt-oss-120b`;
-  - `GRADER_PROMPT_VERSION` = `2026-10-15.2`.
+  - `GRADER_PROMPT_VERSION` = `2026-12-21.3` (21 Dec 2026: `.1` Scripture
+    references are never required unless the question asks for them; `.2`
+    loose quotes, the key-quote guard, the repair message with the student's
+    answer, and mended replies, see below; `.3` both together).
 - **Call:**
   `env.AI.run(model, { messages, response_format: { type: 'json_schema', json_schema }, max_tokens, temperature: 0 })`.
 - **Validation:** the reply must parse, match the schema, and cover exactly
@@ -442,6 +455,42 @@ Notes on the routes (as built):
     existed and without folding; the loss of one point to a stitched or
     accent-altered quote was the main cause of false rejects in the eval of
     15 Oct.);
+  - **loosely copied quotes (21 Dec 2026, prompt `2026-12-21.2`).** A review
+    of Evangelism and Pastoral Ministries found 149 of 303 failed short
+    answers had been judged "met" by the model and then lowered because its
+    quote was not the student's exact words. Since then:
+    - apostrophes of every kind (`'` `’` `‘` `ʼ` `` ` `` `´`) are one mark, and
+      one between letters is dropped on both sides (`l’herbe` = `l'herbe`,
+      Swahili `ng'ombe` = `ngombe`);
+    - (4) a quote copied loosely from **one place** passes: a word may differ by
+      a typing slip (one letter in a word of 5+ letters, two in 9+) or by its
+      ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
+      never for a negation or a number, never by letters added in front
+      (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
+      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
+      or fewer; 7+ words may miss a quarter of its words and of its long words;
+    - rules (3) and (4) refuse a missed word that is a negation or a limiting
+      word (`only`, `merely`, `solo`, `seulement`, `somente`, `selman`,
+      `tu` ...), and a matched stretch that holds a negation of the student's
+      the quote leaves out (`Bondye abandone` from `Bondye pa janm abandone`);
+    - **the key's words are refused**: a quote accepted only by (3) or (4) is
+      dropped when it is found more fully in the rubric, model answer or
+      question than in the student's answer -- the model quoting the key earns
+      nothing. An exact copy of the student's words always stands;
+    - the **repair message** repeats each failed item's `student_answer`, the
+      rubric point and the rejected quote, and says the quote must come from
+      the student, never from the rubric, model answer or question;
+    - **replies broken by quote marks** are mended once before they are
+      refused (`parseJson` / `mendJson`): `\'` is read as `'`, a raw line
+      break inside a string is escaped, and a `"` inside a string that is not
+      followed by `,` `}` `]` or `:` is taken as the student's own mark.
+    On the 575 answers in production (all courses, to 21 Dec) that the model
+    said were "met" but were saved lower because of a dropped quote, the new
+    check alone keeps the quote for 94 and would make 90 of them "met"; the
+    rest quoted the rubric or reworded the student, which the repair message
+    now addresses. Past grades are not changed by this (re-grading is the
+    staff upgrade-only action);
   - **one repair call.** If the model claims a point with a quote that is not
     found, the server does not silently downgrade it. It makes ONE more call
     on the same model (the original messages, the model's reply, then a short
@@ -968,7 +1017,7 @@ For Narrative and WiseSpeak the page's `rubricEn` text (what a strong answer
 holds) is the model answer.
 
 **Thresholds** are the engines' own, and are the server's: multiple choice
-90% (18 of 20), fill-ins 9 of 10, short answers 9 of 10; Certificate: multiple
+90% (18 of 20), fill-ins 9 of 10, short answers 8 of 10 (9 of 10 before 21 Dec 2026); Certificate: multiple
 choice; Associate: and fill-ins; Th.M./M.Div.: and short answers. What changes is
 how a short answer is judged: at least 15 words (was 100 or 120 characters) and
 the AI against the rubric (was 3 keywords). Lock after a failed unit: 15 minutes
@@ -1147,11 +1196,12 @@ learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
 
 ### The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates)
 
-- Scope `od:thm` / `od:mdiv`. Opens once the degree's courses are on the
+- Scope `od:thm` / `od:mdiv` / `od:jts` (the JTS Transfer Associate needs it
+  too: Dr. Cook, 21 Dec 2026). Opens once the degree's courses are on the
   record. Ten questions, one from each of ten courses the student completed at
   a master's level, with the same follow-ups; 80% must meet the standard. The
   draw is kept on the attempt (`attempts.draw_json`). Three hours.
-- `POST /api/certificate` refuses a Th.M. or M.Div. (409, `needs:
+- `POST /api/certificate` refuses a Th.M., M.Div. or JTS Transfer Associate (409, `needs:
   'degree-oral'`) until `oral-degree-<degree>` is in `textbook_results`. This
   applies when the degree is awarded, however long ago the courses were done.
   The diploma page links to `/CTSOralExam.html?degree=<degree>`.

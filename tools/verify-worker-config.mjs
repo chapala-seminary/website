@@ -135,6 +135,11 @@ ok(prod.env?.beta?.vars?.DIGEST_MODE !== 'send',
 // the one-time confirm-registration note (worker/confirm-invite.js): never from beta,
 // whose students are testers; production turns it on only with Wayne's approval
 ok(prod.env?.beta?.vars?.CONFIRM_INVITE_MODE !== 'send', 'beta never sends the confirm-registration note to students');
+// the one-time fairer-grading notice (worker/fair-grading-notice.js): never from beta;
+// production says "off" or "send" in so many words (Wayne switches it on after the re-grade)
+ok(prod.env?.beta?.vars?.FAIR_GRADING_NOTICE_MODE !== 'send', 'beta never sends the fairer-grading notice to students');
+ok(['off', 'send'].includes(prod.vars?.FAIR_GRADING_NOTICE_MODE), 'production names the fairer-grading notice mode (off or send)', prod.vars?.FAIR_GRADING_NOTICE_MODE);
+ok(!prod.vars?.FAIR_GRADING_REGRADE_SINCE || isoUTC(prod.vars.FAIR_GRADING_REGRADE_SINCE), 'the re-grade start for the fairer-grading notice, when set, is an ISO UTC time');
 
 /* Anything still spelled PUT-THE-...
  *

@@ -9,7 +9,7 @@ the reference. Read two or three of them before you start.
 
 An AI model reads a student's answer and decides, point by point, whether each
 point was made. A question is **met** only when every **essential** point was
-made. A student passes the short-answer part with 9 of 10 met. So the
+made. A student passes the short-answer part with 8 of 10 met (9 of 10 before 21 Dec 2026). So the
 essential points decide who passes. Write them as the judge a faculty member
 would be content to defend.
 
