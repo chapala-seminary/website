@@ -467,7 +467,9 @@ Notes on the routes (as built):
       ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
       never for a negation or a number, never by letters added in front
       (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
-      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      stretch of the answer at most 1.5 times its length plus 3 words (the
+      shortest one that holds the most of them, so a "not" in an earlier
+      clause that shares a first word does not count against it). A quote
       of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
       or fewer; 7+ words may miss a quarter of its words and of its long words;
     - rules (3) and (4) refuse a missed word that is a negation or a limiting
