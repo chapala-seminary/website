@@ -30,7 +30,6 @@ const EXCLUDE = new Set([
   'cts-backup.html',            // a student's own save/restore utility
   'CTS_ARCHIVE_INDEX.html',     // internal index of every file in the site
   'START_HERE.html',            // internal note, not student-facing
-  'Apologetics_Self_Contained_Unlocked_Preview.html', // ungated duplicate of the ethics course
   'Romans_Digest_01_Haldane_EN.html',                 // a reading digest under an older name
   '404.html',                                         // the miss page; not a document to index
 ]);

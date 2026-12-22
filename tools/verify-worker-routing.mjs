@@ -18,6 +18,7 @@
  */
 import http from 'node:http';
 import { registerHooks } from 'node:module';
+import { MOVED_PAGES } from '../worker/moved-pages.js';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8821';
 
@@ -40,6 +41,14 @@ for (const p of ['/CTSActsUnit3.html', '/CTS1PeterUnit1.html', '/CTSActsCertific
   const r = await hit(p);
   ok(r.status === 200 && !r.location,
     `${p} is served, not redirected`, `status ${r.status}${r.location ? ' -> ' + r.location : ''}`);
+}
+
+/* A page that was taken down sends its reader on, in the same language. */
+for (const [from, to] of Object.entries(MOVED_PAGES)) for (const lang of ['', '/es']) {
+  const r = await hit(`${lang}/${from}`);
+  ok(r.status === 301 && new URL(r.location || '/', BASE).pathname === `${lang}/${to}`,
+    `${lang}/${from} redirects`, `status ${r.status} -> ${r.location}`);
+  ok((await hit(`${lang}/${to}`)).status === 200, `${lang}/${to} is served`);
 }
 
 /* "none" turns off index resolution too, so this is the Worker's own work. */
