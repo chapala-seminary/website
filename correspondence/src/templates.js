@@ -226,9 +226,9 @@ Si vous avez terminé un cours et que le certificat n'est pas arrivé, répondez
       /\b(en|disponibles?\s+en)\s+(fran[çc]ais|anglais|espagnol|portugais|swahili)\b[^.?!]{0,40}\?|\bquelles?\s+langues?\b/i,
     ],
     text: {
-      en: `The courses are in English and in Spanish, and also in French; you can switch language on each page. Other languages are not available on the site yet. You may register on the home page: ${SITE}`,
-      es: `Los cursos están en inglés y en español, y también en francés; puede cambiar de idioma en cada página. Otros idiomas todavía no están disponibles en el sitio. Puede registrarse en la página principal: ${SITE}`,
-      fr: `Les cours sont en anglais et en espagnol, ainsi qu'en français ; vous pouvez changer de langue sur chaque page. Les autres langues ne sont pas encore disponibles sur le site. Vous pouvez vous inscrire sur la page d'accueil : ${SITE}`,
+      en: `The courses are in English and in Spanish, and many pages are also in French; you can switch language on each page. Some parts of the site are being translated into other languages as well. You may register on the home page: ${SITE}`,
+      es: `Los cursos están en inglés y en español, y muchas páginas también en francés; puede cambiar de idioma en cada página. Algunas partes del sitio se están traduciendo también a otros idiomas. Puede registrarse en la página principal: ${SITE}`,
+      fr: `Les cours sont en anglais et en espagnol, et de nombreuses pages sont aussi en français ; vous pouvez changer de langue sur chaque page. Certaines parties du site sont également en cours de traduction dans d'autres langues. Vous pouvez vous inscrire sur la page d'accueil : ${SITE}`,
     },
   },
 };
