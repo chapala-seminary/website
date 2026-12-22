@@ -212,7 +212,10 @@ const essay = (hint) => `${++salt}. In my own words, this passage shows who Jesu
   eq(Object.keys(sub.models || {}), [w0], '3: after a Certificate pass, a model answer only beside a real answer the student wrote: not beside a blank, a few words, or the question pasted back');
   ok(sub.models && JSON.stringify(sub.models[w0]) === JSON.stringify(bank.sa[idx(w0)].model), '3: ...and it is that question\'s model answer');
   const leaked = leaks({ ...sub, models: undefined }, { long: bank.sa.filter((q, i) => i !== idx(w0)).flatMap((q) => strings(q.model).filter((t) => t.length >= 25)), short: [] });
-  ok(leaked.length === 0, '3: no other model answer is anywhere in the reply', leaked);
+  // (After a pass the multiple-choice keys and explanations are disclosed on
+  // purpose, checked above; this looks only for other questions' model text.)
+  const otherModels = leaked.filter((l) => l.endsWith(': explanation/model text'));
+  ok(otherModels.length === 0, '3: no other model answer is anywhere in the reply', otherModels);
   const bare = (await submit(code, a.attemptId)).body;
   ok(!bare.models, '3: a submit that sends no answers of the student\'s gets no model answer (#631: a Certificate pass with nothing written used to receive them all)', bare.models && Object.keys(bare.models));
   const again = (await view(code, a.attemptId)).body;
