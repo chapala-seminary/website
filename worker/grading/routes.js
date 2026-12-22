@@ -4,7 +4,8 @@
  *   POST /api/mc                  one multiple-choice click
  *   POST /api/grade               written answers, 1 to 10 at a time
  *   POST /api/attempt/<id>/submit settle the attempt: credit, or the lockout
- *   GET  /api/attempt/<id>?code=  where the attempt stands (collect pending results)
+ *   GET  /api/attempt/<id>        where the attempt stands (collect pending results);
+ *                                 the code in the x-cts-code header, or ?code= from an older page
  *   POST /api/appeal              ask a person to look at a result again
  *   POST /api/shadow              the production trial: grade and record, change nothing
  *
@@ -284,7 +285,7 @@ async function view(env, attempt) {
 
 async function collect(request, env, h, attemptId) {
   const url = new URL(request.url);
-  const student = await studentFor(env, h, url.searchParams.get('code'));
+  const student = await studentFor(env, h, h.headerCode(request) ?? url.searchParams.get('code'));
   if (!student) return noStudent(h);
   let attempt = await ownAttempt(env, h, student, attemptId);
   if (!attempt) return attemptGone(h);

@@ -449,7 +449,7 @@ await dm.ctx.close();
     '/api/appeal': ['code', 'gradeId', 'attemptId', 'qid', 'note'] };
   const stray = [];
   for (const r of grading) {
-    if (r.method === 'GET') { if (!/^\?code=CTS-[A-Z0-9-]+$/.test(r.search)) stray.push(`GET ${r.path}${r.search}`); continue; }
+    if (r.method === 'GET') { if (r.search) stray.push(`GET ${r.path}${r.search}`); continue; }   // the code is in a header, never the address
     const b = JSON.parse(r.body || '{}');
     const submit = /^\/api\/attempt\/[^/]+\/submit$/.test(r.path);
     const want = submit ? ['code'] : allowed[r.path];

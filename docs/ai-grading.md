@@ -332,7 +332,7 @@ like `/api/sync`, plus a per-student cap of 150 graded items an hour (429).
 | `POST /api/mc` | `{ code, attemptId, qid, choice }` | `{ right, choice }` (the stored choice; no key while the attempt is open) |
 | `POST /api/grade` | `{ code, attemptId, items: [{qid, answer}] }` | `{ items: [{ qid, verdict, feedback, points? }] }` |
 | `POST /api/attempt/<id>/submit` | `{ code }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
-| `GET /api/attempt/<id>?code=` | — | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `GET /api/attempt/<id>` | the code in the `x-cts-code` header (`?code=` from an older page) | Same as the submit reply, plus the current verdicts, so pending results can be collected |
 | `POST /api/appeal` | `{ code, gradeId, note }` | `{ ok }`. At most 3 open per student. Only for `not_met`, `partly` or `wrong` written answers. |
 | `POST /api/shadow` | `{ code, scope, lang, answers: [{qid, answer, choice?}], clientResult }` | `{ ok }`, returned at once; the work runs in `ctx.waitUntil` |
 
@@ -1125,7 +1125,7 @@ which it cannot change. No shadow trial; `/api/sync` cannot claim it.
 `worker/assignments.js`, `worker/grading/paper.js`, migration
 `0019_assignments.sql`). The student pastes the paper (a sermon also its
 exegetical notes); `POST /api/assignment {code, slug, format, topic, lang,
-body, notes}` and `GET /api/assignment?code=&slug=`. Refused with 422 (never
+body, notes}` and `GET /api/assignment?slug=` (the code in the `x-cts-code` header). Refused with 422 (never
 stored): over 25,000 characters (notes 12,000), under `minWords` in all, a
 sermon without `minNotesWords` of notes, or text `looksLikeInstruction`
 matches (no faculty step to hold it for). The AI scores each rubric criterion

@@ -101,7 +101,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, ok: r.ok, body: b, retry: r.headers.get('retry-after') }; }); });
   }
   function getStudent(code) {
-    return fetch(API + '/student/' + encodeURIComponent(code), { credentials: 'omit' })
+    return fetch(API + '/student', { headers: { 'x-cts-code': String(code).replace(/[^0-9A-Za-z-]/g, '') }, credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
