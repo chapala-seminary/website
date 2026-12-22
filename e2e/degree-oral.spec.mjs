@@ -38,6 +38,8 @@ const fill = (core, n) => [...new Set([...core, ...unitCourses])].slice(0, n);
 const DEGREES = {
   thm: { title: 'Master of Theology', courses: fill(listOf('FOUNDATION'), 15) },
   mdiv: { title: 'Master of Divinity', courses: fill(listOf('MDIV_CORE'), 30) },
+  // the JTS Transfer Associate needs the degree oral too (Dr. Cook, 21 Dec 2026)
+  jts: { title: 'JTS Transfer Associate', courses: listOf('JTS_REQUIRED') },
 };
 
 let said = 0;

@@ -1185,11 +1185,12 @@ learned the material. Page: `/CTSOralExam.html?course=<slug>`; code:
 
 ### The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates)
 
-- Scope `od:thm` / `od:mdiv`. Opens once the degree's courses are on the
+- Scope `od:thm` / `od:mdiv` / `od:jts` (the JTS Transfer Associate needs it
+  too: Dr. Cook, 21 Dec 2026). Opens once the degree's courses are on the
   record. Ten questions, one from each of ten courses the student completed at
   a master's level, with the same follow-ups; 80% must meet the standard. The
   draw is kept on the attempt (`attempts.draw_json`). Three hours.
-- `POST /api/certificate` refuses a Th.M. or M.Div. (409, `needs:
+- `POST /api/certificate` refuses a Th.M., M.Div. or JTS Transfer Associate (409, `needs:
   'degree-oral'`) until `oral-degree-<degree>` is in `textbook_results`. This
   applies when the degree is awarded, however long ago the courses were done.
   The diploma page links to `/CTSOralExam.html?degree=<degree>`.
