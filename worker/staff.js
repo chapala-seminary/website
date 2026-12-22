@@ -21,6 +21,11 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  *   GET  /staff/confirm-invite      the one-time "please confirm your registration" note
  *   POST /staff/confirm-invite/sample  mail the note to the signed-in staff member
  *   POST /staff/confirm-invite/send    send it to the next batch (CONFIRM_INVITE_MODE=send only)
+ *   GET  /staff/fair-grading        the one-time fairer-grading notice to master's students:
+ *                                   counts by version, course and language, and the note in 7 languages
+ *   GET  /staff/fair-grading.json   the same counts (no names or addresses)
+ *   POST /staff/fair-grading/sample mail a sample (made-up student) to the signed-in staff member
+ *   POST /staff/fair-grading/send   send it to the next batch (FAIR_GRADING_NOTICE_MODE=send only)
  *   GET/POST /staff/groups          coordinator-led study groups (worker/coord.js)
  *   POST /staff/groups/sheet        enter one paper sheet, the same rules as /coord
  *   /staff/grading/...              the faculty's grading pages (worker/staff-grading.js):
@@ -54,6 +59,7 @@ import { handleGrading } from './staff-grading.js';
 import { handleStaffGroups } from './coord.js';
 import { overviewPage } from './staff-overview.js';
 import { confirmInvitePage, runConfirmInvites, sendSample } from './confirm-invite.js';
+import { fairGradingPage, recipients as fairGradingRecipients, runFairGradingNotice, sendSample as sendFairGradingSample, summary as fairGradingSummary } from './fair-grading-notice.js';
 import { candidates, runOutreach, digest, sendDigest, note, welcomeNote, programLevel, PROGRAM_NAMES, QUIET_DAYS, NOT_STARTED_DAYS } from './outreach.js';
 
 const DAY = 86400000;
@@ -221,7 +227,7 @@ function rosterPage(rows, show, user) {
 <h1>CTS students</h1>
 <p>${rows.length} students: ${count('active')} active in the last ${QUIET_DAYS} days, ${count('quiet')} quiet, ${count('not started')} not started, ${count('new')} registered this week.
 ${rows.filter((r) => r.email_verified).length} of ${rows.length} have confirmed their email (${rows.filter((r) => r.email && !r.email_verified).length} gave an address and have not confirmed it). Confirmation is recorded only when the student opens the link or enters the six-digit code. An unconfirmed address is a real address that was not confirmed, not a column the report failed to load.
-Signed in as ${esc(user)}. <a href="/staff/overview"><b>Overview (live numbers)</b></a> · <a href="/staff/students.csv">Download CSV</a> · <a href="/staff/notes">Notes to students</a> · <a href="/staff/confirm-invite">Confirm-registration note</a></p>
+Signed in as ${esc(user)}. <a href="/staff/overview"><b>Overview (live numbers)</b></a> · <a href="/staff/students.csv">Download CSV</a> · <a href="/staff/notes">Notes to students</a> · <a href="/staff/confirm-invite">Confirm-registration note</a> · <a href="/staff/fair-grading">Fairer-grading notice</a></p>
 <p><small>Country is an ISO code (US, MX, CU). Typed names such as USA, EEUU, and Estados Unidos are counted as the same country. OT is Other / prefer not to say.</small></p>
 <p><small>"Last progress" is the last unit passed or course completed. A returning student's history from the old site arrives dated the day of their first visit to the new one, so their clock starts then.</small></p>
 <details><summary>How students found the seminary (${rows.filter((r) => heardKey(r.heard)).length} of ${rows.length} answered)</summary>
@@ -288,6 +294,8 @@ export async function handleStaff(request, env) {
   if (method === 'GET' && path === '/staff/overview') return overviewPage(env, user, { esc, html, STYLE }, asOfParam(url));
   if (method === 'GET' && path === '/staff/notes') return notesPage(env, user);
   if (method === 'GET' && path === '/staff/confirm-invite') return confirmInvitePage(env, user, { esc, html, STYLE });
+  if (method === 'GET' && path === '/staff/fair-grading') return fairGradingPage(env, user, { esc, html, STYLE });
+  if (method === 'GET' && path === '/staff/fair-grading.json') return json(fairGradingSummary(await fairGradingRecipients(env)));
 
   let m;
   // A change must come from these pages, not from a form on another site.
@@ -323,6 +331,20 @@ export async function handleStaff(request, env) {
     const sent = r.results.filter((x) => x.status === 'sent').length, failed = r.results.length - sent;
     return confirmInvitePage(env, user, { esc, html, STYLE },
       r.mode !== 'send' ? 'Sending is off on this site.' : r.error ? `Not sent: ${r.error}.` : `Sent ${sent}${failed ? `, ${failed} failed` : ''}. ${r.waiting} still waiting.`);
+  }
+  if (method === 'POST' && path === '/staff/fair-grading/sample') {
+    const form = await request.formData().catch(() => null);
+    const [lang, version] = String(form?.get('sample') || url.searchParams.get('sample') || 'en-B').split('-');
+    const r = await sendFairGradingSample(env, user, lang, version);
+    return fairGradingPage(env, user, { esc, html, STYLE }, r.status === 'sent' ? `Sample (${r.lang}, Version ${r.version}) sent to ${r.to}.` : `Sample not sent: ${r.why}.`);
+  }
+  if (method === 'POST' && path === '/staff/fair-grading/send') {
+    const form = await request.formData().catch(() => null);
+    const r = await runFairGradingNotice(env, { limit: Number(form?.get('limit') || url.searchParams.get('limit')) || undefined });
+    if ((request.headers.get('accept') || '').includes('application/json')) return json(r);
+    const sent = r.results.filter((x) => x.status === 'sent').length, failed = r.results.length - sent;
+    return fairGradingPage(env, user, { esc, html, STYLE },
+      r.mode !== 'send' ? 'Sending is off on this site.' : r.error ? `Not sent: ${r.error}.` : `Sent ${sent}${failed ? `, ${failed} failed` : ''}. ${r.waiting} still waiting; ${r.sentToday} of ${r.dailyCap} sent today.`);
   }
   if (method === 'POST' && path === '/staff/digest') {
     const asOf = asOfParam(url);

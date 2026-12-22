@@ -16,7 +16,7 @@
  */
 import { test, expect } from './fixtures.mjs';
 import fs from 'node:fs';
-import { BASE, db, record, person, priorCourses, catalog } from './lib/site.mjs';
+import { BASE, db, record, person, priorCourses, catalog, siteFetch } from './lib/site.mjs';
 import { signUp } from './lib/student.mjs';
 
 test.use({
@@ -38,6 +38,8 @@ const fill = (core, n) => [...new Set([...core, ...unitCourses])].slice(0, n);
 const DEGREES = {
   thm: { title: 'Master of Theology', courses: fill(listOf('FOUNDATION'), 15) },
   mdiv: { title: 'Master of Divinity', courses: fill(listOf('MDIV_CORE'), 30) },
+  // the JTS Transfer Associate needs the degree oral too (Dr. Cook, 21 Dec 2026)
+  jts: { title: 'JTS Transfer Associate', courses: listOf('JTS_REQUIRED') },
 };
 
 let said = 0;
@@ -45,7 +47,7 @@ const MAIN = () => `${++said}. In my own words: the course taught that God's Wor
 const FOLLOW = () => `${++said}. Because the course showed it from Scripture, and I have seen it lived out in my own church. [[met]]`;
 
 const api = async (p, body) => {
-  const r = await fetch(`${BASE}/api${p}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await siteFetch(`${BASE}/api${p}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   return { status: r.status, body: await r.json().catch(() => null) };
 };
 

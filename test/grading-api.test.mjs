@@ -215,7 +215,7 @@ const progressOf = async (code) => (await get(`/api/student/${code}`)).body;
   await post('/api/mc', { code, attemptId: before.attemptId, qid: 'u:CTSGenesis/1/mc/0', choice: unitFile('CTSGenesis',1).mc[0].answer });
   await post('/api/sync', { code, student: { track: 'mdiv', goal: '', trackChange: true } });
   const after = (await start(code, 'u:CTSGenesis/1')).body;
-  eq([after.attemptId, after.track, after.needs.sa], [before.attemptId, 'mdiv', 9], 'track change: same open sitting now requires master’s written answers');
+  eq([after.attemptId, after.track, after.needs.sa], [before.attemptId, 'mdiv', 8], 'track change: same open sitting now requires master’s written answers');
   ok(!!after.answered['u:CTSGenesis/1/mc/0'], 'track change: existing answers are retained');
   ok(!after.models, 'track change: no model answer is exposed in the master’s sitting');
   const short = await post('/api/grade', { code, attemptId: after.attemptId, items: [{ qid: 'u:CTSGenesis/1/sa/3', answer: 'Synthetic short response' }] });
@@ -245,7 +245,7 @@ const progressOf = async (code) => (await get(`/api/student/${code}`)).body;
   // The request cannot change the track: it comes from the stored record.
   const thm = await student('thm');
   const t = (await post('/api/attempt', { code: thm, scope: SCOPE(2), lang: 'en', track: 'cert' })).body;
-  eq([t.track, t.needs], ['thm', { mc: 18, fill: 9, sa: 9 }], 'the track is the record\'s, not the request\'s');
+  eq([t.track, t.needs], ['thm', { mc: 18, fill: 9, sa: 8 }], 'the track is the record\'s, not the request\'s');
   // Blank responses retain the existing grading policy.
   await doMC(thm, t);
   const sub2 = (await submit(thm, t)).body;
@@ -402,16 +402,16 @@ for (const lang of ['es', 'fr']) {
   const code = await student('mdiv'), a = (await start(code)).body;
   await doMC(code, a);
   await doFill(code, a);
-  const g = await doSA(code, a, ['met', 'met', 'met', 'met', 'met', 'met', 'met', 'met', 'partly', 'not_met']);
-  eq(g.body.items.filter((i) => i.verdict === 'met').length, 8, '8 of 10 are met');
+  const g = await doSA(code, a, ['met', 'met', 'met', 'met', 'met', 'met', 'met', 'partly', 'partly', 'not_met']);
+  eq(g.body.items.filter((i) => i.verdict === 'met').length, 7, '7 of 10 are met');
   const sub = (await submit(code, a)).body;
-  eq([sub.status, sub.scores.sa.right, sub.scores.sa.need, sub.lock?.kind], ['failed', 8, 9, 'sa'], '8 of 10 short answers fails; multiple choice is banked, the written part locked', sub);
+  eq([sub.status, sub.scores.sa.right, sub.scores.sa.need, sub.lock?.kind], ['failed', 7, 8, 'sa'], '7 of 10 short answers fails (8 of 10 needed, Dr. Cook 21 Dec 2026); multiple choice is banked, the written part locked', sub);
   ok((await start(code)).status === 423, 'the lock is enforced');
   unlock(code);
   const b = (await start(code)).body;
   ok(b.attemptId !== a.attemptId, 'after the lock, a fresh attempt');
-  eq(b.banked.sa.length, 8, 'eight short answers are banked');
-  eq(b.items.sa.length, 2, 'the retake asks only for the other two');
+  eq(b.banked.sa.length, 7, 'seven short answers are banked');
+  eq(b.items.sa.length, 3, 'the retake asks only for the other three');
   eq([b.banked.mc, b.items.mc.length], [true, 0], 'multiple choice is banked');
   eq(b.banked.fill.length, 10, 'the ten fill-ins answered right are kept (6 Nov 2026: they were asked again and a retake without them failed)');
   eq(Object.values(b.answered).filter((x) => x.banked && x.verdict === 'right' && x.answerText).length, 10, 'each kept fill-in comes back as right, with the student\u2019s own answer');
@@ -419,9 +419,9 @@ for (const lang of ['es', 'fr']) {
   eq([keptFill.body.items?.[0]?.verdict, keptFill.body.items?.[0]?.banked], ['right', true], 'a kept fill-in is not graded again');
   const banked = await post('/api/grade', { code, attemptId: b.attemptId, items: [{ qid: a.items.sa[0], answer: 'anything' }] });
   eq([banked.body.items?.[0]?.verdict, banked.body.items?.[0]?.banked], ['met', true], 'a banked answer is not graded again');
-  await doSA(code, b, ['met', 'not_met']);
+  await doSA(code, b, ['met', 'not_met', 'partly']);
   const sub2 = (await submit(code, b)).body;
-  eq([sub2.status, sub2.scores.sa.right, sub2.unitDone], ['passed', 9, true], 'banked eight and one more is 9 of 10: the unit passes', sub2);
+  eq([sub2.status, sub2.scores.sa.right, sub2.unitDone], ['passed', 8, true], 'banked seven and one more is 8 of 10: the unit passes', sub2);
 }
 
 /* ---- pending answers, the queue and the cron ------------------------------------------------------------------ */
@@ -733,8 +733,28 @@ for (const [prefix, slug, unit] of [
   eq(q1("SELECT COUNT(*) AS n FROM unit_progress WHERE student_id = '"+code+
      "' AND course = '"+slug+"' AND unit = "+unit)[0]?.n,1,
      label+': durable unit credit appears once in local D1');
+  ok(((await progressOf(code)).unitLevels||[]).some((u)=>u.course===slug&&u.unit===unit&&u.track==='thm'),
+     label+': the record tells a new device this unit was passed at the master\u2019s level (#298)');
   const again=await submit(code,a);
   eq(again.body?.status,'passed',label+': duplicate final-submit keeps passed status');
+}
+
+/* ---- a unit credited before live grading, taken again at the master's level (#239, #292; Dr. Cook, 9 Nov 2026) ----
+   The Certificate credit stays, and the master's attempt asks only what the master's level adds:
+   the multiple choice the browser-era pass covered is kept; the fill-ins and short answers are asked. */
+{
+  const code = await student('mdiv');
+  db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ('${code}', 'john', 2, '2026-10-05T00:00:00.000Z', 'legacy')`);
+  const a = (await start(code, SCOPE(2))).body;
+  eq([a.banked?.mc, a.items?.mc?.length], [true, 0], 'legacy unit credit: the master\u2019s attempt keeps its multiple choice');
+  ok(a.items?.fill?.length > 0 && a.items?.sa?.length > 0, 'legacy unit credit: fill-ins and short answers are still asked', a.items);
+  eq(q1(`SELECT source FROM unit_progress WHERE student_id = '${code}' AND course = 'john' AND unit = 2`).map((r) => r.source), ['legacy'], 'legacy unit credit: the earlier credit is untouched');
+  const fresh = (await start(code, SCOPE(3))).body;
+  eq([fresh.banked?.mc, fresh.items?.mc?.length > 0], [false, true], 'a unit with no earlier credit still asks its multiple choice');
+  const cert = await student('cert');
+  db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ('${cert}', 'john', 2, '2026-10-05T00:00:00.000Z', 'legacy')`);
+  const c = await start(cert, SCOPE(2));
+  ok(c.status !== 200 || c.body?.banked?.mc !== true, 'a Certificate student is not given the multiple choice of a legacy unit as banked', c.body);
 }
 
 // These students are not people to write to: leave the daily notes (a capped run) to the suites about them.

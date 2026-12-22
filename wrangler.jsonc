@@ -73,7 +73,7 @@
 		"LEGACY_SYNC_COHORT_BEFORE": "2026-10-20T18:10:35.000Z",
 		"GRADER_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 		"GRADER_MODEL_FALLBACK": "@cf/openai/gpt-oss-120b",
-		"GRADER_PROMPT_VERSION": "2026-10-19.1",
+		"GRADER_PROMPT_VERSION": "2026-12-21.3",
 		// Production release cutoff: preserve this date on later deployments.
 		"MASTER_TESTS_ACTIVATION": "2026-10-15T05:17:56.813Z",
 		"EMAIL_FROM": "Chapala Theological Seminary <certificates@chapalaseminary.org>",
@@ -92,6 +92,11 @@
 		// "send" lets a staff member send it from /staff/confirm-invite in batches.
 		// Off until Wayne has read the sample from beta and approved it.
 		"CONFIRM_INVITE_MODE": "send",
+		// the one-time fairer-grading notice to master's students (worker/fair-grading-notice.js;
+		// wording approved by Dr. Cook, 21 Dec 2026): "send" lets a staff member send it from
+		// /staff/fair-grading in batches. OFF until the 8-of-10 rule is released here AND the
+		// re-grade has run; /staff/fair-grading previews it meanwhile (counts only).
+		"FAIR_GRADING_NOTICE_MODE": "off",
 		"OUTREACH_FROM": "Wayne Cook at Chapala Theological Seminary <certificates@chapalaseminary.org>",
 		"SITE_ORIGIN": "https://chapalaseminary.org",
 		// The staff pages (worker/staff.js): Cloudflare Access, team domain
@@ -167,7 +172,7 @@
 				"GRADING_MODE": "live",
 				"GRADER_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 				"GRADER_MODEL_FALLBACK": "@cf/openai/gpt-oss-120b",
-				"GRADER_PROMPT_VERSION": "2026-10-19.1",
+				"GRADER_PROMPT_VERSION": "2026-12-21.3",
 				"MASTER_TESTS_ACTIVATION": "beta",
 				// The JTS Transfer Associate is open on beta only until the JTS agreement
 				// is signed (Dr. Cook, 8 Dec 2026): worker/jts-gate.js. Production has no
@@ -186,6 +191,8 @@
 				"DIGEST_MODE": "off",
 				// beta's students are testers: never sent; samples to staff still work
 				"CONFIRM_INVITE_MODE": "off",
+				// beta's students are testers: never sent; preview and samples to staff still work
+				"FAIR_GRADING_NOTICE_MODE": "off",
 				"OUTREACH_FROM": "Wayne Cook at Chapala Theological Seminary <certificates@chapalaseminary.org>",
 				"SITE_ORIGIN": "https://beta.chapalaseminary.org",
 				// the same Access application covers beta's /staff
