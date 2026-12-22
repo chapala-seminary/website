@@ -290,6 +290,19 @@
       es: "Responda cada pregunta en un párrafo breve que demuestre su comprensión del material. Un asistente de IA califica las respuestas escritas según los estándares del curso. Puede pedir una revisión humana de cualquier resultado.",
       fr: "Veuillez répondre à chaque question par un court paragraphe qui démontre votre compréhension du cours. Les réponses écrites sont corrigées par un assistant d’IA selon les exigences du cours. Vous pouvez demander une révision par une personne pour n’importe quel résultat."
     },
+    /* Shown above the short answers (#631): students sometimes paste one
+       answer twice and every later answer slides down a box. en/es from the
+       #631 findings; fr, pt, sw, ta, ht are machine translations, not yet
+       reviewed by a speaker. */
+    pasteCheck: {
+      en: "Before you submit, check that each answer is under its own question, especially if you pasted it in.",
+      es: "Antes de enviar, verifique que cada respuesta esté debajo de su propia pregunta, sobre todo si la pegó.",
+      fr: "Avant d’envoyer, vérifiez que chaque réponse se trouve sous sa propre question, surtout si vous l’avez collée.",
+      pt: "Antes de enviar, verifique se cada resposta está abaixo da sua própria pergunta, sobretudo se você a colou.",
+      sw: "Kabla ya kuwasilisha, hakikisha kwamba kila jibu liko chini ya swali lake, hasa kama ulilibandika.",
+      ta: "சமர்ப்பிக்கும் முன், ஒவ்வொரு பதிலும் அதற்குரிய கேள்வியின் கீழ் இருக்கிறதா என்று சரிபாருங்கள், குறிப்பாக நீங்கள் அதை ஒட்டியிருந்தால்.",
+      ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li."
+    },
     notGraded: {
       en: "For your own reflection: written answers do not count on your track and are not graded.",
       es: "Para su propia reflexión: las respuestas escritas no cuentan en su trayecto y no se califican.",

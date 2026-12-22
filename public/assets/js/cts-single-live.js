@@ -531,6 +531,7 @@
       if (saHost && unit[o.saKey]) {
         var counts = c.saCounts(), sh = '<div class="essay-header"><small>' + bi(T.written) + "</small></div>";
         sh += '<div class="essay-optional-note"><span class="small cts-ai-note">' + bi(counts ? G.S.aiNote : G.S.notGraded) + "</span></div>";
+        sh += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
         unit[o.saKey].forEach(function (q, i) {
           var res = c.saRes[c.qid("sa", i)], txt = String(c.cfg.getSa(i) || ""), banked = !!(res && res.banked);
           var ro = !!res || closed;
@@ -666,6 +667,7 @@
       var wd = widget(); if (wd) wd.render();
       var sh = '<h3 style="margin-top:30px;">' + bi({ en: "Short Answer (21–30) — M.Div. / Th.M. Track", es: "Respuesta corta (21–30) — M.Div. / Th.M.", fr: "Réponse courte (21 à 30) — parcours M.Div. / Th.M." }) + "</h3>";
       sh += '<p class="small cts-ai-note">' + bi(c.saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      sh += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
       kwQuestions.forEach(function (q, i) {
         var res = c.saRes[c.qid("sa", i)], txt = String(cfg.getSa(i) || ""), banked = !!(res && res.banked), ro = !!res || closed;
         sh += '<div class="question"><p style="font-weight:bold;">' + (currentLang === "en" ? q.textEn : q.textEs) + "</p>";
