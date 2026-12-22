@@ -378,7 +378,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--out', required=True, help='folder for the .zim files (outside the repository)')
     ap.add_argument('--dist', help='use this finished subset build instead of building')
-    ap.add_argument('--src', help='the source tree that --dist was built from (default: this checkout)')
     ap.add_argument('--langs', default='en,es,fr')
     ap.add_argument('--courses', default=','.join(FOUNDATION))
     ap.add_argument('--keep-build', action='store_true', help='keep the temporary build folder')
@@ -387,17 +386,25 @@ def main():
     if out == ROOT or out.startswith(ROOT + os.sep):
         sys.exit('offline-zim: write the .zim files outside the repository')
     os.makedirs(out, exist_ok=True)
-    courses = a.courses.split(',')
+    # Only names the site already has, so an argument can never become a path.
+    known = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, 'src/content/courses')) if f.endswith('.json'))
+    wanted = set(a.courses.split(','))
+    if wanted - set(known):
+        sys.exit('offline-zim: unknown course: ' + ', '.join(sorted(wanted - set(known))))
+    courses = sorted((c for c in known if c in wanted), key=a.courses.split(',').index)
+    langs = [lang for lang in T if lang in a.langs.split(',')]
+    if len(langs) != len(set(a.langs.split(','))):
+        sys.exit('offline-zim: --langs takes ' + ', '.join(T))
     work = None
     if a.dist:
-        dist, src = os.path.abspath(a.dist), os.path.abspath(a.src or ROOT)
+        dist, src = os.path.abspath(a.dist), ROOT
     else:
         work = tempfile.mkdtemp(prefix='cts-zim-')
         src = build_subset(courses, work)
         dist = os.path.join(src, 'dist')
     try:
         table = course_table(src, dist, courses)
-        for lang in a.langs.split(','):
+        for lang in langs:
             pkg = Package(dist, lang, table)
             pkg.collect()
             path = os.path.join(out, f'cts-foundation-courses_{lang}_{datetime.date.today():%Y-%m}.zim')
