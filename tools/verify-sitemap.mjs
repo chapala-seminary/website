@@ -40,7 +40,11 @@ const xml = fs.readFileSync(MAP, 'utf8');
 const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((m) => m[1].replace(/^https?:\/\/[^/]+\//, '') || 'index.html');
 const listedSet = new Set(listed);
-const built = ['', 'es/'].flatMap(prefix => fs.readdirSync(path.join(DIST,prefix)).filter(f => f.endsWith('.html')).map(f=>prefix+f));
+/* A noindex page (a working draft, for example) must not be listed, so it is
+   not "missing" either (issue #631). */
+const noindex = (f) => /<meta name="robots" content="[^"]*noindex/i.test(fs.readFileSync(path.join(DIST, f), 'utf8'));
+const built = ['', 'es/'].flatMap(prefix => fs.readdirSync(path.join(DIST,prefix)).filter(f => f.endsWith('.html')).map(f=>prefix+f))
+  .filter((f) => !noindex(f));
 const basename = p => p.split('/').pop();
 
 const fails = [];
