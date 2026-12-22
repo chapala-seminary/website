@@ -361,6 +361,8 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/staf
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/earned-level.test.mjs
 # The JTS Transfer Associate (2 Dec 2026): its own track and level, never over another.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/jts-track.api.mjs
+# ... and held off the live site: the server refuses it where JTS_TRACK is not "open".
+API_BASE="http://127.0.0.1:$PORT" node test/jts-production-hold.api.mjs
 
 # The student tracker: the staff roster behind Cloudflare Access, and the notes
 # to students who have gone quiet (worker/staff.js, worker/outreach.js).
