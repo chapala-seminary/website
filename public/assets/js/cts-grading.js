@@ -104,8 +104,12 @@
     attempt: function (scope, lang) { return withCode(function (c) { return call("POST", "/attempt", { code: c, scope: scope, lang: lang }); }); },
     mc: function (attemptId, qid, choice) { return withCode(function (c) { return call("POST", "/mc", { code: c, attemptId: attemptId, qid: qid, choice: choice }); }); },
     grade: function (attemptId, items) { return withCode(function (c) { return call("POST", "/grade", { code: c, attemptId: attemptId, items: items }); }); },
-    submit: function (attemptId) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", { code: c }); }); },
+    /* written: on a track where short answers are not graded, the student's
+       own answers { qid: text }. The server sends the model answer of a passed
+       attempt only beside one of them (worker/grading/attempts.js modelAnswersOf). */
+    submit: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", written ? { code: c, written: written } : { code: c }); }); },
     status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId) + "?code=" + encodeURIComponent(c)); }); },
+    review: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/review", { code: c, written: written || {} }); }); },
     appeal: function (o) { return withCode(function (c) { return call("POST", "/appeal", { code: c, gradeId: o.gradeId, attemptId: o.attemptId, qid: o.qid, note: o.note || "" }); }); }
   };
 

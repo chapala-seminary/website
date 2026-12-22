@@ -138,8 +138,9 @@ const student = JSON.stringify({ name: 'T', track: 'cert' });
 // 6. the course waits for the test on the master's tracks (Dr. Cook, 4 Oct 2026)
 {
   const units = {}; for (let u = 1; u <= 10; u++) units['unit' + u] = true;
-  // the ministry paper (required from 1 Dec 2026, src/data/required-from.json) is passed: the textbook test is what is left
-  const mdiv = { cts_student: JSON.stringify({ name: 'T', track: 'mdiv' }), cts_track: 'mdiv', cts_cults_progress: JSON.stringify(units), cts_textbook_cultspaper_passed: '2026-12-01' };
+  // the ministry paper (required from 1 Dec 2026, src/data/required-from.json) and the readings test (from
+  // 21 Dec 2026) are passed: the textbook test is what is left
+  const mdiv = { cts_student: JSON.stringify({ name: 'T', track: 'mdiv' }), cts_track: 'mdiv', cts_cults_progress: JSON.stringify(units), cts_textbook_cultspaper_passed: '2026-12-01', cts_textbook_cultsreadings_passed: '2026-12-21' };
   // a master's student with every Cults unit passed: not complete, told to take the test
   const { ctx, p, errs } = await open(mdiv);
   await p.goto(`${BASE}/CTSCultsUnit10.html`, { waitUntil: 'load' }); await p.waitForTimeout(400);
@@ -176,8 +177,8 @@ const student = JSON.stringify({ name: 'T', track: 'cert' });
 {
   const R = 'CTSGenesisReadingsTest.html';
   const units = {}; for (let u = 1; u <= 12; u++) units['unit' + u] = true;
-  // the ministry paper (required from 1 Dec 2026) is passed: the readings test is what is left
-  const mdiv = { cts_student: JSON.stringify({ name: 'T', track: 'mdiv' }), cts_track: 'mdiv', cts_genesis_progress: JSON.stringify(units), cts_textbook_genesispaper_passed: '2026-12-01' };
+  // the ministry paper (required from 1 Dec 2026) and the textbook test (from 21 Dec 2026) are passed: the readings test is what is left
+  const mdiv = { cts_student: JSON.stringify({ name: 'T', track: 'mdiv' }), cts_track: 'mdiv', cts_genesis_progress: JSON.stringify(units), cts_textbook_genesispaper_passed: '2026-12-01', cts_textbook_genesisdods_passed: '2026-12-21' };
   const { ctx, p, errs } = await open(mdiv);
   await p.goto(`${BASE}/${R}`, { waitUntil: 'load' }); await p.waitForTimeout(300);
   const T = await bank(p), d = await draw(p);
