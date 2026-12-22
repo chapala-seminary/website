@@ -489,7 +489,7 @@ async function alreadyCredited(env, attempt, scope) {
  *  after a human grade or an appeal (which may turn a fail into a pass).
  *  Never takes credit away. A shadow attempt is only measured.
  *  Returns the reply the API gives for a submit. */
-export async function settle(env, attemptId, { submitting = false } = {}) {
+export async function settle(env, attemptId, { submitting = false, written = null } = {}) {
   const attempt = await loadAttempt(env, attemptId);
   if (!attempt) return null;
   const scope = await loadScope(env, attempt.scope);
@@ -553,7 +553,7 @@ export async function settle(env, attemptId, { submitting = false } = {}) {
 
   return {
     was, status, attempt: { ...attempt, status, locked_until: lockedUntil, lock_kind: lockK },
-    result: await resultOf(env, { ...attempt, status, locked_until: lockedUntil, lock_kind: lockK }, scope, st),
+    result: await resultOf(env, { ...attempt, status, locked_until: lockedUntil, lock_kind: lockK }, scope, st, { written }),
     credit,
   };
 }
@@ -621,13 +621,40 @@ export async function answeredOf(env, rows, banked, lang, disclosure = 'verdict'
 /* The model answers of the short answers, for review once the attempt has
    passed -- never while it is open and never after a failure, when they would
    be copied into the retake -- and, as before, only on a track where short
-   answers are for reflection and not graded. The page shows each beside a
-   short answer the student wrote. */
-async function modelAnswersOf(env, attempt, scope, st) {
+   answers are for reflection and not graded.
+
+   And only for a question the student has answered in their own words, sent
+   with the request that asks for the review (`written`: { qid: text }). On a
+   reflection track the page grades nothing and stores nothing, so the server
+   cannot see what was written unless the page sends it. Until 21 Dec 2026 a
+   Certificate pass sent EVERY model answer, written or not, and the page hid
+   the ones beside an empty box. Anyone can switch to the Certificate track:
+   master's students passed a unit there with no short answers at all, then
+   switched back and pasted the model answers into the graded sitting (#631).
+   The text is checked, never kept: a real attempt as the page counts one
+   (ten words and fifty characters, Dr. Cook, 2 Oct 2026; cts-engine.js
+   attempted), and not the question pasted back. */
+export const MODEL_MIN_WORDS = 10, MODEL_MIN_CHARS = 50;
+export function writtenOwn(written, qid, key, lang) {
+  if (!written || typeof written !== 'object' || Array.isArray(written)) return false;
+  const text = written[qid];
+  if (typeof text !== 'string' || text.length > MAX_SA_CHARS) return false;
+  if (text.trim().replace(/\s+/g, ' ').length < MODEL_MIN_CHARS || wordCount(text) < MODEL_MIN_WORDS) return false;
+  const prompt = key && key.prompt;
+  if (prompt && (copiedOnly(pick(prompt, lang), text) || copiedOnly(pick(prompt, 'en'), text))) return false;
+  return true;
+}
+async function modelAnswersOf(env, attempt, scope, st, written) {
   if (disclosureOf(attempt) !== 'review' || st.req.sa.need || !st.items.sa.length) return undefined;
-  const keys = await loadKeys(env, st.items.sa);
+  if (!written || typeof written !== 'object') return undefined;
+  const asked = st.items.sa.filter((q) => typeof written[q] === 'string');
+  if (!asked.length) return undefined;
+  const keys = await loadKeys(env, asked);
   const out = {};
-  for (const q of st.items.sa) { const m = keys.get(q)?.key.model; if (m && typeof m === 'object') out[q] = m; }
+  for (const q of asked) {
+    const key = keys.get(q)?.key, m = key?.model;
+    if (m && typeof m === 'object' && writtenOwn(written, q, key, attempt.lang)) out[q] = m;
+  }
   return Object.keys(out).length ? out : undefined;
 }
 
@@ -672,7 +699,7 @@ export async function promptsFor(env, scope, qids) {
     ...(scope.type === 'od' ? { course: catalog.courses[slugOfPages.get((/^u:([^/]+)\//.exec(qid) || [])[1])]?.title || null } : {}) }));
 }
 
-export async function resultOf(env, attempt, scope, st) {
+export async function resultOf(env, attempt, scope, st, { written = null } = {}) {
   st = st || await standing(env, attempt, scope);
   const disclosure = disclosureOf(attempt);
   const part = (name, right) => ({ right, total: st.req[name].total, need: st.req[name].need });
@@ -680,7 +707,7 @@ export async function resultOf(env, attempt, scope, st) {
   let courseDone = false;
   const code = scope.type === 'unit' ? resolveCourse(scope.slug)?.code : scope.type === 'sp' ? scope.meta?.code : scope.code;
   if (code) courseDone = !!(await env.DB.prepare('SELECT 1 FROM course_completions WHERE student_id = ? AND code = ?').bind(attempt.student_id, code).first());
-  const models = await modelAnswersOf(env, attempt, scope, st);
+  const models = await modelAnswersOf(env, attempt, scope, st, written);
   const reviews = await reviewPassagesOf(env, attempt, scope, st);
   const prompts = await promptsFor(env, scope, isOralScope(scope) ? st.items.sa : st.items.fill);
   return {
@@ -702,7 +729,9 @@ export async function attemptView(env, attempt, scope, keys) {
   const mcAsked = st.banked.mc ? [] : st.items.mc;
   const whys = new Map();
   for (const q of mcAsked) if (answered[q] && answered[q].why) whys.set(q, answered[q].why);
-  const models = await modelAnswersOf(env, attempt, scope, st);
+  // no model answers here: they need the student's own words (modelAnswersOf),
+  // which come with a submit or POST /api/attempt/<id>/review
+  const models = undefined;
   const prompts = await promptsFor(env, scope, isOralScope(scope) ? st.items.sa : st.items.fill);
   return {
     attemptId: attempt.id, scope: attempt.scope, status: attempt.status, track: attempt.track, lang: attempt.lang, disclosure,
