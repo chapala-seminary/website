@@ -308,6 +308,18 @@
       state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = String(c.track).toLowerCase(); });
       set('cts_record_levels', JSON.stringify(recordLevels));
     }
+    // The level each unit was passed at live (#298), kept where the unit page
+    // looks for it (cts-engine.js, cts_<course>_u<N>_level). Only raised: a
+    // unit the record holds at the master's level is not reopened because the
+    // course as a whole is still recorded at a lower one.
+    if (Array.isArray(state.unitLevels)) {
+      var UR = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
+      state.unitLevels.forEach(function (u) {
+        if (!u || !/^[A-Za-z0-9]{1,40}$/.test(String(u.course)) || !(Number(u.unit) > 0) || !(u.track in UR)) return;
+        var k = 'cts_' + u.course + '_u' + Number(u.unit) + '_level', cur = get(k);
+        if (!(cur in UR) || UR[cur] < UR[u.track]) set(k, u.track);
+      });
+    }
     (state.completions || []).forEach(function (c) {
       if (!c || !c.code) return;
       var lists = { mdiv: 'cts_mdiv_done_codes', thm: 'cts_thm_done_codes', assoc: 'cts_assoc_done_codes', jts: 'cts_jts_done_codes' };
