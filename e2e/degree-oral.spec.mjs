@@ -16,7 +16,7 @@
  */
 import { test, expect } from './fixtures.mjs';
 import fs from 'node:fs';
-import { BASE, db, record, person, priorCourses, catalog } from './lib/site.mjs';
+import { BASE, db, record, person, priorCourses, catalog, siteFetch } from './lib/site.mjs';
 import { signUp } from './lib/student.mjs';
 
 test.use({
@@ -45,7 +45,7 @@ const MAIN = () => `${++said}. In my own words: the course taught that God's Wor
 const FOLLOW = () => `${++said}. Because the course showed it from Scripture, and I have seen it lived out in my own church. [[met]]`;
 
 const api = async (p, body) => {
-  const r = await fetch(`${BASE}/api${p}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await siteFetch(`${BASE}/api${p}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   return { status: r.status, body: await r.json().catch(() => null) };
 };
 

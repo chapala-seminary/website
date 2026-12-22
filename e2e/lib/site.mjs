@@ -44,9 +44,29 @@ export function db(sql) {
 }
 export const rows = (sql) => db(sql)[0];
 
+/** fetch() for the suite's own calls to the Worker, outside the browser.
+ *
+ *  Node's fetch keeps the connection open for the next call. When a journey
+ *  then blocks for a few seconds in db() (a wrangler process, run
+ *  synchronously), the local Worker closes that idle connection, and the next
+ *  call on it fails with "fetch failed / SocketError: other side closed"
+ *  before the request is read (degree-oral.spec.mjs, CI on #809, #658, #807,
+ *  22 Dec 2026). That is the test's connection going stale, not the site
+ *  failing, so such a call is sent once more on a new connection. Any other
+ *  failure, and any HTTP answer, is returned as it is. */
+export async function siteFetch(url, init) {
+  try {
+    return await fetch(url, init);
+  } catch (e) {
+    const code = e?.cause?.code;
+    if (!(e instanceof TypeError) || !(code === 'UND_ERR_SOCKET' || code === 'ECONNRESET')) throw e;
+    return fetch(url, init);
+  }
+}
+
 /** The student's record as the browser receives it. */
 export async function record(code) {
-  const r = await fetch(`${BASE}/api/student/${encodeURIComponent(code)}`);
+  const r = await siteFetch(`${BASE}/api/student/${encodeURIComponent(code)}`);
   if (!r.ok) throw new Error(`record ${code}: HTTP ${r.status}`);
   return r.json();
 }
