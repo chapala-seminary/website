@@ -1757,6 +1757,7 @@
       var block = "";
       if (!split) block += "<h3>" + bi({ en: "Short Answer", es: "Respuesta Corta", fr: "Réponse courte" }) + "</h3>";
       block += '<p class="small cts-ai-note">' + bi(saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      block += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
       sa.forEach(function (q, i) {
         var res = live.saRes[q.qid], banked = !!(res && res.banked);
         var closed = !!res || live.status !== "ready" || !!lockedMinutes() || unitPassed;
