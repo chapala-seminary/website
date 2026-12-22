@@ -25,6 +25,8 @@ function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectA
     lockedMinutes: () => 0,
     cannotPass: () => (doomed ? { en: 'synthetic' } : null),
     saCounts: () => true,
+    // a master's sitting: no reflection answers go with the submit (#805)
+    writtenOwn: () => null,
     renderQuestions: () => {},
     saveState: () => { log.saves++; },
     trouble: (r) => { log.errors.push(r); state.live.working = ''; },
