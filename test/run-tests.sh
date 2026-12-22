@@ -99,6 +99,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
+node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary
 # folders, then the built test pages of any private bank installed.
 node test/private-readings.test.mjs dist
