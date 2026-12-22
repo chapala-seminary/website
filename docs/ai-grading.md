@@ -229,7 +229,7 @@ The rules:
   date, number or reason is not grounds for "not made" unless the rubric
   point itself is that item. The model must back each point it claims with
   one short contiguous quote (at most 15 words) of the student's own words;
-  how the server checks it, and the one repair call, are in section 8. "partly" counts as not met. Passing is 9 of 10 met. A "met" answer is banked
+  how the server checks it, and the one repair call, are in section 8. "partly" counts as not met. Passing is 8 of 10 met (Dr. Cook, 21 Dec 2026; it was 9 of 10 until then — `worker/grading/rules.js` `needSa`). A "met" answer is banked
   across attempts, so a retake asks only for the rest.
 - **What each track must pass:**
 
@@ -1017,7 +1017,7 @@ For Narrative and WiseSpeak the page's `rubricEn` text (what a strong answer
 holds) is the model answer.
 
 **Thresholds** are the engines' own, and are the server's: multiple choice
-90% (18 of 20), fill-ins 9 of 10, short answers 9 of 10; Certificate: multiple
+90% (18 of 20), fill-ins 9 of 10, short answers 8 of 10 (9 of 10 before 21 Dec 2026); Certificate: multiple
 choice; Associate: and fill-ins; Th.M./M.Div.: and short answers. What changes is
 how a short answer is judged: at least 15 words (was 100 or 120 characters) and
 the AI against the rubric (was 3 keywords). Lock after a failed unit: 15 minutes

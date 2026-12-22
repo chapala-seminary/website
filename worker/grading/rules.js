@@ -32,6 +32,12 @@ export function earliestSubmit(track, type, startedAt, now = Date.now()) {
 }
 export const lockMinutes = (track) => (isMasters(track) ? LOCK_MASTERS_MIN : LOCK_OTHER_MIN);
 export const need = (total) => Math.ceil(total * PASS_RATIO);
+/* A unit's short answers on the master's tracks (Th.M., M.Div., JTS): 8 of 10
+   fully met (Dr. Cook, 21 Dec 2026; it was 9 of 10, the same 90% as the other
+   parts). Multiple choice and fill-ins stay at 90%. Integer arithmetic, so 10
+   gives exactly 8. Finals, orals and textbook/reading tests set their own marks. */
+export const SA_PASS_TENTHS = 8;
+export const needSa = (total) => Math.ceil((total * SA_PASS_TENTHS) / 10);
 
 /* What each track must pass. Certificate: multiple choice. Associate: and
    fill-in. Th.M. and M.Div.: and short answer. The track is the stored
@@ -55,8 +61,8 @@ export function requirements(track, totals, meta) {
     return { mc: { total: 0, need: 0 }, fill: { total, need: Math.min(meta.pass, total) }, sa: { total: 0, need: 0 } };
   }
   const c = counts(track);
-  const part = (on, total) => ({ total, need: on && total > 0 ? need(total) : 0 });
-  return { mc: part(c.mc, totals.mc), fill: part(c.fill, totals.fill), sa: part(c.sa, totals.sa) };
+  const part = (on, total, n = need) => ({ total, need: on && total > 0 ? n(total) : 0 });
+  return { mc: part(c.mc, totals.mc), fill: part(c.fill, totals.fill), sa: part(c.sa, totals.sa, needSa) };
 }
 
 /** state: { mcRight, mcBanked, fillRight, fillPending, saMet, saPending, mcPending }

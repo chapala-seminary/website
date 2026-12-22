@@ -332,7 +332,7 @@ for (let i = 0; i < 10; i++) await m.locator(`textarea[data-sa="${i}"]`).fill(es
 const before = Date.now();
 await m.locator('#submitExamBtn').click();
 ok(await waitText(m, 'Not yet', 60000), 'five of ten short answers met: the server fails the attempt');
-ok(/short answer 5\/10, need 9/.test(await body(m)), "the page's score line comes from the server's scores", (await body(m)).match(/Not yet[^\n]*/)?.[0]);
+ok(/short answer 5\/10, need 8/.test(await body(m)), "the page's score line comes from the server's scores", (await body(m)).match(/Not yet[^\n]*/)?.[0]);
 {
   const lock = lockMs(await ls(m, 'cts_john_u1_sa_lock')) + (Date.now() - before);
   ok(lock > 13 * 60000 && lock < 16 * 60000, "the master's 15-minute lock is mirrored into cts_john_u1_sa_lock (multiple choice kept)", lock);
@@ -387,10 +387,10 @@ ok(await has(m, '.question[data-fill="0"] .feedback-text', 'Kept from your earli
   && await m.locator('button[data-fill-check="0"]').count() === 0
   && (await m.locator('input[data-fill="0"]').inputValue()).trim().length > 0,
   'a fill-in answered right is kept on the retake, with its answer and no Check button');
-const hints2 = { 5: '[[met]]', 6: '[[met]]', 7: '[[met]]', 8: '[[error]] [[met]]', 9: '[[not_met]]' };
+const hints2 = { 5: '[[met]]', 6: '[[met]]', 7: '[[not_met]]', 8: '[[error]] [[met]]', 9: '[[not_met]]' };
 for (const i of [5, 6, 7, 8, 9]) await m.locator(`textarea[data-sa="${i}"]`).fill(essay(hints2[i]));
 await m.locator('#submitExamBtn').click();
-ok(await waitText(m, 'Submitted — grading pending.', 60000), 'eight met and one the model could not grade: the attempt is pending');
+ok(await waitText(m, 'Submitted — grading pending.', 60000), 'seven met and one the model could not grade: the attempt is pending (8 of 10 needed)');
 {
   const q = q1(`SELECT a.status, (SELECT COUNT(*) FROM grade_queue) AS queued FROM attempts a WHERE a.student_id = '${codeM}' ORDER BY a.rowid DESC LIMIT 1`)[0];
   ok(q.status === 'pending' && q.queued >= 1, 'D1: the attempt is pending, with the answer in the grade queue', q);
@@ -429,7 +429,7 @@ await dm.ctx.close();
   await p.locator('#cts-track-ctl .tg').click();
   await Promise.all([p.waitForEvent('load'), p.locator('#cts-track-ctl [data-t="mdiv"]').click()]);
   await p.waitForFunction(() => window.CTS_ENGINE?.live()?.status === 'ready');
-  ok(await p.evaluate(id => CTS_ENGINE.live().attemptId === id && CTS_ENGINE.live().S.track === 'mdiv' && CTS_ENGINE.live().S.needs.sa === 9, id), 'track change: server resumes the same sitting with master’s requirements');
+  ok(await p.evaluate(id => CTS_ENGINE.live().attemptId === id && CTS_ENGINE.live().S.track === 'mdiv' && CTS_ENGINE.live().S.needs.sa === 8, id), 'track change: server resumes the same sitting with master’s requirements');
   ok(!(await has(p, '.cts-ai-note', 'not graded')), 'track change: reflection notice disappears');
   ok(await p.locator('textarea[data-sa="3"]').inputValue() === 'Synthetic short response', 'track change: saved written answer survives the reload');
   await p.locator('#submitExamBtn').click();
