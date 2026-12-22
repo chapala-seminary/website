@@ -269,7 +269,14 @@ export function buildLanguagePages(dir) {
   checkRoomDictionary();
   for (const l of DICTIONARY_LANGUAGES) {
     const n = reportMisses(l);
-    if (n) console.log(`[cts-language-pages] ${l}: ${n} interface text(s) still English; see .astro/interface-missing-${l}.json`);
+    if (!n) continue;
+    console.log(`[cts-language-pages] ${l}: ${n} interface text(s) still English; see .astro/interface-missing-${l}.json`);
+    // Listed in the log too, so a translator can read them from a CI run
+    // without building locally (the full build needs more memory than a
+    // small machine has).
+    const missing = JSON.parse(fs.readFileSync(`.astro/interface-missing-${l}.json`, 'utf8'));
+    for (const [text, files] of Object.entries(missing).slice(0, 60))
+      console.log(`[cts-language-pages]   ${l} missing: ${JSON.stringify(text)} (${files[0]})`);
   }
   // Spanish aliases follow the existing inclusion policy. Untranslated and
   // draft French pages are not indexed; only the French home page is listed.
