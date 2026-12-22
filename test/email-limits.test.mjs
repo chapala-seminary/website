@@ -148,6 +148,12 @@ test('the student code in the header, and the older form in the address', async 
   assert.equal(viaHeader.status, 200);
   assert.equal(viaHeader.body.status, 'open');
   assert.deepEqual(viaHeader, viaAddress);
+  // the review of a passed attempt: the code in the header, or in the body as pages send it
+  const review = (o) => s.call('POST', '/api/attempt/attempt-0001/review', o);
+  assert.equal((await review({ code, body: { written: {} } })).status, 200);
+  assert.deepEqual(await review({ code, body: { written: {} } }), await review({ body: { code, written: {} } }));
+  assert.equal((await review({ code: other, body: { written: {} } })).status, 404);
+  assert.equal((await review({ body: { written: {} } })).status, 400);
   for (const r of [await s.call('GET', '/api/assignment?slug=otspaper', { code }), await s.call('GET', `/api/assignment?code=${code}&slug=otspaper`)]) {
     assert.equal(r.status, 200); assert.equal(r.body.slug, 'otspaper');
   }

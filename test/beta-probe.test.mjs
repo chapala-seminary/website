@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { checkBeta, EXPECTED } from '../tools/check-beta-activation.mjs';
-assert.equal(EXPECTED, 71, '79 staged tests less the eight awaiting faculty review');
+// 71 (79 staged less the eight awaiting faculty review) until Dr. Cook dated every
+// test on 20 Dec 2026; since then none is left to the beta cutoff.
+assert.equal(EXPECTED, 0, 'no undated test is left to the beta cutoff');
 const expected = '1234abcd';
-const policy = { ok: true, requiredFrom: Object.fromEntries(Array.from({ length: EXPECTED }, (_, i) => ['test' + i, '2026-10-13T00:00:00Z'])) };
+const policy = { ok: true, requiredFrom: {} };
 const calls = [];
 const response = url => new Response(url.includes('version.txt') ? `2026-10-14 ${expected}` : JSON.stringify(policy));
 await checkBeta(expected, async url => { calls.push(url); return response(url); }, async () => {});
@@ -22,7 +24,7 @@ for (const failure of ['wrong-release', 'bad-policy', 'server-error', 'not-found
     if (failure === 'server-error') return new Response('', { status: 500 });
     if (failure === 'wrong-release') return new Response('2026-10-14 oldbuild');
     if (url.includes('version.txt')) return response(url);
-    return new Response(JSON.stringify({ ok: true, requiredFrom: {} }));
+    return new Response(JSON.stringify({ ok: true, requiredFrom: { stray: '2026-10-13T00:00:00Z' } }));
   }, async () => {}));
   assert.ok(calls.every(url => !url.includes('.workers.dev')), 'a real release or policy failure must not be hidden by fallback');
 }
@@ -34,4 +36,4 @@ await assert.rejects(checkBeta(expected, async url => {
     : new Response('', { status: 404 });
 }, async () => {}), /chapala-seminary-beta\.chapalatheological\.workers\.dev.*HTTP 404/);
 assert.equal(calls.filter(url => url.includes('.workers.dev')).length, 10, 'an unavailable fallback cannot count as success');
-console.log('PASS — beta probe verifies the candidate and its 71 requirements; challenge fallback succeeds and stale release, bad policy and HTTP 500 fail.');
+console.log('PASS — beta probe verifies the candidate and that no test is left to the beta cutoff; challenge fallback succeeds and stale release, bad policy and HTTP 500 fail.');

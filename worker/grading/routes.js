@@ -6,6 +6,8 @@
  *   POST /api/attempt/<id>/submit settle the attempt: credit, or the lockout
  *   GET  /api/attempt/<id>        where the attempt stands (collect pending results);
  *                                 the code in the x-cts-code header, or ?code= from an older page
+ *   POST /api/attempt/<id>/review the same, with the student's own reflections
+ *                                 (`written`), for the model answers they earned
  *   POST /api/appeal              ask a person to look at a result again
  *   POST /api/shadow              the production trial: grade and record, change nothing
  *
@@ -45,6 +47,8 @@ export async function gradingRoute(path, method, request, env, ctx, h) {
     return await guard(() => followupAnswerRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf, loadKeys }));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/submit$/.exec(path)) && method === 'POST')
     return await guard(() => submit(request, env, h, m[1]));
+  if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/review$/.exec(path)) && method === 'POST')
+    return await guard(() => review(request, env, h, m[1]));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})$/.exec(path)) && method === 'GET')
     return await guard(() => collect(request, env, h, m[1]));
   return null;
@@ -268,19 +272,44 @@ async function submit(request, env, h, attemptId) {
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, attemptId);
   if (!attempt) return attemptGone(h);
-  if (attempt.status !== 'open') return h.json(await view(env, attempt));
+  const written = writtenOf(b);
+  if (attempt.status !== 'open') return h.json(await view(env, attempt, written));
   const scope = await loadScope(env, attempt.scope);
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
   if (crossVersionLock) return familyLockReply(h, crossVersionLock);
   const earliest = scope && env.MASTERS_PACE !== 'off' ? earliestSubmit(attempt.track, scope.type, attempt.started_at) : null;
   if (earliest) return h.json({ error: 'too soon to submit this test', earliest }, 425);
-  const r = await settle(env, attempt.id, { submitting: true });
+  const r = await settle(env, attempt.id, { submitting: true, written });
   return h.json(r.result);
 }
 
-async function view(env, attempt) {
+/* The student's own short answers on a track where they are not graded,
+   { qid: text }, sent so the server can tell which model answers were earned
+   (attempts.js modelAnswersOf). Read, never stored. */
+const MAX_WRITTEN = 40;
+function writtenOf(b) {
+  const w = b && b.written;
+  if (!w || typeof w !== 'object' || Array.isArray(w)) return null;
+  const out = {};
+  for (const [q, t] of Object.entries(w).slice(0, MAX_WRITTEN)) if (typeof q === 'string' && typeof t === 'string') out[q] = t.slice(0, MAX_SA_CHARS + 1);
+  return out;
+}
+
+async function view(env, attempt, written = null) {
   const scope = await loadScope(env, attempt.scope);
-  return await resultOf(env, attempt, scope);
+  return await resultOf(env, attempt, scope, undefined, { written });
+}
+
+/* POST /api/attempt/<id>/review: where the attempt stands, as GET says, and
+   the model answers of a passed reflection attempt for the questions the
+   student answered in `written`. Changes nothing. */
+async function review(request, env, h, attemptId) {
+  const b = await h.body(request);
+  const student = await studentFor(env, h, h.headerCode(request) ?? b.code);
+  if (!student) return noStudent(h);
+  const attempt = await ownAttempt(env, h, student, attemptId);
+  if (!attempt) return attemptGone(h);
+  return h.json(await view(env, attempt, writtenOf(b)));
 }
 
 async function collect(request, env, h, attemptId) {

@@ -26,8 +26,8 @@ async function open(c, track, count, textbook=false, existing=false, assoc=false
   };
   if(assoc) seed.cts_goal='assoc';
   // From 1 Dec 2026 a master's completion also needs the course's ministry paper
-  // (src/data/required-from.json); "textbook passed" here means everything required is done.
-  if(textbook) { seed[`cts_textbook_${c.slug}_passed`]='2026-10-10'; seed[`cts_textbook_${c.slug}paper_passed`]='2026-12-01'; }
+  // and, from 21 Dec 2026, its readings test (src/data/required-from.json); "textbook passed" here means everything required is done.
+  if(textbook) { seed[`cts_textbook_${c.slug}_passed`]='2026-10-10'; seed[`cts_textbook_${c.slug}paper_passed`]='2026-12-01'; seed[`cts_textbook_${c.slug}readings_passed`]='2026-12-21'; }
   await ctx.addInitScript(s=>{if(!sessionStorage.getItem('seeded')) {for(const [k,v] of Object.entries(s))localStorage.setItem(k,v); sessionStorage.setItem('seeded','1');}},seed);
   await ctx.route('**/*', route=> new URL(route.request().url()).origin===new URL(BASE).origin ? route.continue():route.abort());
   const page = await ctx.newPage();
@@ -63,7 +63,7 @@ try {
       await page.goto(`${BASE}/${c.page}`,{waitUntil:'load'});
       // A later textbook pass catches up on reload, without another unit exam.
       if(!pass) {
-        await page.evaluate(slug=>{localStorage.setItem(`cts_textbook_${slug}_passed`,'2026-10-10'); localStorage.setItem(`cts_textbook_${slug}paper_passed`,'2026-12-01');},c.slug);
+        await page.evaluate(slug=>{localStorage.setItem(`cts_textbook_${slug}_passed`,'2026-10-10'); localStorage.setItem(`cts_textbook_${slug}paper_passed`,'2026-12-01'); localStorage.setItem(`cts_textbook_${slug}readings_passed`,'2026-12-21');},c.slug);
         await page.reload({waitUntil:'load'});
         await expectCredit(page,c,track,true);
         if(c.code==='COUNSELING') {assert.equal(await page.locator('#cts-cn-hold').isVisible(),false,'COUNSELING: note gone after the pass'); checks++;}

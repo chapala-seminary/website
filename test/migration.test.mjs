@@ -1,8 +1,6 @@
 // Returning students from the old site: their browser is the only complete
-// record of what they finished (Dr. Cook's review, 29 Sept 2026, items 4-5:
-// the old "CTS Completions" Sheet has 26 rows, none for two of these three).
-// Three students modelled on the ones in Dr. Cook's tracker, with invented
-// names: each browser is seeded the way the old site left it, opens the new
+// record of what they finished (Dr. Cook's review, 29 Sept 2026, items 4-5).
+// Four invented students, one or two at each level: each browser is seeded the way the old site left it, opens the new
 // site once, and the record the seminary ends up with is checked --
 // units, completed courses, the level of each, the foundation count, the
 // catalog, program progress, degree eligibility, no duplicates, and exactly
@@ -35,8 +33,9 @@ const roster = async () => (await fetch(`${BASE}/staff/students.json`, { headers
 /* A browser as the old site left it. `recorded`: courses whose certificate page
    was opened, so the old site wrote their code (and sent a notice); `unrecorded`:
    every unit passed, certificate page never opened -- no code, no notice.
-   `mdiv`: codes the old certificate pages also put on the M.Div. list. */
-function oldBrowser({ name, track, goal, recorded, unrecorded, mdiv = [] }) {
+   `mdiv`: codes the old certificate pages also put on the M.Div. list;
+   `tests`: required textbook and reading tests passed. */
+function oldBrowser({ name, track, goal, recorded, unrecorded, mdiv = [], tests = [] }) {
   const seed = {
     cts_student: JSON.stringify({ name, email: `${name.split(' ')[0].toLowerCase()}@example.test`, country: 'MX', track, ...(goal ? { goal } : {}) }),
     cts_track: track, ...(goal ? { cts_goal: goal } : {}),
@@ -44,6 +43,7 @@ function oldBrowser({ name, track, goal, recorded, unrecorded, mdiv = [] }) {
     cts_degree_courses: JSON.stringify(recorded.map((c) => catalog.completions[c].name)),
   };
   if (mdiv.length) seed.cts_mdiv_done_codes = JSON.stringify(mdiv);
+  for (const t of tests) seed[`cts_textbook_${t}_passed`] = '2026-12-21';
   const units = {};
   for (const code of [...recorded, ...unrecorded]) {
     if (code === 'WISESPEAK') {                        // Preaching as it was: nine units, before unit 7 was added
@@ -125,11 +125,11 @@ async function run(label, spec, expect) {
   await ctx.close();
 }
 
-// Paul: Certificate of Ministry. Eight courses reached the inbox; OT Survey,
-// NT Survey and Preaching were finished but never recorded, so his catalog
+// Student A: Certificate of Ministry. Eight courses were recorded; OT Survey,
+// NT Survey and Preaching were finished but never recorded, so the catalog
 // stayed locked. Evangelism's progress is under its old storage names.
-await run('Paul', {
-  name: 'Paulo Migrante', track: 'cert',
+await run('Student A', {
+  name: 'Alfa Learner', track: 'cert',
   recorded: ['CTSST', 'CTSCH', 'CTSEVANGELISM', 'CTSPM', 'CTSDEACONFAMILYMINISTRY', 'CTSJOSH', 'CTSPENT', 'CTSPSALMS'],
   unrecorded: ['CTSOTS', 'CTSNT', 'WISESPEAK'],
 }, {
@@ -138,27 +138,61 @@ await run('Paul', {
   degrees: { certificate: false, associate: false },
 });
 
-// Ignacio: Associate of Divinity, 25 courses; only 11 were ever recorded.
-const IG_REC = ['CTSBIBLE', 'CTSOTS', 'CTSST', 'CTSJOSH', 'CTSLOC', 'CTS1PETER', 'CTSGENESIS', 'CTSBIBLECHARACTERS', 'CTSBIBLECHARACTERS2', 'CTSPENTECOSTAL', 'CTSAPOL'];
-const IG_UNREC = ['CTSNT', 'CTSEVANGELISM', 'CTSPM', 'CTSCH', 'WISESPEAK', 'CTSACTS', 'CTSMATT', 'CTSROMANS', 'CTSJOHN', 'CTSPSALMS', 'CTSGALATIANS', 'CTSREV', 'CTSHS', 'CTSCULTS'];
-await run('Ignacio', { name: 'Ignacio Migrante', track: 'cert', goal: 'assoc', recorded: IG_REC, unrecorded: IG_UNREC }, {
+// Student B: Associate of Divinity, 25 courses; only 11 were ever recorded.
+const B_REC = ['CTSBIBLE', 'CTSOTS', 'CTSST', 'CTSJOSH', 'CTSLOC', 'CTS1PETER', 'CTSGENESIS', 'CTSBIBLECHARACTERS', 'CTSBIBLECHARACTERS2', 'CTSPENTECOSTAL', 'CTSAPOL'];
+const B_UNREC = ['CTSNT', 'CTSEVANGELISM', 'CTSPM', 'CTSCH', 'WISESPEAK', 'CTSACTS', 'CTSMATT', 'CTSROMANS', 'CTSJOHN', 'CTSPSALMS', 'CTSGALATIANS', 'CTSREV', 'CTSHS', 'CTSCULTS'];
+await run('Student B', { name: 'Bravo Learner', track: 'cert', goal: 'assoc', recorded: B_REC, unrecorded: B_UNREC }, {
   unlocked: true, foundation: 7, progress: '25/25',
-  levels: Object.fromEntries([...IG_REC, ...IG_UNREC].map((c) => [c, 'assoc'])),
+  levels: Object.fromEntries([...B_REC, ...B_UNREC].map((c) => [c, 'assoc'])),
   degrees: { certificate: true, associate: true, thm: false },
 });
 
-// Ken: M.Div. Eleven courses at the master's level (the Sheet has Joshua and
-// Psalms at M.Div.), eleven finished earlier at the certificate level, and Acts
-// finished on the M.Div. track but never recorded.
-const KEN_MDIV = [...FOUNDATION, 'CTSJOSH', 'CTSPSALMS', 'CTSHERMENEUTICS', 'CTSMATT'];
-const KEN_CERT = ['CTSBIBLE', 'CTSLOC', 'CTS1PETER', 'CTSGENESIS', 'CTSBIBLECHARACTERS', 'CTSPENTECOSTAL', 'CTSAPOL', 'CTSJOHN', 'CTSROMANS', 'CTSGALATIANS', 'CTSREV'];
-await run('Ken', { name: 'Kenneth Migrante', track: 'mdiv', recorded: [...KEN_MDIV, ...KEN_CERT], unrecorded: ['CTSACTS'], mdiv: KEN_MDIV }, {
+// Student C: M.Div. Eleven courses at the master's level, eleven finished earlier at the certificate level, and Acts
+// finished on the M.Div. track but never recorded. Since 21 Dec 2026 a master's
+// completion of Acts also needs its textbook and readings tests (Dr. Cook,
+// 20 Dec 2026), so Student C has passed both; Student D, below, has not.
+const C_MDIV = [...FOUNDATION, 'CTSJOSH', 'CTSPSALMS', 'CTSHERMENEUTICS', 'CTSMATT'];
+const C_CERT = ['CTSBIBLE', 'CTSLOC', 'CTS1PETER', 'CTSGENESIS', 'CTSBIBLECHARACTERS', 'CTSPENTECOSTAL', 'CTSAPOL', 'CTSJOHN', 'CTSROMANS', 'CTSGALATIANS', 'CTSREV'];
+await run('Student C', { name: 'Charlie Learner', track: 'mdiv', recorded: [...C_MDIV, ...C_CERT], unrecorded: ['CTSACTS'], mdiv: C_MDIV, tests: catalog.courses.acts.tests }, {
   unlocked: true, foundation: 7, progress: '12/30',
-  levels: { ...Object.fromEntries(KEN_MDIV.map((c) => [c, 'mdiv'])), ...Object.fromEntries(KEN_CERT.map((c) => [c, 'cert'])), CTSACTS: 'mdiv' },
+  levels: { ...Object.fromEntries(C_MDIV.map((c) => [c, 'mdiv'])), ...Object.fromEntries(C_CERT.map((c) => [c, 'cert'])), CTSACTS: 'mdiv' },
   degrees: { certificate: true, associate: false, thm: false, mdiv: false },   // 12 master's-level: not yet 15 for the Th.M. or 25 for the Associate
 });
 
+// Student D: Student C's history, but without the two tests of her unrecorded Acts. She
+// owes those tests and nothing else: every course already recorded stays, at its
+// own level (the Certificate ones too, though their courses have the same new
+// tests), every Acts unit is kept, and passing the tests records Acts with no
+// unit taken again.
+{
+  const recorded = [...C_MDIV, ...C_CERT], owed = catalog.courses.acts.tests;
+  const { seed, units } = oldBrowser({ name: 'Delta Learner', track: 'mdiv', recorded, unrecorded: ['CTSACTS'], mdiv: C_MDIV });
+  const unitTotal = Object.values(units).reduce((a, b) => a + b, 0);
+  const ctx = await browser.newContext({ extraHTTPHeaders: { 'x-test-grading-mode': 'shadow' } });
+  await ctx.addInitScript((s) => {
+    if (localStorage.getItem('cts_student')) return;
+    for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v);
+  }, seed);
+  const look = async (label, want) => {
+    const { p } = await visit(ctx);
+    const local = await p.evaluate(() => ({ done: JSON.parse(localStorage.getItem('cts_done_codes') || '[]'), code: localStorage.getItem('cts_student_code') }));
+    const st = await (await fetch(`${BASE}/api/student/${local.code}`)).json();
+    const held = Object.fromEntries((st.completions || []).map((c) => [c.code, c.track]));
+    const sorted = (a) => JSON.stringify([...a].sort());
+    ok(sorted(local.done) === sorted(Object.keys(want)), `Student D, ${label}: the browser holds ${Object.keys(want).length} courses`, local.done.join(' '));
+    ok(sorted(Object.entries(held).map(String)) === sorted(Object.entries(want).map(String)), `Student D, ${label}: the record holds the same, each at its own level`, JSON.stringify(held));
+    ok((st.progress || []).length === unitTotal, `Student D, ${label}: every unit passed is held, Acts included (${(st.progress || []).length} of ${unitTotal})`);
+    return p;
+  };
+  const kept = { ...Object.fromEntries(C_MDIV.map((c) => [c, 'mdiv'])), ...Object.fromEntries(C_CERT.map((c) => [c, 'cert'])) };
+  ok(owed.length === 2 && owed.every((t) => Date.parse(catalog.textbooks[t].requiredFrom) <= Date.now()), 'Acts has two required tests, both in force', JSON.stringify(owed));
+  const p = await look('tests still to pass', kept);
+  await p.evaluate((ts) => ts.forEach((t) => localStorage.setItem(`cts_textbook_${t}_passed`, '2026-12-22')), owed);
+  await look('tests passed', { ...kept, CTSACTS: 'mdiv' });
+  await ctx.close();
+}
+
 await browser.close();
 console.log(`${checks} assertions on returning students from the old site`);
-if (!fails.length) console.log('PASS — Paul, Ignacio and Ken arrive with their whole record, at the right level, told once.');
+if (!fails.length) console.log('PASS — Student A, Student B and Student C arrive with their whole record, at the right level, told once; Student D owes only her two tests.');
 else { console.log(`FAIL — ${fails.length}:`); fails.forEach((f) => console.log('  ' + f)); process.exitCode = 1; }

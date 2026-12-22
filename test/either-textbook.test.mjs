@@ -94,7 +94,9 @@ ok(A.textbookShortfall(CODE, 'mdiv', [], ctx([{ code: CODE, track: 'mdiv', compl
 {
   const { activatedTests } = await import('../worker/test-activation.js');
   const on = activatedTests({ MASTER_TESTS_ACTIVATION: '2026-10-15T05:17:56.813Z' });
-  ok(NEW in on && READ in on, 'the activation default covers the Jones test and the reading test', Object.keys(on).filter((s) => catalog.textbooks[s].code === CODE));
+  // (or, since Dr. Cook dated every test on 20 Dec 2026, each carries its own date)
+  const covered = (s) => s in on || typeof catalog.textbooks[s].requiredFrom === 'string';
+  ok(covered(NEW) && covered(READ), 'the activation default or its own date covers the Jones test and the reading test', Object.keys(on).filter((s) => catalog.textbooks[s].code === CODE));
   ok(!(OLD in on), 'and no longer the Trumbull test, which is not a requirement of its own');
 }
 

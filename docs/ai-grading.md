@@ -331,8 +331,9 @@ like `/api/sync`, plus a per-student cap of 150 graded items an hour (429).
 | `POST /api/attempt` | `{ code, scope, lang }` | `{ attemptId, track, needs: {mc, fill, sa}, banked: { mc: bool, fill: [qid], sa: [qid] }, answered: {qid: {verdict, feedback, choice?}}, lock: {until, kind} \| null, items: { mc: [{qid, why?}], fill: [qid], sa: [qid] }, disclosure } }` (`why` only when `disclosure` is `review`) |
 | `POST /api/mc` | `{ code, attemptId, qid, choice }` | `{ right, choice }` (the stored choice; no key while the attempt is open) |
 | `POST /api/grade` | `{ code, attemptId, items: [{qid, answer}] }` | `{ items: [{ qid, verdict, feedback, points? }] }` |
-| `POST /api/attempt/<id>/submit` | `{ code }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
+| `POST /api/attempt/<id>/submit` | `{ code, written? }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
 | `GET /api/attempt/<id>` | the code in the `x-cts-code` header (`?code=` from an older page) | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `POST /api/attempt/<id>/review` | `{ code, written }` (the code may come in the `x-cts-code` header instead) | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
 | `POST /api/appeal` | `{ code, gradeId, note }` | `{ ok }`. At most 3 open per student. Only for `not_met`, `partly` or `wrong` written answers. |
 | `POST /api/shadow` | `{ code, scope, lang, answers: [{qid, answer, choice?}], clientResult }` | `{ ok }`, returned at once; the work runs in `ctx.waitUntil` |
 
@@ -768,12 +769,18 @@ that breaks the agreement fails the suite.
   `scores` as `{ mc: {right,total,need,banked}, fill: {...}, sa: {...} }`;
   `lock`; `unitDone`; `courseDone` (true is what makes the browser write
   `cts_done_codes` through `cts-record.js`; `unitDone` is not read); `answered`.
-- **`models`** in a submit or GET reply: `{ qid: {en,es,fr} }` for the short
-  answers of the attempt, sent only once the attempt has PASSED, and only on a
-  track where written answers do not count (Certificate, Associate). Never after
-  a failed attempt, whose model answers would be copied into the retake. The
-  page shows a model answer beside a short answer the student wrote, and not
-  beside one left empty.
+- **`models`** in a submit or `POST /api/attempt/<id>/review` reply:
+  `{ qid: {en,es,fr} }`, sent only once the attempt has PASSED, only on a
+  track where written answers do not count (Certificate, Associate), and only
+  for a question the student answered in their own words. The page sends those
+  answers as `written: { qid: text }`; the server checks each (ten words and
+  fifty characters, and not the question pasted back) and stores none of them.
+  `GET /api/attempt/<id>` and `POST /api/attempt` never carry `models`. Never
+  after a failed attempt, whose model answers would be copied into the retake.
+  Until 21 Dec 2026 a Certificate pass sent every model answer, written or
+  not, and only the page hid the ones beside an empty box. Anyone can switch to
+  the Certificate track, so master's students passed units there with nothing
+  written and pasted the model answers into their graded sitting (issue #631).
 - **`reviews`** in a submit or GET reply of a textbook or reading test that
   passed: `{ qid: { paragraphs, kind, heading, href, lang } }`, the teaching
   passage for each question missed (`tools/exam-review.mjs`). A live build
@@ -783,7 +790,9 @@ that breaks the agreement fails the suite.
   failed attempt the page lists the questions missed with a link to the book,
   and no passage. A shadow build keeps the old per-page script.
 - **A unit already passed, opened again** asks `GET /api/attempt/<id>` for the
-  attempt that passed it, and shows its review.
+  attempt that passed it, and shows its review. On a reflection track with
+  answers written, it asks `POST /api/attempt/<id>/review` with them instead,
+  for their model answers.
 - **`POST /api/appeal`** is sent `{ code, gradeId, attemptId, qid, note }`. The
   Worker acts on `gradeId`, and finds the answer from `attemptId` + `qid` if
   `gradeId` is missing. 429 means three are open.
