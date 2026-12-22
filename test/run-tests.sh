@@ -46,6 +46,8 @@ node --test correspondence/test/*.test.mjs
 # Faculty-review World Library catalog; counts, URLs, filters, accessibility.
 node --test test/world-library-v1.test.mjs
 node --test test/ethics-unit-links.test.mjs
+# No "[CHECK ...]", TBD or other note to the writer on any published page.
+node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
