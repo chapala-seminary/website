@@ -667,7 +667,9 @@ adds to or differs from the table above:
   answer from partly or not met to **met**, and a failed test to **passed**
   (`regrade-rules.js`, pinned by `test/regrade.test.mjs`); the SQL update
   repeats the guard. It never lowers, deletes or resets anything, and never
-  touches an open, pending, passed, shadow or oral attempt. A raised answer is
+  settles an open, pending, passed, shadow or oral attempt (an answer in an
+  open or pending unit test may be raised; that test is scored as usual later).
+  An answer with an open appeal, or in an oral, is left. A raised answer is
   recorded as an overturn is (`graded_by` human, the staff member's email, the
   AI's verdict and points kept in `points_json`, plus the reason), and every
   decision is a row in `regrade_log` (migration 0023). A test that now passes
@@ -685,9 +687,12 @@ adds to or differs from the table above:
   unit tests checked against today's pass rules). A staff member can also list
   answer ids (to met only) or attempt ids under a reason code of their own.
   A dry run (the default) writes nothing and reports counts by course and
-  reason; Apply needs a ticked box, works in batches (120 answers, 12 AI
-  re-grades, 30 attempt checks per press) and says what is left; pressing it
-  again changes nothing already done.
+  reason; Apply needs a ticked box, works in batches (300 answers, 24 AI
+  re-grades, 60 tests passed per press, units not yet credited first) and says
+  what is left; pressing it again changes nothing already done. A raised answer
+  counts in the student's later failed attempts at the same unit too, as every
+  met answer does. One AI call never holds two students' answers to the same
+  question, because the grader names its results by question.
 
 ## 10. Privacy
 

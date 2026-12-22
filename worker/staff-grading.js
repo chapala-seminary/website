@@ -646,7 +646,7 @@ function regradeReport(kit, rep) {
   const left = Object.entries(rep.left).map(([k, n]) => `${n} ${k}`).join(', ');
   return `<h2>${rep.mode === 'apply' ? 'Applied' : 'Dry run: nothing was changed'}</h2>
 <p>Answers ${rep.mode === 'apply' ? 'raised to met' : 'that would be raised to met'}: <strong>${rep.mode === 'apply' ? rep.upgraded.length : rep.answers.rule + rep.answers.list}</strong>.
- Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade now; Apply again)` : ''}.
+ Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade now; they are tried again on the next Apply)` : ''}.
  Failed tests that ${rep.mode === 'apply' ? 'now pass' : 'would pass'}: <strong>${rep.attempts.length}</strong>, of them units newly credited: <strong>${rep.attempts.filter((a) => a.newlyCredited).length}</strong> (the rest were passed later; only the record changes).
  A master's unit now needs ${rep.saRule} of 10 short answers met. Student emails sent: ${rep.studentEmails}.</p>
 ${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. Press Apply again until nothing is left.</p>` : ''}
@@ -655,7 +655,7 @@ ${courses.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.answers}</td>
 </tbody></table>
 <h3>By reason</h3><ul>${Object.entries(rep.byReason).map(([k, n]) => `<li>${esc(k)}: ${n}</li>`).join('') || '<li>nothing</li>'}</ul>
 <h3>Left as they are</h3><ul>${Object.entries(rep.skipped).map(([k, n]) => `<li>${esc(k)}: ${n}</li>`).join('') || '<li>nothing</li>'}</ul>
-${rep.refused.length ? `<h3>Refused</h3><ul>${rep.refused.map((r) => `<li>answer ${esc(String(r.gradeId))}: ${esc(r.why)}</li>`).join('')}</ul>` : ''}`;
+${rep.refused.length ? `<h3>Refused</h3><ul>${rep.refused.map((r) => `<li>${r.gradeId ? `answer ${esc(String(r.gradeId))}` : `attempt ${esc(r.attemptId)}`}: ${esc(r.why)}</li>`).join('')}</ul>` : ''}`;
 }
 
 async function regradeTab(env, kit, user, flash, body = '', f = {}) {

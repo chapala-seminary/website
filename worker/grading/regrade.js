@@ -10,7 +10,9 @@
  *   - a short answer from "partly" or "not met" to "met";
  *   - a submitted attempt from "failed" to "passed" (with the credit that follows).
  * It never lowers a verdict, never deletes, never re-opens or resets an attempt,
- * never touches an attempt that is open, pending, passed, shadow or oral.
+ * never settles an attempt that is open, pending, passed, shadow or oral. (An answer
+ * in an open or pending attempt may be raised, as an overturn may; that attempt is
+ * scored when its student submits it or its last answer is graded.)
  *
  * Reasons it knows how to find for itself (each is a reason code in the audit):
  *   grader-bug-16dec       answers the AI judged "met" but saved as "partly" after a
@@ -21,7 +23,7 @@
  *                          longer essential; asked of the AI again (normal grader) when a
  *                          missing essential point was reworded
  *   pass-rule-8of10        failed master's unit attempts that pass under the pass rules
- *                          as they are now (worker/grading/rules.js needSa, PR #798)
+ *                          as they are now (worker/grading/rules.js requirements())
  * A staff member may also give a list of answers to raise to "met", or attempts to
  * check again, under a reason code of their own.
  *
@@ -35,10 +37,10 @@
  * by its own job (#799). Course completions still record their notice to the
  * seminary's own inbox (worker/notify.js), as every completion does.
  */
-import { loadKeys, loadAttempt, loadScope, standing, settle, nowIso } from './attempts.js';
+import { loadKeys, loadScope, standing, settle, nowIso } from './attempts.js';
 import { rubricOf } from './prompt.js';
-import { evaluate, isMasters, requirements, need } from './rules.js';
-import { SEND_STUDENT_EMAIL, REASONS, LIMITS, BUG_FROM, BUG_TO, isUpgrade, isPassUpgrade, recheckable, decideBug, decideRubric, upgradeRecord, parseRequest } from './regrade-rules.js';
+import { evaluate, isMasters, requirements } from './rules.js';
+import { SEND_STUDENT_EMAIL, REASONS, LIMITS, BUG_FROM, BUG_TO, isUpgrade, isPassUpgrade, isOral, recheckable, decideBug, decideRubric, upgradeRecord, distinctRounds, parseRequest } from './regrade-rules.js';
 import { gradeBatch, CHUNK } from './model.js';
 import CHANGES from './regrade-changes.json';
 
@@ -48,9 +50,10 @@ export { SEND_STUDENT_EMAIL, REASONS, parseRequest };
 
 const all = async (env, sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results ?? [];
 const COLS = `g.id, g.attempt_id, g.student_id, g.qid, g.kind, g.lang, g.answer_text, g.verdict, g.points_json, g.graded_by, g.graded_at, g.rubric_version,
-  a.scope, a.status AS a_status, a.track, a.lang AS a_lang`;
-const NOT_LOGGED = `NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.grade_id = g.id AND l.reason = ?)
-  AND NOT EXISTS (SELECT 1 FROM appeals ap WHERE ap.grade_id = g.id AND ap.status = 'open')`;
+  a.scope, a.shadow, a.status AS a_status, a.track, a.lang AS a_lang,
+  EXISTS (SELECT 1 FROM appeals ap WHERE ap.grade_id = g.id AND ap.status = 'open') AS appeal_open,
+  EXISTS (SELECT 1 FROM appeals ap WHERE ap.grade_id = g.id AND ap.status = 'upheld') AS appeal_upheld`;
+const NOT_LOGGED = `NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.grade_id = g.id AND l.reason = ? AND l.action IN ('upgraded', 'kept'))`;
 
 export const courseOf = (scope) => String(scope || '').replace(/^[a-z]{1,2}:/, '').split('/')[0];
 
@@ -83,6 +86,10 @@ async function plan(env, { reasons, list, listReason }) {
   const keys = await loadKeys(env, [...new Set(candidates.map(([, r]) => r.qid))]);
   for (const [reason, row] of candidates) {
     if (seen.has(row.id)) continue;
+    if (isOral(row.scope)) { skip(reason, 'an oral exam'); continue; }
+    if (row.appeal_open) { skip(reason, 'an open appeal: decide it on the Appeals tab'); continue; }
+    // a person already ruled on this very grade; the fairer rubric is new since then, the grader bug is not
+    if (reason === 'grader-bug-16dec' && row.appeal_upheld) { skip(reason, 'a person upheld it on appeal'); continue; }
     const key = keys.get(row.qid)?.key;
     if (!key) { skip(reason, 'no key'); continue; }
     const change = (CHANGES['rubric-fairness-21dec'] || {})[row.qid];
@@ -99,6 +106,8 @@ async function plan(env, { reasons, list, listReason }) {
       for (const x of part) {
         const row = byId.get(x.gradeId);
         if (!row) { refused.push({ gradeId: x.gradeId, why: 'no such answer' }); continue; }
+        if (row.shadow || isOral(row.scope)) { refused.push({ gradeId: x.gradeId, why: row.shadow ? 'a trial attempt' : 'an oral exam' }); continue; }
+        if (row.appeal_open) { refused.push({ gradeId: x.gradeId, why: 'it has an open appeal: decide it on the Appeals tab' }); continue; }
         if (row.kind === 'sa' && row.verdict === 'met') { skip(listReason, 'already met'); continue; }
         if (!isUpgrade(row.kind, row.verdict, x.to)) { refused.push({ gradeId: x.gradeId, why: `only a short answer from partly or not met to met (this is ${row.kind} ${row.verdict} to ${x.to})` }); continue; }
         if (seen.has(row.id)) continue;
@@ -116,27 +125,71 @@ async function plan(env, { reasons, list, listReason }) {
 async function ruleCandidates(env, extraBy) {
   const rows = await all(env, `SELECT id, scope, track, mc_right, mc_total, fill_right, fill_total, sa_met, sa_total, lock_kind FROM attempts
     WHERE shadow = 0 AND status = 'failed' AND (scope LIKE 'u:%' OR scope LIKE 'sp:%') AND track IN ('thm', 'mdiv', 'jts') AND sa_total > 0
-      AND NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.attempt_id = attempts.id AND l.grade_id IS NULL AND l.reason = 'pass-rule-8of10')`);
+      AND NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.attempt_id = attempts.id AND l.grade_id IS NULL AND l.reason = 'pass-rule-8of10')
+      ORDER BY rowid`);
   return rows.filter((a) => {
     if (!isMasters(a.track)) return false;
     const req = requirements(a.track, { mc: a.mc_total || 0, fill: a.fill_total || 0, sa: a.sa_total || 0 }, null);
-    const mcOK = a.lock_kind === 'sa' || !a.mc_total || a.mc_right >= need(a.mc_total);
+    const mcOK = a.lock_kind === 'sa' || !a.mc_total || a.mc_right >= req.mc.need;
     const fillOK = !a.fill_total || a.fill_right >= req.fill.need;
     return mcOK && fillOK && (a.sa_met || 0) + (extraBy.get(a.id) || 0) >= req.sa.need;
   }).map((a) => a.id);
 }
 
-/** Where an attempt would stand with these extra short answers met: { attempt, scope, status, credited }. */
-async function wouldStand(env, attemptId, extraQids = []) {
-  const attempt = await loadAttempt(env, attemptId);
-  if (!recheckable(attempt)) return null;
-  const scope = await loadScope(env, attempt.scope);
-  if (!scope) return null;
+/** Where a failed attempt stands now, or would with these extra short answers met. */
+async function wouldStand(env, attempt, scope, extraQids) {
   const st = await standing(env, attempt, scope);
   const met = new Set([...st.banked.sa, ...st.rows.filter((r) => r.kind === 'sa' && r.verdict === 'met').map((r) => r.qid), ...extraQids]);
   const pending = st.rows.filter((r) => r.kind === 'sa' && r.verdict === 'pending' && !met.has(r.qid)).length;
-  const v = evaluate(st.req, { ...st.state, saMet: met.size, saPending: pending });
-  return { attempt, scope, status: v.status };
+  return evaluate(st.req, { ...st.state, saMet: met.size, saPending: pending }).status;
+}
+
+/** Run fn over items, a few at a time (a dry run looks at hundreds of attempts). */
+async function pool(items, fn, n = 6) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: Math.min(n, queue.length) }, async () => { while (queue.length) await fn(queue.shift()); }));
+}
+
+/** Look again at the attempts in `why` (attempt id -> reason) and at the same
+ *  student's later failed attempts at the same unit, which carry over every short
+ *  answer already met. `extra` (attempt id -> qids) is what a dry run would raise;
+ *  an Apply has raised them by now. One student's attempts are taken in order: once
+ *  one passes, the later ones have nothing left to earn and are left as they are.
+ *  Returns { passing: [{ attempt, scope, reason, already }], failing: [{ attempt, reason, status }] }. */
+async function review(env, why, extra) {
+  const chunks = (l) => Array.from({ length: Math.ceil(l.length / 50) }, (_, i) => l.slice(i * 50, i * 50 + 50));
+  const marks = (l) => l.map(() => '?').join(',');
+  const students = new Set();
+  for (const part of chunks([...why.keys()]))
+    for (const r of await all(env, `SELECT DISTINCT student_id FROM attempts WHERE id IN (${marks(part)})`, ...part)) students.add(r.student_id);
+  const byStudent = new Map();
+  for (const part of chunks([...students]))
+    for (const a of await all(env, `SELECT * FROM attempts WHERE shadow = 0 AND student_id IN (${marks(part)}) ORDER BY rowid`, ...part))
+      (byStudent.get(a.student_id) || byStudent.set(a.student_id, []).get(a.student_id)).push(a);
+  const scopes = new Map();       // a unit's questions, read once
+  const scopeFor = (s) => scopes.get(s) || scopes.set(s, loadScope(env, s)).get(s);
+  const passing = [], failing = [];
+  await pool(byStudent.values(), async (attempts) => {
+    const carried = new Map();    // scope -> { qids raised in earlier attempts, the reason, passed }
+    for (const a of attempts) {
+      const own = extra.get(a.id) || [];
+      if (a.status === 'passed') { carried.delete(a.scope); continue; }       // nothing is carried past a pass
+      const before = carried.get(a.scope);
+      const reason = why.get(a.id) || (/^(u|sp):/.test(a.scope) ? before?.reason : null);
+      if (!reason) continue;
+      const here = { qids: [...(before?.qids || []), ...own], reason, passed: !!before?.passed };
+      carried.set(a.scope, here);
+      if (!recheckable(a)) continue;
+      const scope = here.passed ? null : await scopeFor(a.scope);
+      const status = here.passed ? 'failed' : scope ? await wouldStand(env, a, scope, here.qids) : a.status;
+      if (!isPassUpgrade(a.status, status)) { failing.push({ attempt: a, reason, status }); continue; }
+      here.passed = true;
+      passing.push({ attempt: a, scope, reason, already: await credited(env, a, scope) });
+    }
+  });
+  // a unit the student has not passed yet comes first
+  passing.sort((x, y) => x.already - y.already || (x.attempt.id < y.attempt.id ? -1 : 1));
+  return { passing, failing };
 }
 
 async function credited(env, attempt, scope) {
@@ -178,19 +231,23 @@ export async function regrade(env, opts, { by }) {
   for (const x of sure) if (x.row.a_status === 'failed') checkWhy.set(x.row.attempt_id, x.reason);
   if (opts.reasons.includes('pass-rule-8of10'))
     for (const id of await ruleCandidates(env, new Map([...extra].map(([k, v]) => [k, v.length])))) if (!checkWhy.has(id)) checkWhy.set(id, 'pass-rule-8of10');
-  for (const id of opts.attempts) if (!checkWhy.has(id)) checkWhy.set(id, opts.listReason);
-  // attempts raised in an earlier Apply and not checked since (Apply works in batches)
+  for (let i = 0; i < opts.attempts.length; i += 50) {
+    const part = opts.attempts.slice(i, i + 50);
+    const found = new Map((await all(env, `SELECT id, status, shadow, scope FROM attempts WHERE id IN (${part.map(() => '?').join(',')})`, ...part)).map((a) => [a.id, a]));
+    for (const id of part) {
+      if (!recheckable(found.get(id))) refused.push({ attemptId: id, why: found.has(id) ? 'not a failed test this page may check' : 'no such attempt' });
+      else if (!checkWhy.has(id)) checkWhy.set(id, opts.listReason);
+    }
+  }
+  // attempts with an answer raised in an earlier Apply and not checked since (Apply works in batches)
   for (const r of await all(env, `SELECT DISTINCT u.attempt_id, u.reason FROM regrade_log u JOIN attempts a ON a.id = u.attempt_id
       WHERE u.action = 'upgraded' AND a.status = 'failed' AND u.id > COALESCE((SELECT MAX(c.id) FROM regrade_log c WHERE c.attempt_id = u.attempt_id AND c.grade_id IS NULL), 0)`))
     if (!checkWhy.has(r.attempt_id)) checkWhy.set(r.attempt_id, r.reason);
 
   if (!opts.apply) {
-    for (const [id, reason] of checkWhy) {
-      const w = await wouldStand(env, id, extra.get(id) || []);
-      if (!w || !isPassUpgrade(w.attempt.status, w.status)) continue;
-      const already = await credited(env, w.attempt, w.scope);
-      rep.attempts.push({ attemptId: id, course: courseOf(w.attempt.scope), reason, newlyCredited: !already });
-      const c = (rep.byCourse[courseOf(w.attempt.scope)] ||= { answers: 0, needAI: 0, unitsPass: 0, recordOnly: 0 });
+    for (const { attempt, reason, already } of (await review(env, checkWhy, extra)).passing) {
+      rep.attempts.push({ attemptId: attempt.id, course: courseOf(attempt.scope), reason, newlyCredited: !already });
+      const c = course(attempt);
       if (already) c.recordOnly++; else c.unitsPass++;
     }
     // ids only, for the staff member and the tests; never names, codes or answer text
@@ -206,18 +263,24 @@ export async function regrade(env, opts, { by }) {
     if (await raise(env, x, { by, t, how: x.how, rubricVersion: x.reason === 'rubric-fairness-21dec' && x.key ? rubricOf(x.key).version : null })) rep.upgraded.push(x.row.id);
   }
   // ---- answers the AI grades again (normal grader, today's rubric); only a "met" is used
-  const ask = items.filter((x) => x.how === 'ai');
+  // One the AI could not grade before goes to the back, so it never blocks the others.
+  const asked = items.filter((x) => x.how === 'ai');
+  const tried = new Set(asked.length ? (await all(env, `SELECT grade_id FROM regrade_log WHERE action = 'unresolved'`)).map((r) => r.grade_id) : []);
+  const ask = [...asked.filter((x) => !tried.has(x.row.id)), ...asked.filter((x) => tried.has(x.row.id))];
   const now = ask.slice(0, LIMITS.ai);
-  if (ask.length > now.length) rep.left.ai = ask.length - now.length;
-  const byLang = new Map();
-  for (const x of now) { const l = x.row.lang || x.row.a_lang || 'en'; (byLang.get(l) || byLang.set(l, []).get(l)).push(x); }
-  for (const [lang, xs] of byLang) {
+  if (ask.length > now.length) rep.left['answers for the AI'] = ask.length - now.length;
+  // The grader names its results by question, so one call must never hold two students' answers to the same question.
+  await Promise.all(distinctRounds(now).map(async ({ lang, items: xs }) => {
     let res;
     try { res = await gradeBatch(env, 'sa', lang, xs.map((x) => ({ qid: x.row.qid, key: x.key, answer: String(x.row.answer_text ?? '') })), { chunk: CHUNK.sa }); }
     catch (e) { console.error('re-grade: the AI could not grade', e && e.message); res = { results: new Map() }; }
     for (const x of xs) {
       const r = res.results.get(x.row.qid);
-      if (!r || r.verdict === 'pending') { rep.aiUnresolved++; continue; }
+      if (!r || r.verdict === 'pending') {
+        rep.aiUnresolved++;
+        if (!tried.has(x.row.id)) await logAnswer(env, x, 'unresolved', null, by, t).run();
+        continue;
+      }
       if (isUpgrade('sa', x.row.verdict, r.verdict)) {
         if (await raise(env, x, { by, t, how: 'ai', ai: { verdict: r.verdict, points: r.points, model: r.model, version: r.version }, feedback: r.feedback, rubricVersion: rubricOf(x.key).version })) {
           rep.upgraded.push(x.row.id);
@@ -225,29 +288,24 @@ export async function regrade(env, opts, { by }) {
         }
       } else {
         rep.aiKept++;
-        await env.DB.prepare(`INSERT OR IGNORE INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at)
-          VALUES (?, ?, ?, 'kept', ?, ?, 'ai', ?, ?)`).bind(x.reason, x.row.id, x.row.attempt_id, x.row.verdict, r.verdict, by, t).run();
+        await logAnswer(env, x, 'kept', r.verdict, by, t).run();
       }
     }
-  }
+  }));
   // ---- attempts: settle again only a failed attempt that now passes
-  let k = 0;
-  for (const [id, reason] of checkWhy) {
-    if (k >= LIMITS.checks) { bump(rep.left, 'attempts'); continue; }
-    k++;
-    const w = await wouldStand(env, id);
-    if (!w) continue;
-    if (!isPassUpgrade(w.attempt.status, w.status)) {
-      await logAttempt(env, reason, id, 'checked', w.attempt.status, w.status, by, t);
-      continue;
-    }
-    const already = await credited(env, w.attempt, w.scope);
-    const r = await settle(env, id);                 // the overturn's own path: credit, course completion
+  const { passing, failing } = await review(env, checkWhy, new Map());
+  if (passing.length > LIMITS.passes) rep.left['failed tests that now pass'] = passing.length - LIMITS.passes;
+  for (const { attempt, reason, already } of passing.slice(0, LIMITS.passes)) {
+    const r = await settle(env, attempt.id);         // the overturn's own path: credit, course completion
     if (r && r.status === 'passed') {
-      await logAttempt(env, reason, id, 'passed', 'failed', 'passed', by, t);
-      rep.attempts.push({ attemptId: id, course: courseOf(w.attempt.scope), reason, newlyCredited: !already, courseDone: !!r.credit?.courseDone });
+      await logAttempt(env, reason, attempt.id, 'passed', 'failed', 'passed', by, t).run();
+      rep.attempts.push({ attemptId: attempt.id, course: courseOf(attempt.scope), reason, newlyCredited: !already, courseDone: !!r.credit?.courseDone });
+      const c = course(attempt);
+      if (already) c.recordOnly++; else c.unitsPass++;
     }
   }
+  const notes = failing.map(({ attempt, reason, status }) => logAttempt(env, reason, attempt.id, 'checked', attempt.status, status, by, t));
+  for (let i = 0; i < notes.length; i += 50) await env.DB.batch(notes.slice(i, i + 50));
   return rep;
 }
 
@@ -257,18 +315,22 @@ async function raise(env, x, { by, t, how, ai = null, feedback = null, rubricVer
   const row = x.row;
   if (!isUpgrade(row.kind, row.verdict, 'met')) return false;
   const record = upgradeRecord(row, { reason: x.reason, how, by, at: t, ...(ai ? { ai } : {}) });
-  const r = await env.DB.prepare(
-    `UPDATE answer_grades SET verdict = 'met', feedback = ?, points_json = ?, graded_by = 'human', grader_email = ?, graded_at = ?,
-       rubric_version = COALESCE(?, rubric_version)
-     WHERE id = ? AND kind = 'sa' AND verdict = ?`)
-    .bind(feedback || null, record, by, t, rubricVersion ?? null, row.id, row.verdict).run();
-  if (!r.meta?.changes) return false;
-  await env.DB.prepare(`INSERT OR IGNORE INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at)
-    VALUES (?, ?, ?, 'upgraded', ?, 'met', ?, ?, ?)`).bind(x.reason, row.id, row.attempt_id, row.verdict, how, by, t).run();
-  return true;
+  // the grade and its log row together: a raise is never left unlogged, nor logged when nothing changed
+  const [r] = await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE answer_grades SET verdict = 'met', feedback = ?, points_json = ?, graded_by = 'human', grader_email = ?, graded_at = ?,
+         rubric_version = COALESCE(?, rubric_version)
+       WHERE id = ? AND kind = 'sa' AND verdict = ? AND graded_by = ?`)
+      .bind(feedback || null, record, by, t, rubricVersion ?? null, row.id, row.verdict, row.graded_by),
+    env.DB.prepare(
+      `INSERT INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at)
+       SELECT ?, id, attempt_id, 'upgraded', ?, 'met', ?, ?, ? FROM answer_grades WHERE id = ? AND verdict = 'met' AND points_json = ?
+         AND NOT EXISTS (SELECT 1 FROM regrade_log l WHERE l.grade_id = answer_grades.id AND l.action = 'upgraded' AND l.reason = ? AND l.decided_at = ?)`)
+      .bind(x.reason, row.verdict, how, by, t, row.id, record, x.reason, t),
+  ]);
+  return !!r.meta?.changes;
 }
 
-async function logAttempt(env, reason, attemptId, action, from, to, by, t) {
-  await env.DB.prepare(`INSERT INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at)
-    VALUES (?, NULL, ?, ?, ?, ?, 'recheck', ?, ?)`).bind(reason, attemptId, action, from, to, by, t).run();
-}
+const LOG = `INSERT INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+const logAnswer = (env, x, action, to, by, t) => env.DB.prepare(LOG).bind(x.reason, x.row.id, x.row.attempt_id, action, x.row.verdict, to, 'ai', by, t);
+const logAttempt = (env, reason, attemptId, action, from, to, by, t) => env.DB.prepare(LOG).bind(reason, null, attemptId, action, from, to, 'recheck', by, t);

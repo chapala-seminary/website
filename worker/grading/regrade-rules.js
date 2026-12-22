@@ -8,13 +8,14 @@ export const SEND_STUDENT_EMAIL = false;            // see the header: tested in
 export const REASONS = {
   'grader-bug-16dec': 'The grader bug fixed on 16 Dec: the AI judged the answer "met", but a quote repair dropped good points and it was saved as "partly" (answers graded 22 Oct - 17 Dec).',
   'rubric-fairness-21dec': 'The fairer OT and NT Survey grading guides (keys #269, #270): the point the answer missed is no longer required, or was reworded and the AI grades the answer again.',
-  'pass-rule-8of10': 'Failed master\'s unit tests checked again under today\'s pass rules (8 of 10 short answers, PR #798, once it is live).',
+  'pass-rule-8of10': 'Failed master\'s unit tests checked again under today\'s pass rules (8 of 10 short answers).',
 };
 export const REASON_CODE = /^[a-z0-9][a-z0-9-]{2,39}$/;
 export const BUG_FROM = '2026-10-22T00:00:00.000Z', BUG_TO = '2026-12-18T00:00:00.000Z';
 
-/* What a Worker request may do in one Apply (each is a few database calls). */
-export const LIMITS = { upgrades: 120, ai: 12, checks: 30 };
+/* What one Apply does: answers raised, answers sent to the AI, failed tests passed.
+   Settling a test is about 35 database calls, and a Worker request may make 10,000. */
+export const LIMITS = { upgrades: 300, ai: 24, passes: 60 };
 
 /* ---- the guards: upgrade only -------------------------------------------------- */
 
@@ -27,10 +28,10 @@ export function isUpgrade(kind, from, to) {
 export function isPassUpgrade(was, now) {
   return was === 'failed' && now === 'passed';
 }
-const ORAL = /^o[rd]:/;
+export const isOral = (scope) => /^o[rd]:/.test(scope || '');
 /** May this attempt be settled again by a re-grade? */
 export function recheckable(a) {
-  return !!a && !a.shadow && a.status === 'failed' && !ORAL.test(a.scope || '');
+  return !!a && !a.shadow && a.status === 'failed' && !isOral(a.scope);
 }
 
 /* ---- deciding one answer (pure: test/regrade.test.mjs) --------------------------- */
@@ -93,6 +94,20 @@ export function upgradeRecord(row, info) {
   const orig = parse(row.points_json);
   const rest = orig && !Array.isArray(orig) ? Object.fromEntries(Object.entries(orig).filter(([k]) => k !== 'points')) : {};
   return JSON.stringify({ ...kept, regrade: { ...info, from: row.verdict, ai_record: rest } });
+}
+
+/** The answers for the AI in groups that each hold one language and no question twice.
+ *  gradeBatch() names its results by question id, so two students' answers to the same
+ *  question in one call would both get one student's result. */
+export function distinctRounds(items) {
+  const rounds = [];
+  for (const x of items) {
+    const lang = x.row.lang || x.row.a_lang || 'en';
+    let r = rounds.find((g) => g.lang === lang && !g.items.some((y) => y.row.qid === x.row.qid));
+    if (!r) rounds.push(r = { lang, items: [] });
+    r.items.push(x);
+  }
+  return rounds;
 }
 
 /* ---- what the staff member asked for -------------------------------------------- */

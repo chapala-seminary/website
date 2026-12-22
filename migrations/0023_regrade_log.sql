@@ -9,12 +9,12 @@ CREATE TABLE IF NOT EXISTS regrade_log (
   reason       TEXT NOT NULL,              -- e.g. grader-bug-16dec, rubric-fairness-21dec, pass-rule-8of10
   grade_id     INTEGER,                    -- answer_grades.id; NULL for an attempt check
   attempt_id   TEXT NOT NULL,
-  action       TEXT NOT NULL,              -- upgraded | kept | passed | checked
+  action       TEXT NOT NULL,              -- upgraded | kept | unresolved (the AI could not grade it) | passed | checked
   from_verdict TEXT,
   to_verdict   TEXT,
   how          TEXT,                       -- rule | ai | list | recheck
   decided_by   TEXT NOT NULL,              -- the staff member's email (Cloudflare Access)
   decided_at   TEXT NOT NULL
 );
-CREATE UNIQUE INDEX IF NOT EXISTS regrade_log_answer ON regrade_log(reason, grade_id) WHERE grade_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS regrade_log_answer ON regrade_log(grade_id);
 CREATE INDEX IF NOT EXISTS regrade_log_attempt ON regrade_log(attempt_id);

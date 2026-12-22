@@ -839,6 +839,9 @@ async function deleteStudent(env, rawCode) {
   // The foreign keys cascade, but D1 does not enable them by default, so the
   // dependent rows are removed explicitly rather than on trust.
   const gone = [id, ...merged];
+  // the staff re-grade's log (migration 0023) knows a student only through the attempt, so it goes before the attempts do
+  try { await env.DB.batch(gone.map((g) => env.DB.prepare('DELETE FROM regrade_log WHERE attempt_id IN (SELECT id FROM attempts WHERE student_id = ?)').bind(g))); }
+  catch (e) { console.error('re-grade log not deleted', e?.message || e); }
   await env.DB.batch([
     ...merged.map((m) => env.DB.prepare('DELETE FROM students WHERE id = ?').bind(m)),
     ...gone.flatMap((g) => [

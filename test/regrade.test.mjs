@@ -5,7 +5,7 @@
  *   node test/regrade.test.mjs
  */
 import fs from 'node:fs';
-import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, upgradeRecord, parseRequest,
+import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, upgradeRecord, parseRequest, distinctRounds,
   REASONS, SEND_STUDENT_EMAIL, LIMITS } from '../worker/grading/regrade-rules.js';
 import { aiRecord } from '../worker/grading/review.js';
 
@@ -27,7 +27,13 @@ for (const a of [{ status: 'passed', scope: 'u:X/1' }, { status: 'pending', scop
   { status: 'failed', shadow: 1, scope: 'u:X/1' }, { status: 'failed', scope: 'or:CTSJohn' }, { status: 'failed', scope: 'od:thm' }, null])
   ok(!recheckable(a), `not checked again: ${JSON.stringify(a)}`);
 eq(SEND_STUDENT_EMAIL, false, 'a re-grade sends no student email');
-ok(LIMITS.upgrades * 2 + LIMITS.checks * 20 < 1000, 'one Apply stays inside a Worker request\'s database calls');
+ok(LIMITS.upgrades * 2 + LIMITS.passes * 40 < 5000, 'one Apply leaves room in a Worker request\'s 10,000 database calls');
+{
+  const it = (id, qid, lang = 'en') => ({ row: { id, qid, lang } });
+  const rounds = distinctRounds([it(1, 'q1'), it(2, 'q1'), it(3, 'q2'), it(4, 'q1', 'es'), it(5, 'q1')]);
+  ok(rounds.every((r) => new Set(r.items.map((x) => x.row.qid)).size === r.items.length && r.items.every((x) => x.row.lang === r.lang)), 'one AI call never holds two students\' answers to one question');
+  eq(rounds.flatMap((r) => r.items.map((x) => x.row.id)).sort(), [1, 2, 3, 4, 5], '...and every answer is in one of them');
+}
 
 /* ---- (a) the 16 Dec grader bug --------------------------------------------------- */
 const rubric = { version: 1, points: [{ id: 'a', essential: true }, { id: 'b', essential: true }, { id: 'c', essential: false }] };
