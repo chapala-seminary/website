@@ -22,9 +22,10 @@
                     review and do not count.
                     A unit with no fill-ins is graded without them (every unit
                     has ten since 26 Sept 2026; the rule stays for new units).
-     Short answer   Required on the Th.M. and M.Div. tracks, 90% of the
-                    questions, each credited by keyword coverage (to be
-                    replaced by AI grading). On the Certificate of Ministry and
+     Short answer   Required on the Th.M. and M.Div. tracks: 8 of 10 must
+                    meet the standard (Dr. Cook, 21 Dec 2026; it was 90%).
+                    Live pages take the number from the server's reply;
+                    offline pages credit each answer by keyword coverage. On the Certificate of Ministry and
                     the Associate of Divinity the short-answer prompts are for
                     the student's own reflection and do not count; the model
                     answers are shown on submit. (Associate was briefly
@@ -84,7 +85,8 @@
   var G = window.CTSGrading || null;
 
   // ---- policy ------------------------------------------------------------
-  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins and short answer where they count
+  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins where they count
+  var SA_PASS_TENTHS  = 8;      // short answers: 8 of 10 (Dr. Cook, 21 Dec 2026)
   var SA_HIT_MIN      = 3;      // keyword matches needed to credit one answer
   var LOCK_MASTERS_MIN = 15;
   var LOCK_CERT_MIN    = 2;
@@ -955,7 +957,11 @@
   function gradeSA() {
     return sa.filter(function (q, i) { return shortAnswerRight(q, saAnswers[i]); }).length;
   }
-  function needSA() { return Math.ceil(sa.length * PASS_RATIO); }
+  // 8 of 10 (Dr. Cook, 21 Dec 2026); the server's number when there is one (worker/grading/rules.js needSa).
+  function needSA() {
+    if (LIVE && live && live.S && live.S.needs && typeof live.S.needs.sa === "number" && live.S.needs.sa > 0) return live.S.needs.sa;
+    return Math.ceil(sa.length * SA_PASS_TENTHS / 10);
+  }
 
   /* A fill-in is right when the student's words, normalised, are exactly the
      answer or one of the accepted alternatives in the requested languages. Exact, not "contains": typing
@@ -1567,7 +1573,8 @@
 
   function partText(name, sc, counts) {
     if (!sc || !counts) return null;
-    var need = sc.need != null ? sc.need : Math.ceil(sc.total * PASS_RATIO);
+    var need = sc.need != null ? sc.need
+      : name === "sa" ? Math.ceil(sc.total * SA_PASS_TENTHS / 10) : Math.ceil(sc.total * PASS_RATIO);
     if (sc.right >= need) return null;
     var w = { mc: ["multiple choice", "opción múltiple", "choix multiple"], fill: ["fill in the blank", "complete el espacio", "texte à compléter"],
               sa: ["short answer", "respuesta corta", "réponse courte"] }[name];
@@ -1750,6 +1757,7 @@
       var block = "";
       if (!split) block += "<h3>" + bi({ en: "Short Answer", es: "Respuesta Corta", fr: "Réponse courte" }) + "</h3>";
       block += '<p class="small cts-ai-note">' + bi(saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      block += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
       sa.forEach(function (q, i) {
         var res = live.saRes[q.qid], banked = !!(res && res.banked);
         var closed = !!res || live.status !== "ready" || !!lockedMinutes() || unitPassed;

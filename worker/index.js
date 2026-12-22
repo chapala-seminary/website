@@ -25,6 +25,7 @@ import { scheduled, stopNotes } from './outreach.js';
 import { runQueue } from './grading/queue.js';
 import { runPaperQueue } from './assignments.js';
 import { blocksReviewAsset } from './review-assets.js';
+import { jtsOpen, jtsPageRedirect, withoutJts } from './jts-gate.js';
 
 const GRADING_CRON = '* * * * *';
 async function gradingRun(env) {
@@ -158,6 +159,12 @@ async function route(request, env, ctx) {
   if (blocksReviewAsset(request, env)) return new Response('', { status: 404 });
   let m;
   if ((m = /^\/stop-notes\/([^/]+)$/.exec(path)) && env.DB) return await stopNotes(request, env, decodeURIComponent(m[1]));
+  // Until the JTS agreement is signed, no JTS wording leaves the real site (worker/jts-gate.js).
+  if (!jtsOpen(env)) {
+    const home = jtsPageRedirect(path);
+    if (home) return new Response(null, { status: 302, headers: { location: home } });
+    return withoutJts(await asset(request, env));
+  }
   return await asset(request, env);
 }
 
@@ -192,7 +199,9 @@ export default {
 
     const res = await route(request, env, ctx);
     /* Headers change; the body does not. Staging and production must stay
-       byte-identical so every page check still describes what is deployed. */
+       byte-identical so every page check still describes what is deployed.
+       The one exception is JTS wording, taken out where that track is closed
+       (worker/jts-gate.js). */
     return decorate(res, url.pathname, { staging: !canonical });
   },
 };

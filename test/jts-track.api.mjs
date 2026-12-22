@@ -20,8 +20,8 @@ let checks = 0;
 const fails = [];
 const ok = (cond, label, detail) => { checks++; if (!cond) fails.push(label + (detail === undefined ? '' : `\n        ${JSON.stringify(detail).slice(0, 400)}`)); };
 // The records API under the rules it had before AI grading, as test/api.test.mjs asks for them.
-const post = async (p, b) => {
-  const r = await fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-test-grading-mode': 'shadow', connection: 'close' }, body: JSON.stringify(b) });
+const post = async (p, b, extra = {}) => {
+  const r = await fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-test-grading-mode': 'shadow', connection: 'close', ...extra }, body: JSON.stringify(b) });
   return { status: r.status, body: await r.json().catch(() => null) };
 };
 function db(command) {
@@ -101,8 +101,11 @@ ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 23, 'the JTS track 
   ok(st.body?.degrees && Object.entries(st.body.degrees).every(([k, v]) => v === (k === 'jts')),
     'every course at level jts earns the JTS award and nothing else: not the Certificate, Associate, Th.M. or M.Div.', st.body?.degrees);
   db(`UPDATE students SET email_verified_at = '2026-11-01T00:00:00Z' WHERE id = '${code}'`);
-  const award = await post('/api/certificate', { code, level: 'jts', title: 'JTS Transfer Associate' });
-  ok(award.status === 201 && award.body?.verifyCode, 'the JTS award is granted when all 23 required courses are done at level jts', award);
+  // The JTS Transfer Associate waits for the degree oral, like the Th.M. and M.Div. (Dr. Cook, 21 Dec 2026).
+  const held = await post('/api/certificate', { code, level: 'jts', title: 'JTS Transfer Associate' });
+  ok(held.status === 409 && held.body?.needs === 'degree-oral' && held.body?.degree === 'jts', 'the JTS award waits for the degree oral', held);
+  const award = await post('/api/certificate', { code, level: 'jts', title: 'JTS Transfer Associate' }, { 'x-test-degree-oral': 'off' });
+  ok(award.status === 201 && award.body?.verifyCode, 'the JTS award is granted when all 23 required courses are done at level jts (degree oral skipped here)', award);
   const thm = await post('/api/certificate', { code, level: 'thm', title: 'Master of Theology' });
   ok(thm.status === 409, 'JTS-level courses do not make a Th.M.', thm);
 }

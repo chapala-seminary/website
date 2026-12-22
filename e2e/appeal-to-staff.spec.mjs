@@ -18,18 +18,18 @@ test('a short answer appealed by the student and overturned by staff passes the 
   const who = person('Appeal');
   let code;
 
-  await test.step('a Th.M. student fails unit 1: eight of ten short answers meet the standard, nine are needed', async () => {
+  await test.step('a Th.M. student fails unit 1: seven of ten short answers meet the standard, eight are needed', async () => {
     code = await signUp(student.page, { ...who, track: 'thm' });
     students.push(code);
-    const marks = [...Array(8).fill('[[met]]'), '[[not_met]]', '[[not_met]]'];
+    const marks = [...Array(7).fill('[[met]]'), '[[not_met]]', '[[not_met]]', '[[not_met]]'];
     await takeUnit(student.page, { ...CH, n: 1, sa: marks });
     await expect(student.page.locator('body')).toContainText('Not yet', { timeout: 60_000 });
-    await expect(student.page.locator('body')).toContainText(/short answer 8\/10, need 9/);
+    await expect(student.page.locator('body')).toContainText(/short answer 7\/10, need 8/);
     expect((await record(code)).progress.filter((p) => p.course === 'ch'), 'no credit yet').toEqual([]);
   });
 
-  await test.step('asks for a human review of the ninth answer, from the page', async () => {
-    const q = student.page.locator('.question[data-sa="8"]');
+  await test.step('asks for a human review of the eighth answer, from the page', async () => {
+    const q = student.page.locator('.question[data-sa="7"]');
     await q.locator('[data-cts-appeal-open]').click();
     const note = q.locator('textarea[data-cts-appeal-note]');
     if (await note.count()) await note.fill('I think my answer does make the main point.');

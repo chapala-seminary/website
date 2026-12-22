@@ -13,12 +13,22 @@ const dir=fs.mkdtempSync(path.resolve('.wrangler-activation-'));
 const config='test/wrangler.local.jsonc';
 const sql=file=>execFileSync('npx',['wrangler','d1','execute','chapala-students','--local','--persist-to',dir,'--config',config,'--file',file],{stdio:'pipe'});
 let worker,log,browser,checks=0;
+/* Dr. Cook, 20 Dec 2026: every textbook and reading test now carries its own
+   date (src/data/required-from.json), so none is left to the beta cutoff. The
+   suite's Worker holds each dated test at 2099 (test/wrangler.local.jsonc); here
+   the tests the cutoff used to activate are put in force from a past moment,
+   as the cutoff did, so the same gates are exercised. The eight reading tests
+   stay held, as in the rest of the suite. */
+const SUITE_HELD=(()=>{const line=fs.readFileSync(config,'utf8').split('\n').find(l=>/^\s*"TEST_REQUIRED_FROM":/.test(l));return JSON.parse(JSON.parse(line.trim().replace(/^"TEST_REQUIRED_FROM":\s*/,'').replace(/,$/,'')));})();
+const CUTOFF='2026-10-13T00:00:00Z';
+const DATED_NOW=Object.entries(JSON.parse(fs.readFileSync('src/data/required-from.json','utf8'))).filter(([slug,at])=>at==='2026-12-21T06:00:00Z'&&catalog.textbooks[slug]&&slug!=='pentecostalreadings').map(([slug])=>slug);
+const HELD=JSON.stringify({...SUITE_HELD,...Object.fromEntries(DATED_NOW.map(slug=>[slug,CUTOFF]))});
 const check=(value,label)=>{assert.ok(value,label);checks++;};
 const post=async(route,body)=>{const r=await fetch(base+route,{method:'POST',headers:{'content-type':'application/json','x-test-grading-mode':'shadow'},body:JSON.stringify(body)});return{status:r.status,body:await r.json()};};
 const get=async(route)=>(await (await fetch(base+route)).json());
 async function start(){
  log=fs.openSync(path.join(dir,'dev.log'),'a');
- worker=spawn('npx',['wrangler','dev','--config',config,'--port',String(port),'--persist-to',dir,'--var','MASTER_TESTS_ACTIVATION:beta'],{stdio:['ignore',log,log],detached:true});
+ worker=spawn('npx',['wrangler','dev','--config',config,'--port',String(port),'--persist-to',dir,'--var','MASTER_TESTS_ACTIVATION:beta','--var',`TEST_REQUIRED_FROM:${HELD}`],{stdio:['ignore',log,log],detached:true});
  for(let i=0;i<60;i++){
   try{const r=await fetch(base+'/api/health');if(r.ok)return;}catch{}
   await new Promise(r=>setTimeout(r,500));
@@ -40,10 +50,8 @@ try{
  // Ministry papers (catalog.assessments) carry their own dated holds in the local config; this test is about the staged reading/textbook tests.
  const policy=Object.fromEntries(Object.entries((await get('/api/health')).requiredFrom).filter(([slug])=>!(catalog.assessments||{})[slug]));
  const EIGHT=['otsreadings','ntreadings','streadings','evangelismreadings','pmreadings','chreadings','wisespeakreadings','hermeneuticsreadings'];
- check(Object.keys(policy).length===71,'71 staged requirements activate (79 less the eight awaiting faculty review)');
- check(EIGHT.every(slug=>!(slug in policy)),'the eight reading tests awaiting faculty review stay optional (Wayne, 18 Oct 2026)');
- check(new Set(Object.values(policy)).size===1,'one cutoff for the cohort');
- const date=Object.values(policy)[0];check(!Number.isNaN(Date.parse(date)),'server records a real cutoff');
+ check(Object.keys(policy).length===0,'no textbook or reading test is left to the beta cutoff: each has its own date');
+ check(DATED_NOW.length===70&&DATED_NOW.includes('oldtestament')&&EIGHT.every(slug=>!DATED_NOW.includes(slug)),'the 70 tests the cutoff held are dated, the eight were dated before');
  const old=await get('/api/student/CTS-TEST-0000-0011');
  check(old.exemptions.includes('oldtestament'),'older master completion exempts the required textbook test');
  const cert=await get('/api/student/CTS-TEST-0000-0012');
@@ -78,13 +86,13 @@ try{
  await fetch(base+'/api/student/'+reg.body.code,{method:'DELETE'});
  browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{});
  const page=await browser.newPage();await page.goto(base+'/CTSUnit1.html?cts_lang=en');
- await page.waitForFunction((papers)=>Object.keys(JSON.parse(localStorage.getItem('cts_required_from')||'{}')).filter(slug=>!papers.includes(slug)).length===71,Object.keys(catalog.assessments||{}));
+ await page.waitForFunction(()=>localStorage.getItem('cts_required_from')!==null);
  check(await page.locator('#cts-master-requirements').count()===0,'activation policy loads without injecting a page-top notice');
  await page.evaluate(()=>window.CTS_SYNC.restore('CTS-TEST-0000-0011'));
  check(await page.evaluate(()=>!!localStorage.getItem('cts_textbook_oldtestament_exempt')),'older exemption follows recovery to another browser');
  await browser.close();browser=null;
- await stop();await start();check((await get('/api/health')).requiredFrom.oldtestament===date,'later deployment/restart retains the original cutoff');
- console.log(`PASS — ${checks} actual beta-activation checks: 71 tests (eight optional pending review), both-test gates, earlier completions, recovery and stable cutoff.`);
+ await stop();await start();check(!('oldtestament' in (await get('/api/health')).requiredFrom),'after a restart the cutoff still activates nothing dated');
+ console.log(`PASS — ${checks} actual beta-activation checks: dated tests (eight held), both-test gates, earlier completions, recovery, nothing left to the cutoff.`);
 }finally{
  if(browser)await browser.close();await stop();fs.rmSync(dir,{recursive:true,force:true});
 }

@@ -24,11 +24,11 @@
  * signed-in staff member, with a link that confirms nothing.
  */
 import { emailConfigured, emailLogOnly, sendEmail, emailLanguage } from './email.js';
+import { MAX_FAILED_SENDS, sendable } from './email-address.js';
 
 export const INVITE_DAYS = 14;
 export const BATCH = 50;
 const TESTER_EMAIL = 'tester@chapalaseminary.org';
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const origin = (env) => (env.SITE_ORIGIN || 'https://chapalaseminary.org').replace(/\/+$/, '');
 const firstName = (name) => {
@@ -104,9 +104,10 @@ export async function invitees(env, asOf = new Date()) {
      WHERE s.merged_into IS NULL AND s.email_verified_at IS NULL AND s.contact_opt_out_at IS NULL
        AND s.email IS NOT NULL AND trim(s.email) <> '' AND lower(s.email) <> ?
        AND NOT EXISTS (SELECT 1 FROM outreach o WHERE o.student_id = s.id AND o.kind = 'confirm_invite' AND o.status = 'sent')
+       AND (SELECT COUNT(*) FROM outreach o WHERE o.student_id = s.id AND o.kind = 'confirm_invite' AND o.status = 'failed') < ?
        AND NOT EXISTS (SELECT 1 FROM email_challenges c WHERE c.student_id = s.id AND c.expires_at > ?)
-     ORDER BY s.created_at`).bind(TESTER_EMAIL, asOf.toISOString()).all()).results ?? [];
-  return rows.filter((r) => EMAIL_RE.test(r.email.trim()));
+     ORDER BY s.created_at`).bind(TESTER_EMAIL, MAX_FAILED_SENDS, asOf.toISOString()).all()).results ?? [];
+  return rows.filter((r) => sendable(r.email));
 }
 
 const hex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');

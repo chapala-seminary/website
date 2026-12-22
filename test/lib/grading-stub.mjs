@@ -244,7 +244,7 @@ export class GradingStub {
     const mcOK = test || !total.mc || c.mc >= need(total.mc) || this.mcBanked(a.scope);
     const fillReq = test || t !== 'cert', saReq = !test && /^(thm|mdiv)$/.test(t);
     const fillOK = !fillReq || (test ? c.fill >= a.bank.pass : c.fill >= need(total.fill));
-    const saOK = !saReq || !total.sa || c.sa >= need(total.sa);
+    const saOK = !saReq || !total.sa || c.sa >= Math.ceil(total.sa * 8 / 10);
     const pending = (fillReq && pend.fill > 0 && !fillOK) || (saReq && pend.sa > 0 && !saOK);
     return { c, total, mcOK, fillOK, saOK, pending, pass: mcOK && fillOK && saOK };
   }

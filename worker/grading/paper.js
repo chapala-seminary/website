@@ -18,9 +18,8 @@
  * quoteFound), or it is cut to half (recorded as `capped`). The total and the
  * pass are worked out here, never taken from the model.
  */
-import { runModel, modelsOf, aiAvailable, addUsage, parseJson, replyText, quoteFound, CAPACITY, maxTokensFor } from './model.js';
+import { runModel, modelsOf, aiAvailable, addUsage, parseJson, replyText, quoteFound, quoteWords, CAPACITY, maxTokensFor } from './model.js';
 import { LANG_NAMES } from './prompt.js';
-import { normalise, fold } from './text.js';
 
 export const PAPER_PROMPT_VERSION = '2026-11-02.paper.1';
 /* A score above half needs a real quotation of at least two words, found in the paper.
@@ -92,7 +91,7 @@ export function paperMessages(def, paper, version = PAPER_PROMPT_VERSION) {
   ];
 }
 
-const wordsOf = (s) => normalise(fold(s)).trim().split(' ').filter(Boolean);
+const wordsOf = quoteWords;   // the same words quoteFound compares (apostrophes squeezed, 21 Dec 2026)
 
 /** Check a reply against the rubric. Returns null when it cannot be used, else
  *  { scores: [{id, points, max, comment}], total, feedback, record }. */
