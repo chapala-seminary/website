@@ -423,7 +423,7 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
 </style>
 </head><body>
 <script src="cts-lang.js"></script>
-<a href="index.html#catalog" style="display:inline-block;margin:6px 10px;padding:6px 11px;background:#2f4f2f;color:#fff;border-radius:4px;text-decoration:none;font:13px Georgia,serif">📚 Catalog / Catálogo</a>
+<a href="index.html#catalog" style="display:inline-block;margin:6px 10px;padding:6px 11px;background:#2f4f2f;color:#fff;border-radius:4px;text-decoration:none;font:13px Georgia,serif">📚 <span class="lang-en">Catalog</span><span class="lang-es">Catálogo</span><span class="lang-fr">Catalogue</span></a>
 
 <div class="seminary-header">
   <h1>
@@ -443,14 +443,14 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
 </div>
 
 <div class="cts-textbook-link" style="max-width:1100px;margin:12px auto 0;padding:10px 14px;background:#fbf6ea;border:1px solid #d8c8a8;border-radius:10px;font:15px/1.5 Georgia,serif">
-  📘 <strong><span class="lang-en">Textbook for this course</span><span class="lang-es">Libro de texto de este curso</span></strong><span class="lang-en"> — Master’s test after activation; see the test page: </span><span class="lang-es"> — examen de maestría después de su activación; consulte la página del examen: </span><a href="CTSTextbookBroadus.html"><span class="lang-en">Broadus, A Treatise on the Preparation and Delivery of Sermons (assigned excerpts)</span><span class="lang-es">La preparación y predicación de sermones, de Broadus (fragmentos asignados)</span></a> &nbsp;·&nbsp; <a href="CTSTextbookBroadusTest.html"><span class="lang-en">Textbook test</span><span class="lang-es">Examen del libro</span></a>
+  📘 <strong><span class="lang-en">Textbook for this course</span><span class="lang-es">Libro de texto de este curso</span></strong><span class="lang-en"> — M.Div. and Th.M. students must pass this test. Certificate and Associate students may take it if they wish. </span><span class="lang-es"> — Los estudiantes de M.Div. y Th.M. deben aprobar este examen. Los estudiantes de Certificado y Asociado pueden presentarlo si lo desean. </span><a href="CTSTextbookBroadus.html"><span class="lang-en">Broadus, A Treatise on the Preparation and Delivery of Sermons (assigned excerpts)</span><span class="lang-es">La preparación y predicación de sermones, de Broadus (fragmentos asignados)</span></a> &nbsp;·&nbsp; <a href="CTSTextbookBroadusTest.html"><span class="lang-en">Textbook test</span><span class="lang-es">Examen del libro</span></a>
 </div>
 
 <div class="registration-bar" id="registrationBar">
   <div class="registration-fields" id="regFields">
-    <input type="text" id="studentName" placeholder="Full Name / Nombre Completo" aria-label="Full Name / Nombre Completo">
-    <input type="email" id="studentEmail" placeholder="Email" aria-label="Email">
-    <input type="text" id="studentCountry" placeholder="Country / País" aria-label="Country / País">
+    <input type="text" id="studentName" placeholder="Full name / Nombre completo" data-en="Full name" data-es="Nombre completo" aria-label="Full name / Nombre completo">
+    <input type="email" id="studentEmail" placeholder="Email (optional) / Correo (opcional)" data-en="Email (optional)" data-es="Correo (opcional)" aria-label="Email (optional) / Correo (opcional)">
+    <input type="text" id="studentCountry" placeholder="Country / País" data-en="Country" data-es="País" aria-label="Country / País">
     <!-- The program is chosen only with "Change track" (Dr. Cook, 21 Dec 2026): cts-track.js shows it here. -->
     <span class="cts-track-here" data-cts-track-here></span>
     <button id="saveRegBtn">
@@ -461,6 +461,7 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
   <div id="regStatus" class="registered-info">
     <span class="lang-en">Please register above to begin</span>
     <span class="lang-es">Por favor regístrese arriba para comenzar</span>
+    <p class="reg-start" style="margin:6px 0 0"><span class="lang-en">You will start on the Certificate track. You can change it later with Change track. Write down the student code that appears.</span><span class="lang-es">Comenzará en el plan de Certificado. Puede cambiarlo después con «Cambiar plan». Anote el código de estudiante que aparezca.</span></p>
   </div>
   <button class="lang-toggle" id="langToggle">🇪🇸 Español</button>
 </div>
@@ -557,27 +558,27 @@ body:not(.spanish) .manuscript-margin .mm b .lang-es,body.spanish .manuscript-ma
 <div class="practice-card">
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">Hebrews 11</span><span class="lang-es">Hebreos 11</span></span>
-  <input type="text" class="practice-input" id="p1_q1" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q1" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">Book of Jonah</span><span class="lang-es">Libro de Jonás</span></span>
-  <input type="text" class="practice-input" id="p1_q2" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q2" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">Doulos (Greek for bondservant)</span><span class="lang-es">Doulos (griego para esclavo)</span></span>
-  <input type="text" class="practice-input" id="p1_q3" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q3" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">Life of Barnabas</span><span class="lang-es">Vida de Bernabé</span></span>
-  <input type="text" class="practice-input" id="p1_q4" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q4" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">The Good Samaritan</span><span class="lang-es">El Buen Samaritano</span></span>
-  <input type="text" class="practice-input" id="p1_q5" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q5" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <div class="practice-row">
   <span class="practice-label"><span class="lang-en">The doctrine of grace (verses across the Bible)</span><span class="lang-es">La doctrina de la gracia (versículos por toda la Biblia)</span></span>
-  <input type="text" class="practice-input" id="p1_q6" placeholder="method / método" aria-label="method / método">
+  <input type="text" class="practice-input" id="p1_q6" placeholder="method / método" data-en="method" data-es="método" aria-label="method / método">
 </div>
 <button class="practice-check-btn" onclick="checkP1Match()" style="margin-top:.5rem"><span class="lang-en">Check All</span><span class="lang-es">Verificar Todo</span></button>
 <div class="practice-feedback" id="p1_match_fb"></div>
@@ -2952,6 +2953,7 @@ function checkP3Outline(){
 <script src="cts-curriculum.js?v=20260915a" defer></script>
 <script src="cts-track.js" defer></script>
 <script src="/assets/js/cts-countries.js"></script>
+<script src="/assets/js/cts-fields-lang.js" defer></script>
 <script src="/assets/js/cts-sync.js" defer></script>
 <!-- Listen to each unit with the device's own voice (Gabe's report, 1 Nov 2026). -->
 <script src="/assets/js/cts-listen.js" defer></script>

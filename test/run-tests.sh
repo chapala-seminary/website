@@ -88,6 +88,8 @@ node --test test/too-soon-notice.test.mjs
 node --test test/paste-check-note.test.mjs
 # Where new students stop: after registering, after the last multiple choice, and on coming back.
 node --test test/retention-small-fixes.test.mjs
+# First pages a student meets: placeholders, raw markup, language notices, required tests, Bible texts.
+node --test test/student-page-polish.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs
