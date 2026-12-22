@@ -1,3 +1,4 @@
+import { MAX_FAILED_SENDS, sendable } from './email-address.js';
 /* One reminder before the legacy browser-credit window closes (Dr. Cook, 9 Dec 2026).
  *
  * Students who registered before the switch to server grading
@@ -36,9 +37,10 @@ export async function legacyReminderCandidates(env, asOf = new Date()) {
      WHERE s.merged_into IS NULL AND s.email IS NOT NULL AND s.email <> '' AND s.contact_opt_out_at IS NULL
        AND lower(s.email) <> ? AND s.created_at < ? AND s.updated_at < ?
        AND NOT EXISTS (SELECT 1 FROM outreach o WHERE o.student_id = s.id AND o.kind = ? AND o.status = 'sent')
+       AND (SELECT COUNT(*) FROM outreach o WHERE o.student_id = s.id AND o.kind = ? AND o.status = 'failed') < ?
      ORDER BY s.created_at, s.id`)
-    .bind(TESTER_EMAIL, w.before, w.before, LEGACY_REMINDER).all()).results ?? [];
-  return rows.filter((st) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)).map((st) => ({ kind: LEGACY_REMINDER, st, until: w.until }));
+    .bind(TESTER_EMAIL, w.before, w.before, LEGACY_REMINDER, LEGACY_REMINDER, MAX_FAILED_SENDS).all()).results ?? [];
+  return rows.filter((st) => sendable(st.email)).map((st) => ({ kind: LEGACY_REMINDER, st, until: w.until }));
 }
 
 /* The day the window closes, as the seminary's own calendar has it (Ajijic). */
