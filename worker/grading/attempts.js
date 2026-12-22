@@ -146,7 +146,7 @@ export function drawFor(scope, attemptId) {
    level, one per course. A watched student (worker/grading/oral.js) gets more
    questions, from the courses finished fastest. */
 export async function degreeDraw(env, studentId, attemptId, watched) {
-  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv')").bind(studentId).all()).results ?? [];
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv', 'jts')").bind(studentId).all()).results ?? [];
   const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
   const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
   let pick = courses;
