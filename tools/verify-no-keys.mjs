@@ -26,7 +26,9 @@
  * draft literals and the fill-in data file may carry only what a student reads,
  * no model answer or explanation (40 characters or more) of the source appears
  * anywhere in the page, and the page loads cts-single-live.js; in a shadow build
- * the keys are there and the page loads the shadow hook.
+ * the keys are there and the page loads the shadow hook. Their model answers in
+ * Swahili, Portuguese, Tamil and Creole (assessment-keys/singles) are in no build
+ * at all.
  * Left on the page on purpose: the practice exercises of WiseSpeak (the
  * U1_ANSWERS and U7_FILL words), which are never counted for credit.
  *
@@ -49,7 +51,7 @@ import path from 'node:path';
 import { COURSES, singleSections } from './single-pages-lib.mjs';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { PRIVATE_READINGS } from './import-readings.mjs';
-import { privateReadingLeaks, finalLeaks, finalQuestions, resolveKeysRoot } from './grading-keys-lib.mjs';
+import { privateReadingLeaks, finalLeaks, finalQuestions, resolveKeysRoot, singleModelLeaks } from './grading-keys-lib.mjs';
 
 const args = process.argv.slice(2);
 /* A deploy builds in the mode CTS_GRADING_MODE names; this checks the build for
@@ -228,6 +230,9 @@ let singlePages = 0;
     }
   }
 }
+
+/* the model answers that are only in the private checkout (singles/): in no build, shadow included */
+for (const m of singleModelLeaks(dir, resolveKeysRoot(ROOT), { root: ROOT })) note(`${m}: a private model answer is in a public file`);
 
 /* ---- the public source of the private reading banks ---- */
 let privateReadings = 0, privateBooks = 0;
