@@ -1,4 +1,4 @@
-# Systematic Theology II: Theology in Context (`CTSST2C`)
+# Systematic Theology II: Contextual (`CTSST2C`)
 
 Twelve units, a textbook with its test, five readings with their test, a
 ministry paper and the course oral. Offered on the JTS track only and written

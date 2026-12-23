@@ -1,5 +1,5 @@
 /* The languages a course is written in, when not all seven: its catalog card's
- * `languages` (src/content.config.ts), e.g. Theology in Context, English only.
+ * `languages` (src/content.config.ts), e.g. Systematic Theology II: Contextual, English only.
  * In any other language its pages show the English with the usual notice, so
  * the checks that every text is translated leave it out. */
 import fs from 'node:fs';

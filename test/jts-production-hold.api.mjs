@@ -124,7 +124,7 @@ try {
     check(open.status === 200, `${lang}/${page}.html is served where the track is open`, open.status);
   }
   check((await fetch(`${base}/CTSST2Certificate.html`, { redirect: 'manual' })).status === 200, 'Systematic Theology II is served as before');
-  check(!/Theology in Context/.test(await (await fetch(`${base}/CTSOralExam.html`)).text()), 'the oral exam page does not name the course');
+  check(!/Systematic Theology II: Contextual/.test(await (await fetch(`${base}/CTSOralExam.html`)).text()), 'the oral exam page does not name the course');
 
   const who = (i) => ({ name: `JTS Hold Tester ${RUN} ${i}`, email: `jts-hold-${RUN}-${i}@example.test`, country: 'JM' });
 

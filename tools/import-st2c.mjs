@@ -1,4 +1,4 @@
-/* Systematic Theology II: Theology in Context (CTSST2C, 12 units, Dr. Cook,
+/* Systematic Theology II: Contextual (CTSST2C, 12 units, Dr. Cook,
  * 23 Dec 2026): the course JTS students take in the place of Systematic
  * Theology II. Offered on the JTS track only, and in English only for now (the
  * card says both: src/content.config.ts `track` and `languages`), so the other
@@ -25,7 +25,7 @@ import { parseLesson, parseExam } from './import-electives.mjs';
 const PREFIX = 'CTSST2C', SLUG = 'st2c', UNITS = 12;
 /* The names of its other parts. The pages are held where the JTS track is closed (worker/jts-gate.js). */
 const BOOK = 'theologyincontext', BOOK_PAGE = 'CTSTextbookTheologyInContext', READINGS = 'contextreadings', ROOM = `${PREFIX}Readings`, PAPER = 'st2cpaper';
-const TITLE = 'Systematic Theology II: Theology in Context';
+const TITLE = 'Systematic Theology II: Contextual';
 const ABOUT = 'Christian doctrine studied beside the questions of the Caribbean, Africa and Latin America: suffering and justice, the spirit world, liberation and Black theology, and a biblical response.';
 /* In the other languages the card shows the English until it is translated. */
 const inEnglish = (s) => ({ en: s, es: s, fr: s });

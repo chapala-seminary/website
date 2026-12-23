@@ -103,7 +103,7 @@ async function startAttempt(request, env, h) {
   // (Dr. Cook, 12 Dec 2026): worker/grading/oral.js oralAllowed.
   if (isOralScope(scope) && !oralAllowed(trackOf(student), scope.type))
     return h.json({ error: "the degree oral exam is for students on a master's track", track: trackOf(student) }, 403);
-  // A course of one track ("Theology in Context", JTS): its unit exams, tests and oral open to that track only,
+  // A course of one track ("Systematic Theology II: Contextual", JTS): its unit exams, tests and oral open to that track only,
   // and to no one where the track is closed (worker/jts-gate.js).
   const only = onlyTrack(scope.code || catalog.courses[scope.slug]?.code);
   if (only && (trackOf(student) !== only || !jtsOpen(env)))

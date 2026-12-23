@@ -1,4 +1,4 @@
-/* Theology in Context (CTSST2C, 23 Dec 2026): the course only JTS students
+/* Systematic Theology II: Contextual (CTSST2C, 23 Dec 2026): the course only JTS students
  * take, in the place of Systematic Theology II. What must hold: it is in no
  * public list or count; its pages are held where the track is closed, and
  * Systematic Theology II's never are; it counts toward the JTS award alone;
@@ -27,7 +27,7 @@ test('the course is marked JTS only and English only, and the public count does 
   assert.equal(cards.filter((c) => !c.track).length, json('src/data/catalog-intro.json').statedCount);
   assert.equal(Object.values(catalog.completions).filter((c) => !c.track).length, 72);
   for (const f of ['public/CTSCatalog.html', 'public/llms.txt', 'public/llms-full.txt', 'src/body/index/head.html', 'src/body/index/tail.html', 'public/CTSAbout.html'])
-    assert.ok(!/CTSST2C(?=[A-Z])|Theology in Context/.test(fs.readFileSync(f, 'utf8')), f);
+    assert.ok(!/CTSST2C(?=[A-Z])|Systematic Theology II: Contextual/.test(fs.readFileSync(f, 'utf8')), f);
 });
 
 test('its pages are held where the track is closed, in every language; no other page is', () => {

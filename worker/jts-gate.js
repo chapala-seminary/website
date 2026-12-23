@@ -13,7 +13,7 @@ export const jtsOpen = (env) => String((env && env.JTS_TRACK) || '') === 'open';
    selectors leave no JTS wording in any built page. */
 export const JTS_SELECTORS = ['[data-jts]', 'option[value="jts"]'];
 const JTS_PAGE = /^((?:\/[a-z]{2})?)\/CTSJTSCertificate(?:\.html)?$/i;
-/* The pages of the course only JTS students take, "Theology in Context"
+/* The pages of the course only JTS students take, "Systematic Theology II: Contextual"
    (CTSST2C, Dr. Cook, 23 Dec 2026): its overview, units, certificate, paper,
    readings and tests, and its textbook (CTSTextbookTheologyInContext). The
    capital after the code matters: CTSST2Certificate.html belongs to

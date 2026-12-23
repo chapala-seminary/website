@@ -135,7 +135,7 @@ const courses = defineCollection({
     order: z.number().int().positive(),
     title: bilingual,
     description: bilingual,
-    /* Offered on one track only (Dr. Cook, 23 Dec 2026: "Theology in Context"
+    /* Offered on one track only (Dr. Cook, 23 Dec 2026: "Systematic Theology II: Contextual"
        for the JTS track). Such a course is not in the public catalog, the site
        map, the Study Library or the course counts; the Worker answers for its
        pages with the front page where the track is closed (worker/jts-gate.js);

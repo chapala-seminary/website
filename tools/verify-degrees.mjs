@@ -58,7 +58,7 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
    database and the certificate names all use it. Exactly 72 in the catalog and
-   one more that only JTS students take (Theology in Context), no two alike,
+   one more that only JTS students take (Systematic Theology II: Contextual), no two alike,
    and every list of courses names only those. */
 {
   const cat = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
@@ -136,7 +136,7 @@ const JTS_CASES = [
   ['JTS: the 23 required at jts', at([...JTS_REQUIRED], 'jts'), true],
   ['JTS: the 23 required and other courses at jts', at([...JTS_REQUIRED, ...JTS_OTHER.slice(0, 5)], 'jts'), true],
   ['JTS: 22 required at jts', at(JTS_REQUIRED.slice(1), 'jts'), false],
-  ['JTS: Systematic Theology II in the place of Theology in Context', at([...JTS_REQUIRED.filter((c) => c !== 'CTSST2C'), 'CTSST2'], 'jts'), true],
+  ['JTS: Systematic Theology II in the place of Systematic Theology II: Contextual', at([...JTS_REQUIRED.filter((c) => c !== 'CTSST2C'), 'CTSST2'], 'jts'), true],
   ['JTS: 22 required + another course at jts', at([...JTS_REQUIRED.slice(1), JTS_OTHER[0]], 'jts'), false],
   ['JTS: the same 23 courses at the Th.M. level', at([...JTS_REQUIRED], 'thm'), false],
   ['JTS: the same 23 courses at the M.Div. level', at([...JTS_REQUIRED], 'mdiv'), false],

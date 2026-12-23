@@ -212,7 +212,7 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   // every other textbook and reading test from 21 Dec 2026 06:00 UTC (Dr. Cook, 20 Dec 2026: required now),
   // all but the replaced Teaching textbook (countsAs: never required itself);
   // Systematic Theology II's two tests (new 21 Dec 2026) from 1 Jan 2027 06:00 UTC, with its paper;
-  // Theology in Context's two tests (JTS track only) from 1 Jan 2027 06:00 UTC
+  // Systematic Theology II: Contextual's two tests (JTS track only) from 1 Jan 2027 06:00 UTC
   ok(electives.length === 50 && dated.length - electives.length === 85,
     'post-activation: 50 elective tests and 85 foundation/core tests', {
       elective: electives.length, core: dated.length - electives.length,

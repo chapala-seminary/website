@@ -43,7 +43,7 @@ export const MDIV_CORE = [
    Thompson marked for transfer on 8 Dec 2026, four electives CTS chose (How We
    Got the Bible, Romans, The Gospel of John, The Holy Spirit), and three that
    CTS adds as bridging toward JTS's Bible and theology courses (Systematic
-   Theology II: Theology in Context, Language Appreciation, Genesis Intensive). JTS credits 20; the
+   Theology II: Contextual, Language Appreciation, Genesis Intensive). JTS credits 20; the
    CTS award needs all 23 (Dr. Cook, 9 Dec 2026). No student-chosen
    electives, so the pool is empty and JTS_ELECTIVES is 0.
    public/assets/js/cts-degrees.js holds the same lists for the award page;
@@ -54,7 +54,7 @@ export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTS
    "Transfers to JTS" or "CTS bridging course" from this list. */
 export const JTS_BRIDGING = ['CTSST2C', 'CTSLA', 'CTSGENESIS'];
 /* A place on the list that either of two courses fills: the course listed, or
-   one a student took before it was. "Theology in Context" took the place of
+   one a student took before it was. "Systematic Theology II: Contextual" took the place of
    Systematic Theology II on 23 Dec 2026 (Dr. Cook); a JTS student who has
    passed Systematic Theology II at level jts keeps it, and one who is part
    way through may finish either. withEither(codes) is the Set of courses held, with

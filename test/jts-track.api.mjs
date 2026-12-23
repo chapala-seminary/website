@@ -110,7 +110,7 @@ ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 23, 'the JTS track 
   ok(thm.status === 409, 'JTS-level courses do not make a Th.M.', thm);
 }
 
-/* 3a. Theology in Context is for this track alone: its exams are refused to
+/* 3a. Systematic Theology II: Contextual is for this track alone: its exams are refused to
    anyone else, a completion of it is kept on no other track, and a JTS student
    may open it. */
 {
