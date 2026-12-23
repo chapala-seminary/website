@@ -46,7 +46,9 @@ const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 
 /* A course's unit names in one language, by unit number, from the lessons.
    The heading is "Course — Unit 3: Name"; in a few lessons "Unit 3" stands
-   alone and the name is the next heading, or the name stands by itself. */
+   alone and the name is the next heading, or the name stands by itself. The
+   number is the one students see, which a reordered course (src/data/unit-order.json)
+   does not share with the file's. */
 const unitCache = new Map();
 export function unitNames(course, lang) {
   const key = `${course}/${lang}`;
@@ -57,15 +59,15 @@ export function unitNames(course, lang) {
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) {
     const n = Number(/^(\d+)\.json$/.exec(f)?.[1]);
     if (!n) continue;
-    const head = json(`${dir}/${f}`).blocks.slice(0, 8).filter((b) => typeof b.text?.en === 'string')
+    const head = json(`${dir}/${f}`).blocks.slice(0, 8).filter((b) => typeof b.text?.en === 'string' && b.text.en !== 'Español') // an old language button
       .map((b) => ({ type: b.type, en: plain(b.text.en), text: plain(b.text[lang]) }));
-    const after = (text) => new RegExp(`(?:^|\\D)${n}\\s*[—–:·|-]\\s*(.+)$`).exec(text)?.[1];
+    const after = (text, shown) => new RegExp(`(?:^|\\D)${shown}\\s*[—–:·|-]\\s*(.+)$`).exec(text)?.[1];
     const title = (b) => ['title', 'masthead', 'heading'].includes(b.type) && b.en.length < 140;
     let name = null;
     for (let i = 0; i < head.length && !name; i++) {
-      const m = new RegExp(`Unit\\s*${n}(?:\\s*[—–:·|-]\\s*(.+))?$`, 'i').exec(head[i].en);
+      const m = /Unit\s*(\d+)(?:\s*[—–:·|-]\s*(.+))?$/i.exec(head[i].en);
       if (!m) continue;
-      name = m[1] ? after(head[i].text) : head.slice(i + 1).find(title)?.text;
+      name = m[2] ? after(head[i].text, m[1]) : head.slice(i + 1).find(title)?.text;
     }
     name ||= head.find(title)?.text;
     if (name) names[n] = name.trim();
@@ -85,7 +87,8 @@ export function scriptUnitNames(source) {
   for (const [k, v] of Object.entries(value)) {
     const n = Array.isArray(value) ? Number(k) + 1 : Number(k);
     const text = plain(typeof v === 'string' ? v : Array.isArray(v) ? v[0] : v.en);
-    names[n] = text.replace(new RegExp(`^Unit ${n}\\s*[-—:.]\\s*`), '');
+    if (/^Certificate$/i.test(text)) continue; // the grid's last cell
+    names[n] = text.replace(/^Unit \d+\s*[-—:.]\s*/, '');
   }
   return names;
 }

@@ -53,6 +53,8 @@ node --test test/ethics-unit-links.test.mjs
 # No "[CHECK ...]", TBD or other note to the writer on any published page.
 node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
+# Course certificates in Portuguese, Swahili, Tamil and Creole: no English unit names, citation or verse.
+node --test test/certificate-languages.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs

@@ -459,7 +459,8 @@
      the words the build left on the page (tools/certificate-languages.mjs).
      The scripts' Spanish twin is hidden, and their English is translated. */
   if (window.CTS_CERT_WORDS) {
-    st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}';
+    st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}' +
+      '@media print{a[href$="index.html#catalog"]{display:none!important}}'; // the link took a line of the printed page
     otherLanguage(window.CTS_CERT_WORDS);
     return;
   }
