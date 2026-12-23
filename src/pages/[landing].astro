@@ -9,11 +9,16 @@ import {
   localeUrl, SITE, SITE_NAME, statusLabel,
 } from '../lib/seo';
 import { frTextbookTitle, frReadingsTitle } from '../lib/french-titles';
+import { plainTitle, ethicsUnits } from '../lib/unit-names';
 import unitOrder from '../data/unit-order.json';
+import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../lib/languages.mjs';
+
 
 export async function getStaticPaths() {
+  const OTHER = SITE_LANGUAGES.filter((l) => l !== 'en' && l !== 'es');
   /* The unit title in each language, read from the lesson's first heading line ("Course — Unit N: Title"). */
-  function lessonTitle(id: string, unit: number): { en?: string; es?: string } {
+  type Titles = Record<string, string | undefined>;
+  function lessonTitle(id: string, unit: number): Titles {
     const file = `src/content/lessons/${id.replace(/\.json$/, '')}.json`;
     if (!fs.existsSync(file)) return {};
     let blocks: any[] = [];
@@ -26,22 +31,29 @@ export async function getStaticPaths() {
       es: typeof b.text?.es === 'string' ? strip(b.text.es) : '',
     }));
     const sep = '\\s*[—–:·|-]\\s*';
+    /* The same heading in a later language: what follows the unit's number on the
+       "Course — Unit N: Title" line, or the whole of the title's own line. */
+    const others = (i: number, numbered: boolean): Titles => Object.fromEntries(OTHER.map((l) => {
+      const raw = blocks[i]?.text?.[l];
+      const text = typeof raw === 'string' ? strip(raw) : '';
+      return [l, numbered ? new RegExp(`(?:^|\\D)${unit}${sep}(.+)$`).exec(text)?.[1]?.replace(/\s*\([^()]*\)\s*$/, (m) => (/\(Bilingual\)\s*$/i.test(head[i].en) ? '' : m)).trim() : text || undefined];
+    }));
     for (let i = 0; i < head.length; i++) {
       const me = new RegExp(`Unit\\s*${unit}(?:${sep}(.+))?$`, 'i').exec(head[i].en);
       const ms = new RegExp(`Unidad\\s*${unit}(?:${sep}(.+))?$`, 'i').exec(head[i].es);
       if (!me && !ms) continue;
-      if (me?.[1] || ms?.[1]) return { en: clean(me?.[1]), es: clean(ms?.[1]) };
+      if (me?.[1] || ms?.[1]) return { ...others(i, true), en: clean(me?.[1]), es: clean(ms?.[1]) };
       // "Course — Unit 1" with the title on the next heading line
       const next = head.slice(i + 1).find((x) => ['title', 'masthead', 'heading'].includes(x.type) && x.es && x.es.length < 140);
-      if (next) return { en: clean(next.en), es: clean(next.es) };
+      // Hermeneutics: that line is the old language button; its title is on a later "Unit N: Title" line
+      if (next?.es === 'English') continue;
+      if (next) return { ...others(head.indexOf(next), false), en: clean(next.en), es: clean(next.es) };
       return {};
     }
     // No "Unit N" line: the lesson opens with its title as a heading
     const first = head.find((x) => ['title', 'heading'].includes(x.type) && x.es && x.es.length < 140);
-    return first ? { en: clean(first.en), es: clean(first.es) } : {};
+    return first ? { ...others(head.indexOf(first), false), en: clean(first.en), es: clean(first.es) } : {};
   }
-  // Unit titles are shown as text: markup such as <em> in a title must not appear literally.
-  const plain = (t: string) => t.replace(/<[^>]+>/g, '').trim();
   const courses = (await getCollection('courses')).map((e) => e.data);
   const units = await getCollection('units');
   const textbooks = await getCollection('textbooks');
@@ -66,20 +78,18 @@ export async function getStaticPaths() {
       return {
         n: (unitOrder as Record<string, number[]>)[prefix]?.includes(u.data.unit) ? (unitOrder as Record<string, number[]>)[prefix].indexOf(u.data.unit) + 1 : u.data.unit,
         href: `${u.data.pagePrefix}Unit${u.data.unit}.html`,
-        en: plain(titles?.en?.[i] || fromLesson.en || fallback),
-        es: plain(titles?.es?.[i] && titles.es[i] !== titles.en?.[i] ? titles.es[i] : (fromLesson.es || fallback)),
+        en: plainTitle(titles?.en?.[i] || fromLesson.en || fallback),
+        es: plainTitle(titles?.es?.[i] && titles.es[i] !== titles.en?.[i] ? titles.es[i] : (fromLesson.es || fallback)),
+        // left out where neither the unit list nor the lesson has it: the page then shows the English
+        ...Object.fromEntries(OTHER.map((l) => [l, plainTitle((titles as any)?.[l]?.[i] || fromLesson[l] || '')]).filter(([, t]) => t)),
       };
     });
     // a course with a reading order (src/data/unit-order.json) lists its units by position
     if ((unitOrder as Record<string, number[]>)[prefix]) unitList.sort((a, b) => a.n - b.n);
     if (!unitList.length && /^ethics_unit/i.test(course.entry)) {
-      unitList = fs.readdirSync('public').filter((f) => /^ethics_unit\d+\.html$/i.test(f)).sort()
-        .map((f) => {
-          const n = Number(/(\d+)/.exec(f)?.[1] || 0);
-          return { n, href: f, en: `Unit ${n}`, es: `Unidad ${n}` };
-        });
+      unitList = ethicsUnits();
     }
-    if (!unitList.length) unitList = [{ n: 1, href: course.entry, en: course.title.en, es: course.title.es }];
+    if (!unitList.length) unitList = [{ n: 1, href: course.entry, en: course.title.en, es: course.title.es, ...Object.fromEntries(OTHER.map((l) => [l, (course.title as any)[l]]).filter(([, t]) => t)) }];
     const code = completionCode(course);
     const book = textbooks.map((t) => t.data).find((t) => t.course === course.code && !t.countsAs);
     const reading = readings.map((r) => r.data).find((r) => r.course === course.code);
@@ -186,11 +196,13 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
         <span class="lang-en">{course.title.en}</span>
         <span class="lang-es">{course.title.es}</span>
         <span class="lang-fr">{course.title.fr}</span>
+        {DICTIONARY_LANGUAGES.filter((l) => (course.title as any)[l]).map((l) => <span class={`lang-${l}`}>{(course.title as any)[l]}</span>)}
       </h1>
       <p class="lead">
         <span class="lang-en">{course.description.en}</span>
         <span class="lang-es">{course.description.es}</span>
         <span class="lang-fr">{course.description.fr}</span>
+        {DICTIONARY_LANGUAGES.filter((l) => (course.description as any)[l]).map((l) => <span class={`lang-${l}`}>{(course.description as any)[l]}</span>)}
       </p>
       <p>
         <a class="start" href={`/${start}`}>
@@ -211,9 +223,9 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
           <span class="lang-fr">Auteur : {author.fr}</span>
         </li>
         <li>
-          <span class="lang-en">Languages: English, Spanish, and French.</span>
-          <span class="lang-es">Idiomas: español, inglés y francés.</span>
-          <span class="lang-fr">Langues : français, anglais et espagnol.</span>
+          <span class="lang-en">Languages: English, Spanish, French, Swahili, Portuguese, Tamil and Haitian Creole.</span>
+          <span class="lang-es">Idiomas: español, inglés, francés, suajili, portugués, tamil y criollo haitiano.</span>
+          <span class="lang-fr">Langues : français, anglais, espagnol, swahili, portugais, tamoul et créole haïtien.</span>
         </li>
         <li>
           <span class="lang-en">Units: {unitList.length}</span>
@@ -249,7 +261,7 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
             <a href={`/${u.href}`}>
               <span class="lang-en">{u.n}. {u.en}</span>
               <span class="lang-es">{u.n}. {u.es}</span>
-              <span class="lang-fr">{u.n}. {u.en}</span>
+              {SITE_LANGUAGES.filter((l) => l !== 'en' && l !== 'es' && (u as any)[l]).map((l) => <span class={`lang-${l}`}>{u.n}. {(u as any)[l]}</span>)}
             </a>
           </li>
         ))}

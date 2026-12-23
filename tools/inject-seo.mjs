@@ -84,18 +84,25 @@ function ensureMeta(head, attr, key, value) {
   el.setAttribute('content', value);
 }
 
+/* JTS wording is held off the live site until the agreement is signed: data that
+   names it is marked data-jts, and the Worker takes marked elements out where
+   the track is closed (worker/jts-gate.js), scripts included. */
+const JTS_WORDING = /\bJTS\b|Jamaica Theological/;
+
 function ensureLd(head, type, data) {
+  const mark = JTS_WORDING.test(JSON.stringify(data)) ? ' data-jts' : '';
   const name = data.name;
   for (const script of head.querySelectorAll('script[type="application/ld+json"]')) {
     try {
       const parsed = JSON.parse(script.innerHTML);
       if (parsed['@type'] === type && (!name || parsed.name === name)) {
         script.set_content(JSON.stringify(data).replace(/</g, '\\u003c'));
+        if (mark) script.setAttribute('data-jts', '');
         return;
       }
     } catch { /* leave broken scripts alone */ }
   }
-  head.insertAdjacentHTML('beforeend', `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
+  head.insertAdjacentHTML('beforeend', `<script type="application/ld+json"${mark}>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`);
 }
 
 function applyPage(filePath, file, lang, descriptionOnly) {

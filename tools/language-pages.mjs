@@ -15,6 +15,7 @@ import { frenchLanding, frenchLibraryCards } from '../src/lib/french-landing.ts'
 import { frenchWiseSpeak } from './french-wisespeak.mjs';
 import { frenchStaticCourse } from './french-static-courses.mjs';
 import { examLanguagePage } from './static-exam-languages.mjs';
+import { testPageLanguage } from './test-page-language.mjs';
 import { frenchInterface } from '../src/lib/french-interface.ts';
 import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fallbackNotice, frenchTypography } from '../src/lib/french-pages.ts';
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
@@ -80,20 +81,21 @@ function addLanguageBlocks(root, file, lang) {
    Each English-marked passage that has one gets it as a sibling; a container
    of paragraphs is translated paragraph by paragraph. */
 const staticPairs = new Map();
+const plainText = (s) => parse(String(s).replaceAll('\\xa0', ' ')).text.replace(/\s+/g, ' ').trim();
 function addStaticPairs(root, file, lang) {
   const dir = `src/data/interface/static/${lang}`;
   if (!staticPairs.has(lang)) {
     const byPage = new Map();
     if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) {
       const { pages, pairs } = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
-      const map = new Map(); for (const [en, t] of pairs) if (!map.has(en)) map.set(en, t);
+      const map = new Map(); for (const [en, t] of pairs) { const key = plainText(en); if (!map.has(key)) map.set(key, t); }
       for (const p of pages) byPage.set(p, map);
     }
     staticPairs.set(lang, byPage);
   }
   const map = staticPairs.get(lang).get(file);
   if (!map) return false;
-  const plain = (s) => parse(String(s).replaceAll('\\xa0', ' ')).text.replace(/\s+/g, ' ').trim();
+  const plain = plainText;
   for (const el of root.querySelectorAll('*')) {
     if (markedLanguage(el) !== 'en' || el.closest('[data-cts-legacy-control]')) continue;
     let up = el.parentNode, inside = false; while (up) { if (up.tagName && markedLanguage(up)) { inside = true; break; } up = up.parentNode; }
@@ -120,7 +122,7 @@ function control(file, lang, sourceLang, translated) {
   return `<div class="cts-language-controls"><div class="cts-language-choices" role="group" aria-label="${fromDictionary(lang) ? languageGroupLabel(lang) : lang === 'fr' ? 'Langue' : lang === 'es' ? 'Idioma' : 'Language'}">${choices}</div>${lang !== sourceLang ? `<label class="cts-source-control"><input type="checkbox" id="cts-show-source"${translated ? '' : ' disabled'}> ${label}</label>` : ''}</div>`;
 }
 export function buildLanguagePages(dir) {
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_'));
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_') && f !== '404.html');
   const fileSet = new Set(files);
   fs.rmSync(REFERENCE, { recursive: true, force: true });
   const uiScripts = Object.fromEntries(DICTIONARY_LANGUAGES.map((l) => [l, writeBrowserScript(dir, l)]));
@@ -188,7 +190,11 @@ export function buildLanguagePages(dir) {
       const paperPage = !!root.querySelector('#tb-questions[data-pledge="paper"], script[src*="cts-final.js"]');
       const paperTranslated = paperPage && staticPage && fromDictionary(lang)
         && root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some((el) => el.closest('main'));
-      const translated = lang === sourceLang || paperTranslated || (lesson
+      // A test page is interface plus questions its script writes, so nothing on it counts as content
+      // above: ask the test itself (tools/test-page-language.mjs). It is translated when its questions are.
+      const testCover = lang === sourceLang ? null : testPageLanguage(root, lang);
+      const testTranslated = testCover === 'all' || testCover === 'some';
+      const translated = lang === sourceLang || paperTranslated || testTranslated || (lesson
         ? lesson.blocks.some(block => !!block.text[lang])
         : root.querySelectorAll(`.cts-reading[lang="${lang}"]:not([data-cts-fallback])`).some(content));
       const complete = lang === sourceLang || (lesson
@@ -231,7 +237,7 @@ export function buildLanguagePages(dir) {
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
         : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
-          : paperTranslated ? dictPending(root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : 'draftAnswers')
+          : paperTranslated || testTranslated ? dictPending(testCover === 'some' || root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
@@ -242,7 +248,7 @@ export function buildLanguagePages(dir) {
         brandRow.classList.add('cts-language-header');
         brandRow.insertAdjacentHTML('beforeend', controls);
       } else if (nav) nav.insertAdjacentHTML('beforeend', controls); else b.insertAdjacentHTML('afterbegin', controls);
-      const draftFrench = lang === 'fr' && (file === 'CTS_WiseSpeak_Preaching.html' || staticDraft || frenchStatic || !!lesson?.blocks.some(block => block.tr?.fr?.status === 'machine'));
+      const draftFrench = lang === 'fr' && (file === 'CTS_WiseSpeak_Preaching.html' || staticDraft || frenchStatic || (testTranslated && !/^(?:test|reading-test)$/.test(b.getAttribute('data-textbook-page') || '')) || !!lesson?.blocks.some(block => block.tr?.fr?.status === 'machine'));
       const draftDictionary = fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine');
       if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
@@ -269,7 +275,14 @@ export function buildLanguagePages(dir) {
   checkRoomDictionary();
   for (const l of DICTIONARY_LANGUAGES) {
     const n = reportMisses(l);
-    if (n) console.log(`[cts-language-pages] ${l}: ${n} interface text(s) still English; see .astro/interface-missing-${l}.json`);
+    if (!n) continue;
+    console.log(`[cts-language-pages] ${l}: ${n} interface text(s) still English; see .astro/interface-missing-${l}.json`);
+    // Listed in the log too, so a translator can read them from a CI run
+    // without building locally (the full build needs more memory than a
+    // small machine has).
+    const missing = JSON.parse(fs.readFileSync(`.astro/interface-missing-${l}.json`, 'utf8'));
+    for (const [text, files] of Object.entries(missing).slice(0, 60))
+      console.log(`[cts-language-pages]   ${l} missing: ${JSON.stringify(text)} (${files[0]})`);
   }
   // Spanish aliases follow the existing inclusion policy. Untranslated and
   // draft French pages are not indexed; only the French home page is listed.

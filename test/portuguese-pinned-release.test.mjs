@@ -11,6 +11,7 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {readingKeyRows,resolveKeysRoot} from '../tools/grading-keys-lib.mjs';
 import {previousReadingBanks,readingReviewLanguages} from '../tools/legacy-reading-bank.mjs';
+import {withoutAddedDisplayText} from './lib/pinned-display-text.mjs';
 import {exactFill} from '../worker/grading/text.js';
 const releases=[
  {revision:'pt-bap-20261206',prior:'ht-bap-20261203',previous:['ht-bap-20261203','ta-bap-20261203','wayne-20261130'],languages:['en','es','fr','ta','ht','pt'],slugs:['elecbaptworeadings','elecbapthreereadings','elecbapfourreadings','elecbapfivereadings'],page:i=>`CTSElecBap${i+2}Readings`},
@@ -47,7 +48,8 @@ try{
    const prev=olds[0];
    stage=`${slug} only Portuguese added`;
    // Public: identical to the previous selected page except Portuguese prompts and the revision pointers.
-   const expectPub=withoutPortuguese(pub);expectPub.keyRevision=r.prior;expectPub.test.revision=r.prior;expectPub.source.file=`assessment-keys/reading-releases/${r.prior}/readings/${slug}.json`;
+   // (A title or room name added in a further language is display text, not part of the bank.)
+   const expectPub=withoutAddedDisplayText(withoutPortuguese(pub),prev.reading);expectPub.keyRevision=r.prior;expectPub.test.revision=r.prior;expectPub.source.file=`assessment-keys/reading-releases/${r.prior}/readings/${slug}.json`;
    assert.deepEqual(expectPub,prev.reading);
    // Private: identical to the previous bank except Portuguese prompt/answer/accept/tr and keyRevision.
    const expectPriv=withoutPortuguese(priv);expectPriv.keyRevision=r.prior;

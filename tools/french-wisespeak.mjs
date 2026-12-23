@@ -50,7 +50,8 @@ export function frenchWiseSpeak(root){
  insertFrenchBlocks(root,Object.entries(ui.extraBlocks).map(([en,fr],i)=>[norm(en),fr,'ws-extra-'+i]),'WiseSpeak extra');
  insertChrome(root,'WiseSpeak');
  // Registration bar: placeholders and track names (values and saved data unchanged).
- for(const [id,text] of Object.entries(ui.registration.placeholders)){const el=root.querySelector('#'+id);if(!el)throw Error('WiseSpeak registration field '+id);el.setAttribute('placeholder',text);el.setAttribute('aria-label',text);}
+ for(const [id,text] of Object.entries(ui.registration.placeholders)){const el=root.querySelector('#'+id);if(!el)throw Error('WiseSpeak registration field '+id);el.setAttribute('placeholder',text);el.setAttribute('data-fr',text);el.setAttribute('aria-label',text);}
+ for(const el of root.querySelectorAll('.practice-input[data-en="method"]')){el.setAttribute('placeholder','méthode');el.setAttribute('data-fr','méthode');el.setAttribute('aria-label','méthode');}
  // The program is shown by cts-track.js in the page's language (no track choice here since 21 Dec 2026).
  // Outline figure: French first, English second (the Spanish lines become English).
  const figure=root.querySelector('figure.cts-figure');

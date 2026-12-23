@@ -50,7 +50,7 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                      still shows any site's summary on request.
  */
 import { emailConfigured, emailLogOnly, sendEmail } from './email.js';
-import { MAX_FAILED_SENDS, sendable } from './email-address.js';
+import { MAX_FAILED_SENDS, mailName, sendable } from './email-address.js';
 import { LEGACY_REMINDER, legacyNote, legacyReminderCandidates } from './legacy-reminder.js';
 import { degreeShortfall, studentLevel } from './awards.js';
 import catalog from './catalog.json';
@@ -92,7 +92,9 @@ export function whereTheyWere(lastUnit, lang) {
   return { course: name, unit: n, page: `${c.pages}Unit${next ?? c.units[0]}.html`, finished: next === undefined };
 }
 
-const firstName = (name) => String(name || '').trim().split(/\s+/)[0] || '';
+// a name that cannot be printed (mailName) is greeted as "student"
+const STUDENT = { en: 'student', es: 'estudiante', fr: 'cher étudiant', pt: 'estudante', ht: 'etidyan' };
+const firstName = (name, lang) => mailName(name).split(/\s+/)[0] || STUDENT[lang] || STUDENT.en;
 
 /* A link into the site in the student's language: the language route, and
  * the explicit choice (?cts_lang=) so a device that remembers another
@@ -112,7 +114,7 @@ export function note(kind, st, { stopUrl, site }) {
   const go = siteLink(site, goPage, lang);
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
   const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
-  const n = firstName(st.name);
+  const n = firstName(st.name, st.lang);
   const en = kind === 'quiet' ? [
     `Dear ${n},`,
     '',
@@ -292,7 +294,7 @@ export function welcomeNote(st, { stopUrl, site }) {
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
   const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const catalogLink = siteLink(site, 'index.html#catalog', lang);
-  const n = firstName(st.name);
+  const n = firstName(st.name, st.lang);
   const body = {
     ht: [
       `Bonjou ${n},`, '',
@@ -492,10 +494,18 @@ export async function sendDigest(env, asOf = new Date()) {
   return { status: 'sent', subject: msg.subject };
 }
 
+/* What the log keeps of a daily run: how many notes, never to whom. Who was
+ * written to is in the outreach table and on the staff pages. */
+export function outreachCounts({ considered, capped, results }) {
+  const n = {};
+  for (const r of results) n[r.status] = (n[r.status] || 0) + 1;
+  return { considered, capped, ...n };
+}
+
 /* The Worker's scheduled run: notes every day, the summary on Mondays. */
 export async function scheduled(event, env) {
   const asOf = new Date(event.scheduledTime || Date.now());
-  try { console.log('outreach', JSON.stringify(await runOutreach(env, { asOf }))); }
+  try { console.log('outreach', JSON.stringify(outreachCounts(await runOutreach(env, { asOf })))); }
   catch (e) { console.error('outreach error', e && e.stack || e); }
   if (asOf.getUTCDay() === 1 && env.DIGEST_MODE === 'send') {
     try { console.log('digest', JSON.stringify(await sendDigest(env, asOf))); }

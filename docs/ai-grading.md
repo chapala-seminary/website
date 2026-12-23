@@ -332,8 +332,8 @@ like `/api/sync`, plus a per-student cap of 150 graded items an hour (429).
 | `POST /api/mc` | `{ code, attemptId, qid, choice }` | `{ right, choice }` (the stored choice; no key while the attempt is open) |
 | `POST /api/grade` | `{ code, attemptId, items: [{qid, answer}] }` | `{ items: [{ qid, verdict, feedback, points? }] }` |
 | `POST /api/attempt/<id>/submit` | `{ code, written? }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
-| `GET /api/attempt/<id>?code=` | — | Same as the submit reply, plus the current verdicts, so pending results can be collected |
-| `POST /api/attempt/<id>/review` | `{ code, written }` | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
+| `GET /api/attempt/<id>` | the code in the `x-cts-code` header (`?code=` from an older page) | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `POST /api/attempt/<id>/review` | `{ code, written }` (the code may come in the `x-cts-code` header instead) | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
 | `POST /api/appeal` | `{ code, gradeId, note }` | `{ ok }`. At most 3 open per student. Only for `not_met`, `partly` or `wrong` written answers. |
 | `POST /api/shadow` | `{ code, scope, lang, answers: [{qid, answer, choice?}], clientResult }` | `{ ok }`, returned at once; the work runs in `ctx.waitUntil` |
 
@@ -468,7 +468,9 @@ Notes on the routes (as built):
       ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
       never for a negation or a number, never by letters added in front
       (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
-      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      stretch of the answer at most 1.5 times its length plus 3 words (the
+      shortest one that holds the most of them, so a "not" in an earlier
+      clause that shares a first word does not count against it). A quote
       of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
       or fewer; 7+ words may miss a quarter of its words and of its long words;
     - rules (3) and (4) refuse a missed word that is a negation or a limiting
@@ -1176,7 +1178,7 @@ which it cannot change. No shadow trial; `/api/sync` cannot claim it.
 `worker/assignments.js`, `worker/grading/paper.js`, migration
 `0019_assignments.sql`). The student pastes the paper (a sermon also its
 exegetical notes); `POST /api/assignment {code, slug, format, topic, lang,
-body, notes}` and `GET /api/assignment?code=&slug=`. Refused with 422 (never
+body, notes}` and `GET /api/assignment?slug=` (the code in the `x-cts-code` header). Refused with 422 (never
 stored): over 25,000 characters (notes 12,000), under `minWords` in all, a
 sermon without `minNotesWords` of notes, or text `looksLikeInstruction`
 matches (no faculty step to hold it for). The AI scores each rubric criterion

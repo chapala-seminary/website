@@ -6,7 +6,7 @@
  *        -> 201 { assignment }   graded at once when the model answers in time,
  *                                else status "pending" (the 15-minute cron and
  *                                the next GET try again)
- *   GET  /api/assignment?code=&slug=
+ *   GET  /api/assignment?slug=  (the code in the x-cts-code header, or &code= from an older page)
  *        -> { slug, pass, latest: assignment | null, history: [{ version, status, total, submittedAt }] }
  *
  * assignment = { id, slug, version, format, topic, lang, status, wordCount,
@@ -124,7 +124,7 @@ async function submit(request, env, h) {
 
 async function status(request, env, h) {
   const url = new URL(request.url);
-  const student = await studentFor(env, h, url.searchParams.get('code'));
+  const student = await studentFor(env, h, h.headerCode(request) ?? url.searchParams.get('code'));
   if (!student) return h.fail(404, 'no record for that student code');
   const slug = url.searchParams.get('slug');
   const def = paperDef(slug);
