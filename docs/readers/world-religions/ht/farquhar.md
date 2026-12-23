@@ -632,3 +632,394 @@ Libète Endou a deyò sèk dharma a. Yon moun ka rete yon Endou òtodòks san li
 
 [1] xvi. 24. [2] S.B.E., xxxviii. 131.
 
+## Chapit X. Bondye avèk nou (§§ III–IV)
+
+{421}
+
+III. Ti rezime nou te bay nan dènye chapit nou an sou kwasans kwayans endyen an nan enkanasyon yo mennen nou an kontak sere ak youn nan fòs ki pi pisan k ap travay nan Endouyis. Nan zafè sa yo nou pa sèlman trete lide endividi, oswa gwoup endividi izole, men nou trete pouvwa kache sa yo ki refize soumèt a kontwòl lòm, e ki pwodui, pandan syèk yo, gwo rezilta istorik. Ke doktrin enkanasyon an, ki te parèt nan orijin nan ansyen sèk vichnouyit la, te ka jwenn chemen li nan prèske chak divizyon pèp endou a, e nan chak kwen Azi Oryantal, se temwayaj ki pi fò posib sou valè relijye li genyen pou lespri endou a ak lespri azyatik la. Ni pa ka gen okenn dout sou ki eleman nan doktrin nan ki bay mouvman an pouvwa li: se kwayans ke Bondye te parèt toutbonvre kòm yon moun, li te fèt, e li te viv e te mouri pami lèzòm. Reyalite sa a parèt byen klè nan literati a; men li vin pi klè toujou nan relasyon ak pèp la.
+
+A. Kounye a nou dwe note, e chache konprann, sèten modifikasyon ase remakab doktrin enkanasyon an ap pase nan lespri Endou edike yo depi kèk tan. Li vin ni pi etwat ni pi laj.
+
+Moun ap sonje ke, nan toulède gwo sèk yo, li te
+
+{422}
+
+yon koutim pandan plizyè syèk pou yo rele chak lidè enpòtan yon enkanasyon. Sathakopa, Yamunacharya ak Ramanuja pami Vichnouyit yo, Sankara, Svetacharya ak Nilakantha pami Sivayit yo, ak plizyè ventèn sen ak savan ki pi piti nan sèk sa yo ak lòt, yo rekonèt yo kòm avatara pandan plizyè syèk. Okenn Endou reflechi pa t ap pouse sa seryezman jodi a. Se mande twòp pou mande yon moun kwè ke kolye Vichnou oswa disk li te pran nesans moun. Li vre nèt ke kèk disip antouzyas te rele Ramakrishna Paramahamsa ak madan Besant avatara; men okenn moun reflechi pa pran yon pwopozisyon konsa kòm teyoloji: li se sèlman yon fason pou rann temwayaj sou gwo sèvis yo bay Endouyis. Lafwa nan enkanasyon Vichnou an bèt yo disparèt tou. Li senpleman enposib pou moun modèn nan kwè ke Bondye te parèt sou latè nan fòm yon mons, mwatye moun, mwatye lyon. Bagay sa yo twò klèman mitoloji pou moun kwè yo jodi a.
+
+Sèl enkanasyon Endou modèn nan eseye kenbe seryezman se Rama ak Krishna. Li ka bay yon kalite rekonesans a istwa ki pi ansyen yo, men li pa garanti yo. Men Rama ak Krishna, li defann yo. Anverite, youn nan bagay ki gen plis siyifikasyon nan literati Neyo-Endou a se ke yo ekri liv pou eseye pwouve ke resi Epik yo bay sou Rama ak Krishna istorik. [1] Moun k ap panse reyalize ke, sof si yo ka montre bagay sa yo vrèman istorik, ansyen lafwa nan enkanasyon an pa ka fè lòt bagay pase disparèt. Liv sa yo tris pou li; e sa pa etone moun; paske yo antreprann yon travay enposib. Pandan dènye ane yo Endou yo anjeneral kontante tèt yo ak afimasyon odasye: otan otè a konnen, yo pa pibliye okenn trete serye sou sijè a dènyèman.
+
+Yon lòt bò, te gen yon elajisman ki gen anpil siyifikasyon nan ansyen lide a, pou l kouvri Kris, Mawomè, Konfisyis,
+
+[1] Pou yon resi sou kèk nan literati sa a, gade Apendis travay otè sa a menm, _Gita and Gospel_.
+
+{423}
+
+ak lòt lidè relijye; e anpil Endou modèn kwè li kenbe yon filozofi relijyon ki pa sèlman rezonab men ki liberal, paske li rekonèt tout gwo mèt limanite yo te enkanasyon. Yon teyori konsa reveye senpati moun byen fon. Moun modèn nan pa ka avanse san yon teyori relijyon ki mache e ki kouvri tout fenomèn yo. Men ala yon chanjman sa anrejistre nan kwayans endou a! Depi lontan yo te rekonèt Bouda te yon enkanasyon Vichnou, men sèlman nan sans ke Vichnou te pran kò kòm Bouda pou l twonpe moun e sedui yo nan yon fo relijyon. Isit la nou gen tout gwo relijyon lemonn yo rekonèt kòm bon, e kòm relijyon vrè enkanasyon te fonde. Èske Endou yo reyalize ki revolisyon nan panse ak pratik endou a aksepte yon doktrin konsa ak senserite ta enplike?
+
+B. Nou pa ka etone devan gwo enstabilite opinyon sa a; paske etid nou sou istwa a rann li klè nèt ke tout istwa enkanasyon endyen yo san baz. Rama, Krishna, ak Gautama Bouda a, jan yo parèt nan literati ki pi ansyen an, se moun, e sèlman moun; anverite, yo lwen pou yo enkanasyon otan nenpòt moun ka ye. Rama ak Krishna pa menm lidè relijye nan okenn sans: yo se sèlman wa ak gèrye; e se sèlman apeprè twa san ane apre yo te parèt nan literati a kwayans lan te leve ke yo te enkanasyon. Se te byen pita toujou yo te vin rele yo enkanasyon konplè Siprèm nan. Nan ka Gautama, Bouda a, istwa a yon ti jan diferan. Li te youn nan pi gran lidè relijye lemonn janm wè. Yon gwo seksyon nan ras moun nan toujou pran enspirasyon relijye yo nan li. Men sistèm li te opoze ak detèminasyon a lide ki dèyè enkanasyon. Panse a tèt li kòm yon dye enkane t ap degoute l; e te gen omwen senk san ane apre lanmò li anvan disip li yo te oze asosye non li ak doktrin sèl Bondye vivan an. Se sèlman sou baz yon doktrin konsa lide enkanasyon an te posib. Gautama
+
+{424}
+
+te mouri depi senk san ane anvan yo te rele l yon avatara. Konsa chak istwa enkanasyon endyen se yon mit.
+
+Endouyis filozofik la endepandan de istwa: kèlkeswa kilè oswa kiyès ki te eksprime lide yo pou premye fwa, yo kenbe valè yo genyen nan yo menm. Endou yo byen konsyan reyalite sa a e yo souvan fè referans avè l. Men prensip lan pa aplike a kwayans nan enkanasyon yo: kè menm doktrin nan se aparisyon Bondye nan istwa moun. Jan nou wè, pouvwa doktrin nan egzèse sou kè endou a soti nan kwayans ke, nan sèten moman defini, Bondye te fèt, te viv e te mouri kòm yon moun nan peyi Lend.
+
+Donk, piske chak enkanasyon endou, san eksepsyon, mitik nèt, doktrin nan ap mouri, e li pral disparèt inevitableman. Chanjman li pase nan lespri edike a pandan dènye demi syèk la se sentòm kondisyon li k ap mouri a.
+
+Ni Endou patriyòt la pa ka swete doktrin nan siviv. Li pa ka dezire pou yo nouri pòv pèp la ak mitoloji. Yon nasyon endyen fò pa janm ka grandi ak yon manje konsa.
+
+C. Se lespri Lwès la ki pwodui chanjman sa yo nan doktrin enkanasyon an. De fòm enfliyans Oksidantal te espesyalman aktif nan pati sa a nan Endouyis. Premyèman, sans istwa a pran moun ki pi kiltive yo, e li mennen yo etidye kwasans Endouyis franchman e ouvètman. Se konsa yo jwenn kèk ki konfese istwa enkanasyon yo mitik. Men pifò pa di anyen sou sijè a, oswa, tankou Bankim Chandra Chatterji, yo eseye pèsyade tèt yo ak lòt moun ke moun-dye Krishna a istorik. Dezyèmman, prezantasyon Jezi istorik la pwodui gwo rezilta. Plas asire Li nan istwa lemonn, reklamasyon pèsonèl Li yo, enterè pèsonèl san limit Li, ak fòs istorik Nouvo Testaman an, montre yo gen anpil pouvwa pou reveye lespri endou a.
+
+D. Yon lòt bò, jan gwo foul moun nan peyi Lend ak nan Azi Oryantal aksepte istwa enkanasyon sa yo gen plis siyifikasyon toujou lè nou reyalize ki jan
+
+{425}
+
+yo san baz. Ala yon ensten ki dwe pwofon e pisan, si istwa mitik sa yo se yon repons ba li! Ensten pou Bondye vivan an se san dout sa ki pi fon e ki pi pèsistan nan tout fakilte relijye natirèl nou yo; men, li klè, pami sa ki vini apre yo, pa gen youn ki pi vif oswa ki pi pisan pase anvi pwofon pou Bondye manifeste nan lachè.
+
+E. Men kounye a kesyon an leve: si avatara yo tout mitik, kisa Endou yo dwe fè? Èske yo dwe annik lage doktrin nan e pase san li? Gwo plas li kenbe nan Endouyis pandan plis pase de mil ane montre ki gwo valè lespri relijye endou a bay lide BONDYE AVÈK NOU an. Abandone l ta vle di konfese, pa sèlman ke lespri endou a te pran mit pou istwa, men ke li te twonpe tèt li seryezman nan youn nan prensipal entwisyon relijye li yo. Si nou pa ka fè lespri endou a konfyans nan yon gwo zafè tankou sa a, nan kisa nou ka pèmèt tèt nou fè l konfyans?
+
+F. Pwennvi kretyen an mwens septik lontan. Moun ki aksepte Jezi kòm Pitit Bondye ki pran kò a konfese, sètènman, ke lespri endou a te pran mit Rama ak Krishna yo pou istwa; men li kenbe ke lespri endou a te gen rezon chache Bondye manifeste nan lachè. Èske sa pa dwe atitid vrè patriyòt endyen an? Nan fidelite li a verite a li pa ka fè lòt bagay pase konfese istwa enkanasyon yo mitik; men, si li gen okenn konfyans nan kapasite espirityèl pèp li a, li pral atann li jwenn nan istwa moun yon vrè desann diven nan lavi moun. Konsa Jezi, ki gen ansèyman li ki kouwone lide Endouyis yo yon fason si mèveye, nesesè pou bay kwayans endou a nan enkanasyon estabilite ak reyalite. San Li, li dwe disparèt tankou twal san fondasyon yon vizyon.
+
+G. Men èske Kretyen yo gen okenn baz rezonab pou mande Endou a aksepte Jezi kòm Pitit Bondye ki pran kò a? Liy panse ki vini yo ka mete fondasyon konviksyon kretyen an devan lektè a.
+
+1. Moun ki te konnen Jezi pi byen yo te deklare ke nan Li yo te wè Bondye revele. Tout Nouvo Testaman an se
+
+{426}
+
+prèv sa yo te panse ak jan lafwa yo te fò. Men sa yon istoryen modèn di sou reyalite a:
+
+> Ki kote nan istwa limanite nou ka jwenn anyen ki sanble ak sa a: ke moun ki te manje e bwè ak Mèt yo te glorifye l, pa sèlman kòm moun ki revele Bondye, men kòm Prens lavi a, kòm Redanmtè ak Jij lemonn, kòm pouvwa vivan egzistans li, e ke yon koral Jwif ak moun lòt nasyon, Grèk ak Barbar, saj ak sòt, te touswit konfese ansanm avèk yo ke nan plenitid yon sèl nonm sa a yo te resevwa gras sou gras? [1]
+
+2. Tout istwa enfliyans kretyen an nan lemonn pwouve yon fason desizif ke verite kretyen an pwodui rezilta karakteristik li yo sou yon kominote sèlman lè yo rekonèt Jezi kòm Pitit Bondye. Initaris se yon bèl plant, men li toujou maladif. Endou yo gen yon leson konkrè devan je yo nan vigè Legliz kretyen an konpare ak feblès Brahma Samaj la.
+
+3. Lè nou vire bò kote ansèyman Jezi, jan disip Li yo te transmèt li ba nou nan Levanjil yo, nou jwenn pa sèlman ke Jezi rele tèt Li Pitit Bondye, men ke ansèyman Li, depi nan kòmansman rive nan fen, tranpe nan lide sèl yon lespri ki te konsevwa tèt li kòm youn ki gen otorite diven te ka genyen.
+
+(a) Jezi rele moun k ap koute L yo nan yon remèt tèt pèsonèl ba Li, nan yon obeyisans konplè, nan yon konfesyon piblik fidelite yo a Li, nan yon dispozisyon pou soufri oswa menm mouri poutèt Li:
+
+> Moun ki renmen papa l osinon manman l plis pase m, li pa merite pou li moun pa m. Moun ki renmen pitit gason l osinon pitit fi l plis pase m, li pa merite pou li moun pa m. Moun ki pa pran kwa l pou l swiv mwen, li pa merite pou li moun pa m. Moun ki va vle sove lavi li, li va pèdi l; men, moun ki va pèdi lavi li poutèt mwen, li va jwenn li. [2]
+
+> Poukisa n ap plede rele m Mèt, Mèt, epi nou pa fè sa mwen di nou fè? [3]
+
+> Tout moun ki va deklare devan lèzòm yo pou mwen, mwen menm tou, m a deklare devan Papa m ki nan syèl la yo pou mwen. [4]
+
+[1] Harnack, History of Dogma, i. 76.
+
+[2] Mat. 10, 37-39. [3] Lik 6, 46. [4] Mat. 10, 32.
+
+{427}
+
+> Benediksyon pou nou lè moun va joure nou, lè y a pèsekite nou, lè y a fè tout kalite manti sou nou poutèt mwen. [1]
+
+Li te prezante tèt Li tou kòm egzanp nou ta dwe swiv:
+
+> Vini jwenn mwen, nou tout ki bouke, nou tout ki anba chay, m a soulaje nou. Mete jouk mwen sou zepòl nou, pran leson nan men m; paske mwen dou, mwen enb ak tout kè mwen; konsa n a jwenn repo pou nanm nou. [2]
+
+Kounye a bagay etranj la se ke moun dekouvri ke, pou yo viv yon lavi tankou sa Jezi rele nou viv la, li nesesè pa sèlman pou yo koute ansèyman Li ak swen, men pou yo remèt tèt yo ba Li kòm Senyè egzakteman nan fason tèks ki anwo yo preskri a. Demann Jezi ke nou ta dwe ba Li yon obeyisans absoli jwenn verifikasyon, kòm yon bagay ki dwat relijyezman, nan eksperyans kretyen an. Men sa Harnack di:
+
+> Moun ka konprann Levanjil la e kenbe l fèm sèlman pa yon remèt tèt plen lafwa a pèsòn Kris la. [3]
+
+James Drummond, youn nan prensipal otè initaryen nan ane resan yo, di:
+
+> Jezi se, pou kè ki renmen l lan, «yon lespri ki bay lavi», youn ki fòme lavi anndan an, e ki ranpli l ak yon enèji ki debòde. [4]
+
+Kisa relasyon espirityèl mèveye sa a ant Kris ak nanm nan enplike?
+
+(b) Se jisteman kesyon Jezi Li menm poze a. Li pa fòse pèsòn Li sou nou, men Li vin sèvitè nou ak èd nou, Li fè plis pou nou plis nou remèt tèt nou ba Li nèt. Apre sa Li mande chak nan nou, nan trankilite pwòp kè nou, kesyon Li te mande disip Li yo:
+
+> Nou menm, ki moun nou di mwen ye? [5]
+
+(c) Lè nou fè konesans ak Jezi pou premye fwa, youn nan
+
+[1] Mat. 5, 11. [2] Mat. 11, 28-29.
+
+[3] Dogmengeschichte, iii. 69. Mwen dwe sitasyon sa a a Mackintosh, Person of Jesus Christ, 347.
+
+[4] Studies in Christian Doctrine, 291. Gade Mackintosh, 340. [5] Mat. 16, 15.
+
+{428}
+
+bagay ki entrige nou plis yo se reyalite ke anjeneral Li rele tèt Li Pitit Lòm nan. Yon etid ki fèt ak swen revele ke Li te panse a tèt Li kòm tèt ras moun nan, e ke Li te santi L gen yon relasyon dirèk ak chak gason, fanm ak timoun. [1] Li te kwè ke chak moun te bezwen L:
+
+> Benediksyon pou moun ki p ap jwenn nan mwen yon okazyon pou yo tonbe. [2]
+
+Kòm Pitit Lòm nan, Li te kwè Li te gen otorite sou latè pou padone peche. [3] Finalman, Li te konvenki ke, kòm Pitit Lòm nan, Li te dwe mouri pou lèzòm:
+
+> Paske, Moun Bondye voye nan lachè a pa t vini pou moun rann li sèvis. Li vini pou l rann moun sèvis, pou l bay lavi li pou peye delivrans anpil moun. [4]
+
+(d) Piske Li te santi ak tèlman fòs ke tout moun te bezwen ansèyman Li ak èd Li, Li te di ke disip Li yo, Li te konfye kontinyasyon travay Li a, te okipe yon pozisyon responsablite ki pi gwo a anvè tout moun; e Li te pouse yo nan fason ki pi solanèl pou yo akonpli l:
+
+> Se nou menm ki sèl latè a. [5]
+
+> Se nou menm ki limyè lemonn. [6]
+
+> Ale fè disip pou mwen nan tout nasyon. [7]
+
+(e) Piske Jezi te panse konsa sou lavi Li ak travay Li, nou pa sezi jwenn ke, nan relasyon ak pèp jwif la, Li te rele tèt Li Mesi a, e Li te di Li te vini pou entwodui Peyi kote Bondye Wa a. Lè Konsèy Jwif la te jije L, Prezidan an te poze L kesyon an yon fason klè. Nan repons Li, Li te deklare tèt Li Mesi a; e, finalman, Li te kite yo kloure L sou kwa pito pase Li te abandone reklamasyon an.
+
+(f) Nan relasyon ak Bondye Papa a, Jezi te rele tèt Li Pitit la, e Li te afime ke se Li sèl ki te ka revele Papa a:
+
+> Papa m mete tout bagay nan men m. Pèsonn
+
+[1] Mat. 25, 40-45. [2] Mat. 11, 6. [3] Mak 2, 10.
+
+[4] Mak 10, 45. [5] Mat. 5, 13. [6] Mat. 5, 14.
+
+[7] Mat. 28, 19.
+
+{429}
+
+> pa konnen ki moun Pitit la ye si se pa Papa a. Konsa tou, pèsonn pa konnen ki moun Papa a ye si se pa Pitit la, ansanm ak moun Pitit la va vle moutre l. [1]
+
+Sa yo se, nan fòm ki pi kout e ki pi senp, fondasyon konviksyon kretyen an ke Jezi se Pitit Bondye ki pran kò a. Nou pa pale de pwouve ke Li se Pitit la. Tankou tout bagay ki pi fon nan relijyon, se yon zafè konpreyansyon moral ak espirityèl, se pa yon zafè demonstrasyon lojik. Jezi vini jwenn chak Endou edike jodi a, e Li di: «Nan limyè tout istwa Endouyis la, istwa lemonn, ansèyman mwen, Kwa mwen, ak pwòp eksperyans relijye ou, ki moun ou di mwen ye?».
+
+IV. Paragraf ki vini yo gen objektif voye limyè sou relasyon Kris istorik la genyen ak enkanasyon mitik peyi Lend yo.
+
+Powèt te chante avatara yo, e sen anpil lekòl te medite sou yo, jiskaske yon pòtrè komen te pran yon fòm defini e te vin yon ideyal nasyonal; konsa moun jwenn prensipal karakteristik yo nan Krishna _Gita_ a, nan Bouda _Saddharma Pundarika_ a, nan Rama Tulsi Das la, e menm nan konsepsyon Manikka Vachakar sou teyofani Siva yo ki fèt souvan.
+
+A. Konsepsyon santral doktrin nan se sa a: Bondye te vin yon moun, li te fèt, li te viv, e li te mouri kòm yon moun. Se la, jan nou wè, vrè pouvwa tout mouvman an genyen sou lespri ak kè peyi Lend ak lòt peyi ki aksepte l yo ye. Gen anpil pasaj nan liv yo ki eksprime santiman etonman kwayans lan kreye a, ak adorasyon enb li reveye a. Konsa, daprè _Gita_ a, lè Krishna te montre Arjuna fòm transandan li, li te eklate nan yon im lwanj ak adorasyon, e nou site kèk estwòf ladan l:
+
+> Onè, onè pou Ou! mil fwa onè!
+> Onè pou Ou! ankò, ankò onè!
+> San limit nan pouvwa, san mezi nan fòs,
+> Ou kenbe tout: donk Ou menm Ou se Tout.
+
+[1] Lik 10, 22.
+
+{430}
+
+> Si, lè mwen panse Ou se sèlman yon zanmi, mwen te rele
+> ak ensistans: O Krishna! oswa O Yadava! O zanmi!
+> san mwen pa konnen majeste Ou,
+> e san prekosyon nan tandrès lanmou mwen;
+>
+> si, nan plezantri, mwen te manke Ou respè,
+> nan jwèt, nan repo, chita oswa sou tab,
+> pou kont mwen, o Ou menm ki san peche, oswa ak zanmi mwen yo,
+> padone erè mwen, O Ou menm ki san limit.
+>
+> Se poutèt sa mwen tonbe devan Ou; ak kò mwen
+> mwen adore jan sa dwe fèt; beni mwen.
+> Tankou papa ak pitit gason, tankou zanmi ak zanmi,
+> tankou moun ki renmen ak byenneme li, sipòte mwen. [1]
+
+Nou wè enfliyans menm emosyon yo nan lanmou plen pasyon Endou yo pou tibebe Krishna a ak nan zidòl san kantite ti gason k ap ranpe a moun jwenn nan kay endyen toupatou nan peyi a. Konsa Tulsi Das plen yon respè etone pou imilite ak desandans Rama, ki te fèt kòm yon moun; e Manikka Vachakar pa janm fini vide lwanj li bay Siva pou lanmou ak imilyasyon tèt li nan teyofani li yo.
+
+Poutan, nan ka chak enkanasyon endyen, imanite dye a pran an pa reyèl. Kò moun li a se sèlman yon degizman; feblès ak emosyon moun li yo se sanblan; limit li yo se sèlman yon pretèks. Glwa Siprèm nan prèske pa diminye pa rad labou lachè moun, kote gwo Aktè a abiye tèt li pou yon moman. Pou Endou a, nenpòt bagay pi lwen pase sa ta sanble pa diy pou Moun ki Pi Wo a. Pa janm gen lide ke Bondye ki pran kò a te fèmen nan kondisyon moun oswa limite a pouvwa nati moun. Nan _Gita_ a tout aksan an sou divinite Krishna: li gen yon fòm ki sanble moun, men yo pa janm konsevwa l kòm yon vrè moun. Li toujou dye ki kache nan fòm ki sanble moun nan.
+
+Nou rankontre menm konsepsyon yo sou Gautama nan _Saddharma Pundarika_ a. Tout sa li fè se _lila_, jwèt.
+
+[1] xi. 39-44. Tradiksyon madan Besant.
+
+{431}
+
+Vini li sou latè ak pasaj li nan Nivana se senp sanblan: li rete tout tan an sou Gridhrakuta. Lanmò li se sèlman yon riz, yon mwayen, yon twonpri, ki nesesè pou byen lèzòm.
+
+Manikka Vachakar sèvi ak fraz menm jan an sou Siva. Tout operasyon li yo, kit nan inivè a kit nan nanm nan, se sèlman jwèt, _lila_. Dans li a se modèl yo. Tout teyofani li yo se ilizyon. Yo toujou rele l gwo Twonpè a. Li parèt e li travay kòm yon manèv, kòm yon moun ki okipe chwal, e nan divès lòt fason; men nan chak okazyon se dye a k ap amize tèt li: pa gen travay moun, pa gen vrè eksperyans moun.
+
+Menm tèm yo reparèt nan Tulsi Das. Tout sa Rama fè se jwèt. Li se yon aktè; li se gwo mèt sa ki pa reyèl; li toujou ap sèvi ak pouvwa twonpè e ilizyon li. Li fè sanblan li santi doulè, lapenn, sezisman oswa plezi, men se tout senp teyat:
+
+> Poutèt pèp fidèl li a, Bondye li menm, senyè nou Rama, pran kò kòm yon wa, e, pou pi gwo sanktifikasyon nou, li viv pou nou di sa lavi nenpòt moun òdinè. Menm jan yon aktè, pandan l ap jwe, mete divès kostim e li montre diferan karaktè, men li menm li rete menm jan; se konsa, Garuda, amizman Rama ye, yon konfizyon pou demon yo, men yon plezi pou fidèl yo. [1]
+
+Nan ka Jezi, sepandan, se jis kontrè a ki vrè. Li te toutbonvre yon moun. Li pa t yon aktè, ni yon moun k ap jwe ak ilizyon. Tout te reyèl depi nan kòmansman rive nan fen. Li te fèt yon tibebe san defans, e Li te grandi nan konesans menm jan Li te grandi nan kò. [2] Tibebe, Li pa t gen okenn pouvwa diven pou l montre yon manman ki pè, tankou Rama nan powèm Tulsi Das la. [3] Lè Li te gen douzan, Li te konnen e te renmen Papa Li ki nan syèl la, men Li te soumèt a paran Li yo. [4] Yo te fòme L kòm chapant, [5] e Li te travay di sou etabli a, Li te touche pen pou tèt Li, manman Li ak lòt yo ak swè fwon Li. Okenn pouvwa diven pa t sèvi
+
+[1] Growse, 533. [2] Lik 2, 40. [3] Growse, 96-97.
+
+[4] Lik 2, 41-51. [5] Mak 6, 3.
+
+{432}
+
+pou fè travay Li pi lejè. Se pa t kèk minit fo travay, tankou travay manèv Siva a. Li te fè jouk, chari ak lòt bagay konsa jiskaske Li te gen trant ane, [1] konsa Li te bay tout travay manyèl nòblès ak sentete pou lòm.
+
+Pandan tout lavi piblik Li, Li te rete yon vrè moun, frè nou, k ap viv lavi moun komen nou an anba tout restriksyon ak limit ki jennen nou e ki fèmen nou. Li pa t gen kay, [2] Li te soufri swaf, [3] grangou, [4] fatig. [5] Konesans Li te limite: Li te souvan mande enfòmasyon, san Li pa janm fè sanblan inyorans, e, yon fwa omwen, Li te di Li pa t konnen. [6] Yo te ba Li pouvwa mirak pou travay Li, men yo te toujou sèvi pou ede lòt moun, pa yon sèl fwa pou tèt Li, pa menm nan grangou ki te swiv yon jèn karant jou, [7] pa menm nan touman kwa a. [8] Non Li te pi renmen pou tèt Li se te «Pitit Lòm nan». Se glwa Pitit Lòm nan ke Li te pataje tout travay di, lapenn ak soufrans frè ak sè Li yo nan ras moun nan. [9]
+
+Isit la nou rive nan pwen kote diferans ant ideyal enkane endou a ak Kris pi gwo. «Ki jan Jezi ka diven, piske yo te kloure l sou kwa? Si li te diven, li te ka venk asasen li yo fasil. Lòm pa ka bat Bondye.» Se konsa anpil Endou rezone. Jwif ki te kanpe toutotou Kwa a te rezone menm jan an:
+
+> Li te nevè nan maten lè yo kloure l sou kwa a. Men sa ki te ekri sou pankat ki te di poukisa yo te kondane l la: WA JWIF YO. Yo te kloure de bandi sou kwa an menm tan avè l, yonn sou bò dwat li, lòt la sou bò gòch li. Moun ki t ap pase t ap joure l, yo t ap souke tèt yo, yo t ap di: Ey, ou menm ki t ap kraze tanp lan, ki t ap rebati l nan twa jou, sove tèt ou non, desann sou kwa a. Chèf prèt yo ansanm ak dirèktè lalwa yo t ap pase l nan rizib tou, yonn t ap di lòt: Li sove lòt moun, men li pa ka sove pwòp tèt li. Se pou Kris la, wa pèp Izrayèl la, desann sou kwa a koulye a, pou nou ka wè, pou nou ka kwè. [10]
+
+[1] Lik 3, 23. [2] Mat. 8, 20. [3] Jan 4, 7.
+
+[4] Mat. 4, 2. [5] Jan 4, 6. [6] Mat. 24, 36. [7] Mat. 4, 4.
+
+[8] Mat. 27, 39-44. [9] Ebre 2, 14-18. [10] Mak 15, 25-32.
+
+{433}
+
+Men èske li pa evidan ke, si Jezi te vini sou latè pou l Sovè a, devwa Li se te sove lòt moun, pa tèt Li? Sekrè ki pi anndan metòd Kris la se sa a: Li bay tèt Li nan sakrifis pwòp tèt pou L genyen pechè a tounen bay Bondye. Kwa a se sèlman dènye demonstrasyon, devan tout lemonn, sa ki t ap fèt nan lavi Jezi depi nan kòmansman:
+
+> Paske, Moun Bondye voye nan lachè a pa t vini pou moun rann li sèvis, men pou l te sèvitè, e pou l bay lavi li pou peye delivrans anpil moun. [1]
+
+Endou devo a pwobableman pral sezi anpil devan lide ke Moun ki pran kò a se yon moun toutbonvre; paske li byen lwen konsepsyon endou yo. Men se isit la, nan mistè santral Pawòl la ki tounen moun ak sèl Pitit byenneme a ki bay tèt Li sou Kwa a, kè menm lafwa kretyen an ye, sous menm lavi kretyen an.
+
+Ensten relijye endyen an te devine Bondye t ap vin moun, men li pa t reyalize pwofondè imilite diven an ak sakrifis tèt la. Prensipal lide a dwat, men jan yo devlope l an detay se yon echèk. Menm nan pi bon li, enkanasyon endou a pa yon vrè enkanasyon; Bondye sèlman sanble vin moun. Menm si kèk otè konsevwa kò moun nan kòm yon reyalite, Bondye pa vin moun, men li sèlman parèt anndan yon kokiy moun. Nan Kris, yon lòt bò, Pitit Bondye a vin moun toutbonvre, Li pataje doulè ak lapenn nou yo, tantasyon nou yo ak difikilte moral nou yo, e Li viv nan menm kondisyon ak nou. Konsa, Jezi akonpli panse endyen an. Li se reyalizasyon ideyal endyen an; men nan ka sa a, tankou nan chak lòt, reyalite Bondye voye a pi bon e pi mèveye lontan pase imajinasyon lòm.
+
+B. Karaktè Moun ki pran kò a dekri ak anpil detay nan kèk nan liv yo, e Endou modèn yo konsidere l kòm yon zafè ki gen gwo enpòtans. Li gen de aspè.
+
+[1] Mat. 20, 28.
+
+{434}
+
+(a) Lide ke Moun ki pran kò a ta dwe yon egzanp pou lèzòm prèske pa parèt nan literati a. Poutan, pandan anpil syèk, yo sèvi ak _Ramayana_ Valmiki a kòm yon miwa karaktè; yo konsidere Rama kòm gason ak mari ideyal la, e Sita kòm madanm ideyal la. Pèp endou a gen chans genyen moso literati sa a. Rama ak madanm fidèl li se bèl egzanp e egzanp an sante lavi endou a, anverite. Moun tout ras pral admire yo ak tout kè yo. Poutan li pa ta saj pou panse yo gen chans egzèse okenn enfliyans etik serye sou lemonn. Yo se bon Endou; e gen anpil bagay ki nòb e ki itil nan karaktè yo; men yo pa nan tèt mach lavi moun. Li nesesè tou pou note ke se pati orijinal powèm nan, kote Rama ak Sita toujou se pèsonaj purman moun, ki montre l bay fwi nan sans sa a.
+
+Depi lè yo te panse a Rama ak Krishna kòm Divinite ki pran kò, pa gen lide ankò ke lavi yo sou latè ka bay lèzòm egzanp moral. Se rezon sa a ki fè _Gita_ a pa di yon mo sou lavi Krishna sou latè pi lwen pase sa sitiyasyon an enplike. Si nou te vle etidye karaktè ak konpòtman literati a ba li, nou t ap oblije vire bò kote _Mahabharata_ a ak _Purana_ yo; e la materyèl la se kontrè menm sa ki pwomèt anpil. Erezman, nou pa bezwen pran lapenn trete l; paske _Bhagavata Purana_ a, youn nan prensipal otorite krishnayit yo, avèti nou nan fason ki pi serye a ke moun pa dwe ditou imite aksyon dye yo. Tulsi Das dakò nèt ak jijman sa a. Nou deja site tou de pasaj yo. [1]
+
+Malgre avètisman solanèl sa a, yon Endou modèn, ki te pouse nan imitasyon pa atitid kretyen an anvè Kris, ekri yon travay ki rele _The Imitation of Srikrishna_. Se yon liv tèks pou chak jou, ki fèt ak ekstrè _Gita_ a, _Mahabharata_ a, ak menm liv ki kondane imitasyon konsa a, _Bhagavata Purana_ a.
+
+[1] Pi wo a, pp. 394-395.
+
+{435}
+
+Pou nou evite malantandi, nou ka fè remake ke nan _Bhagavadgita_ a yo prezante aksyon san aksyon Krishna-Brahman transandantal la kòm yon egzanp karma-yoga pou lèzòm swiv. Men sa a se pa aksyon Moun ki pran kò a.
+
+(b) Men toupatou yo konsidere karaktè ak lavi Moun ki pran kò a kòm yon revelasyon Brahman moun pa ka konnen an, kit yo konprann li kòm pèsonèl kit enpèsonèl. Gwo liy karaktè sa a dekri nan divès liv yo ak anpil akò.
+
+Karakteristik li ki pi parèt se jan li renmen jwe: li plen jwèt, riz ak sanblan. Pouvwa ilizyon li pèmèt li fè nenpòt bagay e parèt nan nenpòt fòm. Moun pa janm konnen sa l ap fè apre. Nan fason sa a yo kenbe tout ansyen mitoloji ki te sikile sou Siva, Vichnou, Rama ak Krishna anvan doktrin enkanasyon yo ak teyofani plen imanite yo te leve, e yo sèvi avè l pou bay karaktè a varyete ak lavi a evènman. Apre sa, nan enpòtans, vini endiferans li. Li gen menm santiman an pou chak kreyati ki fèt. Li janti ak mechan yo menm jan ak bon yo. _Gita_ a di li ni renmen ni rayi. Byenke li toujou aktif, aktivite li pa yon aksyon ki gen objektif, men senp jwèt. Se poutèt sa li toujou an pè. Jiska isit la karaktè a egzakteman menm ak sa Upanishad yo bay Atman nan.
+
+Men, kote yo konsevwa Bondye kòm pèsonèl, lòt karakteristik parèt nan karaktè Moun ki pran kò a. Li gen konpasyon pou tout moun, e li pare pou bay lagras li a moun ki montre devosyon pou li. Li se refij yo, zanmi yo ak konsolatè yo; e li pare pou libere yo anba peche. Depi nan tan powèt-sen tamil yo, yo toujou di Moun ki pran kò a se yon dye lanmou. Se poutèt sa yo pa repete deklarasyon _Gita_ a nou site pi wo a. Manikka Vachakar souvan ensiste sou imilite Siva, e Tulsi Das panse menm jan an sou Rama. Finalman, Manikka pale de Siva kòm yon moun ki te soufri pou lèzòm, e Tulsi Das mete aksan tou sou soufrans Rama.
+
+Se yon reyalite ki remakab anpil ke karakteristik
+
+{436}
+
+ideyal moral ki pi bèl peyi Lend janm kreye, sètadi ideyal asèt yo, nou deja trete a, yo pa t janm bay Moun ki pran kò a. Renonsman lemonn, efasman tèt, dousè, jantiyès, padon ak andirans te mak mwàn nan, men yo pa t panse yo te karakteristik avatara a, paske li te toujou diven an nan degizman moun, li pa t janm yon vrè moun.
+
+Kounye a nou kite kreyasyon mèveye imajinasyon relijye endou a pou nou vire bò kote karaktè Jezi istorik la.
+
+(1) Piske Li te yon moun toutbonvre, karaktè Li se vrè karaktè moun. Nou gade kwasans nati moral Li; e nou rekonèt nan Li tout efò ak lit nou fè eksperyans yo nou menm. Karaktè Li te grandi tikras pa tikras rive nan matirite. Li te oblije goumen pou L monte kont tantasyon, jis jan nou oblije fè l la; sèlman Li pa t janm sede, men Li te kenbe tèt Li lib anba tout peche. Li te depann de Papa Li jan moun òdinè yo ye. Sa vin klè nèt lè nou etidye lavi lapriyè Li. Li te lite pou L aprann e fè volonte Papa Li, Li te mete kè moun nan anba pye, ki te gen tandans revòlte kont gwo eprèv terib Li te gen pou L pase a. Li te lapriyè nwit antye, e Li te rele Papa Li ak dlo nan je ak gwo lit lespri. Nan konbat tantasyon ak sipòte pèsekisyon Li te aprann obeyisans, e Li te fè chemen Li rive nan pèfeksyon tout wotè moral la.
+
+(2) Reyalite ki pi ekstraòdinè sou karaktè Li se sa a: Li menm, ki te gen yon ideyal moral si wo e si egzijan, ki te konnen peche si byen Li te rayi l pafètman, ki te mande repantans, e ki te mennen tèlman moun ladan l, pa janm eksprime okenn konsyans peche, pa janm montre pi piti tras repantans oswa konfesyon. Li klè Li te mirak siprèm sa a, yon nanm san peche. Pandan anfans Li, jenès Li ak laj gason Li, Li te viv si pre Papa Li, Li te rete pi nèt. Se sa, pi wo pase tout bagay, ki mete L apa menm de pi gran moun yo. Li sèl te totalman san tach. Nan Li ideyal moral la te reyalize. Li se pi bèl pami pitit lèzòm, wi, Li bèl nèt. Moun nan tout
+
+{437}
+
+nasyon rekonèt ke karaktè Jezi pafè, ke pa gen diferans ant ansèyman Li ak lavi Li.
+
+(3) Piske Jezi, donk, te viv a wotè ideyal moral ki pi wo lòm janm konsevwa, Li se pi wo egzanp pou nou. Nan Li nou wè sa nou ta dwe ye. Li se egzanp relijye nou menm jan ak egzanp moral nou; paske, kòm yon vrè moun, Li te viv pa lapriyè, depandans sou Bondye ak adorasyon, menm jan ak nou. Lektè yo pral reyalize ki jan li t ap enposib pou fòme yon konsepsyon konsa nan ka enkanasyon Endouyis yo.
+
+(4) Men, piske Jezi te montre nan karaktè ak lavi Li ideyal moral la nan pi gwo wotè li, Li te tou revelasyon Bondye. Lè nou di Bondye etik, nou vle di Li menm Li konfòme L ak mezi Li mande nou viv la; men okenn relijyon, eksepte Jidayis ak Krisyanis, pa t gen kouraj di sa franchman. Se mesaj Ansyen Testaman an. Li jwenn yon ekspresyon konkrè nan karaktè Jezi, ki, paske Li se revelasyon Papa a, pòtre egzak Bondye jis la, se tou egzanp pou lèzòm.
+
+Nan Li ideyal enkane endyen an plis pase akonpli. Ti desen karaktè diven otè endou yo bay la ranpli isit la ak yon glwa ak yon bote yo pa t janm reve. E sa liv endou yo deklare enposib, sètadi ke Moun ki pran kò a ta yon modèl pou lèzòm, Jezi te akonpli l toutbonvre. Pandan Li t ap revele Papa a, Li te vin Modèl nou. Prensipal pwen karaktè yo bay avatara a leve nan glwa nan Li. Li te viv nan lapè bra Papa Li, e Li te chache mennen lèzòm nan menm nan. Endiferans anvè moun, ki se ideyal endyen an, leve nan Li rive nan lanmou sa a pou ras moun nan ki te prensipal resò lavi Li. Imilite Li depase lontan nenpòt bagay yo rakonte sou Siva. Konpasyon te montre tèt li nan travay di chak jou pou malad yo ak moun k ap soufri yo. Tulsi Das ak Manikka Vachakar fè ewo yo andire soufrans poutèt lèzòm; men pa gen anyen nan youn ni lòt powèt la pou konpare ak Kwa Kris la.
+
+(5) Men, etranj pou di l, Jezi akonpli ideyal asetik endyen
+
+{438}
+
+an tou. Prensipal diferans ant Li menm ak asèt endyen an se ke Li pa t chache soufrans ni enflije doulè sou tèt Li. Imilyasyon, meprizman, kout lang, moke, wont, abandon, trayizon, grangou, swaf, doulè, tòti, lanmò: tout te vini jwenn Li nan kou efò chak jou Li pou sèvi limanite. «Yo te meprize l, lèzòm te voye l jete; li te yon nonm lapenn, ki te konnen sa soufrans ye.» «Gade, wè si gen yon lapenn ki tankou lapenn li.» Poutan tout dousè, jantiyès ak padon yo poze kòm ideyal pou mwàn nan parèt nan reyalite nan lavi chak jou Li, kòm fwi lanmou ki te enspire L la.
+
+C. Bondye ki pran kò nan Endouyis ak Boudis se yon gwo mèt.
+
+Aspè ideyal sa a fèb anpil nan tout literati ki pale de Rama. Nan _Ramayana_ Valmiki a li pa yon mèt ditou; menm bagay la vrè pou Upanishad Rama ki vini pita yo; e nan Tulsi Das, byenke isit ak la li bay konsèy relijye, sa prèske pa rive nan nivo ansèyman.
+
+Premye moun-dye Krishna nan dezyèm etap _Mahabharata_ a pa yon mèt non plis: travay li se te destriksyon mons. Men nan _Gita_ a sitiyasyon an diferan anpil. Yo pa mande dye a ankò pou l debarase latè de demon. Yon nouvo bezwen leve: lèk vaishnava a bezwen yon teyoloji teyis. Se poutèt sa Krishna transfòme an yon gouwou lekòl Vedanta a, e li anseye ansyen konesans Upanishad yo, ak ajou sa a, ke li menm li se Brahman ki pran kò. Se poutèt sa yo rele l «Mèt lemonn, ki diy adorasyon e ki merite plis respè». [1] Nan _Saddharma Pundarika_ a Gautama, transfòme an yon dye ki pran kò, anseye jan li te fè sa toutbonvre pandan lavi li, sèlman mesaj li nouvo. Pwobableman se egzanp Krishna ki te mennen nan lide ke Siva souvan parèt sou latè kòm yon gouwou. Manikka Vachakar di pwòp konvèsyon li te soti nan yon teyofani kalite sa a.
+
+_Gita_ a gen yon enfliyans ekstraòdinè nan peyi Lend pandan
+
+[1] xi. 43.
+
+{439}
+
+omwen disèt syèk, e _Saddharma Pundarika_ a jwe yon wòl prèske menm jan gran nan Lachin ak Japon. Men, pandan nou respekte travay ki touche kè moun si fon, nou pa ka li yo jodi a kòm ansèyman Krishna ak Gautama. Yo se sè, pitit menm peryòd fètil la, men non gran moun ki te ekri yo enkoni nèt.
+
+Nan Levanjil yo, yon lòt bò, nou gen ansèyman Jezi moun Nazarèt la, san okenn dout. Se nan Li Krisyanis soti. Se sa ansyen Women yo di nou, ak Jwif yo, menm jan ak pwòp disip Li yo. Sou sous Krisyanis, pa gen plis dout pase genyen sou sous Mawometanis, Boudis oswa sistèm Ramanuja a.
+
+Jezi konsevwa tèt Li kòm Mèt Lemonn. Li envite tout moun vini aprann nan men Li. Li fè òf Li yo bay tout moun. Disip Li yo se sèl latè a ak limyè lemonn, [1] e yo pral preche Levanjil Li a nan tout lemonn. [2] Pa gen limit nasyonal nan ansèyman Li. Li panse a tout moun kòm pitit Bondye, e a lanmou Bondye kòm yon bagay ki beni tout moun. Lè Li chita kòm Jij, tout nasyon yo pral rasanble devan Li. [3]
+
+Nan chapit ki vini anvan yo nan liv sa a nou wè yon bagay sou karaktè ak pouvwa ansèyman Jezi, espirityalite li, inivèsalite li, ak fason mèveye li koresponn ak bezwen peyi Lend modèn nan e li kouwone ideyal ki pi nòb nan ansyen relijyon an. Jan nou deja wè, ansèyman Li distenge de ansèyman tout lòt lidè relijye nan sa: Li pa poze okenn lwa detaye pou gide nou, men Li annik di prensip espirityèl inivèsèl ki nan baz lavi ak kondwit moun. [4] Se sekrè reyalite ke lide moral ak relijye Li yo aplikab nan chak peyi nan lemonn e pou moun nan tout etap sivilizasyon. Tout kote yon relijyon antreprann poze yon lwa relijye detaye, li lokalize
+
+[1] Mat. 5, 13-14. [2] Mat. 26, 13.
+
+[3] Mat. 25, 31-32. [4] Gade pi wo a, pp. 58-59.
+
+{440}
+
+tèt li konsa. Kèlkeswa jan lwa konsa ka ekselan, moun pa ka aplike yo a tout lemonn. Imajine Manu enpoze sou Eskimo yo, oswa lwa Moyiz la bay yon tribi kanibal nan Afrik Santral. Pa gen anyen nan ansèyman Kris la ki mare libète moun, anyen ki vyole lwa sante, anyen ki anpeche senp relasyon ant moun. Li ban nou gwo prensip yo, e chak nasyon rete lib pou l devlope pwòp pratik li an amoni ak dènye dekouvèt lasyans yo, e nan yon fason ki konvni ak pwòp istwa li ak anviwònman li. Ansèyman Kris la aplikab inivèsèlman, e toupatou li poze fondasyon libète.
+
+Chak moun ka wè rezilta reyalite sa yo nan lemonn jodi a. Y ap preche ansèyman Kris la toutbonvre nan tout lemonn. Anverite, pa gen okenn ras moun ki gen enpòtans sou latè ki pa gen Kretyen ladan l. Mesaj Jezi a deja pwouve li inivèsèl nan eksperyans reyèl.
+
+Byenke Jezi trete prensip inivèsèl, pawòl Li yo siprèm nan senplisite yo. Fraz Li yo kout, frapan, enposib pou bliye. Yo pale langaj kay, yo rich ak ilistrasyon, yo an parabòl. Konsekans la se ke ansèyman Li pa sanble ditou ak okenn lòt moso literati nan lemonn. Li moule nan yon fòm ki fè tout moun ka konprann li, menm moun ki fèk sòti nan barbari. Se rezon sa a ki fè yo ka tradui Levanjil yo si fasil nan chak lang sou latè. Lè yo tradui, se pa sèlman ke moun ki pi senp yo ka konprann liv sa yo: yo kenbe pouvwa orijinal la; yo gen menm fòs pou touche kè moun, menm pouvwa pou pwodui repantans, lafwa ak sentete, ak orijinal la li menm. Ki kote nan tout lemonn ki gen yon lòt liv ki montre kapasite inivèsèl pou adapte ak senplisite sa a? Imajine _Gita_ a ak _Chhandogya Upanishad_ la tradui e mete nan men kanibal Nouvèl Gine yo, sovaj Tè Dife yo, oswa menm Moun San Kas peyi Lend yo! Men moun nan ras sa yo konnen Levanjil yo toutbonvre e yo gade yo kòm trezò, moun ki, pa mwayen Kris, chape
+
+{441}
+
+anba sovajri. Nou ka ale tande yo k ap li Levanjil yo nan lapriyè fanmi an. Se konsa Kris pwouve tèt Li chak jou, nan reyalite, Mèt ras moun nan.
+
+D. Moun ki pran kò a vini pou l sove.
+
+Nan premye peryòd doktrin nan, travay delivrans Rama ak Krishna se te touye mons. Krishna touye Kamsa, wa asasen an, Putana, nouris demon an, ak Kaliya, wa koulèv la. Rama touye wa demon Ravana. Se dye yo ki te bezwen èd kont Ravana: se kòm Sovè yo Vichnou te pran kò kòm kat pitit gason Dasaratha yo.
+
+Nan _Gita_ a nou gen yon pèspektiv ki pi laj lontan. Yo prezante Krishna k ap di:
+
+> Pou mwen sove moun ki jis yo, pou mwen detwi moun ki fè mal yo, pou mwen etabli lwa a, mwen vin fèt epòk apre epòk. [1]
+
+Kounye a li sove moun ki jis yo e li etabli dharma, [2] menm jan li detwi demon yo.
+
+Nan _Saddharma Pundarika_ a yo fè yon lòt pa devan. Destriksyon retire nan travay Moun ki pran kò a. Yo prezante Gautama k ap di:
+
+> Plizyè fwa mwen fèt nan mond vivan yo. Mwen se Tathagata a, Senyè a, ki pa gen siperyè, ki parèt nan mond sa a pou l sove. [3]
+
+Gen menm pwennvi a nan Asvaghosha. Yo di bi Bouda yo se sove tout èt. [4]
+
+Siva, jan nou wè, pa pran kò, men li manifeste tèt li nan fòm moun. Nan teyofani sa yo Siva anjeneral soti nan yon linga, oswa li pran fòm yon gouwou sivayit; men li ka vini nan nenpòt fòm. Li parèt swa pou l anseye swa pou l ede devo li yo ki nan bezwen. Manikka Vachakar di:
+
+> Li pran divès fòm, ak divès abitid, [...] Isa, Senyè towo a, pou lemonn te ka sove, li menm ak Dam nan, patnè Li, te vini nan lagras. [5]
+
+[1] iv. 8. [2] Gade p. 218. [3] S. B. E., xxi. 308; 124.
+
+[4] Suzuki, 98. [5] Pope, 9.
+
+{442}
+
+Tulsi Das mete anpil bagay nan travay Rama, men li pa janm prezante l kòm yon gouwou. Men deklarasyon li sou rezon enkanasyon li:
+
+> Chak fwa vèti febli, e lespri mechan yo, ki vin fò nan ògèy, fè yon inikite moun pa ka di, pou konfonn Braman yo, bèf yo, dye yo ak tè a menm, Senyè konpatisan an pran yon nouvo fòm kò, li soulaje detrès fidèl yo; li detwi lespri mechan yo; li remete dye yo nan plas yo; li kenbe chemen delivrans lan; e li gaye bèlte glwa li nan tout lemonn. Se motif sa yo ki dèyè enkanasyon Rama yo. [1]
+
+Li konfese franchman ke Rama pa t Sovè lèzòm lè li te sou latè; men li deklare ke «non li» sove dè milyon:
+
+> Rama li menm te rachte yon sèl fanm, madanm asèt la; [2] men non li korije erè dè milyon pechè. [3]
+
+De dènye otè sa yo entwodui tou panse touchan soufrans nan plas lòt moun. Manikka Vachakar di:
+
+> Ou te fè m vin pa w; ou te manje pwazon dife, paske ou te gen pitye pou pòv nanm yo; pou mwen, mwen menm ki pi ba a, te ka goute anbwazi ou! [4]
+
+Tulsi Das:
+
+> Akoz lanmou li te genyen pou disip li yo, Rama te pran fòm yon moun, e, lè li menm li te andire mizè, li te asire bonè yo. [5]
+
+Li remakab anpil jan premye lide brit yon enkanasyon, ki te fèt pou debarase dye yo de yon demon ki te gen prèske tout pouvwa, te vin pirifye tikras pa tikras pandan syèk yo. Avansman ki nan _Gita_ a gran anpil, men panse ki pi wo pase tout la se soufrans nan plas lòt moun, sen tamil ak endou yo te anseye.
+
+Nou kite imajinasyon kaptivan sa yo pou nou vire bò kote lavi reyèl Jezi. Nan pwen sa a, bagay ki gen plis siyifikasyon pou nou remake se ke tout lavi piblik Li te yon sèl moso aktivite delivrans san rete.
+
+Li te premye mèt relijye ki te pran yon atitid an sante
+
+[1] Growse, 63. [2] Sètadi Ahalya. Gade p. 298.
+
+[3] Ib. 16. [4] Pope, 102. [5] Growse, 16.
+
+{443}
+
+anvè kò moun. Li te konnen byen valè nanm nan:
+
+> Kisa sa ta sèvi yon moun pou li ta genyen lemonn antye si l pèdi nanm li? [1]
+
+Poutan Li te rekonèt plas kò a, jan tout panse modèn fè l la, e Li te kite pou nou egzanp swen plen lanmou Li pou li. Li te pase anpil tan ak enèji nan geri kò a. Tout sa syans modèn gen pou di sou enpòtans pran swen byennèt fizik nou an akò ak lespri Jezi. Tout sa nou ka fè pou pote èd medikal bay malad yo, pou entwodui ijyèn nan vilaj endyen yo, pou detwi mikwòb maladi yo, e pou transfòme kondisyon ki pa an sante, ak tout plan nou yo pou egzèsis fizik ki an sante, pou jwèt deyò, pou antrènman ak jimnastik, an akò nèt ak ansèyman Li ak pratik Li. Peyi Lend bezwen aprann pran swen kò a.
+
+Li te chache sove sosyete moun, fè relasyon sosyal vin ere, an sante, pi ak lib. Paske Li te gen kè yon frè pou chak pitit gason Adan, Li te moun ki pi sosyab e ki pi akeyan pami lèzòm. Li pa t vle moun ale grangou ni pou yon okazyon fèt echwe. Se rezon sa a ki fè Li te louvri tab Li sou bèl zèb vèt Betsayda pou plis pase senk mil envite. Li te konnen byen gwo enfliyans chak aspè lavi sosyal egzèse sou karaktè; e, se poutèt sa, Li te vle ranpli l ak pwòp lespri lanmou Li. Li te vle bay sosyete a fòm menm jan ak relijyon. Li te sèvi ak okazyon konsa tou pou genyen kè moun ki te toutotou Li yo, pou L te ka atire yo bò kote Papa Li.
+
+Youn nan prensipal bi Jezi te genyen nan lavi sosyal Li se te kraze baryè sosyal yo, etabli toutbonvre nan pratik nouvo lide sosyal la, ke yon moun ka manje ak bwè avèk onè ak moun tout ras e tout ran sosyal. Ki jan lide sa a te nouvo nèt, ki jan li te yon revolisyon eksplozif lè sa a, chak etidyan antikite ak
+
+[1] (Tèks nòt sa a manke nan eskanè a; konpare Mak 8, 36.)
+
+{444}
+
+peyi Lend konnen sa. Jezi te pare pou l chita manje ak nenpòt moun. Li te manje ak moun rich ki te nan sèk jwif ki pi sevè a, Farizyen yo; Li te manje ak moun yo te konsidere san espwa, byen lwen deyò limit sosyete respektab oswa relijye a.
+
+Men Jezi ale pi lwen toujou. Pou Li, sosyete moun se yon bagay mistik, yon bagay diven, ki gen yon enfliyans moun pa ka kalkile; pen chak jou nou soti nan men Papa nou; manje moun manje ansanm, kit nan yon repa fanmi kit nan yon pi gwo reyinyon, ta dwe mare nou youn ak lòt menm jan ak gwo Moun k ap bay la: siyifikasyon li pa ka epwize. Se poutèt sa Li te chwazi dènye repa Li te pran ak disip Li yo pou l Memoryal pwòp Lanmou Li ki mouri a, e pou l vin eleman santral e ki pi presye nan adorasyon kretyen an.
+
+Men Jezi te vini nan lemonn pou L sove moun anba peche; e se poutèt sa prensipal travay lavi Li se te anseye, e pi gran nan zak Li yo se te lanmò redanmtris Li. Manikka Vachakar ak Tulsi Das te reyalize ke Moun ki pran kò a, nan konpasyon ak lanmou Li, t ap soufri poutèt lèzòm: Jezi te akonpli panse yo sou Kwa Kalvè a. Chak etidyan Levanjil yo reyalize ke, nan lanmò Li, Jezi te bay lavi Li espre, ak pwòp volonte Li, nan plen obeyisans a volonte Papa Li, e Li te reyalize ke Kwa a te nesesè pou asire emansipasyon nou anba chenn peche yo. San Li te sèl ranson posib. Li te koule pou nou. Li te mouri sou bwa a, byen mare nan poto sakrifis la, viktim yo touye pou transgresyon nou yo. Kòm Gran Gran Prèt ras moun nan, Li te ofri tèt Li, an menm tan Gran Prèt ak Sakrifis, pou nou menm, ki rachte pa lanmò Li, te ka pataje lavi Li isit la ak apre lavi sa a. Pandan Li te pandye sou Kwa a, ènmi Li yo te di pou yo moke L: «Li sove lòt moun: li pa ka sove pwòp tèt li», san yo pa reyalize ke sakas yo a te pi gwo lwanj posib, ke, san yo pa konnen l e san yo pa vle l, yo te make L, yon fwa pou tout tan, kòm Vrè Sovè a.
+
+## Chapit XI. Òganis Relijye a (§ V)
+
+{457}
+
+V. Nou deja wè ki jan Kris bay akonplisman chak nan aspirasyon ak bi ki pi wo Endouyis yo.
+
+{458}
+
+Yon ti refleksyon sou materyèl ki nan chapit sa a pral montre ke chak liy limyè ki vizib nan pati ki pi grosye relijyon an reparèt nan Li, mete nan enstitisyon an sante ak nan yon adorasyon espirityèl. Chak vrè motif ki, nan Endouyis, jwenn ekspresyon nan pratik ki pa pwòp, ki degrade moun, oswa ki pa diy, jwenn nan Li pi plen egzèsis li nan travay pou moun yo kraze anba pye yo, pou inyoran yo, pou malad yo ak pou pechè yo. Nan Li chak reyon limyè ki klere nan Endouyis konsantre. Li se Kouwòn lafwa peyi Lend.
