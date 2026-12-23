@@ -1,6 +1,6 @@
 # Kouwòn Endouyis la — Ekstrè nan Entwodiksyon an ak nan chapit V, X ak XI
 
-*Sous: J. N. Farquhar, The Crown of Hinduism (Oxford University Press, 1913), Entwodiksyon, §§ III–IV (pp. 26–65); chapit V, §§ I–III (pp. 211–218); chapit X, §§ III–IV (pp. 421–444); chapit XI, § V. Tradiksyon CTS, 2026.*
+*Sous: J. N. Farquhar, The Crown of Hinduism (Oxford University Press, 1913), Entwodiksyon, §§ III–IV (pp. 26–65); chapit V, §§ I–III (pp. 211–218); chapit X, §§ III–IV (pp. 421–444); chapit XI, § V (pp. 457–458). Tèks anglè a soti nan eskanè Internet Archive "thecrownofhindui00farquoft" (yo korije ak men sa òdinatè a te li). Tradiksyon CTS, 2026. Mak {n} yo montre paj enprime liv la. Nòt Farquhar yo nan fen paj kote yo parèt la, ak menm nimewo yo gen sou chak paj.*
 
 ## Entwodiksyon
 
@@ -287,3 +287,173 @@ Li klè Gouvènman japonè a te aprann yon leson pandan karant ane sa yo.
 
 {47}
 
+
+ti kominote kretyen ki piti anpil yo, tankou tèt zepeng nan mitan gwo mas popilasyon endou ak mawometan an, te santi, nan tan pase, li nesesè pou yo rete anpil pou kont yo, pou yo te konsève nan pite verite presye yo te konfye yo a; men nesesite di moman sa a ap pase kounye a; e gason ak fanm kretyen, depi kounye a, pral pran yon pa ki ap ogmante rapid nan lavi nasyonal la.
+
+Menm kounye a siy yo klè pou tout moun ki gen je. Èske travay kretyen pami Moun San Kas yo retire nasyonalite moun? Se pou Brahma, Arya ak Endou reponn, yo menm k ap imite misyonè a otan yo kapab. Èske Kretyen yo pèdi nasyonalite yo lè yo chita nan tribinal kòm Majistra, oswa lè yo sèvi kòm manm Konsèy Distri oswa Minisipalite? Ki jan lopital pou fanm nan peyi Lend yo t ap jwenn pèsonèl san tifi kretyen endyen yo? Konbyen lekòl endou pou tifi ki anplwaye fanm kretyen kòm mètrès? Èske Endou edike yo pèdi nasyonalite yo lè yo vin Kretyen? Èske te gen yon Nasyonalis ki pi vrè nan peyi Lend, depi Kachmi rive Kap Komorin, pase Kali Charan Banurji? Li te yon manm enpòtan nan Kongrè Nasyonal Endyen an depi kòmansman l jiska lanmò li; moun ki diplome yo te eli l pou reprezante Inivèsite Kalkita nan Konsèy Lyetnan-Gouvènè Bengal la; e li te zanmi pèsonèl chak Endyen enpòtan, kèlkeswa kredo li. [1] Oswa èske edikasyon kretyen retire nasyonalite moun? Nou oze panse ke ti tablo sa a, ki soti nan plim yon Endou, [2] pral vin klasik:
+
+> Byenke relijyon, prejije ak entolerans koupe l ak kominote paran an, fanm kretyen endyen an se evanjelis edikasyon pou dè santèn ak dè milye kay endou. Senp, pwòp e janti, li genyen chemen li rive nan kwen ki pi anndan òtodoksi a, li venk yon fòs ak yon anmètim prejije ti kantite moun deyò ka gen yon lide ki sifi sou li. Pandan m ap
+
+[1] Gade lavi li, B. R. Barber te ekri, C. L. S. I. pibliye.
+
+[2] Soti nan I. S. R. _Christian Patriot_ 28 mas 1903 te site pasaj la.
+
+{48}
+
+> ekri fraz sa yo, leve devan je lespri a imaj plizyè ventèn jèn fi pwòp e dou, k ap mache pye atè nan lari cho e plen pousyè, anba yon solèy k ap boule, pou yo pote limyè konesans nan kay kote yo p ap kite yo antre pi lwen pase premye chanm nan, e kote yo pa ka jwenn yon vè dlo san imilyasyon; poutan yo pa janm plenyen, yo toujou gen pasyans. Pou fanm brav e devwe sa yo, tout kote yo ye, zanmi edikasyon fi nan tout peyi a pral swete ak tout kè yo: «Bondye akonpaye nou».
+
+Konsa li sanble klè ke sispèk ke Krisyanis se yon fòs ki detwi e ki retire nasyonalite, malgre fòs li ak pèsistans li, se, omwen an gwo pati, yon erè.
+
+C. Èske nou ka presize, alò, ki eleman nan Krisyanis ki fè moun nan chak peyi panse ke li detwi e li retire nasyonalite moun?
+
+Jezi vini jwenn chak endividi, li di:
+
+> Swiv mwen.
+
+Apre sa li eksplike sa envitasyon sa a enplike:
+
+> Si yon moun vle mache dèyè m, se pou li bliye tèt li, se pou li chaje kwa li sou zepòl li, epi swiv mwen. [1]
+
+Zak ki serye anpil sa a, kote yon moun renonse a tèt li e aksepte Kris kòm Senyè lavi li, nesesèman enplike kite lavi lemonn nan, e tou renonse a nenpòt lòt relijyon kote li te ka viv. Si li se disip youn nan gwo ansyen lafwa nasyonal yo, egzijans sa a anjeneral sanble l yon bagay ki san rezon anpil. Yon relijyon nasyonal gen yon mas lide, koutim ak fòm lavi nasyonal ki asosye avè l. Relijyon ak patriyotis mele ladan l. Nan pifò ansyen nasyon yo, yo te konsidere moun ki pa t rekonèt dye nasyonal yo kòm yon move sitwayen. Se te youn nan pwen akizasyon kont Sokrat yo. Konsa, pou moun ki fòme nan yon lafwa konsa, Kris inevitableman parèt kòm yon ènmi pa sèlman relijyon nasyonal la men tou lavi nasyonal la.
+
+Konsa Krisyanis sanble ase move nan relasyon li ak
+
+[1] Mak 8, 34.
+
+{49}
+
+endividi a depi nan kòmansman menm. Men bagay yo pran yon aspè ki pi move lontan lè yon kantite moun kite relijyon nasyonal la e yo vin Kretyen. Lè sa a li sanble menm egzistans relijyon nasyonal la menase. Krisyanis se yon nouvo kalite mons moun pa janm tande pale, kote nasyonalite sanble vale. Yon lòt siy enkyetan anjeneral parèt an menm tan. Pandan panse ak ansèyman kretyen ap gaye, anpil nan doktrin ak pratik ansyen lafwa a kòmanse parèt pa reyèl e san valè. Se la rèl popilè a leve: «Ann debarase nou de entri sa a. Nou pa bezwen l. Nou te byen anpil san li».
+
+Lide kretyen an, ke endividi a ta dwe renonse a ansyen relijyon nasyonal li, se pa yon bagay ki pouse sou kote, men li nan kè menm sistèm Kris la. Verite Li anseye a se pou tout moun; e nou pa ka jwenn benefis li sof pa yon soumisyon konplè a Li ak yon obeyisans fidèl a lwa Li yo. Ke apèl Li a, «Swiv mwen», ta dwe mennen endividi a lage ansyen relijyon an, e alafen mennen nan lanmò ansyen relijyon an, sa dakò nèt ak prensip dirijan ansèyman Li yo.
+
+Kris mande yon chanjman serye nan men chak moun ki chache swiv Li: «Repanti pou peche ou yo; mete ansyen lavi ou sou kote; renonse a tèt ou; remèt tèt ou ban Mwen; e mouri a tout ansyen pasyon ak dezi ou yo». Se sèlman atravè lanmò Kris pwomèt nou lavi. Gwo deklarasyon an,
+
+> Si yon moun vle mache dèyè m, se pou li bliye tèt li, se pou li chaje kwa li sou zepòl li, epi swiv mwen, [1]
+
+gen touswit apre l fraz ki eksplike l la:
+
+> Paske, moun ki vle sove lavi li va pèdi l; men, moun ki va pèdi lavi li poutèt mwen ak poutèt bon nouvèl la, li va sove l. [2]
+
+Se sa ki atitid konstan Kris anvè endividi a: lavi etènèl pouse atravè lanmò ansyen tèt la.
+
+Menm prensip lan aplike tou pou chak nan relijyon nasyonal yo. Karaktè ak òganizasyon nasyonal chak
+
+[1] Mak 8, 34. [2] Mak 8, 35.
+
+{50}
+
+anpeche l devlope nan pratik pwòp panse ki pi nòb li yo e rann yo disponib pou lòt nasyon. Se poutèt sa chak dwe mouri anvan li ka bay fwi nan tout lemonn e jwenn aspirasyon ki pi wo li yo akonpli toutbonvre. Jis anvan lanmò Kris yon gwoup Grèk te vini pale avèk Li nan Jerizalèm. Li gen pi gwo enterè ak siyifikasyon ke, lè reprezantan relijyon, filozofi ak la grèk yo te kanpe devan Li, se te gwo leson sa a, lavi atravè lanmò, Li te chache anseye yo. Pawòl Li yo te:
+
+> Lè a rive pou Moun Bondye voye nan lachè a resevwa lwanj li. Sa m ap di nou la a, se vre wi: Si grenn ble a pa tonbe nan tè pou l mouri, li rete yon sèl grenn. Men, si li mouri, li bay anpil fwi. Moun ki renmen lavi li va pèdi l; men, moun ki rayi lavi li nan lemonn sa a, li va konsève l pou lavi ki p ap janm fini an. [1]
+
+Lwa sa a, ki te prèske akonpli nan Li menm, Li te enpoze l sou Grèk yo kòm yon bagay nesesè pou yo tou; ni nou pa bezwen doute ke Li te wè klè ke sistèm kote pèp grèk la t ap viv la t ap oblije mouri anvan li te ka vin sèvi pi byen tout lemonn.
+
+Prensip sa a te resevwa pi gwo ilistrasyon li nan Kris Li menm. Li te jwenn viktwa Li atravè lanmò. Pwòp rezirèksyon Li ak nesans Legliz kretyen an te tou de fwi lanmò Li sou kwa a. Se Kalvè ki te kreye Krisyanis. Prensip vivan lafwa a te eksprime yon fwa pou tout nan devouman tèt ak lanmò Senyè nou an. Tankou grenn ble a, Li te tonbe nan tè a e Li te mouri, pou L te bay anpil fwi.
+
+Konsa, lè Jezi di: «Swiv mwen», Li vle di: «Swiv mwen nan remèt tout bagay; swiv mwen, si sa nesesè, menm rive sou kwa a». Mouri sa a, a tout sa ki anpeche travay Bondye nan nanm nan, genyen ladan l pou Endou a mouri a Endouyis, ki pa yon devwa fasil oswa agreyab.
+
+Nan filozofi ak teyoloji teyis Endouyis yo gen
+
+[1] Jan 12, 23-25.
+
+{51}
+
+anpil verite presye ki sere; men, jan nou pral wè, ansyen sistèm endou a, kote yo te parèt la, anpeche yo efektivman travay tankou ledven nan pèp la. Sistèm di, ki pa bay legen sa a, dwe tonbe nan tè e mouri, anvan aspirasyon ak rèv pansè ak asèt endou yo ka libere pou yo grandi ak sante e fòs, pou yo bay fwi nan lavi moun vilaj endou yo. Endouyis dwe mouri pou l viv. Li dwe mouri pou l antre nan Krisyanis.
+
+D. Ki jan lanmò bay lavi, alò?
+
+Pa lavi Li, lanmò Li ak ansèyman Li, Jezi te fonde yon nouvo relijyon. Konsa Li pran plas Li, nan yon sans, bò kote lòt fondatè relijyon yo. Poutan fason Li te fè l la separe L ak tout lòt yo. Nou pral konprann pi byen si nou konpare L ak gwo lidè boudis la. Gautama te koupe tèt li nèt ak Endouyis, e li te denonse sakrifis vedik yo, Veda yo, ak tout zèv Braman yo. Li te baleye tout bagay e li te fè yon nouvo kòmansman. Jezi, yon lòt bò, te rekonèt lafwa Izrayèl la soti nan Bondye, men Li te deklare ke yo te voye L pou transfòme l an yon nouvo relijyon. Sa te posib, paske Li te konnen ke metòd revelasyon Bondye se pa prezantasyon, yon fwa pou tout, yon sistèm verite konplè ki eksprime nan yon liv depi tout letènite, men yon pwosesis tikras pa tikras e istorik. Kòmansman senp lafwa Izrayèl la devan nou nan Liv Jenèz la; yo grandi devan je nou nan resi lòt liv Moyiz yo; e yo jwenn yon devlopman ki pi rich toujou nan Pwofèt yo ak Sòm yo. Men menm nan yo, volonte Bondye pa revele nèt. Donk, pou Jezi, se Bondye ki te bay relijyon Izrayèl la, men li pa t bay li pou l rete pou tout tan. Li te zouti Bondye pou fòmasyon Izrayèl. Li te vini pou kouwone l lè Li transfòme l an relijyon pou tout moun, e pou kouwone konesans li sou Bondye lè Li revele L kòm Papa lèzòm.
+
+Kontras ant Kris ak Bouda nan relasyon sa a parèt pi klè lè nou konpare liv boudis yo ak Bib la. Pa gen yon im Rigveda, pa gen
+
+{52}
+
+yon meditasyon Aranyaka yo, pa gen yon pasaj cho Upanishad yo, nan Tripitaka pali a; pandan tout Ekriti jwif yo reparèt nan Bib la kòm Ansyen Testaman an. Konsa prensip kwasans vivan an, prensip pwogrè ak devlopman an, prezante devan nou nan yon fòm vizib nan Ekriti kretyen yo. Ansyen Testaman an se boujon an; Nouvo Testaman an se flè a.
+
+Men, byenke tout Ekriti jwif yo nan Bib kretyen an, Kretyen an pa sèvi avè yo jan Jwif la te sèvi avè yo. Yo kenbe tout Ansyen Testaman an, men yo li l atravè Kris. Pou Jwif la, tout li obligatwa; pou Kretyen an li obligatwa sèlman nan limit kote li dakò ak Lespri Kris la. Kretyen an pa obeyi Lwa Moyiz yo, byenke yo tout nan liv sakre li. Li pa ofri sakrifis bèt, ni li pa evite manje ki pa pwòp daprè lalwa, ni li pa sikonsi pitit gason l yo. Enstitisyon ansyen lalwa a te nesesè pou anfans lemonn. Yo se imaj, senbòl, pwofesi, men reyalite a se Kris. Pou moun ki konnen Kris rit ekstèn sa yo pa nesesè. Poutan tout Ansyen Testaman an gen yon gwo valè pou lavi relijye a; e yon trè gwo pati ladan l plen ak pi wo verite moral ak espirityèl, e Kretyen an aksepte l kòm sa, menm jan Kris te aksepte l.
+
+Kris te konsidere Ansyen Testaman an kòm yon bagay ki t ap montre devan, bò kote Li menm. Men yon sèn ki anseye anpil, premye prèch Li nan sinagòg pwòp vil Li, Nazarèt:
+
+> Li vini Nazarèt, kote li te grandi a. Jou repo a, li antre nan sinagòg la, jan l te toujou fè l la. Li leve kanpe pou li Ekriti a. Yo ba li liv pwofèt Ezayi a. Li louvri liv la, li jwenn kote ki te ekri:
+
+> Lespri Senyè a sou mwen.
+
+> Paske li chwazi m pou m anonse bon nouvèl la bay pòv yo.
+
+> Li voye m pou m fè prizonye yo konnen yo lage,
+
+{53}
+
+> pou m fè avèg yo konnen yo ka wè ankò,
+
+> pou m delivre moun y ap peze yo,
+
+> pou m fè konnen lè a rive pou Senyè a vin sove pèp li a.
+
+> Apre sa, li fèmen liv la, li renmèt li bay gadyen an, epi li chita. Tout moun nan sinagòg la te gen je yo fikse sou li. Lè sa a, li kòmanse di yo: Pawòl nou sot tande ki ekri a, li rive jòdi a. [1]
+
+Nan vini Li, ansèyman Li, lavi Li, lanmò Li, rezirèksyon Li, pèsòn Li, tout ansyen relijyon an rezime, e li fè yon nouvo kòmansman, pa sèlman pou Izrayèl ankò, men pou lemonn. Li se Mesi pwofèt yo; Li pote Wayòm Syèl la yo te pwomèt la; e ansèyman Li rezime Lalwa ak Pwofèt yo. Nan Li tout ansyen liy yo rankontre, e yo lonje ankò rive nan tout lemonn. Li rezime tout relasyon Li ak Izrayèl nan pawòl sa yo: Mwen pa vin pou detwi, men pou akonpli. [2]
+
+Relijyon Lagrès ak Wòm yo pa t ka pwen depa pou relijyon lemonn, tankou relijyon Izrayèl la. Poutan nan yo tou, anpil limyè espirityèl an moso te vizib; e chak modèl, senbòl ak lonbraj te jwenn tèt li repwodui nan reyalite espirityèl nan Kris. Li pa t detwi ansyen sivilizasyon, filozofi, literati ak la yo. Tout sa ki gen valè ansyen mond lan te genyen konsève e li fleri yon lòt fwa ankò nan Krisyanis. Edikasyon, panse, syans ak la modèn nou yo chita sou ansyen fondasyon yo. Li gen anpil siyifikasyon ke filozòf grèk yo okòmansman te gade Jwif ki te sou kwa a ak yon meprizman moun pa ka dekri, men pita yo te reyalize ke filozofi grèk la te sèlman yon preparasyon pou ansèyman li. Klemàn, moun Aleksandri, ekri:
+
+> Filozofi te anseye Grèk yo pou Kris menm jan Lalwa te fè sa pou Ebre yo. [3]
+
+Se konsa sa pral ye ak peyi Lend. Misyonè yo pa «vle detwi sosyete, istwa ak sivilizasyon» endou a, jan pwofesè Har Dayal imajine yo vle fè l la. [4] Mizilman an te vini, li te kraze
+
+[1] Lik 4, 16-21. [2] Mat. 5, 17.
+
+[3] Stromateis, i. 28. [4] Gade p. 33, pi wo a.
+
+{54}
+
+tanp ak imaj, touye prèt ak savan, konfiske tè tanp ak monastè yo. Kris vini, pa pou vòlè, touye ak detwi, men pou bay lavi e pou bay li an abondans. [1] Anba enfliyans Li ki gen tèlman cham, peyi Lend modèn nan deja reveye nan yon lavi nouvo e mèveye. Men temwayaj yon moun ki pa yon Kretyen, Sir Narayan Chandavarkar, Vis-Chanselye Inivèsite Bonbe a e Jij nan Tribinal Siperyè Bonbe a:
+
+> Lide ki nan kè Levanjil Kris la ap penetre dousman men sètènman chak pati nan sosyete endou a e y ap modifye chak faz panse endou a. [2]
+
+Kris deja ap soufle lavi nan pèp endou a. Li pa vini pou L detwi. Pou Li tout sa ki gran e ki bon gen valè: la nòb peyi Lend, pouvwa ak espirityalite pi bon literati li, bote ak senplisite lavi vilaj endou a, lanmou ak tandrès kay endou a, devosyon ak andirans lekòl asetik yo. Pòl te bay yon ekspresyon pafè lespri kretyen an nan sans sa a:
+
+> Pou fini, frè m yo, mete lide nou sou tout bagay ki vre, tout bagay ki merite respè, tout bagay ki dwat, tout bagay ki pi, tout bagay ki fè moun renmen nou, tout bagay ki fè moun nonmen non nou an byen; si gen kèk vèti, si gen kèk lwanj, se sou bagay sa yo pou nou mete lide nou. [3]
+
+Se vre, Kris pase tout bagay nan dife moun k ap rafine metal la, pou salte a, Endou yo konnen tèlman byen an, ka disparèt; men lò a pral klere pi plis apre sa. Sa Li pa ka sipòte se pou yo sèvi ak bèl la, gwo literati ak filozofi elve pou fè pòv pèp la esklav sipèstisyon. Tout dwe pirifye pou byen yo. Endou yo, tankou pwòp pèp Li a, imajine L kòm yon destriktè; men, lè peryòd doulè ak batay la fin pase, yo menm tou yo pral wè ke Li pa Destriktè a men Restoratè eritaj nasyonal la, e ke tout ti reyon limyè ki fè lafwa ak
+
+[1] Jan 10, 10.
+
+[2] Nan yon diskou nan Y. M. C. A. Bonbe a, 14 jen 1910.
+
+[3] Fil. 4, 8.
+
+{55}
+
+adorasyon endou yo tèlman kaptivan pou etidyan an jwenn nan Li eksplikasyon yo ak akonplisman yo. Se youn nan prensipal bi liv sa a pou l montre ke Krisyanis se Kouwòn Endouyis la.
+
+E. Legliz Lwès yo ak misyonè yo voye yo dwe obeyi lwa espirityèl sa a ki se chache lavi atravè lanmò.
+
+1. Nan relasyon ak moun yo chache genyen pou Kris. Lavi misyonè a dwe yon lanmò chak jou a tèt li nan chak aspè konpòtman li, si li dwe egzèse tout enfliyans li pou Kris. Pa gen ase pawòl pou di ki jan moun k ap genyen nanm nan dwe dou e enb nan kè, ki imilite pawòl, ki trankilite nan jès, ki efasman tèt siprèm ki nesesè, pou limyè Kris ka klere atravè l rive nan je endou yo. Sikonstans espesyal peyi Lend yo bay twa aspè nan devwa sa a yon enpòtans espesyal.
+
+Gen, anvan tou, santiman ras. Reyalite ke peyi Lend anba Grann Bretay konplike bagay yo pou Kretyen an pito seryezman. Misyonè a, nou sipoze, pa kapab ditou montre ensolans ekstrèm sèten Ewopeyen montre Endyen yo ase souvan, lè sòlda britanik k ap fè enteresan an, anplwaye boutik la, mekanisyen faktori a, ofisye lame a, e detanzantan menm ofisyèl sivil peyi Lend lan, montre mank bon levasyon ak mank ensten enperyal yo genyen an komen. Poutan gen yon danje ekstrèm menm pou misyonè a. Li vini jwenn Endyen an paske li kwè se frè l li ye; men glwa ras li ak pozisyon enperyal ras sa a toujou ap viv nan panse li; e senp reyalite a, ke, pou kounye a, moun jwenn yon pousantaj moun efikas ki pi gwo lontan pami Ewopeyen yo pase pami Endyen yo, gen tandans pran yon enpòtans egzajere lè moun rive nan travay pratik; konsa ke fratènite Kris anseye nou an gen tandans vin modifye pa lòt konsiderasyon. Danje a se ke lide sa yo pral bay konpòtman li koulè, e ke Endyen an pral twò konsyan ke yo konsidere l kòm yon kreyati enferyè. Se poutèt sa nou dwe pran anpil swen pou nou trete chak moun ak koutwazi siprèm Kris ta montre l, pou nou pa fè youn nan
+
+{56}
+
+ti piti sa yo bite. Li dwat e li saj tou pou chache relasyon sosyal ki pi sere posib. Egzanp Kris desizif isit la. Difikilte ekstrèm sosyete endyen an prezante ta dwe sèlman pouse Kretyen an nan plis sajès ak envansyon. Nan sa, tankou nan lòt bagay, lanmou ka wè chemen ki envizib okòmansman. Misyonè a dwe kontwole tou tandans, moun remake l anpil nan sèten Endyen, pou yo vin sèvil devan Ewopeyen an. Nòb Wa-Anperè nou an montre bon lespri a: yon Pendjabi te pral lonje kò l atè nan pye li, men wa a te kenbe l anvan li te tonbe. Kretyen an dwe refize kite Oryantal la fè lòt bagay pase konpòte l kòm yon gason.
+
+Kilti nou, ki twò konsyan de tèt li, mànyè gwo sosyete nou oswa ton inivèsite nou, souvan repouse lespri endyen an ki sansib. Paske pou kilti li menm Endyen an gen yon respè san limit; men nonm ki fè ti detay konpòtman tounen yon mòdpas, ak dam ki leve nen l tankou gwo sosyete, fwote kont nanm li menm, e yo fè l retire kò l nan rezèv ki pi anndan li. Sètènman pa gen eskiz pou nonm ki swiv Kris e ki etidye Sen Pòl si li echwe nan zafè sa a.
+
+Règ konpòtman mwàn nan, boudis menm jan ak endou, nou trete pi ba a, [1] bay Endou a yon gwo ideyal sou ki jan yon mèt relijye ta dwe viv ak aji anvè lòt moun. Li konprann fasil ke Kris pa mande disip Li yo viv tankou mwàn; poutan li atann yo montre tanperaman dou, pasyan, ki pa nan lemonn, yo mande nan men mwàn nan: pa kòlè, pa tèt chaje, pa pawòl ki peze moun. Tanperaman Oksidantal nou, ki cho pou aji, ki pa ka sipòte parès, malonètete, travay mal fèt ak mank efikasite, gen tandans leve ak endiyasyon nan relasyon pratik ak Endyen yo. Endou a li menm ka pa konpòte l pi byen, men li kenbe ke misyonè a pa konpòte l byen; e Kris dakò avè l.
+
+2. Menm lwa a dwe gouvène kondwit nou nan relasyon ak Endouyis. Gen tèlman bagay ki imoral e ki mechan nan lwa ak pratik relijyon an, premye enpilsyon
+
+[1] p. 256 ak sa ki vini apre.
+
+{57}
+
+Kretyen ki an sante a se denonse bagay sa yo nan tèm ki pi fran posib, jan Endou yo denonse yo nan atik nou site pi wo yo; [1] e fòk nou konfese ke, nan premye kout je, li sanble kòmsi yon denonsyasyon konsa jistifye nèt nan pwennvi pratik byennèt pèp peyi Lend lan. Men gen yon lòt reyalite misyonè pratik la anjeneral pa remake ditou. Kèlkeswa jan yon lwa oswa yon pratik ka grosye, sipèstisye, mechan oswa imoral, toujou gen yon ti klate limyè ki pi wo sou li. Nou montre sa an detay nan dènye chapit nou an. Menm si se yon bijou nan nen yon kochon, li la, e se li ki sekrè respè Endou a genyen pou rit la oswa koutim nan. Se poutèt sa li pa ni jis ni saj pou denonse pratik la san referans ak sa ki touche lespri endou sansib la. Anverite, yo pa di tout verite syantifik la sof si yo rekonèt tou de eleman yo e yo montre ki jan reyon espirityèl la rive tonbe sou move zak la. Konsa, lè n ap trete chak detay Endouyis, pi gwo kontwòl tèt nesesè. Fòk gen yon lanmò a tèt nou nan zafè sa a tou. Otè a vle fè isit la yon konfesyon piblik ke, pandan premye ane lavi li nan peyi Lend, ekspresyon san pridans te soti nan bouch li nan ansèyman, nan diskou piblik ak nan literati, e li wont pou yo ak tout kè l kounye a.
+
+Anpil Endou ki an jeneral zanmi travay pratik misyon yo ak pwopagasyon ansèyman Kris nan peyi Lend plenyen ke literati misyonè a trè souvan jije Endouyis pa pi move pati pratik endou a, e li prezante, an kontras, pi wo ideyal Krisyanis yo. Fòk nou konfese gen yon sèten verite nan akizasyon grav sa a; e otè liv sa a vle separe tèt li nèt ak ekriti konsa. Kritik kretyen an pa kretyen sof si li jis nan yon fason pèsonn pa ka atake, e sof si li sanble Kris toutbonvre nan ton li. Yon vijilans ki pa janm dòmi nesesè nan sans sa a. Nan chapit ki vini yo
+
+[1] Gade pp. 36-42.
+
+{58}
+
+nou fè gwo efò pou nou jis ak skripil, e pou nou entèprete ansèyman endou a ak menm senpati imajinatif yon Kretyen ta swete yon Endou bay relijyon Kris la. Nou pran swen espesyal pou nou pa vyole gwo prensip ki di yo pa dwe jije yon relijyon pa kondwit moun ki refize obeyi l. Yo ka bay relijyon yon peyi responsablite krim ak imoralite peyi a sèlman nan limit kote li kòmande yo oswa li fèmen je sou yo. Menm jan vis seksyèl Ewòp la egziste malgre Kris defye l, konsa anpil bagay ki regretab nan lavi endou a leve nan yon dezobeyisans klè a presèp Endouyis yo. Se poutèt sa sèl règ ki gen bon sans se jije yon relijyon pa prensip li yo, lwa li yo ak enstitisyon li yo, e pa pa eksè sèten gwoup nan popilasyon an.
+
+3. Fòk gen menm dispozisyon pou mouri a tèt nou nan relasyon ak sèten aspè pwòp Krisyanis pa nou an. Lè nou di Krisyanis se Kouwòn Endouyis la, nou pa vle di Krisyanis jan yo viv li nan okenn nasyon, ni Krisyanis jan yo defini l ak elabore l an detay nan kredo, predikasyon, rityèl, litiji ak disiplin okenn legliz poukont li, men Krisyanis jan li soti vivan e kreyatif nan Kris Li menm. Kris se tèt tout Legliz la, se pa tèt okenn denominasyon. Kris se moun, Li pa Oksidantal. Li pa Anglè, ni Ekosè, ni
