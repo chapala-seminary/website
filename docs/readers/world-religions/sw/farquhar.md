@@ -123,7 +123,7 @@ Ni kweli kabisa kwamba uharibifu ambao mwandishi anaurejelea unaendelea. Uharibi
 
 Uwezo wa mmisionari wa kuharibu uko chini ya kizuizi kinachojiendesha chenye nguvu sana, na nia yake ya kuharibu imewekewa mipaka na asili yenyewe ya lengo alilo nalo. Watu wengi hudhani kwamba hotuba za mmisionari ni mfumo wa ufichuzi na laana. Hakuna kinachoweza kuwa mbali zaidi na kweli. Uharibifu hauna manufaa kwa kazi ya Kikristo. Kupoteza imani kabisa hakumfanyi Mhindu kuwa Mkristo. Mkristo hufanywa tu kwa kujitiisha binafsi kwa Kristo na muungano wa kiroho naye. Kwa hiyo hotuba za Kikristo ni lazima zijazwe hekima na nguvu za kiroho kama zitafanya wema wowote. Nimesikiliza mamia ya hotuba zilizotolewa kwa Wahindu, Wamuhammadi, na Wabudha waliosoma na watu wa mataifa na makanisa mbalimbali; na naamini angalau asilimia themanini na tano ya maudhui yote yamekuwa mafundisho ya Kikristo matupu, yaliyotolewa bila kurejelea dini nyingine yoyote. Kama asilimia kumi ya hotuba, ningefikiri, zimekuwa uchunguzi wa kulinganisha, zikishughulika na upande fulani wa Ukristo na Uhindu, au imani nyingine fulani. Hata idadi hii ndogo ya hotuba zilizochanganyika isingetolewa, kama si kwamba wasikilizaji wasio Wakristo wana shauku sana ya kusikia ulinganisho wa namna hiyo. Wamisionari wangekuwa na wasikilizaji
 
-[1] Prof. Har Dayal. Kifungu hiki kimenukuliwa na Coomaraswamy, Essays in National Idealism, uk. 56.
+[1] Prof. Har Dayal. Kifungu hiki kimenukuliwa na Coomaraswamy, Essays in National Idealism, uk. 156.
 
 {35}
 
