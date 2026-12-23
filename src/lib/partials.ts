@@ -19,6 +19,8 @@
  * unknown name stops the build rather than rendering a page with a gap.
  */
 
+import FURTHER_VIDEO from '../data/further-video.json' with { type: 'json' };
+
 export interface PartialContext {
   course: string;
   unit: number;
@@ -121,10 +123,65 @@ export function courseReadingsBox(href: string, course: string): string {
   + `</div>`;
 }
 
-export const honoursBox = ({ course }: PartialContext): string => {
+/* An optional "Further study video" for the unit: a free Thirdmill seminary
+   lesson chosen for it (src/data/further-video.json, where the sources and
+   the guardrails for choosing are written down). It sits inside the readings
+   box because that box is where a unit already offers optional further study,
+   and every check that treats the box as page furniture then covers it too.
+   The main page carries English and Spanish, like the rest of the box; a
+   language page (ctx.langs is [language, source]) also gets that language's
+   label, so nothing falls back to English. A link not in the reader's
+   language says so. */
+const VIDEO_LABEL: Record<string, string> = {
+  en: 'Further study video (optional, free):',
+  es: 'Video para estudio adicional (opcional, gratuito):',
+  fr: 'Vidéo pour approfondir (facultative, gratuite) :',
+  pt: 'Vídeo para estudo adicional (opcional, gratuito):',
+  sw: 'Video ya kujifunza zaidi (si lazima, bure):',
+  ta: 'மேலதிகப் படிப்புக்கான காணொளி (விருப்பத்தேர்வு, இலவசம்):',
+  ht: 'Videyo pou etidye plis (si ou vle, gratis):',
+};
+const VIDEO_LESSON: Record<string, string> = {
+  en: 'lesson', es: 'lección', fr: 'leçon', pt: 'lição', sw: 'somo', ta: 'பாடம்', ht: 'leson',
+};
+const VIDEO_IN_ENGLISH: Record<string, string> = {
+  es: '(en inglés)', fr: '(en anglais)', pt: '(em inglês)', sw: '(kwa Kiingereza)', ta: '(ஆங்கிலத்தில்)', ht: '(an angle)',
+};
+const VIDEO_NOTE: Record<string, string> = {
+  en: 'Thirdmill teaches from a Reformed perspective, one of several held by faithful Christians. Weigh it, like every teacher, against Scripture.',
+  es: 'Thirdmill enseña desde una perspectiva reformada, una de varias que sostienen cristianos fieles. Evalúela, como a todo maestro, a la luz de las Escrituras.',
+  fr: 'Thirdmill enseigne selon une perspective réformée, l’une de celles que tiennent des chrétiens fidèles. Comme pour tout enseignant, pesez-la à la lumière de l’Écriture.',
+  pt: 'Thirdmill ensina a partir de uma perspectiva reformada, uma entre várias sustentadas por cristãos fiéis. Avalie-a, como a todo mestre, à luz das Escrituras.',
+  sw: 'Thirdmill hufundisha kwa mtazamo wa Kireformed, mmoja kati ya mitazamo kadhaa ya Wakristo waaminifu. Upime, kama kila mwalimu, kwa Maandiko.',
+  ta: 'Thirdmill சீர்திருத்த (Reformed) கண்ணோட்டத்தில் கற்பிக்கிறது; உண்மையுள்ள கிறிஸ்தவர்கள் கொண்டுள்ள பல கண்ணோட்டங்களில் இதுவும் ஒன்று. எந்த ஆசிரியரையும் போல, இதையும் வேதவசனத்தின் வெளிச்சத்தில் சோதித்துப் பாருங்கள்.',
+  ht: 'Thirdmill anseye nan yon pèspektiv refòme, youn nan plizyè pèspektiv kretyen fidèl genyen. Peze l, tankou tout pwofesè, ak Ekriti a.',
+};
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function furtherVideo({ course, unit, langs }: PartialContext): string {
+  const pick = (FURTHER_VIDEO.units as Record<string, Record<string, { series: string; lesson: number; en: string; es: string | null }>>)[course]?.[String(unit)];
+  if (!pick) return '';
+  const series = (FURTHER_VIDEO.series as Record<string, { en: string; es: string }>)[pick.series];
+  if (!series) throw new Error(`${course} unit ${unit}: further-video series ${pick.series} is not described`);
+  const shown = ['en', 'es'];
+  if (langs.length === 2 && !shown.includes(langs[0]) && VIDEO_LABEL[langs[0]]) shown.push(langs[0]);
+  const span = (lang: string) => {
+    const spanish = lang === 'es' && pick.es;
+    const href = spanish ? pick.es! : pick.en;
+    const name = spanish ? series.es : series.en;
+    const english = lang !== 'en' && !spanish ? ` ${VIDEO_IN_ENGLISH[lang]}` : '';
+    return `<span class="lang-${lang}">🎬 <b>${VIDEO_LABEL[lang]}</b> <a href="${escapeHtml(href)}" target="_blank" rel="noopener" style="color:#f0e0b8">Thirdmill — ${escapeHtml(name)}, ${VIDEO_LESSON[lang]} ${pick.lesson}</a>${english}. ${VIDEO_NOTE[lang]}</span>`;
+  };
+  return `<p data-cts-video="${escapeHtml(pick.series)}" style="font-size:14px;line-height:1.5;margin:14px 0 0;">${shown.map(span).join('')}</p>`;
+}
+
+export const honoursBox = (ctx: PartialContext): string => {
+  const { course } = ctx;
   const href = READING_ROOM[course];
   if (!href) throw new Error(`no reading room is recorded for ${course}, so the honours box cannot be rendered`);
-  return courseReadingsBox(href, course);
+  const video = furtherVideo(ctx);
+  const box = courseReadingsBox(href, course);
+  return video ? box.replace(/<\/div>$/, `${video}</div>`) : box;
 };
 
 export const PARTIALS: Record<string, (ctx: PartialContext) => string> = {
