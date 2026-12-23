@@ -457,3 +457,178 @@ Anpil Endou ki an jeneral zanmi travay pratik misyon yo ak pwopagasyon ansèyman
 nou fè gwo efò pou nou jis ak skripil, e pou nou entèprete ansèyman endou a ak menm senpati imajinatif yon Kretyen ta swete yon Endou bay relijyon Kris la. Nou pran swen espesyal pou nou pa vyole gwo prensip ki di yo pa dwe jije yon relijyon pa kondwit moun ki refize obeyi l. Yo ka bay relijyon yon peyi responsablite krim ak imoralite peyi a sèlman nan limit kote li kòmande yo oswa li fèmen je sou yo. Menm jan vis seksyèl Ewòp la egziste malgre Kris defye l, konsa anpil bagay ki regretab nan lavi endou a leve nan yon dezobeyisans klè a presèp Endouyis yo. Se poutèt sa sèl règ ki gen bon sans se jije yon relijyon pa prensip li yo, lwa li yo ak enstitisyon li yo, e pa pa eksè sèten gwoup nan popilasyon an.
 
 3. Fòk gen menm dispozisyon pou mouri a tèt nou nan relasyon ak sèten aspè pwòp Krisyanis pa nou an. Lè nou di Krisyanis se Kouwòn Endouyis la, nou pa vle di Krisyanis jan yo viv li nan okenn nasyon, ni Krisyanis jan yo defini l ak elabore l an detay nan kredo, predikasyon, rityèl, litiji ak disiplin okenn legliz poukont li, men Krisyanis jan li soti vivan e kreyatif nan Kris Li menm. Kris se tèt tout Legliz la, se pa tèt okenn denominasyon. Kris se moun, Li pa Oksidantal. Li pa Anglè, ni Ekosè, ni
+Ameriken, ni Alman.
+
+Se sèlman konsa nou ka fidèl a Kris. Paske Li pa t bay okenn lwa detaye pou Legliz la, pou lavi moral la oswa pou Leta. Pandan Endouyis, Mawometanis ak lòt relijyon poze règ detaye pou kondwit moun nan zafè fanmi ak lòt enstitisyon, Kris te refize fè sa espre. Nan tout bagay sa yo Li te annik anseye prensip espirityèl ki nesesè pou lavi moun nou, e Li te kite nou aplike yo nou menm an detay. Kontras ant Ansyen Testaman an ak Nouvo a nan sans sa a si frapan, li pa kite plas pou dout. Lwa Moyiz la diferan byen seryezman nan anpil fason de Lwa Manu a; poutan toulède mete chak aspè lavi moun anba lwa relijye; toulède melanje règleman relijye, politik, moral ak
+
+{59}
+
+sanitè nan yon fason ki boulvèse anpil yon lespri modèn; e toulède gen anpil règ pou gide lòm nan zafè sosyal. Konsa, nan fòm jeneral yo, Lwa Endou a ak Lwa Jwif la sou menm nivo. Men pa gen lwa nan Nouvo Testaman an. Jezi pa t kite okenn règleman sosyal ak relijye detaye pou disip Li yo. Olye yon foul kòmandman ak entèdiksyon, Li te kite yo pwòp prensip Li ak libète diven pitit Bondye yo. Nan fason sa a Li te jwenn de bi ki gen anpil valè.
+
+Anvan tou, sistèm Li inivèsèl toutbonvre, li ka aplike pou tout ras lèzòm, pou tout peyi ak pou tout tan; pandan chak sistèm lwa detaye, kèlkeswa jan yo ekri l ak sajès, nesesèman vin demode pandan sivilizasyon ap avanse. Endou yo ap kòmanse dekouvri kounye a ke sa vrè pou tout enstitisyon sosyal relijyon yo, e y ap chache mwayen saj pou refòm. Se menm bagay la ki pa bon nan enstitisyon mizilman yo; men trè kèk Mizilman reyalize sa jiska prezan. Yo poko wè ke li enposib pou asire yon sosyete ak yon nasyon an sante lè yo aplike enstitisyon Arabi setyèm syèk la sou lavi modèn nan. Difikilte konsa pa ka leve kote moun konprann Krisyanis; paske Kris te ban nou prensip moun ka aplike nan fòm san kantite a bezwen detaye lèzòm nan tout sikonstans.
+
+Dezyèmman, metòd Kris la bay chak pèp libète, li pèmèt yo bati twal lavi sosyal yo selon jeni nasyonal yo. Sistèm yo rete kretyen toutotan prensip espirityèl Jezi yo gide yo nan chak detay. Men se pa tout. Sa ki konplete libète Legliz la se prezans ak aktivite konstan Lespri Sen an:
+
+> Li va mennen nou nan tout verite a. [1]
+
+Legliz la, nan libète, k ap chache e k ap swiv fidèlman direksyon Lespri Kris la pandan l ap aplike verite
+
+[1] Jan 16, 13.
+
+{60}
+
+inivèsèl Jezi te anseye yo a detay lavi, panse ak adorasyon, jwenn chemen li pou rive nan sante ak jistis.
+
+Orijinalite pi metòd Jezi nan zafè sa yo san parèy. Okenn lòt mèt pa pwoche L. Etidyan yo pral remake ki jan Li te kenbe atitid sa a san chanje: nan tout sikonstans Li rete mèt relijye inivèsèl la; Li refize vin yon senp moun k ap bay lwa. An konfòmite konplè ak pozisyon sa a, Li te refize tou aji kòm jij. Nan ka moun ki te mande L jije zafè byen fanmi an ant li menm ak frè l, Li te di:
+
+> Ki moun ki mete m jij osinon pou m separe byen nou ban nou? [1]
+
+e nan ka douloure fanm yo te mennen devan L pou adiltè a, Li te aji yon jan ki fè moun ki t ap akize l yo, ki te santi pwòp konsyans yo ap akize yo, chape kò yo ale; e fanm nan te jwenn nan Jezi, pa yon jij pou kondane l, men Sovè ni kò li ni nanm li. [2]
+
+Nouvo Testaman an li menm prezante nou yon egzanp pratik sou jan prensip sa yo mache, ki ka sèvi nou. Premye disip Kris yo te tout Jwif; men byento yo te rakonte Bon Nouvèl la bay moun lòt nasyon yo e anpil te reponn. Premye enpilsyon lidè kretyen yo se te fè konvèti sa yo tounen Jwif e enpoze tout lwa jwif la sou yo. Men kèk te pwoteste; e finalman tout Legliz la te rive wè, an pati grasa Pyè men sitou grasa Pòl, ke Kris Li menm te sifi nèt pou yo san lalwa. [3] Se la libète pafè nou gen nan Kris la soti.
+
+Sa ki te sifi pou legliz ki te fèk fèt nan Siri, Azi Minè, Lagrès ak Itali pral sètènman sifi pou peyi Lend, Lachin ak Japon. Nou pa bezwen enpoze sou yo teyoloji elabore nou yo, dwa kanon detaye nou an, oswa detay rityèl nou, oswa fòm sosyete nou. Se yon travay
+
+[1] Lik 12, 13, 14. [2] Jan 8, 1-11.
+
+[3] Travay 15, 1-31.
+
+{61}
+
+difisil pou distenge ak plen sajès lespri vital la ak rad ki parèt la; men volonte pou nou mouri a tout sa ki sèlman pa nou pral pèmèt nou tande vwa Lespri Jezi a e rekonèt sa ki sèlman ras, nasyon, seksyon, lokal oswa pou yon ti tan nan konsepsyon nou sou Kris ak levanjil Li a. Li pi fasil lontan pou regle sa nan pratik pase nan teyori. Anverite, yo deja fè l nan anpil kominote. Alò, plis Kretyen yo fè pwogrè nan koperasyon, federasyon ak inyon, ak fidelite konsyan a prensip libète Kris la, [1] yon bò, e a lapriyè Li pou inite anvan Li te mouri a, [2] lòt bò, plis li pral fasil pou fè distenksyon difisil sa a ki poutan nesesè nèt. Donk, lè y ap chache transmèt lavi Kris nan pèp endou a, Kretyen yo dwe toujou sou gad yo, pou yo mete sou kote tout sa ki sèlman Oksidantal oswa pou yon ti tan, e ofri sèlman Pen Lavi a Li menm.
+
+F. Nou ta envite Endou a tou pou l distenge ak disène. Moun ekri ak pale pafwa kòmsi politik misyonè yo se te enpoze ak otorite, sou pèp peyi Lend lan, tout pwòp lavi relijye, sivil ak sosyal yo, san chanje anyen. Yon politik konsa ta yon tirani klè, e, si l ta reyisi, li ta ranvèse seryezman lavi nasyonal la. Men yon bagay konsa pa ni posib ni dezirab. Kretyen serye yo, plis pase tout moun, pa menm reve fè yon vyolans konsa sou lespri lòm. Nou byen konsyan enpèfeksyon Krisyanis Angletè ak pa chak lòt peyi Lwès la. Nou pa imajine ni nou menm ni okenn lòt gwoup moun «rive»; men nou kenbe trè seryezman ke nan Kris nou gen yon bagay nasyon yo bezwen. Edikasyon ak syans Angletè oswa Almay pa pafè; poutan peyi Lend, Lachin ak Japon ap adopte edikasyon Oksidantal ak syans Oksidantal pi vit yo kapab. Gouvènman Grann Bretay pa pafè ditou, poutan chak nasyon ki reveye nan Lès la, Mizilman, Endou, Boudis oswa Konfisyen, ap soupire dèyè libète britanik la.
+
+[1] Mat. 17, 24-26. [2] Jan 17, 20-23.
+
+{62}
+
+Moun ka absòbe relijyon espirityèl san yo pa pèdi nasyonalite yo, menm jan vre ak lòt aktivite lespri moun sa yo. Si lavi entelektyèl Lwès la nesesè pou byennèt Lès la, plis toujou prensip Kris yo nesesè pou gerizon nasyon yo.
+
+Pa ka gen yon bagay tankou yon akseptasyon nasyonal Kris. Moun pa ka resevwa L an mas. Chak nanm dwe vire nan senp pèsonalite endividyèl li pou l jwenn inyon avèk Li. Sèl rèl ki posib se:
+
+> Wòch tout tan yo, ki fann pou mwen,
+> kite m kache nan Ou.
+
+Se poutèt sa okenn nasyon ki egziste pa pre pou l kretyen nèt. Yon sèten pousantaj nan popilasyon an remèt tèt yo ba Li; lòt yo ba Li sèlman yon fidelite an pati, e kèk menm opoze L konsyaman. Mezi moral ak espirityèl Kris mete sou nanm moun nan si wo e li mande tèlman, moun lemonn nan revòlte, e anpil moun chache pou Li e poutan chape anba aspè ki pi serye nan Senyè Li a. Se poutèt sa okenn peyi kretyen pa reprezante Kris nèt. Moun pa dwe mezire pouvwa Li pa okenn peyi. Nou fè konfesyon ki pi konplè sou tout mal ki vizib nan lavi peyi kretyen Lwès yo. Endou yo souvan ekri ak pale sou bagay sa yo, men yo prezan yon fason ki pi douloure lontan nan lespri kretyen an. Poutan bagay sa yo pa pwouve Kris echwe.
+
+Egzanp Izrayèl la sifi pou pwouve ke yon nasyon ka posede yon verite ki gen pi gwo valè pou tout lemonn, e poutan yon gwo pati nan pèp la ka pa sèvi avè l nan lavi yo. Ansyen Testaman an se achiv siprèm revelasyon relijye ansyen mond lan, poutan dezobeyisans pi gwo pati pèp la se karakteristik ki pi konstan nan istwa yo. Yon lòt bò, nwayo nasyon an te fidèl a Jewova; e nan yo, plis pase tout, men tou nan tout pèp la, travay mèveye Bondye a manifeste. Se konsa nan Lwès la. Malgre echèk nou ki fè pitye, gen anpil bagay nan lavi nou pou montre siprèmasi Kris. Lwès la depase tout lemonn nan
+
+{63}
+
+filantwopi pratik, nan efò plen zèl pou sèvi lèzòm, nan dwati ak pite gouvènman li, ak nan efikasite jeneral. Dènye kalite sa a, Lès la anvi posede ak tèlman fòs, se an gwo pati rezilta de fòs kretyen: pozisyon fanm nan fanmi ak nan sosyete, ak pite jeneral administrasyon piblik la; toulède soti nan pwofondè ak klète etik Kris la. Senp reyalite a ke tout nasyon Lès yo vle kopye Lwès la kounye a se prèv gwo fòs k ap travay la. Men moun reflechi a pral teste Kris pa pa mond Oksidantal la an antye men pa nwayo kretyen li, e la li pral rekonèt prezans konstan yon kalite karaktè ki wo e ki gran, ki distenge sitou pa yon sèvis ewoyik bay limanite e pa rekonsilyasyon konplè pi wo kilti lemonn konnen ak yon plen lafwa nan Kris.
+
+Men gen yon lòt pwen pou remake. Kèlkeswa jan nenpòt peyi poukont li ta ka fidèl a Kris, li pa t ap ka entèprete L nèt. Li se moun; e se sèlman efò ini tout fanmi moun nan ki ka montre richès ki nan Li yo. Gen anpil eleman nan lavi Li ak nan ansèyman Li Legliz la rekonèt, poutan yo pa janm devlope nèt ni nan panse ni nan lavi:
+
+> Nou se sèlman ti limyè ki kase soti nan Ou.
+
+Men yon nouvo epòk ap leve. Nou wè Jezi deja kouwone ak anpil kouwòn; men nou poko wè tout bagay mete anba pye Li. Men nan nouvo epòk sa a nou antre ladan l lan, Wayòm Li pral kontinye gaye rapid, jiskaske
+
+> Tout wa yo va bese tèt devan li: tout nasyon yo va sèvi l. [1]
+
+Alò anpil bagay ki se sèlman pwomès kounye a pral jwenn eksplikasyon konkrè ak enkanasyon, e glwa ak inivèsalite Senyè nou an pral mete kote pèsonn pa ka diskite yo. Konbyen bagay ki pral posib, lè tout lemonn rekonèt, menm ak yon ti
+
+[1] Sòm 72, 11.
+
+{64}
+
+entelijans, Senyè Kris la? Konbyen refòm ki pral vini san mank? Konbyen leve moun ki tonbe, kit se endividi kit se pèp? Konbyen fòm chanjman ki pral antre lè sa a nan domèn sa ki posib?
+
+Lè sa a mèveye jeni relijye peyi Lend lan pral revele pouvwa li yon lòt fwa ankò nan entèpretasyon li sou Kris. Aspè egzanp Li ak mesaj Li ki kache nan Lwès la pral jwenn, nan peyi Lend, ekspresyon lib e konplè. Èske atitid Kris anvè povrete pa ka jwenn yon bèl eklerasyon; èske gwo santiman Li sou siyifikasyon ak sentete sosyete a pa ka parèt devan lemonn pa yon pèp ki libere anba Kas, se vre, men k ap ranmase fwi li yo jan li pa janm fè sa anvan; e èske desandan richi ak yogi yo pa ka fè lapriyè ak kominyon ak Papa Li, Jezi te bay nwit Li yo si souvan pou yo, bay yon benefis san pri? Aspè Kris ke Lwès di e pratik la pa t sèvi avè yo pral bay fwi pi lwen pase rèv nou nan eksperyans kretyen ras endou a, ki te resevwa anpil don.
+
+Se poutèt sa, nan liv sa a, lè n ap prezante Krisyanis kòm Kouwòn Endouyis la, nou pral limite tèt nou ak Kris Li menm, nou pral pran prèv nou sèlman nan pwòp lavi Li ak ansèyman Li, ak nan pati Ansyen Testaman an Li te aksepte san chanje. Si nou sèvi ak yon fraz isit ak la ki soti nan Apot yo, nou fè sa sèlman pou nou ilistre plis siyifikasyon Kris.
+
+Li te pito difisil pou deside nan ki lòd nou ta dwe pase divès aspè Endouyis yo an revi; paske chak te enfliyanse lòt yo tou a tou. Men, piske karma se sèl prensip ki antre tankou ledven nan chak pati relijyon an, li te nesesèman dwe trete bonè. Yon lòt bò, li klè ke prensipal lide relijye ki dèyè fanmi endou a te pran fòm anvan teyori karma a te leve; e, an jeneral, yo te kontinye aji kòmsi pa t gen yon doktrin konsa. Se poutèt sa nou pran fanmi an an premye e karma apre. Gen yon lòt moso nan relijyon an ki
+
+{65}
+
+vin trè piti anba enfliyans karma, sètadi lavi vanaprastha a; men, piske anpil lyen mare l ak lavi sannyasi a, li te sanble pi bon pou nou pran yo ansanm e annik montre sikonstans istorik kote règ la te leve. [1] Rezon pou lòd lòt chapit yo klè sou sifas.
+
+[1] Gade pi ba, pp. 249-253.
+
+## Chapit V. Esansyèl Endouyis la
+
+{211}
+
+I. Lè Aryen envayisè yo te antre nan peyi Lend, yo t ap annik chache tè pou yo etabli kò yo e viv. Pandan yon bon bout tan yo te kontan ak ti bagay. Men tikras pa tikras te leve pami yo ensten enperyal la, e kòm rezilta yo te vin mèt, politikman ak relijyezman, tout Nò peyi Lend, e, nan yon dat ki vini pita, Sid la tou.
+
+Pandan konkèt yo sou Nò a tikras pa tikras, relijyon senp Rigveda a te transfòme an Endouyis. Panse ak kilti envayisè yo t ap avanse pou kont yo; kolizyon ak tribi natif natal san kantite yo, ak divès relijyon yo ak fason viv yo, nesesèman te pote ba yo anpil nouvo materyèl ak yon nouvo lavi vital; pandan nouvo pozisyon enperyal yo te mande yon sistèm pratik ki te ka aplike pou sijè yo menm jan ak pou yo menm. Nan sikonstans sa yo yon nouvo seri kwayans te leve e yon nouvo òganizasyon sosyal ak relijye te pran fòm. Endouyis, relijyon peyi Lend lan, te fèt. Chanjman san kantite te fèt depi lè sa a; men yo tout te rete nan liy premye plan an; yo tout te branch premye pyebwa a.
+
+Etid nou sou lavi premye Endo-Aryen yo te kite nou ak plizyè lide ki defini klè devan lespri nou. Relijyon yo te yon adorasyon politeyis pouvwa lanati yo pa mwayen lapriyè, im ak sakrifis, men san tanp ni imaj. Nou te jwenn tou kèk tras yon lafwa ki pi espirityèl
+
+{212}
+
+ak espekilasyon filozofik. Adorasyon zansèt yo te kenbe yon gwo plas nan lespri yo ak nan òganizasyon sosyal yo. Pou pèp senp sa a lemonn te reyèl e lavi te bon. Moun te lapriyè pou yo viv san ane. Asetis te enkoni. Fanmi an te toujou nan yon kondisyon an sante. Pa t gen kas. Pa t gen doktrin transmigrasyon. Lòm te viv e te mouri yon fwa, e apre lanmò Yama te mennen l nan syèl la, kote li te jwi yon imòtalite bonè ansanm ak «papa yo» ak dye yo. Se nan sistèm senp sa a teyoloji elabore ak kominote byen òganize Endouyis la te devlope.
+
+Se doktrin karma ak renesans lan ki te bay nouvo sistèm nan karaktè ak fòm. Pandan sou sifas li se sèlman yon teyori nesans ak lanmò, li se esansyèlman teyori moral endou a; e, jan nou deja wè, li antre kòm yon eleman nan chak pati relijyon an.
+
+Te gen yon lòt doktrin ki te montre l enpòtan nan kreyasyon nouvo panse a, men li pa t egzèse yon enfliyans tankou pa teyori transmigrasyon an. Lide a se ke gen yon sèl Èt diven siprèm, etènèl e moun pa ka konnen, ki manifeste nan tout dye yo ak nan tout relijyon lèzòm. Li espirityèl e li reyèl; li nan lanati e li nan lòm; li se koz tout bagay, Veda a ak kas ladan yo; nan yon sans, li se tout bagay; e poutan li lib anba karma, ki kontwole tout bagay. Piske li kanpe apa de karma, li san aksyon. Piske moun pa ka konnen l, moun pa ka adore l; men, piske li manifeste nan tout dye yo, adorasyon nenpòt dye lejitim nèt. Konsa Braman yo te devlope yon filozofi relijyon senp yo te itilize pou eksplike bagay yo bay tèt yo ak bay tout moun ki te chache konnen ak anvi, pandan yo t ap avanse nan travay yo pou mennen pèp peyi Lend yo anba enfliyans yo. Yo dwe te rankontre ak anpil fòm relijyon, kèk nan yo byen etranj anverite, pandan yo t ap lonje dominasyon yo sou peyi a; poutan yo te ka mete chak fòm kwayans ak chak kilt anba fòmil senp sa a. Se lide yon sèl Bondye ki dèyè tout dye yo
+
+{213}
+
+moun vilaj endou a itilize jodi a lè nenpòt moun mande l poukisa li rekonèt anpil dye.
+
+Men plis yo te wè Siprèm nan klè kòm sa ki reyèl, plis lemonn te vin san valè pou yo. Konsa, depi lide sa yo te pran fòm, Endou a kenbe ke tout bagay lemonn vid, san valè, vag, konpare ak Bondye. Doktrin ki di tout bagay materyèl se ilizyon se yon devlopman ki vini byen pita, e li pa yon pati nesesè nan esansyèl Endouyis la; men lemonn san valè se youn nan lide santral relijyon an.
+
+Men pandan, konpare ak Bondye, yo te wè lemonn kòm yon ti bagay san valè, nan limyè doktrin karma ak renesans lan, yo te kenbe ke li te etènèl, menm laj ak Bondye. Li te yon sistèm pasaje, fenomenal, karma te kontwole nèt, poutan san kòmansman e san fen. Kou istwa lemonn se yon pwosesis dejenerasyon san rete soti nan Laj Lò a desann nan Laj Fè a. Pwogrè enposib. Men lè bagay yo rive nan pi move eta yo, tout lemonn pase nan envizibilite e li kouche nan lapè ak silans pandan epòk san kantite; e, lè li manifeste ankò, bagay yo nan pi bon eta yo yon lòt fwa.
+
+Tout nanm, kit y ap viv kòm dye, demon, moun, bèt oswa plant, ap flote sou rivyè transmigrasyon an (samsara). Lavi yo se an menm tan retribisyon pou tan pase a ak okazyon pou tan k ap vini an. Men, byenke yon moun ka leve, pa yon bon kondwit ki pèsiste, pa sakrifis ak osterite, rive nan pozisyon ki pi wo pami lèzòm oswa menm nan plas yon dye, moun pa ka genyen liberasyon anba wou nesans ak lanmò ki toujou ap vire a pa yon lavi òdinè, men sèlman lè yo soti nan kou komen egzistans lan pou yo antre nan lavi renonsman lemonn.
+
+Moun ka adore dye yo, selon ansyen kilt la, pa mwayen sakrifis, lapriyè ak im, ki fèt nan lè lib, oswa pa mwayen tanp ak imaj; men, kit yo swiv ansyen metòd la kit yo swiv nouvo a, se sèlman yon Braman ki gen dwa ofisye kòm prèt; e fòk yo rekonèt Veda yo kòm sèl Revelasyon an. Men fòk nou remake
+
+{214}
+
+ke ansyen kilt la louvri sèlman pou twa kas ki fèt de fwa yo, e okenn fanm pa ka fè sakrifis san mari l; pandan tout tanp endou louvri pou kat kas yo ak pou fanm menm jan ak pou gason. [1]
+
+Kas se fòm endou òganizasyon sosyal la. Pèsonn pa ka yon Endou si li pa nan yon kas; e si yo admèt yon gwoup moun deyò nan kominote a, yo dwe òganize tèt yo kòm yon kas.
+
+Nan tan Rigveda a te gen lekòl pou jèn prèt yo. Sa yo te vin pi enpòtan ak kwasans rityèl la ak pouvwa prèt yo. Etidyan prèt la te oblije metrize plis e plis literati. Se sèlman Braman an ki te ka anseye, e se sèlman gason twa kas ki pi wo yo yo te admèt nan lekòl yo. Tout fanm te rete deyò. Pandan peryòd rekonstriksyon sa a li te vin koutim pou voye chak ti gason kas Braman, Kshatriya ak Vaisya yo lekòl pou yo resevwa edikasyon sakre a. Chak ti gason te pase yon inisyasyon anvan li te kòmanse kou li. Jounen jodi a trè kèk moun resevwa ansyen edikasyon an.
+
+Braman yo te kenbe sistèm radikal sa a e yo te anseye l, an antye oswa an pati, selon sikonstans yo, pandan yo t ap pouswiv travay yo pou soumèt ras peyi Lend yo anba otorite yo. Yo te anseye inyoran yo sèlman otan ki te nesesè pou pèmèt yo pran plas yo nan gwo òganizasyon an; men, lè moun k ap panse te poze kesyon, yon repons te pare pou yo. Moun p ap jwenn sistèm panse ak lavi sa a nan fòm sèch e fini sa a, separe de tout rès la, nan okenn manyèl endou; poutan li dèyè chak fòm relijyon ak filozofi endyen ki parèt sou sèn istwa a pandan syèk yo. Nan Boudis, Jaynis, filozofi Sankhya a ak gwo sèk yo, youn oswa lòt eleman yon ti jan modifye; poutan nou t ap prèske pa ka konprann fòm sistèm sa yo, si nou pa t konnen gwo zansèt yo te soti ladan l lan.
+
+II. Moun pral jwenn ke prensipal eleman sistèm sa a
+
+[1] Gade pi wo a, p. 164.
+
+{215}
+
+ale trè byen ansanm. Si nou kenbe ke Bondye envizib ki dèyè tout bagay la pa pran okenn pa nan aktivite inivè fenomenal la, alò nou ka kwè fasil ke tout lemonn san valè ak san sibstans. Ankò, si lemonn si klèman yon espektak vid, li pa etranj pou panse ke nanm yo, yon fwa yo pran nan filè li, ka viv nan bwouya e avegle pandan epòk, san yo pa jwenn chemen pou yo retounen nan Sous diven an, jiskaske je avèg yo louvri pou yo wè atravè espektak Tan an rive jwenn sèl Reyalite a. Nan sikonstans sa yo kas parèt touswit rezonab e dwat, kòm mak etap pwogrè nanm nan nan direksyon limyè a. Avansman nanm nan gen tèlman enpòtans, yo ka byen fè sistèm sosyal la sevè e san pliye, pou yo konsève sa yo genyen pandan y ap genyen l; e avansman espirityèl yo kwè ki dèyè nesans chak Braman se yon baz ase rezonab pou otorite relijye yo mande pou li a. Menm jan an, konsepsyon ke Veda a se pawòl etènèl Lespri diven an, revele yon lòt fwa an divès pòsyon bay Richi yo nan ouvèti chak epòk lemonn, se yon baz rezonab pou otorite pratik yo reklame pou li a.
+
+Petèt bagay ki pi remakab nan sistèm nan se jan li adapte nan pratik ak sikonstans epòk la. Li se, anvan tou, ansyen sistèm pèp la te abitye avè l la; paske li se relijyon Rigveda a; poutan li tèlman transfòme pou l satisfè entelijans Aryen ki te pi avanse nan epòk la. Yon lòt bò, li se yon filozofi relijyon, ki pèmèt kilt payen ki pi grosye natif natal yo antre nan menm sistèm enperyal ak espekilasyon ki pi wo nan filozofi a e ak pèfòmans sakrifis elabore Braman yo. Si pa t gen kas pou mare pèp la ansanm, lide relijye espekilatif yo pa t ap gen efè; pandan, san doktrin transmigrasyon an, kas pa t ap gen okenn jistifikasyon entelektyèl oswa moral, e li pa t ap janm ka pran konsyans popilè a.
+
+{216}
+
+Fòs ak grandè tout gwoup lide a ap evidan touswit. Panse sou lemonn ki san valè an kontras ak glwa e espirityalite Brahman se yon panse ki pran entelijans lan e ki gen anpil enterè pou filozofi. Lemonn ki vid la se yon konsepsyon moral pisan, e li te youn nan prensipal sous tout fòm relijyon espirityèl peyi Lend montre pandan syèk yo. Chak relijyon jwenn li nesesè pou pèsyade lòm chache emansipasyon anba pouvwa mond sans yo. Endouyis pa bezwen chache rezon pou soutni ansèyman sa a: li soti inevitableman nan konsepsyon endou a sou bagay yo. Alò, yon lòt bò, si sistèm nan retire nan men lemonn tout reklamasyon pou reyalite final, doktrin transmigrasyon ak karma a eksprime nan fason ki pi pisan posib reyalite li ak jan li kenbe lespri moun. Lwa karma a, ki pa pliye e ki san pitye, gen yon grandè kosmik ak yon kalite konplè syantifik sou li ki, nan premye kout je, kaptive moun anpil. Lè yo bay konsepsyon sa yo, òganizasyon elabore ak règ sevè kas yo parèt devan lespri k ap panse a kòm yon sistèm òdone e rezonab.
+
+Isit la, donk, nou gen teyori endou a sou lemonn nan tout esansyèl pèmanan li yo: Bondye reyèl, lemonn san valè; sèl Bondye a moun pa ka konnen, lòt dye yo moun pa dwe meprize; Braman yo ak Veda yo sèl otorite relijye; kas yon enstitisyon diven, ki sèvi kòm prensipal zouti rekonpans ak pinisyon; lòm kondane a nesans ak lanmò ki repete, paske tout aksyon mennen nan renesans; kouri kite lemonn sèl kou nòb pou moun ki reveye a ak sèl espwa pou chape anba filè sans yo ak transmigrasyon.
+
+III. Nou abitye panse a Endouyis kòm yon sistèm ki pa janm chanje, lakay tout konsèvatis. Kounye a, li vre anpil ke Endou a chache viv nan pifò bagay egzakteman jan zansèt li yo te viv plizyè syèk de sa; poutan konsèvatis ak estayasyon se pa tout istwa a. Nan Endouyis gen sèten gwo libète. Pou Ewopeyen an
+
+{217}
+
+libète sa yo nan premye kout je san valè: Endou a sanble lib kote li ta dwe mare e mare kote li ta dwe lib. Poutan, avèk rezon oswa san rezon, gen libète sa yo; e, pou nou konprann Endouyis ak jan li mache, li nesesè anpil pou reyalize ki pati nan lavi endou a ki lib e ki pati ki anba règleman sevè. Nan chapit sa a nou izole bagay Endou a konsidere kòm etènèl, e ki donk pa pèmèt okenn libète.
+
+Òdonans yon Endou dwe konfòme l avè yo tonbe nan twa gwoup: fanmi an, kas la ak relijyon an.
+
+A. Yon Endou òtodòks dwe te fèt nan yon fanmi endou, li dwe te pase tout seremoni nesesè yo lè li te timoun ak jèn gason, e li dwe kontinye viv kòm yon manm fanmi li, obeyi tout règleman yo e akonpli tout devwa yon mèt kay. Devwa sa yo gen ladan yo rit fanmi nou mansyone nan dezyèm chapit nou an, sètadi sakreman yo, adorasyon zansèt yo, adorasyon dye fanmi yo, ak obsèvasyon fèt chak ane yo ak sezon adorasyon yo. Si li se yon Endou ki fèt de fwa, li ta dwe obsève tou chak jou, maten ak aswè, ablisyon, lapriyè ak ofrann yo preskri yo.
+
+B. Yon Endou òtodòks dwe te fèt nan yon kas endou, li dwe te pase inisyasyon si li se yon Braman, Kshatriya oswa Vaisya, oswa kèk lòt seremoni ekivalan si li nan yon kas ki pi ba; e li dwe kontinye obsève tout règ ak règleman ki tradisyonèl nan pwòp kas li, jan nou te montre l nan Chapit IV.
+
+C. Yon Endou òtodòks dwe adore dye yo swa nan ansyen fason vedik la swa nan tanp yo. Li dwe rekonèt Veda yo kòm sèl revelasyon an, e li dwe sèvi ak Braman pou tout devwa prèt, kit lakay li kit lòt kote. Pèsonn eksepte yon Braman pa ka fè sakrifis, dirije seremoni relijye, aji kòm yon mèt relijye, oswa pwoklame lalwa.
+
+Tout sa, donk, obligatwa pou Endou a. Nan zafè sa yo li mare. Yo rele obsèvasyon lwa ak koutim sa yo
+
+{218}
+
+dharma, sètadi bon kondwit. Yo eksplike ak diskite dharma an detay nan liv yo konnen kòm Dharmasastra yo; pi gwo ladan yo se Manava Dharmasastra a oswa kòd Manu a. Men sa pi gwo otorite yo poze sou pwen sa a. Nou site Gita a an premye:
+
+> Se poutèt sa, piske ou reyalize ke sastra a se mezi pou detèmine sa ki dwat ak sa ki pa dwat, ou ta dwe fè isit la zèv òdonans sastra a presize yo. [1]
+
+Apre sa Sankara:
+
+> Konesans ke yon aksyon dwat e yon lòt pa dwat baze sou ekriti sèlman. [2]
+
+Libète Endou a deyò sèk dharma a. Yon moun ka rete yon Endou òtodòks san li pa kwè nan okenn dye oswa okenn teyoloji, e san li pa konnen oswa li okenn liv sakre. Li ka yon Kretyen, yon Mawometan, yon agnostik oswa yon ate nan konviksyon li. Yo pa poze okenn kesyon toutotan li konfòme l ak koutim.
+
+[1] xvi. 24. [2] S.B.E., xxxviii. 131.
+
