@@ -25,21 +25,21 @@ Jan otè a te tande yon bon moun di yon fwa nan yon reyinyon piblik: «Relijyon 
 
 Otreman, relasyon Papa ak pitit pa egziste nan ka li. Konsa fondasyon menm Krisyanis la mande rekonesans sa a. Lafwa nou nan Kris mennen nan menm verite a; paske nou kenbe ke Li se
 
-> limyè ki klere tout moun; [1]
+> limyè tout bon an [...] k ap klere tout moun; [1]
 
 e nou kwè ke menm nan lespri sovaj yo Bondye
 
-> pa t kite tèt li san temwen; [2]
+> te toujou ap fè yo konnen ki moun li ye; [2]
 
 e ke moun ki pi ba yo
 
-> montre travay lalwa ki ekri nan kè yo. [3]
+> moutre ki jan sa lalwa Moyiz mande a ekri nan kè yo. [3]
 
 Konsa, atravè relijyon ki pi grosye a, gen yon chemen pou rive jwenn Bondye.
 
 Krisyanis rekonèt franchman ke yon moun ka akseptab devan Bondye nan nenpòt relijyon. Pyè di sa nan langaj ki pi klè posib:
 
-> Se vre, mwen wè Bondye pa gade sou figi moun; men, nan tout nasyon, moun ki gen krentif pou li e ki fè sa ki dwat, li aksepte l. [4]
+> Mwen konprann sa se vre: Bondye pa gade sou figi moun. Li kontan ak tout moun nan tout nasyon ki gen krentif pou li epi ki fè sa ki dwat devan li. [4]
 
 Nechèl ki soti sou latè rive nan syèl la, li la pou sovaj ki pi ba a menm jan ak pou Jakòb e pou moun modèn nan.
 
@@ -61,7 +61,7 @@ C. Kretyen yo rekonèt nèt gwo e bon travay chak nan gwo relijyon yo fè. Nou r
 
 Nou ale pi lwen toujou: nou konfese ak kè kontan ke gwo e bon rezilta sa yo pwouve gen verite nan chak nan sistèm sa yo:
 
-> N a rekonèt yo sou fwi yo bay. Èske moun keyi rezen sou pye pikan, oswa fig frans sou raje pikan? [1]
+> N a rekonèt yo sou sa y ap fè. Yo pa keyi rezen sou pye pikan. Ni yo pa keyi fig frans sou pye rakèt. [1]
 
 [1] Mat. 7, 16.
 
@@ -71,7 +71,7 @@ Men, lè sèten nan zanmi nou yo fè yon pa pi lwen e yo di: «Konsa, tout relij
 
 D. Kounye a li nesesè pou nou voye je sou pwen kote gwo relijyon yo kontredi youn lòt; e, pou nou fè eksplikasyon nou klè otan sa posib, nou pral limite tèt nou ak gwo gwoup kat la: Endouyis, Boudis, Krisyanis, Mawometanis. Sa yo pral bay ase materyèl ak ilistrasyon. Endouyis anseye ke chak nanm fèt e mouri anpil fwa; Krisyanis di:
 
-> Tout moun gen pou mouri yon sèl fwa, epi apre sa se jijman. [1]
+> Tout moun gen pou mouri yon sèl fwa, apre sa, Bondye gen pou jije yo. [1]
 
 Boudis dakò ak Endouyis sou pwen sa a, men li kondane literati, prèt ak sakrifis endou yo, e li prezante Bouda a kòm mèt ki konnen tout bagay e ki pa ka fè erè pou tout moun. Krisyanis anseye ke Bondye se Papa lèzòm, ke Pitit Li te pran kò pou l revele Papa a e pou l mouri pou peche lemonn, ke Li se ideyal pou tout moun, e ke ansèyman moral ak espirityèl Li nesesè pou tout moun. Mawometanis, ki dakò ak Krisyanis ke moun fèt e mouri yon sèl fwa, nye tout afimasyon Krisyanis, e li pwoklame Mawomè kòm dènye e pi gran Pwofèt la, ak Koran an kòm pawòl etènèl Bondye. Opozisyon ak kontradiksyon sa yo brid sou kou e defini otan yo ka ye, e gen anpil lòt, ki klè menm jan e enposib pou rekonsilye. Diferans ant gwo relijyon yo pa piti ditou.
 
@@ -227,7 +227,7 @@ Kounye a li pral vo lapenn pou nou retounen sou akizasyon an, ke Krisyanis se yo
 
 A. Premye pwen pou reyalize a se ke sa a se yon akizasyon yo te fè kont relijyon an nan anpil pwen nan istwa li, depi nan kòmansman menm. Nan yon reyinyon Konsèy Jwif la, yo te diskite ka Kris la, e pawòl la te:
 
-> Kisa n ap fè? Paske nonm sa a ap fè anpil mirak. Si nou kite l konsa, tout moun va kwè nan li: epi Women yo va vini, y a pran ni kote nou an ni nasyon nou an. [2]
+> Kisa n ap fè? Nonm sa a ap fè anpil mirak. Si nou pa fè l sispann, tout moun pral kwè nan li. Talè konsa, otorite women yo va antre nan koze a, y a detwi ni tanp nou an ni peyi nou an. [2]
 
 [1] Gade p. 41. [2] Jan 11, 47, 48.
 
@@ -235,11 +235,11 @@ A. Premye pwen pou reyalize a se ke sa a se yon akizasyon yo te fè kont relijyo
 
 Men gran prèt la te di:
 
-> Nou pa konnen anyen ditou, ni nou pa konprann li pi bon pou nou pou yon sèl moun mouri pou pèp la, pase pou tout nasyon an ta peri. [1]
+> Gen lè nou pa konprann anyen! Nou pa wè li pi bon pou nou si yon sèl moun mouri pou pèp la. Konsa tout peyi a va sove. [1]
 
 Kòm konsekans, yo te lage L nan men Women yo e yo te fè yo kloure L sou kwa. Lè Pòl ak Silas te preche nan koloni women Filip nan Masedwàn, yo te mennen yo devan majistra vil la, e sa moun ki t ap akize yo te di se te:
 
-> Moun sa yo, ki se Jwif, ap mete gwo dezòd nan vil nou an. Y ap anseye koutim nou menm Women nou pa gen dwa ni aksepte ni swiv. [2]
+> Mesye sa yo ap fè dezòd nan lavil nou an. Se jwif yo ye. Y ap plede moutre moun yo yon bann bagay lalwa nou an pa pèmèt. Nou menm, se moun lavil Wòm nou ye, nou pa ka aksepte fè bagay sa yo. [2]
 
 Otorite Anpi Women an te konsidere relijyon an tèlman ènmi koutim ak lwa ki te regle sosyete sivilize a, yo te fè pwofese Krisyanis la menm yon krim; nan je lwa women an Kretyen yo te sou menm nivo ak vòlè; e, detanzantan pandan twa premye syèk yo, pèsekisyon fewòs te eklate kote dè milye gason ak fanm san kantite te soufri lanmò pou lafwa yo.
 
@@ -277,7 +277,7 @@ Poutan, 25 fevriye 1912, Gouvènman japonè a te fè yon Konferans nan Tokyo ak 
 
 Li klè Gouvènman japonè a te aprann yon leson pandan karant ane sa yo.
 
-5. Soulèvman Boksè yo, kote yo te touye anpil misyonè ak anpil milye Kretyen kòm ènmi lavi nasyonal la, te fèt an 1900. Poutan Sun Yat Sen, lidè Revolisyon ki te fè Lachin tounen yon Repiblik la, se yon Kretyen; anpil nan lidè nasyonalis ki pi enpòtan yo se Kretyen; Yuan Shi Kai, Prezidan Repiblik la, se yon zanmi pèsonèl misyonè yo, e li te gen pitit fi yon misyonè pou edike pitit li yo; e, 17 (?) avril dènye a, Gouvènman chinwa a te mande pou yo ofri lapriyè pou Lachin nan tout legliz kretyen nan tout Anpi a.
+5. Soulèvman Boksè yo, kote yo te touye anpil misyonè ak anpil milye Kretyen kòm ènmi lavi nasyonal la, te fèt an 1900. Poutan Sun Yat Sen, lidè Revolisyon ki te fè Lachin tounen yon Repiblik la, se yon Kretyen; anpil nan lidè nasyonalis ki pi enpòtan yo se Kretyen; Yuan Shi Kai, Prezidan Repiblik la, se yon zanmi pèsonèl misyonè yo, e li te gen pitit fi yon misyonè pou edike pitit li yo; e, 17 avril dènye a, Gouvènman chinwa a te mande pou yo ofri lapriyè pou Lachin nan tout legliz kretyen nan tout Anpi a.
 
 6. Menm nan peyi Lend jodi a, nou kwè vrè karaktè relijyon an ap vin pi klè san rete. Li vre nèt ke
 
@@ -312,7 +312,7 @@ Jezi vini jwenn chak endividi, li di:
 
 Apre sa li eksplike sa envitasyon sa a enplike:
 
-> Si yon moun vle mache dèyè m, se pou li bliye tèt li, se pou li chaje kwa li sou zepòl li, epi swiv mwen. [1]
+> Si yon moun vle mache dèyè m, se pou l bliye tèt li, se pou l chaje kwa l sou zepòl li epi swiv mwen. [1]
 
 Zak ki serye anpil sa a, kote yon moun renonse a tèt li e aksepte Kris kòm Senyè lavi li, nesesèman enplike kite lavi lemonn nan, e tou renonse a nenpòt lòt relijyon kote li te ka viv. Si li se disip youn nan gwo ansyen lafwa nasyonal yo, egzijans sa a anjeneral sanble l yon bagay ki san rezon anpil. Yon relijyon nasyonal gen yon mas lide, koutim ak fòm lavi nasyonal ki asosye avè l. Relijyon ak patriyotis mele ladan l. Nan pifò ansyen nasyon yo, yo te konsidere moun ki pa t rekonèt dye nasyonal yo kòm yon move sitwayen. Se te youn nan pwen akizasyon kont Sokrat yo. Konsa, pou moun ki fòme nan yon lafwa konsa, Kris inevitableman parèt kòm yon ènmi pa sèlman relijyon nasyonal la men tou lavi nasyonal la.
 
@@ -328,11 +328,11 @@ Lide kretyen an, ke endividi a ta dwe renonse a ansyen relijyon nasyonal li, se 
 
 Kris mande yon chanjman serye nan men chak moun ki chache swiv Li: «Repanti pou peche ou yo; mete ansyen lavi ou sou kote; renonse a tèt ou; remèt tèt ou ban Mwen; e mouri a tout ansyen pasyon ak dezi ou yo». Se sèlman atravè lanmò Kris pwomèt nou lavi. Gwo deklarasyon an,
 
-> Si yon moun vle mache dèyè m, se pou li bliye tèt li, se pou li chaje kwa li sou zepòl li, epi swiv mwen, [1]
+> Si yon moun vle mache dèyè m, se pou l bliye tèt li, se pou l chaje kwa l sou zepòl li epi swiv mwen, [1]
 
 gen touswit apre l fraz ki eksplike l la:
 
-> Paske, moun ki vle sove lavi li va pèdi l; men, moun ki va pèdi lavi li poutèt mwen ak poutèt bon nouvèl la, li va sove l. [2]
+> Paske, moun ki ta vle sove lavi l va pèdi li. Men, moun ki va pèdi lavi l poutèt mwen ak bon nouvèl la, li va sove li. [2]
 
 Se sa ki atitid konstan Kris anvè endividi a: lavi etènèl pouse atravè lanmò ansyen tèt la.
 
@@ -344,11 +344,11 @@ Menm prensip lan aplike tou pou chak nan relijyon nasyonal yo. Karaktè ak ògan
 
 anpeche l devlope nan pratik pwòp panse ki pi nòb li yo e rann yo disponib pou lòt nasyon. Se poutèt sa chak dwe mouri anvan li ka bay fwi nan tout lemonn e jwenn aspirasyon ki pi wo li yo akonpli toutbonvre. Jis anvan lanmò Kris yon gwoup Grèk te vini pale avèk Li nan Jerizalèm. Li gen pi gwo enterè ak siyifikasyon ke, lè reprezantan relijyon, filozofi ak la grèk yo te kanpe devan Li, se te gwo leson sa a, lavi atravè lanmò, Li te chache anseye yo. Pawòl Li yo te:
 
-> Lè a rive pou Moun Bondye voye nan lachè a resevwa lwanj li. Sa m ap di nou la a, se vre wi: Si grenn ble a pa tonbe nan tè pou l mouri, li rete yon sèl grenn. Men, si li mouri, li bay anpil fwi. Moun ki renmen lavi li va pèdi l; men, moun ki rayi lavi li nan lemonn sa a, li va konsève l pou lavi ki p ap janm fini an. [1]
+> Lè a rive pou Moun Bondye voye nan lachè a resevwa lwanj ki pou li a. Sa m ap di nou la a, se vre wi: Yon grenn mayi ap rete pou kont li toutotan li pa tonbe atè pou l mouri. Men tou, si l mouri, l ap bay anpil grenn. Moun ki renmen lavi l ap pèdi li. Men moun ki rayi lavi li pandan l sou latè a, l ap konsève l pou lavi ki p ap janm fini an. [1]
 
 Lwa sa a, ki te prèske akonpli nan Li menm, Li te enpoze l sou Grèk yo kòm yon bagay nesesè pou yo tou; ni nou pa bezwen doute ke Li te wè klè ke sistèm kote pèp grèk la t ap viv la t ap oblije mouri anvan li te ka vin sèvi pi byen tout lemonn.
 
-Prensip sa a te resevwa pi gwo ilistrasyon li nan Kris Li menm. Li te jwenn viktwa Li atravè lanmò. Pwòp rezirèksyon Li ak nesans Legliz kretyen an te tou de fwi lanmò Li sou kwa a. Se Kalvè ki te kreye Krisyanis. Prensip vivan lafwa a te eksprime yon fwa pou tout nan devouman tèt ak lanmò Senyè nou an. Tankou grenn ble a, Li te tonbe nan tè a e Li te mouri, pou L te bay anpil fwi.
+Prensip sa a te resevwa pi gwo ilistrasyon li nan Kris Li menm. Li te jwenn viktwa Li atravè lanmò. Pwòp rezirèksyon Li ak nesans Legliz kretyen an te tou de fwi lanmò Li sou kwa a. Se Kalvè ki te kreye Krisyanis. Prensip vivan lafwa a te eksprime yon fwa pou tout nan devouman tèt ak lanmò Senyè nou an. Tankou grenn nan, Li te tonbe nan tè a e Li te mouri, pou L te bay anpil fwi.
 
 Konsa, lè Jezi di: «Swiv mwen», Li vle di: «Swiv mwen nan remèt tout bagay; swiv mwen, si sa nesesè, menm rive sou kwa a». Mouri sa a, a tout sa ki anpeche travay Bondye nan nanm nan, genyen ladan l pou Endou a mouri a Endouyis, ki pa yon devwa fasil oswa agreyab.
 
@@ -374,19 +374,19 @@ Men, byenke tout Ekriti jwif yo nan Bib kretyen an, Kretyen an pa sèvi avè yo 
 
 Kris te konsidere Ansyen Testaman an kòm yon bagay ki t ap montre devan, bò kote Li menm. Men yon sèn ki anseye anpil, premye prèch Li nan sinagòg pwòp vil Li, Nazarèt:
 
-> Li vini Nazarèt, kote li te grandi a. Jou repo a, li antre nan sinagòg la, jan l te toujou fè l la. Li leve kanpe pou li Ekriti a. Yo ba li liv pwofèt Ezayi a. Li louvri liv la, li jwenn kote ki te ekri:
+> Jezi ale lavil Nazarèt kote l te grandi a. Jou repo a, li antre nan sinagòg la tankou l te toujou konn fè. Li leve kanpe pou l li pou yo. Yo renmèt li liv pwofèt Ezayi a. Lè li louvri l, li jwenn kote ki te ekri:
 
-> Lespri Senyè a sou mwen.
-> Paske li chwazi m pou m anonse bon nouvèl la bay pòv yo.
-> Li voye m pou m fè prizonye yo konnen yo lage,
+> Lespri Bondye a sou mwen.
+> Li chwazi m pou m anonse bon nouvèl la bay pòv yo.
+> Li voye m pou m fè tout prizonye yo konnen yo lage,
 
 {53}
 
-> pou m fè avèg yo konnen yo ka wè ankò,
-> pou m delivre moun y ap peze yo,
-> pou m fè konnen lè a rive pou Senyè a vin sove pèp li a.
+> pou m fè tout avèg yo konnen yo kapab wè ankò,
+> pou m delivre moun y ap maltrete yo,
+> pou m fè yo konnen lè a rive pou Bondye vin delivre pèp li a.
 
-> Apre sa, li fèmen liv la, li renmèt li bay gadyen an, epi li chita. Tout moun nan sinagòg la te gen je yo fikse sou li. Lè sa a, li kòmanse di yo: Pawòl nou sot tande ki ekri a, li rive jòdi a. [1]
+> Apre sa, Jezi fèmen Liv la, li renmèt li bay moun ki t ap ede nan sèvis la. Li al chita. Tout moun ki te nan sinagòg la te gen je yo fikse sou li. Lè sa a li kòmanse di yo: Jòdi a, pandan n ap tande pawòl ki ekri la a, li rive vre. [1]
 
 Nan vini Li, ansèyman Li, lavi Li, lanmò Li, rezirèksyon Li, pèsòn Li, tout ansyen relijyon an rezime, e li fè yon nouvo kòmansman, pa sèlman pou Izrayèl ankò, men pou lemonn. Li se Mesi pwofèt yo; Li pote Wayòm Syèl la yo te pwomèt la; e ansèyman Li rezime Lalwa ak Pwofèt yo. Nan Li tout ansyen liy yo rankontre, e yo lonje ankò rive nan tout lemonn. Li rezime tout relasyon Li ak Izrayèl nan pawòl sa yo: Mwen pa vin pou detwi, men pou akonpli. [2]
 
@@ -408,7 +408,7 @@ tanp ak imaj, touye prèt ak savan, konfiske tè tanp ak monastè yo. Kris vini,
 
 Kris deja ap soufle lavi nan pèp endou a. Li pa vini pou L detwi. Pou Li tout sa ki gran e ki bon gen valè: la nòb peyi Lend, pouvwa ak espirityalite pi bon literati li, bote ak senplisite lavi vilaj endou a, lanmou ak tandrès kay endou a, devosyon ak andirans lekòl asetik yo. Pòl te bay yon ekspresyon pafè lespri kretyen an nan sans sa a:
 
-> Pou fini, frè m yo, mete lide nou sou tout bagay ki vre, tout bagay ki merite respè, tout bagay ki dwat, tout bagay ki pi, tout bagay ki fè moun renmen nou, tout bagay ki fè moun nonmen non nou an byen; si gen kèk vèti, si gen kèk lwanj, se sou bagay sa yo pou nou mete lide nou. [3]
+> Pou fini, frè m yo, mete lide nou sou bagay ki bon, ki merite lwanj: bagay ki vre, ki kòrèk, ki dwat, ki bèl, ki p ap fè nou wont. [3]
 
 Se vre, Kris pase tout bagay nan dife moun k ap rafine metal la, pou salte a, Endou yo konnen tèlman byen an, ka disparèt; men lò a pral klere pi plis apre sa. Sa Li pa ka sipòte se pou yo sèvi ak bèl la, gwo literati ak filozofi elve pou fè pòv pèp la esklav sipèstisyon. Tout dwe pirifye pou byen yo. Endou yo, tankou pwòp pèp Li a, imajine L kòm yon destriktè; men, lè peryòd doulè ak batay la fin pase, yo menm tou yo pral wè ke Li pa Destriktè a men Restoratè eritaj nasyonal la, e ke tout ti reyon limyè ki fè lafwa ak
 
@@ -465,7 +465,7 @@ Anvan tou, sistèm Li inivèsèl toutbonvre, li ka aplike pou tout ras lèzòm, 
 
 Dezyèmman, metòd Kris la bay chak pèp libète, li pèmèt yo bati twal lavi sosyal yo selon jeni nasyonal yo. Sistèm yo rete kretyen toutotan prensip espirityèl Jezi yo gide yo nan chak detay. Men se pa tout. Sa ki konplete libète Legliz la se prezans ak aktivite konstan Lespri Sen an:
 
-> Li va mennen nou nan tout verite a. [1]
+> L a mennen nou nan tout verite a. [1]
 
 Legliz la, nan libète, k ap chache e k ap swiv fidèlman direksyon Lespri Kris la pandan l ap aplike verite
 
@@ -477,7 +477,7 @@ inivèsèl Jezi te anseye yo a detay lavi, panse ak adorasyon, jwenn chemen li p
 
 Orijinalite pi metòd Jezi nan zafè sa yo san parèy. Okenn lòt mèt pa pwoche L. Etidyan yo pral remake ki jan Li te kenbe atitid sa a san chanje: nan tout sikonstans Li rete mèt relijye inivèsèl la; Li refize vin yon senp moun k ap bay lwa. An konfòmite konplè ak pozisyon sa a, Li te refize tou aji kòm jij. Nan ka moun ki te mande L jije zafè byen fanmi an ant li menm ak frè l, Li te di:
 
-> Ki moun ki mete m jij osinon pou m separe byen nou ban nou? [1]
+> Ki moun ki mete m pou jije afè nou osinon pou fè pataj pou nou? [1]
 
 e nan ka douloure fanm yo te mennen devan L pou adiltè a, Li te aji yon jan ki fè moun ki t ap akize l yo, ki te santi pwòp konsyans yo ap akize yo, chape kò yo ale; e fanm nan te jwenn nan Jezi, pa yon jij pou kondane l, men Sovè ni kò li ni nanm li. [2]
 
@@ -520,7 +520,7 @@ Men gen yon lòt pwen pou remake. Kèlkeswa jan nenpòt peyi poukont li ta ka fi
 
 Men yon nouvo epòk ap leve. Nou wè Jezi deja kouwone ak anpil kouwòn; men nou poko wè tout bagay mete anba pye Li. Men nan nouvo epòk sa a nou antre ladan l lan, Wayòm Li pral kontinye gaye rapid, jiskaske
 
-> Tout wa yo va bese tèt devan li: tout nasyon yo va sèvi l. [1]
+> Wa tout lòt peyi yo va soumèt devan li. Tout lòt peyi yo va sèvi l. [1]
 
 Alò anpil bagay ki se sèlman pwomès kounye a pral jwenn eksplikasyon konkrè ak enkanasyon, e glwa ak inivèsalite Senyè nou an pral mete kote pèsonn pa ka diskite yo. Konbyen bagay ki pral posib, lè tout lemonn rekonèt, menm ak yon ti
 
@@ -692,11 +692,11 @@ prèv sa yo te panse ak jan lafwa yo te fò. Men sa yon istoryen modèn di sou r
 
 (a) Jezi rele moun k ap koute L yo nan yon remèt tèt pèsonèl ba Li, nan yon obeyisans konplè, nan yon konfesyon piblik fidelite yo a Li, nan yon dispozisyon pou soufri oswa menm mouri poutèt Li:
 
-> Moun ki renmen papa l osinon manman l plis pase m, li pa merite pou li moun pa m. Moun ki renmen pitit gason l osinon pitit fi l plis pase m, li pa merite pou li moun pa m. Moun ki pa pran kwa l pou l swiv mwen, li pa merite pou li moun pa m. Moun ki va vle sove lavi li, li va pèdi l; men, moun ki va pèdi lavi li poutèt mwen, li va jwenn li. [2]
+> Moun ki renmen papa l osinon manman l plis pase m pa kapab moun pa m. Moun ki renmen pitit gason l osinon pitit fi l plis pase m pa kapab moun pa m. Moun ki pa pran kwa l pou l swiv mwen, li pa kapab moun pa m non plis. Moun k ap chache asire lavi l va pèdi li. Men, moun ki va pèdi lavi l poutèt mwen va jwenn li ankò. [2]
 
-> Poukisa n ap plede rele m Mèt, Mèt, epi nou pa fè sa mwen di nou fè? [3]
+> Poukisa n ap plede rele mwen: Mèt, Mèt, epi nou pa fè sa m di nou fè? [3]
 
-> Tout moun ki va deklare devan lèzòm yo pou mwen, mwen menm tou, m a deklare devan Papa m ki nan syèl la yo pou mwen. [4]
+> Moun ki va kanpe pou mwen devan lèzòm, mwen menm tou, m a kanpe pou li devan Papa m ki nan syèl la. [4]
 
 [1] Harnack, History of Dogma, i. 76.
 
@@ -704,11 +704,11 @@ prèv sa yo te panse ak jan lafwa yo te fò. Men sa yon istoryen modèn di sou r
 
 {427}
 
-> Benediksyon pou nou lè moun va joure nou, lè y a pèsekite nou, lè y a fè tout kalite manti sou nou poutèt mwen. [1]
+> Benediksyon pou nou lè moun va joure nou, lè y a pèsekite nou, lè y a fè tout kalite manti sou nou paske se moun pa m nou ye. [1]
 
 Li te prezante tèt Li tou kòm egzanp nou ta dwe swiv:
 
-> Vini jwenn mwen, nou tout ki bouke, nou tout ki anba chay, m a soulaje nou. Mete jouk mwen sou zepòl nou, pran leson nan men m; paske mwen dou, mwen enb ak tout kè mwen; konsa n a jwenn repo pou nanm nou. [2]
+> Vini jwenn mwen, nou tout ki bouke, nou tout ki anba chay, m a soulaje nou. Pran jouk mwen, mete l sou zepòl nou. Pran leson nan men mwen. Paske mwen dou, mwen toujou soumèt mwen tout bon devan Bondye. Konsa, n a viv ak kè poze. [2]
 
 Kounye a bagay etranj la se ke moun dekouvri ke, pou yo viv yon lavi tankou sa Jezi rele nou viv la, li nesesè pa sèlman pou yo koute ansèyman Li ak swen, men pou yo remèt tèt yo ba Li kòm Senyè egzakteman nan fason tèks ki anwo yo preskri a. Demann Jezi ke nou ta dwe ba Li yon obeyisans absoli jwenn verifikasyon, kòm yon bagay ki dwat relijyezman, nan eksperyans kretyen an. Men sa Harnack di:
 
@@ -736,17 +736,17 @@ Kisa relasyon espirityèl mèveye sa a ant Kris ak nanm nan enplike?
 
 bagay ki entrige nou plis yo se reyalite ke anjeneral Li rele tèt Li Pitit Lòm nan. Yon etid ki fèt ak swen revele ke Li te panse a tèt Li kòm tèt ras moun nan, e ke Li te santi L gen yon relasyon dirèk ak chak gason, fanm ak timoun. [1] Li te kwè ke chak moun te bezwen L:
 
-> Benediksyon pou moun ki p ap jwenn nan mwen yon okazyon pou yo tonbe. [2]
+> Benediksyon pou moun ki pa jwenn nan mwen okazyon pou tonbe nan peche. [2]
 
 Kòm Pitit Lòm nan, Li te kwè Li te gen otorite sou latè pou padone peche. [3] Finalman, Li te konvenki ke, kòm Pitit Lòm nan, Li te dwe mouri pou lèzòm:
 
-> Paske, Moun Bondye voye nan lachè a pa t vini pou moun rann li sèvis. Li vini pou l rann moun sèvis, pou l bay lavi li pou peye delivrans anpil moun. [4]
+> Paske, mwen menm, Moun Bondye voye nan lachè a, mwen pa vini pou moun rann mwen sèvis, men mwen vini pou m rann moun sèvis. Wi, mwen vin bay lavi m pou peye delivrans anpil moun. [4]
 
 (d) Piske Li te santi ak tèlman fòs ke tout moun te bezwen ansèyman Li ak èd Li, Li te di ke disip Li yo, Li te konfye kontinyasyon travay Li a, te okipe yon pozisyon responsablite ki pi gwo a anvè tout moun; e Li te pouse yo nan fason ki pi solanèl pou yo akonpli l:
 
-> Se nou menm ki sèl latè a. [5]
+> Se sèl nou ye pou moun sou latè. [5]
 
-> Se nou menm ki limyè lemonn. [6]
+> Se limyè nou ye pou moun sou latè. [6]
 
 > Ale fè disip pou mwen nan tout nasyon. [7]
 
@@ -754,7 +754,7 @@ Kòm Pitit Lòm nan, Li te kwè Li te gen otorite sou latè pou padone peche. [3
 
 (f) Nan relasyon ak Bondye Papa a, Jezi te rele tèt Li Pitit la, e Li te afime ke se Li sèl ki te ka revele Papa a:
 
-> Papa m mete tout bagay nan men m. Pèsonn
+> Papa m renmèt tout bagay nan men mwen. Pèsonn
 
 [1] Mat. 25, 40-45. [2] Mat. 11, 6. [3] Mak 2, 10.
 
@@ -764,7 +764,7 @@ Kòm Pitit Lòm nan, Li te kwè Li te gen otorite sou latè pou padone peche. [3
 
 {429}
 
-> pa konnen ki moun Pitit la ye si se pa Papa a. Konsa tou, pèsonn pa konnen ki moun Papa a ye si se pa Pitit la, ansanm ak moun Pitit la va vle moutre l. [1]
+> pa konn kilès moun Pitit la ye, eksepte Papa a; pèsonn pa konn kilès moun Papa a ye, eksepte Pitit la, ak moun Pitit la vle fè konnen li. [1]
 
 Sa yo se, nan fòm ki pi kout e ki pi senp, fondasyon konviksyon kretyen an ke Jezi se Pitit Bondye ki pran kò a. Nou pa pale de pwouve ke Li se Pitit la. Tankou tout bagay ki pi fon nan relijyon, se yon zafè konpreyansyon moral ak espirityèl, se pa yon zafè demonstrasyon lojik. Jezi vini jwenn chak Endou edike jodi a, e Li di: «Nan limyè tout istwa Endouyis la, istwa lemonn, ansèyman mwen, Kwa mwen, ak pwòp eksperyans relijye ou, ki moun ou di mwen ye?».
 
@@ -830,7 +830,7 @@ Pandan tout lavi piblik Li, Li te rete yon vrè moun, frè nou, k ap viv lavi mo
 
 Isit la nou rive nan pwen kote diferans ant ideyal enkane endou a ak Kris pi gwo. «Ki jan Jezi ka diven, piske yo te kloure l sou kwa? Si li te diven, li te ka venk asasen li yo fasil. Lòm pa ka bat Bondye.» Se konsa anpil Endou rezone. Jwif ki te kanpe toutotou Kwa a te rezone menm jan an:
 
-> Li te nevè nan maten lè yo kloure l sou kwa a. Men sa ki te ekri sou pankat ki te di poukisa yo te kondane l la: WA JWIF YO. Yo te kloure de bandi sou kwa an menm tan avè l, yonn sou bò dwat li, lòt la sou bò gòch li. Moun ki t ap pase t ap joure l, yo t ap souke tèt yo, yo t ap di: Ey, ou menm ki t ap kraze tanp lan, ki t ap rebati l nan twa jou, sove tèt ou non, desann sou kwa a. Chèf prèt yo ansanm ak dirèktè lalwa yo t ap pase l nan rizib tou, yonn t ap di lòt: Li sove lòt moun, men li pa ka sove pwòp tèt li. Se pou Kris la, wa pèp Izrayèl la, desann sou kwa a koulye a, pou nou ka wè, pou nou ka kwè. [10]
+> Li te nevè nan maten lè yo te kloure l sou kwa a. Yo te bay kòz ki fè yo te kondannen l lan sou yon ti pankat ki te ekri: WA JWIF YO! Yo te kloure de ansasen sou de lòt kwa, anmenmtan avèk Jezi, yonn sou chak bò. [...] Moun ki t ap pase bò la t ap plede joure l; yo t ap fè siy sou li, yo t ap di: Ey! Ou menm ki te vle kraze tanp lan pou ou rebati l nan twa jou, sove tèt ou non, desann sou kwa a. Konsa tou, chèf prèt yo ak dirèktè lalwa yo t ap pase l nan rizib. Yonn t ap di lòt: Gade! Li sove lòt moun, li pa ka sove tèt pa li! Se pou Kris la, wa pèp Izrayèl la, desann sou kwa a koulye a. Konsa n a wè epi n a kwè. [10]
 
 [1] Lik 3, 23. [2] Mat. 8, 20. [3] Jan 4, 7.
 
@@ -842,7 +842,7 @@ Isit la nou rive nan pwen kote diferans ant ideyal enkane endou a ak Kris pi gwo
 
 Men èske li pa evidan ke, si Jezi te vini sou latè pou l Sovè a, devwa Li se te sove lòt moun, pa tèt Li? Sekrè ki pi anndan metòd Kris la se sa a: Li bay tèt Li nan sakrifis pwòp tèt pou L genyen pechè a tounen bay Bondye. Kwa a se sèlman dènye demonstrasyon, devan tout lemonn, sa ki t ap fèt nan lavi Jezi depi nan kòmansman:
 
-> Paske, Moun Bondye voye nan lachè a pa t vini pou moun rann li sèvis, men pou l te sèvitè, e pou l bay lavi li pou peye delivrans anpil moun. [1]
+> Se konsa, mwen menm, Moun Bondye voye nan lachè a, mwen pa vini pou moun rann mwen sèvis, men mwen vini pou m rann moun sèvis. Wi, mwen vin bay lavi m pou peye delivrans anpil moun. [1]
 
 Endou devo a pwobableman pral sezi anpil devan lide ke Moun ki pran kò a se yon moun toutbonvre; paske li byen lwen konsepsyon endou yo. Men se isit la, nan mistè santral Pawòl la ki tounen moun ak sèl Pitit byenneme a ki bay tèt Li sou Kwa a, kè menm lafwa kretyen an ye, sous menm lavi kretyen an.
 
@@ -898,7 +898,7 @@ Nan Li ideyal enkane endyen an plis pase akonpli. Ti desen karaktè diven otè e
 
 {438}
 
-an tou. Prensipal diferans ant Li menm ak asèt endyen an se ke Li pa t chache soufrans ni enflije doulè sou tèt Li. Imilyasyon, meprizman, kout lang, moke, wont, abandon, trayizon, grangou, swaf, doulè, tòti, lanmò: tout te vini jwenn Li nan kou efò chak jou Li pou sèvi limanite. «Yo te meprize l, lèzòm te voye l jete; li te yon nonm lapenn, ki te konnen sa soufrans ye.» «Gade, wè si gen yon lapenn ki tankou lapenn li.» Poutan tout dousè, jantiyès ak padon yo poze kòm ideyal pou mwàn nan parèt nan reyalite nan lavi chak jou Li, kòm fwi lanmou ki te enspire L la.
+an tou. Prensipal diferans ant Li menm ak asèt endyen an se ke Li pa t chache soufrans ni enflije doulè sou tèt Li. Imilyasyon, meprizman, kout lang, moke, wont, abandon, trayizon, grangou, swaf, doulè, tòti, lanmò: tout te vini jwenn Li nan kou efò chak jou Li pou sèvi limanite. «Tout moun te vire do ba li. Li te soufri anpil, li te tout tan nan gwo lapenn.» «Gade, wè si gen yon lapenn ki tankou lapenn li.» Poutan tout dousè, jantiyès ak padon yo poze kòm ideyal pou mwàn nan parèt nan reyalite nan lavi chak jou Li, kòm fwi lanmou ki te enspire L la.
 
 C. Bondye ki pran kò nan Endouyis ak Boudis se yon gwo mèt.
 

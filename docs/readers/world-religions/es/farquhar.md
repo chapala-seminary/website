@@ -277,7 +277,7 @@ Sin embargo, el 25 de febrero de 1912 el gobierno japonés celebró una conferen
 
 Es claro que el gobierno japonés había aprendido una lección en el curso de esos cuarenta años.
 
-5. El levantamiento de los bóxers, en el que muchos misioneros y muchos miles de cristianos fueron asesinados como enemigos de la vida nacional, tuvo lugar en 1900. Sin embargo, Sun Yat Sen, el dirigente de la revolución que hizo de China una república, es cristiano; muchos de los dirigentes nacionalistas más destacados son cristianos; Yuan Shi Kai, el presidente de la república, es amigo personal de misioneros, y tuvo a la hija de un misionero para educar a sus hijos; y el 17 (?) de abril pasado el gobierno chino pidió que se ofreciera oración por China en todas las iglesias cristianas de todo el Imperio.
+5. El levantamiento de los bóxers, en el que muchos misioneros y muchos miles de cristianos fueron asesinados como enemigos de la vida nacional, tuvo lugar en 1900. Sin embargo, Sun Yat Sen, el dirigente de la revolución que hizo de China una república, es cristiano; muchos de los dirigentes nacionalistas más destacados son cristianos; Yuan Shi Kai, el presidente de la república, es amigo personal de misioneros, y tuvo a la hija de un misionero para educar a sus hijos; y el 17 de abril pasado el gobierno chino pidió que se ofreciera oración por China en todas las iglesias cristianas de todo el Imperio.
 
 6. Aun en la India de hoy creemos que el verdadero carácter de la religión se va aclarando constantemente. Es muy cierto que
 

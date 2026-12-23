@@ -12,12 +12,12 @@ Dewoule yon papiris ki soti nan yon tonm ejipsyen Dizuityèm Dinasti a, anvan ta
 
 Sèn yo ak pèsonaj yo diferan; men lide fondamantal jijman an se menm, e yo egzekite l ak menm metòd la. Èske sa a se yon konyensidans aksidantèl nan metafò? {9} Figi balans lan te natirèlman sigjere evalyasyon valè yon moun, e moun ki t ap ekri Sòm nan te rele ak kè anmè:
 
-> Anverite, moun ki ba yo se yon souf,
-> e moun ki wo yo se yon manti;
-> nan balans lan y ap monte;
-> yo tout ansanm pi lejè pase yon souf.
+> Wi, moun pa anyen.
+> Grannèg? Se pawòl nan bouch.
+> Mete yo ansanm nan balans, yo pa gen pèz.
+> Yo pi lejè pase van k ap soufle a.
 
-Men mistè a te ekri sou mi palè Belchaza a mo dwòl Tekèl, ki te gen ladan l santans terib sa a: «Yo peze ou nan balans lan, e yo jwenn ou pa peze ase». Pou premye imajinasyon endyen an, anvan tan Bouda a (500 anvan Kris), eprèv balans lan te fè pati fason yo te wè lòt mond lan. Nan ansyen ansèyman pès la, Rashnu, zanj jistis la, devan «Zanmi» klere a, medyatè Mitra, te prezide peze lespri yo bò pon desten an, kote yo te gen pou pase pou ale nan syèl oswa nan lanfè.
+Men mistè a te ekri sou mi palè Belchaza a mo dwòl Tekèl, ki te gen ladan l santans terib sa a: «Li mete ou nan balans, li jwenn ou manke pèz». Pou premye imajinasyon endyen an, anvan tan Bouda a (500 anvan Kris), eprèv balans lan te fè pati fason yo te wè lòt mond lan. Nan ansyen ansèyman pès la, Rashnu, zanj jistis la, devan «Zanmi» klere a, medyatè Mitra, te prezide peze lespri yo bò pon desten an, kote yo te gen pou pase pou ale nan syèl oswa nan lanfè.
 
 Èske Michèl se eritye Tòt oswa Rashnu? Li te antre nan Legliz kretyen an soti nan Sinagòg jwif la, kote li te gen yon lyen espesyal ak desten mò yo. Li te gide nanm moun ki jis yo nan mond selès la, kote li te mennen yo nan vil mistik la, ki te koresponn ak Jerizalèm ki anba a; oswa li te kanpe nan pòtay la kòm zanj jistis pou l deside ki moun ki ta dwe antre. Se konsa pou Grèk yo Èmès te gadyen lespri mò yo, li te mennen yo {10} nan jijman nan mond ki anba a. Nan sans sa a, donk, Èmès ak Michèl te sanble. Men Èmès te jwe anpil lòt wòl tou, e Grèk yo te idantifye l ak Tòt ejipsyen an. Lè yo te peze desten Ektò ak Achil youn kont lòt, anvan dènye konba mòtèl la, moun ki t ap pentire vaz yo te ka reprezante Èmès k ap kenbe balans lan devan Zeyis, prèske menm jan Tòt te prezide l devan Oziris. Atis etrisk yo te montre Mèki, ekivalan italyen Èmès, k ap ranpli menm fonksyon an. Se vre, objektif tès la te diferan. Men senbòl la te menm; e lè Èmès te bay Michèl plas, pandan Krisyanis t ap gaye nan Lwès, balans lan te pase soti nan figi elenik la ale nan figi jwif kretyen an, byenke nan yon ka yo te sèvi avè l pou deside pòsyon desten an, e nan lòt la yo te sèvi avè l pou jijman. Poukisa li te rete si lontan san yo pa sèvi avè l nan senbolis kretyen an, sa pa klè. Reveyman relasyon ak Oryan an pa mwayen Kwazad yo te ka bay lide a yon nouvo fòs kòm pati nan gwo pwosesis jijman an; e figi ki te pi natirèl pou yo te ba li l se te figi Tòt-Èmès-Michèl.
 

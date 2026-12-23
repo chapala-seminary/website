@@ -32,7 +32,7 @@ E lòm pral di: Kisa l genyen?
 
 Jou sa a li pral rakonte nouvèl li yo,
 
-Paske Senyè ou la ap te enspire l.
+Paske Senyè ou la ap gentan enspire l.
 
 Jou sa a lèzòm pral avanse an foul pou yo wè zèv yo,
 
