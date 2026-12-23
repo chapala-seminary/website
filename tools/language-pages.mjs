@@ -16,6 +16,7 @@ import { frenchWiseSpeak } from './french-wisespeak.mjs';
 import { frenchStaticCourse } from './french-static-courses.mjs';
 import { examLanguagePage } from './static-exam-languages.mjs';
 import { testPageLanguage } from './test-page-language.mjs';
+import { certificateText } from './certificate-languages.mjs';
 import { frenchInterface } from '../src/lib/french-interface.ts';
 import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fallbackNotice, frenchTypography } from '../src/lib/french-pages.ts';
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
@@ -217,6 +218,7 @@ export function buildLanguagePages(dir) {
         }
       }
       // Before the links are rewritten, so the dictionary's own links go to this language too.
+      const certificatePage = fromDictionary(lang) && certificateText(root, file, lang);
       if (fromDictionary(lang)) applyDictionary(root, lang, file);
       rewriteLinks(root, file, lang, fileSet);
       if (lang === 'fr') { frenchInterface(root, file); frenchTitle(root, file, lesson, translated); }
@@ -236,6 +238,7 @@ export function buildLanguagePages(dir) {
       const englishLeft = root.querySelectorAll('[data-cts-fallback]').some(el => content(el) && el.textContent.trim());
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
+        : certificatePage ? dictPending(englishLeft ? 'partlyTranslated' : 'draftPage')
         : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
           : paperTranslated || testTranslated ? dictPending(testCover === 'some' || root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
