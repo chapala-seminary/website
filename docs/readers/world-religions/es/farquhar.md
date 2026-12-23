@@ -123,7 +123,7 @@ Es muy cierto que la destrucción a que se refiere el escritor está ocurriendo.
 
 El poder destructivo del misionero está sujeto a un freno automático muy eficaz, y su voluntad de destruir está limitada por la naturaleza misma del fin que persigue. Mucha gente imagina que los discursos del misionero son una sarta de denuncias y condenas. Nada podría estar más lejos de la verdad. La destrucción no le sirve de nada a la causa cristiana. La pérdida total de la fe no hace de un hindú un cristiano. Un cristiano solo se hace por la sumisión personal a Cristo y la unión espiritual con él. Por eso los discursos cristianos deben estar llenos de sabiduría y poder espirituales si han de hacer algún bien. He escuchado cientos de discursos dirigidos a hindúes, mahometanos y budistas instruidos por hombres de distintas nacionalidades e iglesias; y creo que por lo menos el ochenta y cinco por ciento de todo el contenido ha sido pura enseñanza cristiana, pronunciada sin referencia a ninguna otra religión. Diría que alrededor del diez por ciento de los discursos han sido estudios comparativos, que trataban algún aspecto del cristianismo y el hinduismo, o de alguna otra fe. Ni siquiera este pequeño número de discursos mixtos se habría dado si no fuera porque los públicos no cristianos están muy deseosos de oír tales comparaciones. Los misioneros tendrían públicos más
 
-[1] Prof. Har Dayal. El pasaje lo cita Coomaraswamy, Essays in National Idealism, p. 56.
+[1] Prof. Har Dayal. El pasaje lo cita Coomaraswamy, Essays in National Idealism, p. 156.
 
 {35}
 
@@ -277,7 +277,7 @@ Sin embargo, el 25 de febrero de 1912 el gobierno japonés celebró una conferen
 
 Es claro que el gobierno japonés había aprendido una lección en el curso de esos cuarenta años.
 
-5. El levantamiento de los bóxers, en el que muchos misioneros y muchos miles de cristianos fueron asesinados como enemigos de la vida nacional, tuvo lugar en 1900. Sin embargo, Sun Yat Sen, el dirigente de la revolución que hizo de China una república, es cristiano; muchos de los dirigentes nacionalistas más destacados son cristianos; Yuan Shi Kai, el presidente de la república, es amigo personal de misioneros, y tuvo a la hija de un misionero para educar a sus hijos; y el 17 (?) de abril pasado el gobierno chino pidió que se ofreciera oración por China en todas las iglesias cristianas de todo el Imperio.
+5. El levantamiento de los bóxers, en el que muchos misioneros y muchos miles de cristianos fueron asesinados como enemigos de la vida nacional, tuvo lugar en 1900. Sin embargo, Sun Yat Sen, el dirigente de la revolución que hizo de China una república, es cristiano; muchos de los dirigentes nacionalistas más destacados son cristianos; Yuan Shi Kai, el presidente de la república, es amigo personal de misioneros, y tuvo a la hija de un misionero para educar a sus hijos; y el 17 de abril pasado el gobierno chino pidió que se ofreciera oración por China en todas las iglesias cristianas de todo el Imperio.
 
 6. Aun en la India de hoy creemos que el verdadero carácter de la religión se va aclarando constantemente. Es muy cierto que
 
