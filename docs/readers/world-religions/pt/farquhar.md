@@ -1007,7 +1007,7 @@ Mas Jesus vai ainda mais longe. Para ele a sociedade humana é coisa mística, d
 
 Mas Jesus veio ao mundo para salvar os homens do pecado; e, portanto, a principal labuta da sua vida foi o ensino, e o maior dos seus atos foi a sua morte redentora. Manikka Vachakar e Tulsi Das perceberam que o Encarnado, em sua compaixão e amor, sofreria por amor dos homens: Jesus cumpriu o pensamento deles na Cruz do Calvário. Todo estudioso dos Evangelhos percebe que, em sua morte, Jesus deu a sua vida deliberadamente, voluntariamente, em plena obediência à vontade de seu Pai, percebendo que a Cruz era necessária para assegurar a nossa emancipação das cadeias do pecado. O seu sangue era o único resgate possível. Foi derramado por nós. Ele morreu no madeiro, firmemente atado ao poste do sacrifício, a vítima morta por nossas transgressões. Grande Sumo Sacerdote da raça humana, ofereceu-se a si mesmo, ao mesmo tempo Sumo Sacerdote e Sacrifício, para que nós, redimidos por sua morte, compartilhássemos a sua vida aqui e no além. Enquanto pendia da Cruz, os seus inimigos disseram em zombaria: «Salvou os outros e não pode salvar-se a si mesmo», sem perceber que o seu sarcasmo era o mais alto louvor possível, que, sem o saber nem o pretender, o haviam assinalado, de uma vez para sempre, como o Verdadeiro Salvador.
 
-## Capítulo XI. § V
+## Capítulo XI. O organismo religioso (§ V)
 
 {457}
 
