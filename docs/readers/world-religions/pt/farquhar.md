@@ -277,7 +277,7 @@ Contudo, em 25 de fevereiro de 1912, o Governo japonês realizou uma Conferênci
 
 Claramente o Governo japonês havia aprendido uma lição no curso desses quarenta anos.
 
-5. O levante dos Boxers, no qual muitos missionários e muitos milhares de cristãos foram assassinados como inimigos da vida nacional, ocorreu em 1900. No entanto, Sun Yat Sen, o líder da Revolução que fez da China uma República, é cristão; muitos dos mais proeminentes líderes nacionalistas são cristãos; Yuan Shi Kai, o Presidente da República, é amigo pessoal de missionários, e teve a filha de um missionário para educar os seus filhos; e, no dia 17 (?) de abril passado, o Governo chinês pediu que se oferecesse oração pela China em todas as igrejas cristãs em todo o Império.
+5. O levante dos Boxers, no qual muitos missionários e muitos milhares de cristãos foram assassinados como inimigos da vida nacional, ocorreu em 1900. No entanto, Sun Yat Sen, o líder da Revolução que fez da China uma República, é cristão; muitos dos mais proeminentes líderes nacionalistas são cristãos; Yuan Shi Kai, o Presidente da República, é amigo pessoal de missionários, e teve a filha de um missionário para educar os seus filhos; e, no dia 17 de abril passado, o Governo chinês pediu que se oferecesse oração pela China em todas as igrejas cristãs em todo o Império.
 
 6. Mesmo na Índia de hoje, cremos que o verdadeiro caráter da religião vai se tornando cada vez mais claro. É bem verdade que
 
@@ -381,7 +381,7 @@ Cristo via o Antigo Testamento como apontando para ele mesmo. Eis aqui uma cena 
 > a pôr em liberdade os oprimidos,
 > a anunciar o ano aceitável do Senhor.
 >
-> E, cerrando o livro e tornando-o a dar ao ministro, assentou-se; e os olhos de todos na sinagoga estavam fitos nele. Então, começou a dizer-lhes: Hoje se cumpriu esta Escritura em vossos ouvidos. [1]
+> E, cerrando o livro e tornando a dá-lo ao ministro, assentou-se; e os olhos de todos na sinagoga estavam fitos nele. Então, começou a dizer-lhes: Hoje se cumpriu esta Escritura em vossos ouvidos. [1]
 
 Em sua vinda, seu ensino, sua vida, sua morte, sua ressurreição, sua pessoa, o todo da antiga religião é resumido, e faz um novo começo, já não meramente para Israel, mas para o mundo. Ele é o Messias dos profetas; ele introduz o Reino dos Céus por eles prometido; e o seu ensino resume a Lei e os Profetas. Nele todas as antigas linhas se encontram, e de novo se estendem para o mundo inteiro. Ele resume toda a sua relação com Israel nas palavras: não vim ab-rogar, mas cumprir.[2]
 
