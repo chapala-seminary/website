@@ -84,7 +84,22 @@ try{
      assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40);
      if(later)assert.ok(bytes.equals(later.reviews[lang].bytes));
      const before=prev.reviews[lang].data;
-     if(lang!=='ta'){assert.deepEqual({...d,keyRevision:prior},before);reviews++;continue;}
+     if(lang!=='ta'){
+      // Other languages: unchanged, except a paragraph the alias list names as corrected (Creole) or
+      // restored from English (French). Only the shown passage may differ, never the question or room.
+      const otherRoom=`${lang}/${r.page(ci)}.html`,named=allAliases[otherRoom]||{};
+      assert.deepEqual({...d,keyRevision:prior,questions:0},{...before,questions:0});
+      for(const[i,q]of d.questions.entries()){
+       stage=`${slug} ${lang} review ${i+1}`;
+       const b=before.questions[i];
+       if(JSON.stringify(q)===JSON.stringify(b))continue;
+       const[oldPath,oldId]=b.href.split('#'),[newPath,newId]=q.href.split('#');
+       assert.ok((lang==='ht'||lang==='fr')&&oldPath===`/${otherRoom}`&&newPath===oldPath&&Object.keys(named).length>0);
+       assert.ok(newId===oldId||named[oldId]===newId);
+       assert.deepEqual({...q,href:b.href,paragraphs:b.paragraphs,heading:b.heading,lang:b.lang},b);
+       assert.ok(q.paragraphs.length===b.paragraphs.length&&(q.lang===b.lang||q.lang===lang));
+      }
+      reviews++;continue;}
      // Tamil: a question's teaching passage changes only to the corrected paragraph named by an alias
      // (its heading may be a corrected quotation too; its shown excerpt may be the same when a long
      // paragraph is focused away from the corrected verse).
