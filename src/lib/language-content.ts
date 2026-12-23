@@ -168,24 +168,25 @@ export function runPartner(source: HTMLElement, lang: string, sourceLang = 'en')
   // Loose text between the paragraphs belongs to neither language: it ends a run.
   const mark = (n?: HTMLElement) => n?.nodeType === 1 && !n.hasAttribute('data-cts-legacy-control') ? markedLanguage(n) : null;
   const at = nodes.indexOf(source);
-  let start = at, end = at + 1;
-  while (mark(nodes[start - 1]) === sourceLang) start--;
-  while (mark(nodes[end]) === sourceLang) end++;
-  const count = end - start;
+  // Other languages may stand between the source paragraphs or after them
+  // (EN FR EN FR ES ES, as the build leaves a reading room; EN EN FR FR ES ES).
+  const other = (n?: HTMLElement) => { const m = mark(n); return m && m !== lang; };
+  let start = at, from = at + 1;
+  while (other(nodes[start - 1])) start--;
+  while (other(nodes[from])) from++;
+  const sources = nodes.slice(start, from).filter(n => mark(n) === sourceLang);
+  const count = sources.length;
   if (count < 2) return null;
-  // The translations may come one language after another (EN EN ES ES FR FR).
-  let from = end;
-  while (mark(nodes[from]) && mark(nodes[from]) !== lang) from++;
   let to = from;
   while (mark(nodes[to]) === lang) to++;
   if (to - from !== count) return null;
   for (let i = 0; i < count; i++) {
-    const a = nodes[start + i], b = nodes[from + i];
+    const a = sources[i], b = nodes[from + i];
     if (a.tagName !== b.tagName || !FLOW.test(a.tagName)) return null;
     const x = textLength(a), y = textLength(b);
     if (!y !== !x || (Math.max(x, y) > 60 && Math.max(x, y) > 2 * Math.min(x, y))) return null;
   }
-  return nodes[from + (at - start)];
+  return nodes[from + sources.indexOf(source)];
 }
 export function localizeMarkup(html: string, lang: string, sourceLang = 'en'): string {
   const root = parse(html, { comment: true, parseNoneClosedTags: true });
