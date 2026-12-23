@@ -30,8 +30,9 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),built=process.argv.inc
 const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
 // Creole and French room pages may be listed too (paragraphs corrected or restored 22 Dec 2026), and textbook
 // pages (printing errors corrected 23 Dec 2026), and the Language Appreciation rooms, whose laboratory text was
-// English in sw/ta/ht/pt until 23 Dec 2026; this test proves the Tamil denominational rooms.
-const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
+// English in sw/ta/ht/pt until 23 Dec 2026, and the Doctrinal Preaching room (one sentence reworded 23 Dec 2026,
+// English and Spanish); this test proves the Tamil denominational rooms.
+const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^(es\/)?CTSDPReadings\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
 const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!elsewhere(file)));
 let stage='setup';
 try{
