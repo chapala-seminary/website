@@ -25,7 +25,7 @@ Como oyó decir una vez el autor a un buen hombre en una reunión pública: «¡
 
 De otro modo, la relación de Padre e hijo no existe en su caso. Así que el fundamento mismo del cristianismo exige este reconocimiento. Nuestra fe en Cristo lleva a la misma verdad, pues lo tenemos por
 
-> la luz [...] que alumbra a todo hombre; [1]
+> la Luz verdadera, que alumbra a todo hombre; [1]
 
 y creemos que aun en las mentes salvajes Dios
 
@@ -39,7 +39,7 @@ Así, a través de la religión más burda hay un camino hacia Dios.
 
 El cristianismo reconoce francamente que un hombre puede ser acepto a Dios en cualquier religión. Pedro lo afirma en el lenguaje más claro posible:
 
-> En verdad comprendo que Dios no hace acepción de personas, sino que en toda nación se agrada del que le teme y hace justicia. [4]
+> A la verdad entiendo que Dios no hace acepción de personas; sino que en toda nación, del que le teme y hace justicia, Él se agrada. [4]
 
 La escalera de la tierra al cielo está allí tanto para el salvaje más bajo como para Jacob y para el hombre moderno.
 
@@ -61,7 +61,7 @@ C. Los cristianos reconocen plenamente la grande y buena obra que ha realizado c
 
 Vamos todavía más lejos: confesamos con gusto que estos grandes y buenos resultados demuestran la presencia de verdad en cada uno de estos sistemas:
 
-> Por sus frutos los conoceréis. ¿Acaso se recogen uvas de los espinos, o higos de los abrojos? [1]
+> Por sus frutos los conoceréis. ¿Se recogen uvas de los espinos, o higos de los abrojos? [1]
 
 [1] Mat. 7, 16.
 
@@ -71,7 +71,7 @@ Pero cuando algunos de nuestros amigos dan un paso más y dicen: «Así pues, to
 
 D. Es necesario ahora echar una mirada a los puntos en que las grandes religiones se contradicen entre sí; y, para que nuestra exposición sea lo más clara posible, nos limitaremos al gran cuarteto: hinduismo, budismo, cristianismo, mahometismo. Estos nos darán material e ilustración más que suficientes. El hinduismo enseña que toda alma nace y muere muchas veces; el cristianismo dice:
 
-> Está establecido para los hombres que mueran una sola vez, y después de esto el juicio. [1]
+> Está establecido a los hombres que mueran una sola vez, y después de esto el juicio. [1]
 
 El budismo coincide con el hinduismo en este punto, pero condena la literatura, los sacerdotes y el sacrificio hindúes, y presenta al Buda como el maestro omnisciente e infalible de todos los hombres. El cristianismo enseña que Dios es el Padre de los hombres, que su Hijo se encarnó para revelar al Padre y morir por los pecados del mundo, que él es el ideal de todos los hombres, y que su enseñanza moral y espiritual es necesaria para todos los hombres. El mahometismo, de acuerdo con el cristianismo en que los hombres nacen y mueren una sola vez, niega todas las afirmaciones del cristianismo, y proclama a Mahoma como el último y el más grande de los profetas y al Corán como la palabra eterna de Dios. Estas oposiciones y contradicciones son tan tajantes y definidas como pueden serlo, y hay muchas más, igual de claras e irreconciliables. Las diferencias entre las grandes religiones no son en modo alguno pequeñas.
 
@@ -227,7 +227,7 @@ Valdrá ahora mucho la pena volver a la acusación de que el cristianismo es una
 
 A. Lo primero que hay que comprender es que esta es una acusación que se ha hecho contra la religión en muchos momentos de su historia, desde el principio mismo. En una reunión del Concilio judío se discutió el caso de Cristo, y lo que se dijo fue:
 
-> ¿Qué haremos? Porque este hombre hace muchas señales. Si le dejamos así, todos creerán en él; y vendrán los romanos, y destruirán nuestro lugar santo y nuestra nación. [2]
+> ¿Qué haremos? Porque este hombre hace muchos milagros. Si le dejamos así, todos creerán en Él; y vendrán los romanos y quitarán nuestro lugar y nación. [2]
 
 [1] Véase p. 41. [2] Juan 11, 47, 48.
 
@@ -235,11 +235,11 @@ A. Lo primero que hay que comprender es que esta es una acusación que se ha hec
 
 Pero el sumo sacerdote dijo:
 
-> Vosotros no sabéis nada; ni pensáis que nos conviene que un hombre muera por el pueblo, y no que toda la nación perezca. [1]
+> Vosotros no sabéis nada; ni consideráis que nos conviene que un hombre muera por el pueblo, y no que toda la nación perezca. [1]
 
 En consecuencia, lo entregaron a los romanos y lo hicieron crucificar. Cuando Pablo y Silas predicaron en la colonia romana de Filipos, en Macedonia, fueron llevados ante los magistrados de la ciudad, y lo que dijeron sus acusadores fue:
 
-> Estos hombres, siendo judíos, alborotan nuestra ciudad, y enseñan costumbres que no nos es lícito recibir ni hacer, pues somos romanos. [2]
+> Estos hombres, siendo judíos, alborotan nuestra ciudad, y predican costumbres, las cuales no nos es lícito recibir ni hacer, pues somos romanos. [2]
 
 Las autoridades del Imperio romano consideraron la religión tan hostil a las costumbres y leyes que regulaban la sociedad civilizada que hicieron de la sola profesión del cristianismo un crimen; a los ojos de la ley romana los cristianos estaban al mismo nivel que los ladrones; y de cuando en cuando, durante los tres primeros siglos, estallaron feroces persecuciones en las que incontables miles de hombres y mujeres sufrieron la muerte por su fe.
 
@@ -331,7 +331,7 @@ Cristo exige un cambio serio a todo el que busca seguirlo: «Arrepiéntanse de s
 
 va seguida inmediatamente de la frase explicativa:
 
-> Porque todo el que quiera salvar su vida, la perderá; y todo el que pierda su vida por causa de mí y del evangelio, la salvará. [2]
+> Porque el que quisiere salvar su vida, la perderá; y el que perdiere su vida por causa de mí y del evangelio, éste la salvará. [2]
 
 Esta es la actitud constante de Cristo hacia el individuo: la vida eterna brota de la muerte del viejo yo.
 
@@ -343,7 +343,7 @@ El mismo principio se aplica también a cada una de las religiones nacionales. A
 
 organización le impiden llevar a la práctica sus propios pensamientos más nobles y ponerlos al alcance de otras naciones. Cada una debe, por tanto, morir antes de poder dar fruto en todo el mundo y ver verdaderamente cumplidas sus más altas aspiraciones. Poco antes de la muerte de Cristo, un grupo de griegos vino a hablar con él en Jerusalén. Es un hecho del mayor interés y significado que, cuando los representantes de la religión, la filosofía y el arte griegos estuvieron ante él, fuera esta gran lección de la vida por medio de la muerte la que procuró enseñarles. Sus palabras fueron:
 
-> Ha llegado la hora para que el Hijo del Hombre sea glorificado. De cierto, de cierto os digo, que si el grano de trigo no cae en la tierra y muere, queda solo; pero si muere, lleva mucho fruto. El que ama su vida, la perderá; y el que aborrece su vida en este mundo, para vida eterna la guardará. [1]
+> Ha llegado la hora en que el Hijo del Hombre ha de ser glorificado. De cierto, de cierto os digo que si el grano de trigo no cae en la tierra y muere, queda solo; pero si muere, lleva mucho fruto. El que ama su vida, la perderá; y el que aborrece su vida en este mundo, para vida eterna la guardará. [1]
 
 Esta ley, que estaba a punto de cumplirse en él mismo, la inculcó a los griegos como necesaria también para ellos; y no hay por qué dudar de que vio con claridad que el sistema bajo el cual vivía el pueblo griego tendría que morir antes de poder prestar el más alto servicio al mundo entero.
 
@@ -373,19 +373,19 @@ Pero, aunque todas las Escrituras judías están contenidas en la Biblia cristia
 
 Cristo consideraba que el Antiguo Testamento apuntaba hacia él mismo. He aquí una escena sumamente instructiva, su primer sermón en la sinagoga de su propia ciudad, Nazaret:
 
-> Vino a Nazaret, donde se había criado; y en el día de reposo entró en la sinagoga, conforme a su costumbre, y se levantó a leer. Y se le dio el libro del profeta Isaías; y habiendo abierto el libro, halló el lugar donde estaba escrito:
+> Y vino a Nazaret, donde había sido criado; y entró el día sábado en la sinagoga, conforme a su costumbre, y se levantó a leer. Y le fue dado el libro del profeta Isaías. Y abriendo el libro, halló el lugar donde estaba escrito:
 >
-> El Espíritu del Señor está sobre mí,
-> por cuanto me ha ungido para dar buenas nuevas a los pobres;
-> me ha enviado a pregonar libertad a los cautivos,
+> El Espíritu del Señor está sobre mí:
+> por cuanto me ha ungido para dar buenas nuevas a los pobres:
+> me ha enviado [...] para predicar libertad a los cautivos:
 
 {53}
 
-> y vista a los ciegos;
-> a poner en libertad a los oprimidos;
-> a predicar el año agradable del Señor.
+> y a los ciegos vista:
+> para poner en libertad a los quebrantados:
+> para predicar el año agradable del Señor.
 >
-> Y enrollando el libro, lo dio al ministro, y se sentó; y los ojos de todos en la sinagoga estaban fijos en él. Y comenzó a decirles: Hoy se ha cumplido esta Escritura delante de vosotros. [1]
+> Y enrollando el libro, lo dio al ministro, y se sentó: Y los ojos de todos en la sinagoga estaban fijos en Él. Y comenzó a decirles: Hoy se ha cumplido esta Escritura en vuestros oídos. [1]
 
 En su venida, su enseñanza, su vida, su muerte, su resurrección y su persona, toda la antigua religión queda resumida y hace un nuevo comienzo, ya no solo para Israel, sino para el mundo. Él es el Mesías de los profetas; trae el Reino de los Cielos prometido por ellos; y su enseñanza resume la Ley y los Profetas. En él se encuentran todas las antiguas líneas, y de nuevo se extienden a todo el mundo. Resume toda su relación con Israel en las palabras: «No he venido para abrogar, sino para cumplir». [2]
 
@@ -407,7 +407,7 @@ templo e imagen, matando sacerdote y erudito, confiscando las tierras de templos
 
 Cristo ya está infundiendo vida en el pueblo hindú. No viene a destruir. Para él es querido todo lo grande y bueno: el noble arte de la India, el poder y la espiritualidad de su mejor literatura, la belleza y la sencillez de la vida de la aldea hindú, el amor y la ternura del hogar hindú, la devoción y la resistencia de las escuelas ascéticas. Pablo dio expresión perfecta al espíritu cristiano en este respecto:
 
-> Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre; si hay virtud alguna, si algo digno de alabanza, en esto pensad. [3]
+> Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre, si hay virtud alguna, si alguna alabanza, en esto pensad. [3]
 
 Es verdad que Cristo pasa todo por su fuego de fundidor, para que se vaya la escoria, que los hindúes conocen tan bien; pero el oro brillará entonces con más esplendor. Lo que él no puede soportar es que el arte refinado, la alta literatura y la elevada filosofía se usen para esclavizar a los pobres del pueblo a la superstición. Todo debe ser purificado por amor a ellos. Los hindúes, como su propio pueblo, lo imaginan un destructor; pero, cuando haya pasado el periodo de dolor y lucha, también ellos verán que no es el Destructor, sino el Restaurador de la herencia nacional, y que todos los destellos de luz que hacen tan fascinantes para el estudioso la fe y
 
@@ -463,7 +463,7 @@ En primer lugar, su sistema es verdaderamente universal, aplicable a todas las r
 
 En segundo lugar, el método de Cristo da a cada pueblo libertad, le permite edificar la estructura de su vida social conforme a su genio nacional. Los sistemas siguen siendo cristianos mientras se guíen en cada detalle por los principios espirituales de Jesús. Pero eso no es todo. El complemento de la libertad de la Iglesia es la presencia y la actividad constantes del Espíritu Santo:
 
-> Él os guiará a toda la verdad. [1]
+> Él os guiará a toda verdad. [1]
 
 La Iglesia, en libertad, buscando y siguiendo fielmente la guía del Espíritu de Cristo al aplicar las verdades universales
 
@@ -475,7 +475,7 @@ enseñadas por Jesús a los detalles de la vida, el pensamiento y el culto, encu
 
 La pura originalidad del método de Jesús en estas cosas no tiene paralelo. Ningún otro maestro se le acerca. Los estudiosos notarán con cuánta constancia mantuvo esta actitud: en todas las circunstancias sigue siendo el maestro religioso universal; se niega a convertirse en un mero legislador. En plena conformidad con esta postura, se negó también a actuar como juez. En el caso del hombre que le pidió que arbitrara en el asunto de los bienes de la familia entre él y su hermano, dijo:
 
-> ¿Quién me ha puesto sobre vosotros como juez o partidor? [1]
+> ¿Quién me puso por juez o partidor sobre vosotros? [1]
 
 y en el doloroso caso de la mujer traída ante él por adulterio, actuó de tal modo que sus acusadores, acusados por su propia conciencia, se escabulleron; y la mujer halló en Jesús no un juez que la condenara, sino el Salvador de su cuerpo y de su alma. [2]
 
@@ -691,11 +691,11 @@ prueba de lo que pensaban y de cuán fuerte era su fe. He aquí lo que dice del 
 
 (a) Jesús llama a sus oyentes a la entrega personal a él mismo, a la obediencia completa, a la confesión pública de su lealtad a él, a la disposición a sufrir o aun a morir por su causa:
 
-> El que ama a padre o madre más que a mí, no es digno de mí; el que ama a hijo o hija más que a mí, no es digno de mí; y el que no toma su cruz y sigue en pos de mí, no es digno de mí. El que halla su vida, la perderá; y el que pierde su vida por causa de mí, la hallará. [2]
+> El que ama padre o madre más que a mí, no es digno de mí; y el que ama hijo o hija más que a mí, no es digno de mí. Y el que no toma su cruz y sigue en pos de mí, no es digno de mí. El que hallare su vida, la perderá; mas el que perdiere su vida por causa de mí, la hallará. [2]
 
 > ¿Por qué me llamáis, Señor, Señor, y no hacéis lo que yo digo? [3]
 
-> A cualquiera, pues, que me confiese delante de los hombres, yo también le confesaré delante de mi Padre que está en los cielos. [4]
+> Cualquiera, pues, que me confesare delante de los hombres, también yo le confesaré delante de mi Padre que está en el cielo. [4]
 
 [1] Harnack, History of Dogma, i. 76.
 
@@ -721,7 +721,7 @@ James Drummond, uno de los principales escritores unitarios de los últimos año
 
 (b) Esa es precisamente la pregunta que Jesús mismo hace. No nos impone su persona, sino que se hace nuestro siervo y ayudador, y hace tanto más por nosotros cuanto más completamente nos entregamos a él. Luego nos hace a cada uno, en la quietud de nuestro propio corazón, la pregunta que hizo a sus discípulos:
 
-> Y vosotros, ¿quién decís que soy yo? [5]
+> ¿Y vosotros quién decís que soy yo? [5]
 
 (c) Cuando conocemos por primera vez a Jesús, una de
 
@@ -735,11 +735,11 @@ James Drummond, uno de los principales escritores unitarios de los últimos año
 
 las cosas que más nos desconciertan es el hecho de que por lo general se llama a sí mismo el Hijo del Hombre. Un estudio cuidadoso revela que se consideraba la cabeza de la raza humana, y que se sentía directamente relacionado con todo hombre, mujer y niño. [1] Creía que todo hombre lo necesitaba:
 
-> Y bienaventurado es el que no halle tropiezo en mí. [2]
+> Y bienaventurado es el que no fuere escandalizado en mí. [2]
 
 Como Hijo del Hombre, creía que tenía potestad en la tierra para perdonar pecados. [3] Por último, estaba convencido de que, como Hijo del Hombre, debía morir por los hombres:
 
-> Porque el Hijo del Hombre no vino para ser servido, sino para servir, y para dar su vida en rescate por muchos. [4]
+> Porque el Hijo del Hombre no vino para ser servido, sino para servir, y dar su vida en rescate por muchos. [4]
 
 (d) Sintiendo tan vivamente que todos los hombres necesitaban su enseñanza y su ayuda, dijo que sus discípulos, a quienes encomendó la continuación de su obra, ocupaban una posición de la más alta responsabilidad respecto a todos los hombres; y los instó del modo más solemne a cumplirla:
 
@@ -747,13 +747,13 @@ Como Hijo del Hombre, creía que tenía potestad en la tierra para perdonar peca
 
 > Vosotros sois la luz del mundo. [6]
 
-> Por tanto, id, y haced discípulos a todas las naciones. [7]
+> Por tanto, id, y enseñad a todas las naciones. [7]
 
 (e) Puesto que Jesús pensaba así de su vida y su obra, no nos asombra encontrar que, en relación con el pueblo judío, se llamara a sí mismo el Mesías, y dijera que había venido a introducir el Reino de Dios. Cuando fue juzgado por el Concilio judío, el presidente le hizo expresamente la pregunta. En respuesta se declaró el Mesías; y, finalmente, se dejó crucificar antes que renunciar a esa afirmación.
 
 (f) En relación con Dios Padre, Jesús se llamó a sí mismo el Hijo, y afirmó que solo él podía revelar al Padre:
 
-> Todas las cosas me fueron entregadas por mi Padre; y nadie
+> Todas las cosas me son entregadas de mi Padre; y nadie
 
 [1] Mat. 25, 40-45. [2] Mat. 11, 6. [3] Marcos 2, 10.
 
@@ -763,7 +763,7 @@ Como Hijo del Hombre, creía que tenía potestad en la tierra para perdonar peca
 
 {429}
 
-> conoce quién es el Hijo sino el Padre; ni quién es el Padre, sino el Hijo, y aquel a quien el Hijo lo quiera revelar. [1]
+> sabe quién es el Hijo sino el Padre; ni quién es el Padre, sino el Hijo, y a quien el Hijo lo quisiere revelar. [1]
 
 Estos son, en la forma más breve y sencilla, los fundamentos de la convicción cristiana de que Jesús es el Hijo encarnado de Dios. No hablamos de probar que es el Hijo. Como todas las cosas más profundas de la religión, esto es una cuestión de comprensión moral y espiritual, no de demostración lógica. Jesús viene hoy a todo hindú instruido y le dice: «A la luz de toda la historia del hinduismo, de la historia del mundo, de mi enseñanza, de mi cruz, de tu propia experiencia religiosa, ¿quién dices tú que soy yo?».
 
@@ -829,7 +829,7 @@ A lo largo de su vida pública siguió siendo un hombre real, nuestro hermano, q
 
 Llegamos aquí al punto en que la divergencia entre el ideal hindú del encarnado y Cristo es mayor. «¿Cómo puede Jesús ser divino, si fue crucificado? Si hubiera sido divino, habría podido vencer fácilmente a sus asesinos. Dios no puede ser derrotado por el hombre». Así ha argumentado más de un hindú. Los judíos que estaban alrededor de la cruz argumentaban de la misma manera:
 
-> Era la hora tercera cuando le crucificaron. Y el título escrito de su causa era: EL REY DE LOS JUDÍOS. Crucificaron también con él a dos ladrones, uno a su derecha, y el otro a su izquierda. Y los que pasaban le injuriaban, meneando la cabeza y diciendo: ¡Bah! tú que derribas el templo de Dios, y en tres días lo reedificas, sálvate a ti mismo, y desciende de la cruz. De esta manera también los principales sacerdotes, escarneciendo, se decían unos a otros, con los escribas: A otros salvó, a sí mismo no se puede salvar. El Cristo, Rey de Israel, descienda ahora de la cruz, para que veamos y creamos. [10]
+> Y era la hora tercera cuando le crucificaron. Y el título escrito de su causa era: EL REY DE LOS JUDÍOS. Y crucificaron con Él a dos ladrones, uno a su derecha, y otro a su izquierda. [...] Y los que pasaban le injuriaban, meneando sus cabezas, y diciendo: ¡Ah! Tú que derribas el templo de Dios, y en tres días lo reedificas, sálvate a ti mismo, y desciende de la cruz. De esta manera también los príncipes de los sacerdotes escarneciendo, decían unos a otros, con los escribas: A otros salvó, a sí mismo no se puede salvar. El Cristo, el Rey de Israel, descienda ahora de la cruz, para que veamos y creamos. [10]
 
 [1] Lucas 3, 23. [2] Mat. 8, 20. [3] Juan 4, 7.
 
@@ -841,7 +841,7 @@ Llegamos aquí al punto en que la divergencia entre el ideal hindú del encarnad
 
 Pero ¿no es evidente que, si Jesús vino a la tierra para ser el Salvador, su deber era salvar a otros, no a sí mismo? El secreto más íntimo del método de Cristo es este: que se entrega en sacrificio de sí mismo para traer de vuelta al pecador a Dios. La crucifixión no es más que la manifestación final, ante todo el mundo, de lo que había estado ocurriendo en la vida de Jesús desde el principio:
 
-> Como el Hijo del Hombre no vino para ser servido, sino para servir, y para dar su vida en rescate por muchos. [1]
+> Así como el Hijo del Hombre no vino para ser servido, sino para servir, y para dar su vida en rescate por muchos. [1]
 
 El hindú devoto probablemente quedará muy asombrado ante la idea de que el Encarnado sea verdaderamente un hombre, pues está muy lejos de las concepciones hindúes. Pero aquí, en el misterio central del Verbo hecho carne y del Hijo unigénito y amado entregado a sí mismo en la cruz, está el corazón mismo de la fe cristiana, la fuente misma de la vida cristiana.
 
@@ -991,7 +991,7 @@ Fue el primer maestro religioso que adoptó una actitud sana hacia
 
 el cuerpo humano. Conocía muy bien el valor del alma:
 
-> Porque ¿qué aprovechará al hombre si ganare todo el mundo, y perdiere su alma? [1]
+> Porque ¿qué aprovechará el hombre, si ganare todo el mundo, y perdiere su alma? [1]
 
 Sin embargo, reconoció el lugar del cuerpo, como lo hace todo el pensamiento moderno, y nos dejó su ejemplo de cuidado amoroso por él. Dedicó mucho tiempo y energía a sanar el cuerpo. Todo lo que la ciencia moderna tiene que decir sobre la importancia de atender a nuestro bienestar físico está de acuerdo con el espíritu de Jesús. Todo lo que podamos hacer para llevar ayuda médica a los enfermos, para introducir la salubridad en las aldeas indias, para destruir los gérmenes de las enfermedades y transformar las condiciones insalubres, y todos nuestros planes de ejercicio físico sano, de juegos al aire libre, de instrucción física y gimnasia, están completamente de acuerdo con su enseñanza y su práctica. La India necesita aprender a cuidar el cuerpo.
 
