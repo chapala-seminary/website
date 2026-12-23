@@ -81,6 +81,15 @@ for (const b of books) {
     }
     ok(/<h2 /.test(b.body[lang]), `${b.slug}: ${lang} book has no headings`);
   }
+  /* A later language of a book with PDFs (tools/textbook-pdfs.mjs): each language the
+     book is read in has its PDF, the file is there, and no PDF is listed without its text. */
+  if (b.files.pdf) {
+    for (const lang of new Set([...Object.keys(b.body), ...Object.keys(b.files.pdf)])) {
+      const file = b.files.pdf[lang];
+      ok(!!b.body[lang] && !!file, `${b.slug}: ${lang} has ${file ? 'a PDF but no text' : 'no PDF; run tools/textbook-pdfs.mjs --lang ' + lang + ' --write'}`);
+      if (file) ok(fs.existsSync(path.join('public', file)) && fs.readFileSync(path.join('public', file)).subarray(0, 5).toString() === '%PDF-', `${b.slug}: ${file} is missing from public/ or is not a PDF`);
+    }
+  }
 }
 
 // staff-only files never reach the site

@@ -8,7 +8,7 @@ import { getCollection } from 'astro:content';
 import Textbook from '../layouts/Textbook.astro';
 import { frTextbookTitle } from '../lib/french-titles.ts';
 import EditorialNotice from '../components/EditorialNotice.astro';
-import { DICTIONARY_LANGUAGES } from '../lib/languages.mjs';
+import { DICTIONARY_LANGUAGES, LANGUAGE_NAMES } from '../lib/languages.mjs';
 
 export async function getStaticPaths() {
   const books = await getCollection('textbooks');
@@ -73,7 +73,7 @@ const excerpts = ('excerpts' in book.files);
           <a class="btn" href={`/${pdf?.en}`} download><span class="lang-en">PDF (English)</span><span class="lang-es">PDF (inglés)</span><span class="lang-fr">PDF (anglais)</span></a>
           <a class="btn" href={`/${pdf?.es}`} download><span class="lang-en">PDF (Spanish)</span><span class="lang-es">PDF (español)</span><span class="lang-fr">PDF (espagnol)</span></a>
           {pdf?.fr && <a class="btn lang-fr" href={`/${pdf.fr}`} download>PDF (français)</a>}
-          {pdf?.sw && <a class="btn lang-sw" href={`/${pdf.sw}`} download>PDF (Kiswahili)</a>}
+          {DICTIONARY_LANGUAGES.filter((l) => pdf?.[l]).map((l) => <a class={`btn lang-${l}`} href={`/${pdf![l]}`} download>PDF ({LANGUAGE_NAMES[l as keyof typeof LANGUAGE_NAMES]})</a>)}
         </>
       )}
     </div>
