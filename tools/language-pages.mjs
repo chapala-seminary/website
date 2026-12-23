@@ -22,7 +22,7 @@ import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fall
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
 import roomsData from '../src/data/rooms.json' with { type: 'json' };
 import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
+import { applyDictionary, writeBrowserScript, notice as dictNotice, hasNotice as dictHasNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
 
 /* Swahili and any later language: interface words from a dictionary
    (tools/language-dictionary.mjs), not from the layouts. */
@@ -75,6 +75,16 @@ function addLanguageBlocks(root, file, lang) {
       const translated = markup ? cards[i][key] : esc(cards[i][key]);
       english.insertAdjacentHTML('afterend', `<${tag} class="lang-${lang}">${translated}</${tag}>`);
     }));
+    // A card may name this language's own reader of the text (tools/wr-readers.mjs): the
+    // card's link to the Spanish reader then opens that one.
+    articles.forEach((article, i) => {
+      if (!cards[i].reader) return;
+      const { href, label } = cards[i].reader, link = article.querySelector('a[href^="CTSWRLectura"]');
+      if (!link || !label || !fs.existsSync(path.join('public', href))) throw new Error(`${data}: no reader ${href} for reading ${i + 1}`);
+      link.setAttribute('href', href);
+      link.querySelector('.lang-en').set_content('CTS translation'); // the shown English, no longer "Spanish"
+      link.querySelector('.lang-en').insertAdjacentHTML('afterend', `<span class="lang-${lang}">${esc(label)}</span>`);
+    });
   }
 }
 /* The single-page courses: src/data/interface/static/<lang>/<Course>.json pairs
@@ -249,7 +259,7 @@ export function buildLanguagePages(dir) {
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
         : certificatePage ? dictPending(englishLeft ? 'partlyTranslated' : 'draftPage')
-        : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
+        : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : sourceLang === 'es' && dictHasNotice(lang, 'untranslatedSpanish') ? 'untranslatedSpanish' : 'untranslated')
           : paperTranslated || testTranslated ? dictPending(testCover === 'some' || root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
