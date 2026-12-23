@@ -544,3 +544,89 @@ Imekuwa vigumu kidogo kuamua pande mbalimbali za Uhindu zipitiwe kwa mpangilio g
 kimekuja kidogo sana chini ya mvuto wa karma, yaani maisha ya vanaprastha; lakini, kwa kuwa hayo yamefungwa kwa vifungo vingi sana na maisha ya sannyasi, ilionekana bora kuyachukua pamoja na kuonyesha tu hali za kihistoria ambazo ndani yake kanuni hiyo ilizuka. [1] Sababu za mpangilio wa sura nyingine ziko wazi juu.
 
 [1] Tazama chini, kur. 249-253.
+
+## Sura ya V. Mambo ya Msingi ya Uhindu
+
+{211}
+
+I. Waaria wavamizi walipoingia India walitafuta tu mashamba ya kukaa na kuishi. Kwa muda mrefu waliridhika na mambo madogo. Lakini kidogo kidogo ikazuka miongoni mwao silika ya kutawala, na kama tokeo lake wakawa mabwana, kisiasa na kidini, wa India yote ya Kaskazini, na, katika tarehe ya baadaye, wa Kusini pia.
+
+Katika mwendo wa ushindi wao wa hatua kwa hatua wa Kaskazini dini rahisi ya Rigveda iligeuzwa kuwa Uhindu. Fikira na utamaduni wa wavamizi vilikuwa vikisonga mbele kwa hiari yake; mgongano na makabila yasiyohesabika ya wenyeji wa asili pamoja na dini zao na namna zao mbalimbali za maisha kwa lazima uliwaletea vifaa vingi vipya na uhuisho muhimu; wakati nafasi yao mpya ya utawala ilidai mfumo wa kivitendo unaoweza kutumika kwa raia zao na vilevile kwa wao wenyewe. Katika hali hizi mkusanyo mpya wa imani ulizuka na utaratibu mpya wa kijamii na wa kidini ukaundika. Uhindu, dini ya India, ulizaliwa. Mabadiliko yasiyohesabika yametokea tangu wakati huo; lakini yote yamekuwa ndani ya mistari ya mpango wa asili; yote yamekuwa matawi ya mti wa zamani za kwanza.
+
+Uchunguzi wetu wa maisha ya Waaria wa Kihindi wa mwanzo ulituachia mawazo kadhaa yaliyoelezwa wazi mbele ya akili zetu. Dini yao ilikuwa ibada ya miungu mingi ya nguvu za maumbile kwa njia ya sala, wimbo, na dhabihu, lakini bila mahekalu wala sanamu. Pia tuliona dalili chache za imani ya kiroho zaidi
+
+{212}
+
+na za tafakari ya kifalsafa. Ibada ya mababu ilikuwa na nafasi kubwa akilini mwao na katika utaratibu wao wa kijamii. Kwa watu hawa wa kawaida ulimwengu ulikuwa halisi na maisha yalikuwa mema. Watu waliomba waishi miaka mia moja. Kujitesa kwa kidini hakukujulikana. Jamaa ilikuwa bado katika hali yenye afya. Hakukuwa na tabaka. Hakukuwa na fundisho la nafsi kuhamia miili mingine. Mtu aliishi na kufa mara moja, na baada ya kifo aliongozwa na Yama hadi mbinguni, ambako alifurahia kutokufa kwa heri pamoja na “mababa” na miungu. Kutoka mfumo huu rahisi ilikuzwa theolojia iliyochambuliwa kwa undani na jumuiya iliyopangwa sana ya Uhindu.
+
+Lilikuwa ni fundisho la karma na kuzaliwa upya lililoupa mfumo mpya tabia na umbo. Ingawa kwa juu ni nadharia ya kuzaliwa na kifo tu, kimsingi ndiyo nadharia ya kimaadili ya Kihindu; na, kama tulivyokwisha kuona, inaingia kama sehemu katika kila upande wa dini hiyo.
+
+Kulikuwa na fundisho lingine lililothibitika kuwa la umuhimu katika kuumbwa kwa fikira mpya, lakini halikuwa na mvuto kama ule wa nadharia ya nafsi kuhamia miili mingine. Wazo hilo ni kwamba yuko Nafsi mmoja mkuu wa kimungu, wa milele na asiyejulikana, anayedhihirishwa katika miungu yote na dini zote za wanadamu. Yeye ni wa kiroho na halisi; yumo katika maumbile na katika mwanadamu; ndiye kisababishi cha vitu vyote, Veda na tabaka vikijumuishwa; kwa maana fulani, yeye ndiye vitu vyote; na bado yuko huru na karma, inayovitawala vitu vyote. Kwa kuwa anasimama mbali na karma, hatendi. Kwa kuwa hajulikani, hawezi kuabudiwa; lakini, kwa kuwa anadhihirishwa katika miungu yote, ibada ya mungu yeyote ni halali kabisa. Hivyo Wabrahman walikuza falsafa rahisi ya dini ambayo waliitumia kujielezea mambo wao wenyewe na kuwaeleza wote waliouliza kwa shauku, walipokuwa wakiendelea na kazi yao ya kuyaleta mataifa ya India chini ya mvuto wao. Ni lazima walikutana na namna nyingi za dini, nyingine zikiwa za ajabu sana kweli, walipokuwa wakiupanua utawala wao juu ya nchi; hata hivyo kila namna ya imani na kila ibada iliweza kuletwa chini ya kanuni hii rahisi. Ni wazo hili la Mungu mmoja nyuma ya miungu yote ambalo
+
+{213}
+
+mwanakijiji wa Kihindu hulitumia leo mtu yeyote anapomwuliza kwa nini anaikiri miungu mingi.
+
+Lakini kadiri walivyomwona kwa uwazi zaidi Aliye Mkuu kuwa halisi, ndivyo ulimwengu ulivyozidi kuwa hauna thamani kwao. Hivyo, tangu mawazo haya yalipoundika, Mhindu ameshikilia daima kwamba mambo yote ya ulimwengu ni ubatili, hayana thamani, ni matupu, yakilinganishwa na Mungu. Fundisho kwamba vitu vyote vya maada ni udanganyifu ni maendeleo ya baadaye sana, wala si sehemu ya lazima ya Uhindu wa msingi; lakini kutokuwa na thamani kwa ulimwengu ni mojawapo ya mawazo ya katikati ya dini hiyo.
+
+Lakini ingawa kwa kulinganishwa na Mungu ulimwengu ulionekana kuwa duni, katika nuru ya fundisho la karma na kuzaliwa upya, ulishikiliwa kuwa wa milele, wa umri mmoja na Mungu. Ulikuwa mfumo wa kupita, wa mambo yaonekanayo, uliotawaliwa kabisa na karma, lakini usio na mwanzo wala mwisho. Mwendo wa historia ya ulimwengu ni mfululizo usiokatika wa kuharibika kutoka zama za Dhahabu hadi zama za Chuma. Maendeleo hayawezekani. Lakini mambo yanapoufikia ubaya wake wa mwisho, ulimwengu wote hupita katika hali ya kutoonekana na kulala katika amani na ukimya kwa zama zisizohesabika; na, unapodhihirishwa tena, mambo mara nyingine huwa katika hali yake bora kabisa.
+
+Nafsi zote, ziwe zinaishi kama miungu, mapepo, watu, wanyama, au mimea, zinaelea juu ya mkondo wa nafsi kuhamia miili mingine (samsara). Maisha yao kwa wakati uleule ni malipo ya wakati uliopita na nafasi kwa ajili ya wakati ujao. Lakini, ingawa mtu aweza kupanda kwa mwenendo mwema wa kudumu, kwa dhabihu na kujitesa, hadi nafasi ya juu kabisa miongoni mwa watu au hata hadi cheo cha mungu, kuachiliwa kutoka gurudumu linalozunguka daima la kuzaliwa na kifo hakupatikani kwa maisha ya kawaida, bali tu kwa kutoka katika mwendo wa kawaida wa kuwepo na kuingia katika maisha ya kuukana ulimwengu.
+
+Miungu inaweza kuabudiwa, kwa kufuata ibada ya zamani, kwa njia ya dhabihu, sala, na wimbo, zikifanywa mahali pa wazi, au kwa njia ya hekalu na sanamu; lakini, iwe njia ya zamani au mpya inafuatwa, ni Brahman tu anayeruhusiwa kuongoza kama kuhani; na Veda ni lazima zikiriwe kuwa ndizo Ufunuo mmoja. Hata hivyo, ni lazima iangaliwe
+
+{214}
+
+kwamba ibada ya zamani iko wazi tu kwa matabaka matatu ya waliozaliwa mara mbili, na hakuna mwanamke awezaye kutoa dhabihu bila mume wake; wakati mahekalu yote ya Kihindu yako wazi kwa matabaka manne na kwa wanawake na vilevile kwa wanaume. [1]
+
+Tabaka ndiyo namna ya Kihindu ya utaratibu wa kijamii. Hakuna mtu awezaye kuwa Mhindu asiye katika tabaka; na kundi la watu wa nje likipokelewa katika jumuiya, ni lazima wajipange kuwa tabaka.
+
+Katika nyakati za Rigveda kulikuwa na shule kwa ajili ya makuhani vijana. Hizi zilikua kwa umuhimu pamoja na kukua kwa taratibu za ibada na kwa nguvu ya makuhani. Fasihi zaidi na zaidi ilipaswa kumilikiwa na mwanafunzi wa ukuhani. Ni Brahman tu aliyeweza kufundisha, na ni wanaume wa matabaka matatu ya juu tu waliopokelewa katika shule. Wanawake wote walitengwa. Katika kipindi hiki cha kujengwa upya ikawa desturi kumpeleka kila mvulana wa tabaka la Brahman, Kshatriya, na Vaisya shuleni kupokea elimu takatifu. Kila mvulana alipitia taratibu za kuingizwa kabla ya kuanza masomo yake. Siku hizi wachache sana kweli hupokea elimu ya zamani.
+
+Mfumo huu wa msingi ulishikwa na Wabrahman na kufundishwa nao, wote au kwa sehemu, kwa kadiri ya hali, walipokuwa wakiendelea na kazi yao ya kuzitiisha jamii za India chini ya mamlaka yao. Wajinga walifundishwa tu kiasi kilichokuwa cha lazima kuwawezesha kuchukua nafasi yao katika utaratibu mkuu; lakini, watu wenye kufikiri walipouliza maswali, jibu lilikuwa tayari kwa ajili yao. Mfumo huu wa fikira na maisha hautapatikana katika umbo hili lililokatwa na kukaushwa, ukitengwa na mengine yote, katika kitabu chochote cha Kihindu; hata hivyo uko nyuma ya kila namna ya dini na falsafa ya Kihindi inayoonekana katika jukwaa la historia katika karne zote. Katika Ubudha, Ujaini, falsafa ya Sankhya na madhehebu makuu, sehemu moja au nyingine imebadilishwa kidogo; hata hivyo namna za mifumo hii zisingeeleweka kwetu kwa urahisi, kama tusingemjua babu mkuu ambaye zilichipuka kutoka kwake.
+
+II. Sehemu kuu za mfumo huu zitaonekana
+
+[1] Tazama juu, uk. 164.
+
+{215}
+
+kuwa zinapatana vizuri sana. Tukishikilia kwamba Mungu asiyeonekana aliye nyuma ya vitu vyote hachukui sehemu yoyote katika utendaji wa ulimwengu uonekanao, basi twaweza kuamini kwa urahisi kwamba ulimwengu wote hauna thamani wala kiini. Tena, ikiwa ulimwengu ni onyesho la bure kwa uwazi hivyo, si jambo lisilo la kawaida kufikiri kwamba nafsi, zikiisha kunaswa katika nyavu zake, zaweza kuishi zikiwa zimefunikwa na wingu na kutiwa kiwi kwa zama nyingi, zisione njia ya kurudi kwenye Chanzo cha kimungu, mpaka macho yao yaliyopofuka yafunguliwe kuona kupitia maonyesho ya Wakati hadi Uhalisi mmoja. Katika hali hizi tabaka mara moja linaonekana kuwa la busara na haki, likiwa linazitia alama hatua za maendeleo ya nafsi kuelekea kuangaziwa. Maendeleo ya nafsi ni ya umuhimu mkubwa sana hata mfumo wa kijamii waweza vizuri kufanywa mkali na usiolegea, ili kuzihifadhi faida zinapopatikana; na maendeleo ya kiroho yanayoaminiwa kuwa nyuma ya kuzaliwa kwa kila Brahman ni msingi wa busara kabisa wa mamlaka ya kidini yanayodaiwa kwa ajili yake. Vivyo hivyo, wazo kwamba Veda ni tamko la milele la Akili ya kimungu, linalofunuliwa upya kwa sehemu mbalimbali kwa Warishi mwanzoni mwa kila enzi ya ulimwengu, ni msingi wa busara wa mamlaka ya kivitendo yanayodaiwa kwa ajili yake.
+
+Labda jambo linaloonekana zaidi kuhusu mfumo huu ni jinsi unavyoingia kivitendo katika hali za wakati huo. Kwanza kabisa, ni mfumo wa zamani ambao watu walikuwa wameuzoea; kwa maana ni dini ya Rigveda; hata hivyo umegeuzwa hivi kwamba unairidhisha akili ya Waaria walioendelea zaidi wa siku hizo. Kwa upande mwingine, ni falsafa ya dini, inayoziwezesha ibada za kipagani zilizo ghafi kabisa za wenyeji wa asili kujumuishwa katika mfumo uleule mkuu pamoja na tafakari za juu kabisa za falsafa na maadhimisho ya kina ya dhabihu ya Wabrahman. Kama hakungekuwa na tabaka la kuwafunga watu pamoja, mawazo ya kinadharia ya kidini yasingekuwa na nguvu; wakati, bila fundisho la nafsi kuhamia miili mingine, tabaka lisingekuwa na uhalali wowote wa kiakili au wa kimaadili na lisingeweza kamwe kuishika dhamiri ya watu wengi.
+
+{216}
+
+Nguvu na ukuu wa kundi zima la mawazo utaonekana mara moja. Fikira ya kutokuwa na thamani kwa ulimwengu ikilinganishwa na utukufu na hali ya kiroho ya Brahman ni ile inayoishika akili na yenye mambo mengi ya kuvutia kwa falsafa. Utupu wa ulimwengu ni wazo lenye nguvu la kimaadili, na limekuwa mojawapo ya vyanzo vikuu vya namna zote za dini za kiroho ambazo India imezionyesha katika karne zote. Kila dini imeona ni lazima kumshawishi mwanadamu atafute ukombozi kutoka nguvu ya ulimwengu wa hisi. Uhindu hauna haja ya kutafuta sababu za kuunga mkono mafundisho haya: yanachipuka bila kuepukika kutoka wazo la Kihindu juu ya mambo. Kisha, kwa upande mwingine, ikiwa mfumo huo unaunyima ulimwengu dai lote la uhalisi wa mwisho, fundisho la nafsi kuhamia miili mingine na karma linaeleza kwa njia yenye nguvu kabisa iwezekanavyo uhakika wake na mshiko wake juu ya roho ya mwanadamu. Sheria isiyopindika, isiyo na huruma ya karma ina fahari ya ulimwengu mzima na aina ya ukamilifu wa kisayansi ambao kwa kuutazama mara ya kwanza unavutia sana. Mawazo haya yakiisha kukubaliwa, utaratibu wa kina na kanuni kali za tabaka huivutia akili yenye kufikiri kama mfumo wenye utaratibu na busara.
+
+Basi, hapa tuna nadharia ya Kihindu ya ulimwengu katika mambo yake yote ya msingi ya kudumu: Mungu ni halisi, ulimwengu hauna thamani; Mungu mmoja asiyejulikana, miungu mingine isiyopaswa kudharauliwa; Wabrahman pamoja na Veda zao ndio mamlaka pekee ya kidini; tabaka ni taasisi ya kimungu, inayotumika kama chombo kikuu cha thawabu na adhabu; mwanadamu amehukumiwa kuzaliwa na kufa mara kwa mara, kwa sababu kila tendo huongoza kwenye kuzaliwa upya; kuukimbia ulimwengu ndiyo njia pekee tukufu kwa mtu aliyeamka na tumaini moja la kuepuka minaso ya hisi na ya nafsi kuhamia miili mingine.
+
+III. Tumezoea kuufikiri Uhindu kuwa mfumo usiobadilika, makao ya ushikaji wote wa zamani. Basi, ni kweli sana kwamba Mhindu hutafuta kuishi katika mambo mengi sawasawa kabisa na mababu zake walivyoishi karne nyingi zilizopita; hata hivyo ushikaji wa zamani na kudumaa si hadithi yote. Katika Uhindu kuna uhuru fulani mpana. Kwa Mzungu uhuru
+
+{217}
+
+huu kwa kuutazama mara ya kwanza hauna thamani: Mhindu anaonekana kuwa huru pale anapopaswa kufungwa na amefungwa pale anapopaswa kuwa huru. Hata hivyo, kwa haki au kwa makosa, uhuru huu upo; na, ili kuuelewa Uhindu na utendaji wake, ni lazima kabisa kutambua ni sehemu zipi za maisha ya Kihindu zilizo huru na ni sehemu zipi zilizo chini ya kanuni kali. Katika sura hii tunayatenga mambo ambayo Mhindu anayahesabu kuwa ya milele, na kwa hiyo hayaruhusu uhuru wowote.
+
+Maagizo ambayo Mhindu ni lazima ajilinganishe nayo huangukia katika makundi matatu: jamaa, tabaka, na dini.
+
+A. Mhindu mshika-mapokeo ni lazima awe amezaliwa katika jamaa ya Kihindu, ni lazima awe amepitia sherehe zote za lazima akiwa mtoto na kijana, na ni lazima aendelee kuishi kama mtu wa jamaa yake, akizitii kanuni zote na kuutimiza wajibu wote wa mwenye nyumba. Wajibu huu unajumuisha taratibu za jamaa zilizotajwa katika sura yetu ya pili, yaani sakramenti, ibada ya mababu, ibada ya miungu ya jamaa, na kushika sikukuu za kila mwaka na majira ya ibada. Ikiwa yeye ni Mhindu aliyezaliwa mara mbili, anapaswa pia kushika kila siku, asubuhi na jioni, kutawadha, sala na matoleo yaliyoagizwa.
+
+B. Mhindu mshika-mapokeo ni lazima awe amezaliwa katika tabaka la Kihindu, ni lazima awe amepitia kuingizwa ikiwa ni Brahman, Kshatriya, au Vaisya, au sherehe nyingine iliyo sawa ikiwa ni wa tabaka la chini zaidi; na ni lazima aendelee kuzishika kanuni na taratibu zote zilizo za mapokeo katika tabaka lake mwenyewe, kama ilivyoelezwa katika Sura ya IV.
+
+C. Mhindu mshika-mapokeo ni lazima aiabudu miungu ama kwa mtindo wa zamani wa Veda au katika mahekalu. Ni lazima azikiri Veda kuwa ndizo ufunuo mmoja, na ni lazima awatumie Wabrahman kwa kazi zote za kikuhani, iwe nyumbani kwake au mahali pengine. Hakuna mtu ila Brahman awezaye kutoa dhabihu, kuendesha sherehe za kidini, kutenda kama mwalimu wa dini, au kuitangaza sheria.
+
+Basi, yote haya ni ya lazima kwa Mhindu. Katika mambo haya amefungwa. Kuzishika sheria na desturi hizi
+
+{218}
+
+huitwa dharma, yaani mwenendo sahihi. Dharma inaelezwa na kujadiliwa kwa undani katika vitabu vijulikanavyo kama Dharmasastra, ambavyo kikubwa zaidi kati yake ni Manava Dharmasastra au kanuni ya Manu. Hiki ndicho kilichowekwa juu ya jambo hili na wenye mamlaka ya juu kabisa. Tunainukuu Gita kwanza:
+
+> Kwa hiyo, ukitambua kwamba sastra ndiyo kipimo cha kuamua lililo sahihi na lililo kosa, inakupasa kuyatenda hapa matendo yaliyotajwa katika maagizo ya sastra. [1]
+
+Kisha Sankara:
+
+> Kujua kwamba tendo moja ni sahihi na lingine ni kosa kumejengwa juu ya maandiko tu. [2]
+
+Uhuru wa Mhindu uko nje ya mduara wa dharma. Mtu aweza kubaki kuwa Mhindu mshika-mapokeo bila kumwamini mungu yeyote au theolojia yoyote, na bila kukijua au kukisoma kitabu chochote kitakatifu. Aweza kuwa Mkristo, Mmuhammadi, asemaye kwamba haiwezekani kujua, au mkana-Mungu katika usadikisho wake. Hakuna swali linaloulizwa maadamu anajilinganisha na desturi.
+
+[1] xvi. 24. [2] S.B.E., xxxviii. 131.
