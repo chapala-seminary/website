@@ -630,3 +630,398 @@ Kisha Sankara:
 Uhuru wa Mhindu uko nje ya mduara wa dharma. Mtu aweza kubaki kuwa Mhindu mshika-mapokeo bila kumwamini mungu yeyote au theolojia yoyote, na bila kukijua au kukisoma kitabu chochote kitakatifu. Aweza kuwa Mkristo, Mmuhammadi, asemaye kwamba haiwezekani kujua, au mkana-Mungu katika usadikisho wake. Hakuna swali linaloulizwa maadamu anajilinganisha na desturi.
 
 [1] xvi. 24. [2] S.B.E., xxxviii. 131.
+
+## Sura ya X. Mungu Pamoja Nasi (§§ III–IV)
+
+{421}
+
+III. Muhtasari mfupi wa kukua kwa imani ya Kihindi katika umwilisho uliotolewa katika sura yetu iliyotangulia unatuleta katika mgusano wa karibu na mojawapo ya nguvu kubwa kabisa zinazotenda kazi katika Uhindu. Katika mambo haya hatushughuliki tu na mawazo ya watu mmoja mmoja, au ya makundi yaliyotengwa ya watu, bali na zile nguvu zilizofichika zinazokataa kujitiisha chini ya utawala wa mwanadamu, na zinazoleta, katika mwendo wa karne, matokeo makubwa ya kihistoria. Kwamba fundisho la umwilisho, lililotokea hapo awali katika dhehebu la kale la Vishnu, liwe limeipata njia yake hadi karibu katika kila mgawanyo wa watu wa Kihindu, na hadi katika kila pembe ya Asia ya Mashariki, ndio ushuhuda wenye nguvu kabisa iwezekanavyo wa thamani ya kidini liliyo nayo kwa roho ya Kihindu na ya Kiasia. Wala hakuwezi kuwa na shaka yoyote juu ya ni jambo gani katika fundisho hilo lililoipa harakati hiyo nguvu yake: ni imani kwamba Mungu kweli alionekana kama mwanadamu, alizaliwa, na aliishi na kufa miongoni mwa wanadamu. Jambo hili linajitokeza waziwazi kabisa katika fasihi; lakini linadhihirika zaidi bado katika mazungumzo na watu.
+
+A. Sasa ni lazima tuangalie na kutafuta kuelewa mabadiliko fulani ya kustaajabisha kidogo ambayo fundisho la umwilisho limekuwa likiyapitia katika akili za Wahindu waliosoma kwa muda fulani. Limefinywa na pia limepanuliwa.
+
+Itakumbukwa kwamba katika madhehebu yote mawili makuu imekuwa
+
+{422}
+
+kawaida kwa karne nyingi kumwita kila kiongozi mashuhuri umwilisho. Sathakopa, Yamunacharya, na Ramanuja miongoni mwa wafuasi wa Vishnu, Sankara, Svetacharya, na Nilakantha miongoni mwa wafuasi wa Siva, na makumi ya watakatifu na wanazuoni wadogo wa madhehebu haya na mengine, wametambuliwa kuwa avatara kwa karne kadhaa. Hakuna Mhindu mwenye kufikiri ambaye angelisisitiza hili kwa uzito leo. Ni kunyoosha kukubwa mno kumwomba mtu yeyote aamini kwamba mkufu wa Vishnu au kisahani chake cha vita kilizaliwa kwa kibinadamu. Ni kweli kabisa kwamba wanafunzi wachache wenye shauku wamewaita Ramakrishna Paramahamsa na Bi. Besant avatara; lakini hakuna mtu mwenye kufikiri anayelichukua pendekezo la namna hiyo kuwa kipande cha theolojia: ni njia tu ya kushuhudia huduma zao kubwa kwa Uhindu. Imani katika umwilisho wa Vishnu katika wanyama nayo imetoweka. Haiwezekani kabisa kwa mtu wa kisasa kuamini kwamba Mungu alionekana duniani kwa umbo la zimwi, nusu mtu, nusu simba. Mambo haya ni wazi mno kuwa ni hadithi za miungu hata yaaminiwe leo.
+
+Umwilisho pekee ambao Mhindu wa kisasa anajaribu kuushikilia kwa uzito ni wa Rama na wa Krishna. Aweza kuzipa hadithi za mapema zaidi aina fulani ya kukiriwa, lakini hazithibitishi. Hata hivyo, Rama na Krishna, anawatetea. Kwa kweli, mojawapo ya mambo yenye maana zaidi katika fasihi ya Uhindu Mpya ni hili, kwamba vitabu vimeandikwa kujaribu kuthibitisha kwamba masimulizi ya Rama na Krishna yaliyotolewa katika Tenzi ni ya kihistoria. [1] Watu wenye kufikiri wametambua kwamba, isipokuwa mambo haya yaweze kuonyeshwa kuwa ya kihistoria kweli, imani ya zamani ya umwilisho haiwezi ila kutoweka. Vitabu hivi ni vya kusikitisha kuvisoma; wala si ajabu; kwa maana vinajitwika kazi isiyowezekana. Katika miaka michache iliyopita Wahindu kwa kawaida wameridhika na madai ya ujasiri: kwa kadiri mwandishi ajuavyo, hakuna andiko zito juu ya habari hii lililochapishwa karibuni.
+
+Kwa upande mwingine, kumekuwa na kupanuliwa kwenye maana sana kwa wazo la zamani, ili kumfunika Kristo, Muhammad, Konfusio,
+
+[1] Kwa maelezo ya baadhi ya fasihi hii tazama Nyongeza ya kitabu cha mwandishi huyuhuyu, Gita and Gospel.
+
+{423}
+
+na viongozi wengine wa dini; na Wahindu wengi wa kisasa huamini kwamba wanashika falsafa ya dini si ya busara tu bali ya ukarimu, kwa sababu wanawakiri walimu wote wakuu wa wanadamu kuwa walikuwa umwilisho. Nadharia ya namna hiyo huvuta huruma ya mtu kwa kina sana. Mtu wa kisasa hawezi kuendelea bila nadharia inayofanya kazi ya dini inayoyafunika mambo yake yote. Lakini ni badiliko gani hili linaloandikwa katika imani ya Kihindu! Buddha alikiriwa zamani kuwa alikuwa umwilisho wa Vishnu, lakini kwa maana tu kwamba Vishnu alivikwa mwili kama Buddha ili kuwadanganya watu na kuwashawishi waingie katika dini ya uongo. Hapa tuna dini zote kubwa za ulimwengu zikikiriwa kuwa njema, na kuwa zilianzishwa na umwilisho halisi. Je! Wahindu wanatambua kukubali kwa unyofu fundisho la namna hiyo kungehusisha mapinduzi gani katika fikira na desturi za Kihindu?
+
+B. Hatuwezi kushangaa juu ya kutikiswa huku kuzito kwa maoni; kwa maana uchunguzi wetu wa historia umeweka wazi kabisa kwamba hadithi zote za Kihindi za umwilisho hazina msingi. Rama, Krishna, na Gautama aliye Buddha, kama wanavyoonekana katika fasihi ya mwanzo kabisa, ni wanadamu, na wanadamu tu, kwa kweli, wako mbali na kuwa umwilisho kadiri watu wowote wawezavyo kuwa. Rama na Krishna si hata viongozi wa dini kwa maana yoyote: wao ni wafalme na wapiganaji tu; na ilikuwa ni miaka kama mia tatu tu baada ya kuonekana kwao katika fasihi ndipo imani ilipozuka kwamba walikuwa umwilisho. Ilikuwa baadaye sana zaidi bado kabla hawajaitwa umwilisho kamili wa Aliye Mkuu. Kwa habari ya Gautama, aliye Buddha, historia ni tofauti kidogo. Alikuwa mmoja wa viongozi wakuu kabisa wa dini ambao ulimwengu umepata kuwaona. Sehemu kubwa ya jamii ya wanadamu bado huchota msukumo wao wa kidini kutoka kwake. Lakini mfumo wake uliyapinga kwa uthabiti mawazo yaliyo nyuma ya umwilisho. Kujifikiri mwenyewe kuwa mungu aliyefanyika mwili kungemchukiza; na ilikuwa angalau miaka mia tano baada ya kifo chake kabla wafuasi wake hawajathubutu kulihusisha jina lake na fundisho la Mungu mmoja aliye hai. Ni juu ya msingi wa fundisho la namna hiyo tu wazo la umwilisho liliwezekana. Gautama
+
+{424}
+
+alikuwa amekufa kwa miaka mia tano kabla hajaitwa avatara. Hivyo kila hadithi ya Kihindi ya umwilisho ni hekaya.
+
+Uhindu wa kifalsafa hautegemei historia: haidhuru mawazo yalielezwa kwanza lini au na nani, yanadumisha thamani yake ya ndani. Wahindu wanautambua kwa ukali ukweli huu na mara nyingi huurejelea. Lakini kanuni hiyo haihusu imani ya umwilisho: kiini chenyewe cha fundisho hilo ni kuonekana kwa Mungu katika historia ya wanadamu. Kama tulivyoona, nguvu ambayo fundisho hilo linayo juu ya moyo wa Kihindu huchipuka kutoka imani kwamba katika nyakati fulani dhahiri Mungu alizaliwa, aliishi, na kufa kama mwanadamu katika India.
+
+Kwa hiyo, kwa kuwa kila umwilisho mmoja wa Kihindu ni wa kihekaya kabisa, fundisho hilo linakufa, na bila kuepukika litapita. Mabadiliko ambayo limeyapitia katika akili zilizosoma katika nusu karne iliyopita ni dalili za hali yake ya kufa.
+
+Wala Mhindu mzalendo hawezi kutamani fundisho hilo lidumu. Hawezi kutaka maskini wa watu walishwe hadithi za miungu. Taifa lenye nguvu la Kihindi haliwezi kamwe kukuzwa kwa chakula cha namna hiyo.
+
+C. Ni roho ya Magharibi iliyoyaleta mabadiliko haya katika fundisho la umwilisho. Namna mbili za mvuto wa Magharibi zimekuwa zikitenda hasa katika sehemu hii ya Uhindu. Kwanza, hisia ya historia imewashika watu wenye utamaduni zaidi, na imewaongoza kuuchunguza ukuaji wa Uhindu kwa uwazi na bila kuficha. Kwa hiyo, wengine wameonekana wakikiri kwamba hadithi za umwilisho ni za kihekaya. Lakini walio wengi hawasemi lolote juu ya habari hiyo, au, kama Bankim Chandra Chatterji, hujaribu kujisadikisha wenyewe na wengine kwamba mtu-mungu Krishna ni wa kihistoria. Pili, kuonyeshwa kwa Yesu wa kihistoria kumeleta matokeo makubwa sana. Nafasi yake ya hakika katika historia ya ulimwengu, madai yake binafsi, mvuto wake wa nafsi usio na mipaka, na mshiko wa kihistoria wa Agano Jipya vimethibitika kuwa na nguvu sana katika kuiamsha akili ya Kihindu.
+
+D. Kwa upande mwingine, kukubaliwa kwa hadithi hizi za umwilisho na umati mkubwa hivyo wa watu wa India na wa Asia ya Mashariki kuna maana zaidi, tunapotambua jinsi
+
+{425}
+
+zisivyo na msingi. Ni ya kina jinsi gani na yenye nguvu jinsi gani silika ambayo hadithi hizi za kihekaya ni mwitikio wake! Silika ya kumtaka Mungu aliye hai bila shaka ndiyo ya kina zaidi na yenye kusisitiza zaidi ya uwezo wetu wote wa asili wa kidini; lakini, ni wazi, miongoni mwa zile zinazofuata hakuna iliyo hai zaidi au yenye nguvu zaidi kuliko shauku ya kumtaka Mungu aliyedhihirishwa katika mwili.
+
+E. Lakini swali sasa linazuka, Ikiwa avatara wote ni wa kihekaya, Wahindu wafanye nini? Je! waliache tu fundisho hilo na kuendelea bila hilo? Nafasi kubwa ambayo limeishika katika Uhindu kwa zaidi ya miaka elfu mbili inaonyesha jinsi roho ya kidini ya Kihindu inavyolithamini sana wazo la MUNGU PAMOJA NASI. Kuliachilia kungekuwa kukiri, si tu kwamba akili ya Kihindu iliidhania hekaya kuwa historia, bali kwamba imekosea kwa uzito katika mojawapo ya utambuzi wake mkuu wa kidini. Ikiwa hatuwezi kuitumaini roho ya Kihindu katika jambo kubwa kama hili, tunaweza kuitumaini katika nini?
+
+F. Mtazamo wa Kikristo una mashaka machache zaidi sana. Mtu anayemkubali Yesu kuwa Mwana wa Mungu aliyefanyika mwili hakika anakiri kwamba akili ya Kihindu imezidhania hekaya za Rama na Krishna kuwa historia; lakini anashikilia kwamba roho ya Kihindu ilikuwa sahihi kumtafuta Mungu aliyedhihirishwa katika mwili. Je! huu si lazima uwe msimamo wa mzalendo wa kweli wa Kihindi? Kwa uaminifu kwa kweli hawezi ila kukiri kwamba hadithi za umwilisho ni za kihekaya; lakini, ikiwa anahisi tumaini lolote katika uwezo wa kiroho wa watu wake, atatarajia kuona katika historia ya wanadamu kushuka halisi kwa kimungu katika maisha ya wanadamu. Hivyo Yesu, ambaye mafundisho yake yanayavika taji kwa ajabu sana mawazo ya Uhindu, anahitajika kuipa imani ya Kihindu katika umwilisho uthabiti na uhalisi. Bila Yeye, ni lazima ipite kama jengo lisilo na msingi la maono.
+
+G. Lakini je! Wakristo wana msingi wowote wa busara wa kumwomba Mhindu amkubali Yesu kuwa Mwana wa Mungu aliyefanyika mwili? Mistari ifuatayo ya fikira yaweza kuileta misingi ya usadikisho wa Kikristo mbele ya msomaji.
+
+1. Wale waliomjua Yesu vizuri zaidi walitangaza kwamba ndani yake walikuwa wamemwona Mungu akifunuliwa. Agano Jipya lote ni
+
+{426}
+
+ushahidi wa kile walichokifikiri na jinsi imani yao ilivyokuwa na nguvu. Hiki ndicho anachokisema mwanahistoria wa kisasa juu ya jambo hilo:
+
+> Ni wapi katika historia ya wanadamu tunaweza kupata kitu chochote kinachofanana na hiki, kwamba watu waliokuwa wamekula na kunywa pamoja na Bwana wao wamtukuze, si tu kama mfunuaji wa Mungu, bali kama Mkuu wa uzima, kama Mkombozi na Hakimu wa ulimwengu, kama nguvu iliyo hai ya kuwepo kwake, na kwamba kwaya ya Wayahudi na watu wa Mataifa, Wagiriki na Washenzi, wenye hekima na wapumbavu, pamoja nao wakiri mara moja kwamba kutoka katika utimilifu wa mtu huyu mmoja wamepokea neema juu ya neema? [1]
+
+2. Historia yote ya mvuto wa Kikristo ulimwenguni inathibitisha kwa kukata maneno kwamba kweli ya Kikristo huzaa matokeo yake ya pekee juu ya jumuiya pale tu Yesu anapotambuliwa kuwa Mwana wa Mungu. Imani ya Waunitari ni mmea mzuri, lakini daima ni mgonjwa. Wahindu wana somo la kuonekana mbele ya macho yao katika nguvu ya Kanisa la Kikristo ikilinganishwa na udhaifu wa Brahma Samaj.
+
+3. Tunapoyageukia mafundisho ya Yesu, kama tulivyopokezwa katika Injili na wanafunzi wake, tunaona si tu kwamba Yesu anajiita Mwana wa Mungu, bali kwamba mafundisho yake tangu mwanzo hadi mwisho yamelowa mawazo ambayo yangeweza kushikwa tu na akili iliyojiona kuwa na mamlaka ya kimungu.
+
+(a) Yesu anawaita wasikilizaji wake wajitoe binafsi kwake Yeye, watii kikamilifu, wakiri hadharani utii wao kwake, wawe tayari kuteswa au hata kufa kwa ajili yake:
+
+> Apendaye baba au mama kuliko mimi, hanistahili; wala apendaye mwana au binti kuliko mimi, hanistahili. Wala mtu asiyechukua msalaba wake akanifuata, hanistahili. Mwenye kuiona nafsi yake ataipoteza; naye mwenye kuipoteza nafsi yake kwa ajili yangu ataiona. [2]
+
+> Na kwa nini mnaniita Bwana, Bwana, walakini hamyatendi nisemayo? [3]
+
+> Basi, kila mtu atakayenikiri mbele ya watu, nami nitamkiri mbele za Baba yangu aliye mbinguni. [4]
+
+[1] Harnack, History of Dogma, i. 76.
+
+[2] Mt. 10, 37-39. [3] Luka 6, 46. [4] Mt. 10, 32.
+
+{427}
+
+> Heri ninyi watu watakapowashutumu, na kuwaudhi na kuwanenea kila neno baya kwa uongo, kwa ajili yangu. [1]
+
+Pia alijiweka mbele kuwa kielelezo tunachopaswa kukiiga:
+
+> Njoni kwangu, ninyi nyote msumbukao na wenye kulemewa na mizigo, nami nitawapumzisha. Jitieni nira yangu, mjifunze kwangu; kwa kuwa mimi ni mpole na mnyenyekevu wa moyo; nanyi mtapata raha nafsini mwenu. [2]
+
+Basi jambo la ajabu ni kwamba watu wamegundua kwamba, ili kuishi maisha ya namna ambayo Yesu anatuita tuyaishi, ni lazima si tu kuyasikiliza mafundisho yake kwa uangalifu, bali kujitoa kwake kama Bwana kwa njia ileile hasa ambayo maandiko ya hapo juu yanaiagiza. Dai la Yesu kwamba tumpe utii kamili linathibitishwa kuwa jambo sahihi kidini, katika uzoefu wa Kikristo. Hiki ndicho anachokisema Harnack:
+
+> Injili yaweza kushikwa na kukamatwa kwa uthabiti tu kwa kujitoa nafsi kwa imani kwa nafsi ya Kristo. [3]
+
+James Drummond, mmoja wa waandishi wakuu wa Kiunitari wa miaka ya karibuni, asema:
+
+> Yesu ni, kwa moyo umpendao, “roho yenye kuhuisha,” mmoja anayeyaunda maisha ya ndani, na kuyajaza nguvu tele. [4]
+
+Ni nini kilichomo katika uhusiano huu wa ajabu wa kiroho kati ya Kristo na nafsi?
+
+(b) Hilo ndilo hasa swali ambalo Yesu Mwenyewe analiuliza. Hajitwishi juu yetu, bali huwa mtumishi na msaidizi wetu, akitufanyia zaidi kadiri tunavyojitoa kwake kikamilifu zaidi. Kisha humwuliza kila mmoja wetu katika utulivu wa moyo wake mwenyewe swali alilowauliza wanafunzi wake,
+
+> Nanyi mwaninena mimi kuwa ni nani? [5]
+
+(c) Tunapomfahamu Yesu kwa mara ya kwanza, moja ya
+
+[1] Mt. 5, 11. [2] Mt. 11, 28-29.
+
+[3] Dogmengeschichte, iii. 69. Nukuu hii nimeipata kwa Mackintosh, Person of Jesus Christ, 347.
+
+[4] Studies in Christian Doctrine, 291. Tazama Mackintosh, 340. [5] Mt. 16, 15.
+
+{428}
+
+mambo yanayotutatanisha zaidi ni ukweli kwamba kwa kawaida hujiita Mwana wa Adamu. Uchunguzi wa makini unafunua kwamba alijifikiri kuwa kichwa cha jamii ya wanadamu, na kwamba alijihisi kuwa na uhusiano wa moja kwa moja na kila mwanamume, mwanamke, na mtoto. [1] Aliamini kwamba kila mtu alimhitaji Yeye:
+
+> Naye heri awaye yote asiyechukizwa nami. [2]
+
+Kama Mwana wa Adamu, aliamini kwamba alikuwa na mamlaka duniani ya kusamehe dhambi. [3] Mwishowe, alisadiki kwamba, kama Mwana wa Adamu, ni lazima afe kwa ajili ya wanadamu:
+
+> Kwa maana Mwana wa Adamu naye hakuja kutumikiwa, bali kutumika, na kutoa nafsi yake iwe fidia ya wengi. [4]
+
+(d) Akihisi kwa ukali hivyo kwamba watu wote walihitaji mafundisho yake na msaada wake, alisema kwamba wanafunzi wake, ambao aliwakabidhi kuiendeleza kazi yake, walishika nafasi ya wajibu mkubwa kabisa kwa habari ya watu wote; na aliwahimiza kwa njia nzito kabisa waitimize:
+
+> Ninyi ni chumvi ya dunia. [5]
+
+> Ninyi ni nuru ya ulimwengu. [6]
+
+> Basi, enendeni, mkawafanye mataifa yote kuwa wanafunzi. [7]
+
+(e) Kwa kuwa Yesu alifikiri hivi juu ya maisha yake na kazi yake, hatushangai kuona kwamba, kwa habari ya watu wa Kiyahudi, alijiita Masihi, na alisema kwamba alikuwa amekuja kuuingiza Ufalme wa Mungu. Alipohukumiwa na Baraza la Wayahudi, Mkuu wa baraza alimwuliza waziwazi swali hilo. Kwa kujibu alijitangaza kuwa Masihi; na, mwishowe, alijiacha asulubiwe kuliko kuliacha dai hilo.
+
+(f) Kwa habari ya Mungu Baba, Yesu alijiita Mwana, na alithibitisha kwamba Yeye peke yake aliweza kumfunua Baba:
+
+> Nimekabidhiwa vyote na Baba yangu, wala hakuna
+
+[1] Mt. 25, 40-45. [2] Mt. 11, 6. [3] Marko 2, 10.
+
+[4] Marko 10, 45. [5] Mt. 5, 13. [6] Mt. 5, 14.
+
+[7] Mt. 28, 19.
+
+{429}
+
+> amjuaye Mwana ni nani, ila Baba; wala amjuaye Baba ni nani, ila Mwana, na ye yote ambaye Mwana apenda kumfunulia. [1]
+
+Hii, kwa namna fupi kabisa na rahisi kabisa, ndiyo misingi ya usadikisho wa Kikristo kwamba Yesu ni Mwana wa Mungu aliyefanyika mwili. Hatuzungumzi juu ya kuthibitisha kwamba Yeye ni Mwana. Kama mambo yote ya kina kabisa ya dini, hili ni jambo la utambuzi wa kimaadili na wa kiroho, si la uthibitisho wa kimantiki. Yesu huja kwa kila Mhindu aliyesoma leo, na kusema, “Katika nuru ya historia yote ya Uhindu, ya historia ya ulimwengu, ya mafundisho yangu, ya Msalaba wangu, ya uzoefu wako mwenyewe wa kidini, wewe waninena mimi kuwa ni nani?”
+
+IV. Aya zifuatazo zimekusudiwa kuutia nuru uhusiano ambao Kristo wa kihistoria anao na umwilisho wa kihekaya wa India.
+
+Washairi waliimba juu ya avatara, na watakatifu wa shule nyingi waliwatafakari, mpaka picha ya pamoja ilipochukua umbo dhahiri na kuwa kielelezo cha taifa; hivyo kwamba sifa kuu zinapatikana katika Krishna wa Gita, Buddha wa Saddharma Pundarika, Rama wa Tulsi Das, na hata katika wazo la Manikka Vachakar la kudhihirika mara nyingi kwa Siva.
+
+A. Wazo la katikati la fundisho hilo ni hili, kwamba Mungu alifanyika mwanadamu, alizaliwa, aliishi, na kufa akiwa mwanadamu. Hapa, kama tulivyoona, ndipo ilipo nguvu halisi ya harakati nzima juu ya akili na moyo wa India na wa nchi nyingine zilizoikubali. Kuna vifungu vingi katika vitabu vinavyoeleza hisia ya mshangao ambayo imani hiyo huiumba, na kuabudu kwa unyenyekevu kunakoamshwa nayo. Hivyo, kwa mujibu wa Gita, Krishna alipomwonyesha Arjuna umbo lake lipitalo yote, huyu wa pili alilipuka kwa wimbo wa sifa za kuabudu, ambao tunanukuu beti chache zake:
+
+> Salamu, salamu Kwako! mara elfu salamu zote!
+> Salamu Kwako! tena, tena salamu zote!
+> Usiye na mipaka kwa uwezo, usiyepimika kwa nguvu,
+> Wewe wavishika vyote: basi Wewe Mwenyewe ndiwe Vyote.
+
+[1] Luka 10, 22.
+
+{430}
+
+> Ikiwa, nikikudhania kuwa rafiki tu, kwa kusisitiza,
+> Ewe Krishna! au Ewe Yadava! Ewe rafiki!
+> niliita, nisijue ukuu wako,
+> na nisiyejali katika mapenzi ya upendo wangu;
+
+> Ikiwa kwa mzaha nilikuonyesha kukosa heshima,
+> katika mchezo, tukipumzika, tukiketi au katika milo,
+> peke yetu, Ewe Usiye na dhambi, au pamoja na rafiki zangu,
+> nisamehe kosa langu, Ewe Usiye na mipaka.
+
+> Kwa hiyo naanguka mbele zako; kwa mwili wangu
+> naabudu kama ipasavyo; unibariki Wewe.
+> Kama baba na mwana, kama rafiki na rafiki,
+> kama mpenzi na mpendwa, nivumilie. [1]
+
+Tunauona mvuto wa hisia hizohizo katika upendo wenye shauku wa Wahindu kwa mtoto mchanga Krishna na sanamu zisizohesabika za mvulana mdogo anayetambaa zinazopatikana katika nyumba za Kihindi kote nchini. Vivyo hivyo Tulsi Das amejaa kicho cha mshangao kwa unyenyekevu na kujishusha kwa Rama katika kuzaliwa mwanadamu; na Manikka Vachakar haachi kamwe kumimina sifa zake kwa Siva kwa ajili ya upendo na kujinyenyekeza kwa kudhihirika kwake.
+
+Hata hivyo, kwa habari ya kila umwilisho wa Kihindi, ubinadamu uliochukuliwa na mungu si halisi. Mwili wake wa kibinadamu ni vazi la kujificha tu; udhaifu wake wa kibinadamu na hisia zake ni za kuigiza; mipaka yake ni ya kujifanya tu. Utukufu wa Aliye Mkuu haufifishwi karibu hata kidogo na vazi la matope la mwili wa kibinadamu ambalo kwa muda Mwigizaji mkuu anajivika. Kwa Mhindu chochote zaidi ya hapa kingeonekana kisichomstahili Aliye Juu Sana. Kamwe hakuna wazo kwamba Mungu aliyefanyika mwili alifungwa na hali za kibinadamu au aliwekewa mipaka ya uwezo wa asili ya kibinadamu. Katika Gita mkazo wote umewekwa juu ya uungu wa Krishna: ana umbo linalofanana na la mwanadamu, lakini kamwe hafikiriwi kuwa mwanadamu wa kweli. Daima yeye ni mungu aliyefichika katika umbo linaloonekana kuwa la kibinadamu.
+
+Tunakutana na mawazo hayohayo juu ya Gautama katika Saddharma Pundarika. Kila kitu anachokifanya ni lila, mchezo.
+
+[1] xi. 39-44. Tafsiri ya Bi. Besant.
+
+{431}
+
+Kuja kwake duniani na kupita kwake kwenda Nirvana ni kujifanya kutupu: anabaki wakati wote juu ya Gridhrakuta. Kifo chake ni mbinu tu, njia ya kufaa, kipande cha udanganyifu, kilicho cha lazima kwa wema wa watu.
+
+Semi kama hizo hutumiwa na Manikka Vachakar juu ya Siva. Utendaji wake wote, iwe katika ulimwengu au katika nafsi, ni mchezo tu, lila. Unafananishwa na dansi yake. Kudhihirika kwake kote ni udanganyifu. Huitwa daima Mdanganyi mkuu. Huonekana na kufanya kazi kama kibarua, kama mtunza farasi, na kwa njia nyingine mbalimbali; lakini katika kila nafasi ni mungu anayejichezea: hakuna taabu ya kibinadamu, hakuna uzoefu wa kweli wa kibinadamu.
+
+Maneno hayohayo yanaonekana tena katika Tulsi Das. Yote anayoyafanya Rama ni mchezo. Yeye ni mwigizaji; ndiye bwana mkuu wa yasiyo halisi; daima hutumia nguvu yake ya udanganyifu na ya kiini macho. Hujifanya kuhisi maumivu, huzuni, mshangao, au furaha, lakini yote ni maigizo tu:
+
+> Kwa ajili ya watu wake waaminifu, Mungu mwenyewe, bwana wetu Rama, amefanyika mwili kama mfalme na kwa utakaso wetu mkuu ameishi kana kwamba ni maisha ya mtu yeyote wa kawaida. Kama vile mwigizaji katika mwendo wa maonyesho yake anavyochukua mavazi mbalimbali na kuonyesha tabia tofauti, lakini yeye mwenyewe hubaki yuleyule; ndivyo, Garuda, ulivyo mchezo wa Rama, mshangao kwa mapepo, lakini furaha kwa waaminifu. [1]
+
+Hata hivyo, kwa habari ya Yesu, kinyume chake kabisa ndiyo kweli. Alikuwa mwanadamu kwa kweli. Hakuwa mwigizaji, wala mcheza kiini macho. Yote yalikuwa halisi tangu mwanzo hadi mwisho. Alizaliwa mtoto mchanga asiye na msaada na alikua katika maarifa kama alivyokua katika mwili. [2] Akiwa mtoto mchanga, hakuwa na nguvu za kimungu za kumwonyesha mama aliyetishika, kama Rama katika shairi la Tulsi Das. [3] Kufikia umri wa miaka kumi na miwili, alimjua na kumpenda Baba yake wa mbinguni, lakini alikuwa akiwatii wazazi wake. [4] Alifundishwa kazi ya useremala, [5] na alifanya kazi ngumu kwenye meza ya kazi, akijipatia mkate Yeye mwenyewe, mama yake, na wengine kwa jasho la uso wake. Hakukuwa na nguvu ya kimungu iliyotumiwa
+
+[1] Growse, 533. [2] Luka 2, 40. [3] Growse, 96-97.
+
+[4] Luka 2, 41-51. [5] Marko 6, 3.
+
+{432}
+
+kuirahisisha kazi yake. Haikuwa dakika chache za taabu ya kujifanya, kama ukibarua wa Siva. Alitengeneza nira na majembe ya kukokotwa na vitu kama hivyo, mpaka alipokuwa na umri wa miaka thelathini, [1] hivyo akiipa heshima na kuitakasa kazi yote ya mikono kwa ajili ya mwanadamu.
+
+Katika maisha yake yote ya hadharani alibaki mwanadamu halisi, ndugu yetu, akiishi maisha yetu ya kawaida ya kibinadamu chini ya vizuizi na mipaka yote inayotufinya na kutufungia ndani. Hakuwa na makao, [2] aliteswa na kiu, [3] na njaa, [4] na uchovu. [5] Maarifa yake yalikuwa na mipaka: mara nyingi aliomba habari, bila kujifanya kamwe kuwa hajui, na angalau mara moja alisema hakujua. [6] Alipewa nguvu za miujiza kwa ajili ya kazi yake, lakini daima zilitumiwa kuwasaidia wengine, si hata mara moja kwa ajili yake mwenyewe, si hata katika njaa iliyofuata mfungo wa siku arobaini, [7] si hata katika maumivu makali ya kusulubiwa. [8] Jina alilolipenda zaidi kwa ajili yake mwenyewe lilikuwa “Mwana wa Adamu.” Ndiyo fahari ya Mwana wa Adamu kwamba alishiriki taabu yote, huzuni na mateso ya ndugu zake wa kiume na wa kike wa jamii ya wanadamu. [9]
+
+Hapa tunafika mahali ambapo tofauti kati ya kielelezo cha Kihindu cha umwilisho na Kristo iko katika ukubwa wake wa mwisho. “Yesu awezaje kuwa wa kimungu, kwa kuwa alisulubiwa? Kama angekuwa wa kimungu, angeweza kwa urahisi kuwashinda wauaji wake. Mungu hawezi kushindwa na mwanadamu.” Kwa namna hiyo Wahindu wengi wametoa hoja. Wayahudi waliosimama kuuzunguka Msalaba walitoa hoja vivyo hivyo:
+
+> Basi ilikuwa saa tatu, nao wakamsulibisha. Palikuwa na anwani ya mashitaka yake iliyoandikwa juu, MFALME WA WAYAHUDI. Na pamoja naye walisulibisha wanyang'anyi wawili, mmoja mkono wake wa kuume, na mmoja mkono wake wa kushoto. Nao waliokuwa wakipita njiani wakamtukana, wakitikisa-tikisa vichwa vyao, wakisema, Ahaa! Ewe mwenye kulivunja hekalu na kulijenga katika siku tatu, jiponye nafsi yako, ushuke msalabani. Kadhalika na wakuu wa makuhani wakamdhihaki wao kwa wao, pamoja na waandishi, wakisema, Aliponya wengine; hawezi kujiponya mwenyewe. Kristo, mfalme wa Israeli, na ashuke sasa msalabani tupate kuona na kuamini. [10]
+
+[1] Luka 3, 23. [2] Mt. 8, 20. [3] Yohana 4, 7.
+
+[4] Mt. 4, 2. [5] Yohana 4, 6. [6] Mt. 24, 36. [7] Mt. 4, 4.
+
+[8] Mt. 27, 39-44. [9] Ebr. 2, 14-18. [10] Marko 15, 25-32.
+
+{433}
+
+Lakini je! si dhahiri kwamba, ikiwa Yesu alikuja duniani awe Mwokozi, ulikuwa wajibu wake kuwaokoa wengine, si Yeye mwenyewe? Siri ya ndani kabisa ya njia ya Kristo ni hii, kwamba anajitoa mwenyewe katika dhabihu ya nafsi ili kumvuta mwenye dhambi arudi kwa Mungu. Kusulubiwa ni onyesho la mwisho tu mbele ya ulimwengu wote la kile kilichokuwa kikiendelea katika maisha ya Yesu tangu mwanzo:
+
+> Kama vile Mwana wa Adamu asivyokuja kutumikiwa, bali kutumika, na kutoa nafsi yake iwe fidia ya wengi. [1]
+
+Mhindu mcha Mungu labda atashangazwa sana na wazo la Aliyefanyika mwili kuwa mwanadamu kwa kweli; kwa maana linasimama mbali sana na mawazo ya Kihindu. Lakini hapa, katika siri ya katikati ya Neno aliyefanyika mwili na Mwana pekee na mpendwa aliyejitoa nafsi yake Msalabani, ndipo ulipo moyo wenyewe wa imani ya Kikristo, chemchemi yenyewe ya maisha ya Kikristo.
+
+Silika ya kidini ya Kihindi ilibashiri kwamba Mungu angefanyika mwanadamu, lakini haikuvitambua vilindi vya unyenyekevu wa kimungu na dhabihu ya nafsi. Wazo kuu ni sahihi, lakini utekelezaji wa undani umeshindwa. Hata katika ubora wake wa juu umwilisho wa Kihindu si umwilisho wa kweli; Mungu anaonekana tu kufanyika mwanadamu. Hata kama waandishi fulani wanaufikiri mwili wa kibinadamu kuwa halisi, Mungu hakufanyika mwanadamu, bali anaonekana tu ndani ya ganda la kibinadamu. Katika Kristo, kwa upande mwingine, Mwana wa Mungu kweli anafanyika mwanadamu, anashiriki maumivu yetu na huzuni zetu, majaribu yetu na magumu yetu ya kimaadili, na anaishi chini ya hali zilezile kama sisi. Hivyo, Yesu anaitimiza fikira ya Kihindi. Yeye ndiye uhalisi wa kielelezo cha Kihindi; lakini katika hili, kama katika kila jambo lingine, uhalisi uliotumwa na Mungu ni bora zaidi sana na wa ajabu zaidi kuliko mawazo ya mwanadamu.
+
+B. Tabia ya Aliyefanyika mwili inaelezwa kwa undani mwingi katika baadhi ya vitabu, na inahesabiwa na Wahindu wa kisasa kuwa jambo la umuhimu mkubwa. Ina pande mbili.
+
+[1] Mt. 20, 28.
+
+{434}
+
+(a) Wazo kwamba Aliyefanyika mwili awe kielelezo kwa watu halitokei karibu kabisa katika fasihi. Hata hivyo kwa karne nyingi Ramayana ya Valmiki imetumiwa kama kioo cha tabia, Rama akihesabiwa kuwa mtu na mume bora, na Sita kuwa mke bora. Watu wa Kihindu wana bahati njema kuwa na kipande hiki cha fasihi. Rama na mkewe mwaminifu kweli ni mifano mizuri na yenye afya ya maisha ya Kihindu. Watu wa kila mbari watawastaajabia kwa moyo wote. Hata hivyo haingekuwa busara kuwafikiri kuwa wanaweza kuwa na mvuto wowote mzito wa kimaadili juu ya ulimwengu. Wao ni Wahindu wema; na kuna mengi matukufu na yenye msaada katika tabia zao; lakini hawako mbele ya maisha ya wanadamu. Ni lazima pia kuangalia kwamba ni sehemu ya asili ya shairi hilo, ambayo ndani yake Rama na Sita bado ni wahusika wa kibinadamu tu, iliyothibitika kuwa na matunda kwa habari hii.
+
+Tangu wakati Rama na Krishna walipofikiriwa kuwa Uungu uliofanyika mwili, hakuna tena wazo lolote kwamba maisha yao ya duniani yaweza kuwapa watu mifano ya kimaadili. Hiyo ndiyo sababu Gita haisemi neno juu ya maisha ya duniani ya Krishna zaidi ya kile kilichomo katika hali yenyewe. Kama tungetaka kuchunguza tabia na mwenendo unaohesabiwa kuwa wake katika fasihi, ingetupasa kuigeukia Mahabharata na Purana; na huko vifaa ni kinyume kabisa cha kuleta matumaini. Kwa bahati njema, tumeepushwa na taabu ya kuvishughulikia; kwa maana Bhagavata Purana, mojawapo ya mamlaka makuu ya wafuasi wa Krishna, inatuonya kwa njia nzito kabisa kwamba watu wasiige kwa vyovyote matendo ya miungu. Tulsi Das anakubaliana kikamilifu na hukumu hii. Vifungu vyote viwili vimekwisha kunukuliwa. [1]
+
+Licha ya onyo hili zito, Mhindu wa kisasa, aliyeamshwa kushindana na msimamo wa Kikristo kwa Kristo, ameandika kazi iitwayo The Imitation of Srikrishna. Ni kitabu cha masomo ya kila siku, chenye dondoo kutoka Gita, Mahabharata, na kitabu kilekile kinachoulaani uigaji wa namna hiyo, Bhagavata Purana.
+
+[1] Juu, kur. 394-395.
+
+{435}
+
+Ili kuepuka kutoelewana, twaweza kuonyesha kwamba katika Bhagavadgita tendo lisilo tendo la Krishna-Brahman apitaye yote limewekwa mbele kama kielelezo cha karma-yoga kwa watu kukifuata. Hata hivyo, hili si tendo la Aliyefanyika mwili.
+
+(b) Lakini tabia na maisha ya Aliyefanyika mwili kila mahali vinahesabiwa kuwa ufunuo wa Brahman asiyejulikana, awe anafasiriwa kuwa mwenye nafsi au asiye na nafsi. Mistari mikuu ya tabia hii inaelezwa katika vitabu mbalimbali kwa makubaliano makubwa.
+
+Sifa yake iliyo dhahiri zaidi ni uchezaji: amejaa mchezo, hila, na kujifanya. Nguvu yake ya kiini macho humwezesha kufanya lolote na kuonekana kwa sura yoyote. Mtu hajui kamwe atafanya nini baadaye. Kwa njia hii hadithi zote za zamani za miungu, zilizokuwa zikienea juu ya Siva, Vishnu, Rama, na Krishna kabla ya kuzuka kwa fundisho la umwilisho na la kudhihirika kwa umbo la kibinadamu, zimehifadhiwa, na hutumiwa kuipa tabia hiyo utofauti na maisha hayo matukio. Inayofuata kwa umuhimu ni kutojali kwake. Ana hisia ileile kwa kila kiumbe aliyezaliwa. Ni mwema kwa waovu kama kwa wema. Gita yasema hapendi wala hachukii. Ingawa daima yuko katika utendaji, utendaji wake si tendo lenye kusudi, bali ni mchezo tu. Kwa hiyo daima yuko katika amani. Mpaka hapa tabia hiyo ni ileile hasa inayohesabiwa kuwa ya Atman katika Upanishad.
+
+Lakini, pale Mungu anapofikiriwa kuwa mwenye nafsi, sifa nyingine huonekana katika tabia ya Aliyefanyika mwili. Ana huruma kwa wote, na yuko tayari kutoa neema yake kwa wale wanaomwonyesha kujitoa. Yeye ni kimbilio lao, rafiki, na mfariji; na yuko tayari kuwafungua kutoka dhambini. Tangu wakati wa washairi-watakatifu wa Kitamil Aliyefanyika mwili daima husemwa kuwa mungu wa upendo. Kwa hiyo kauli ya Gita iliyonukuliwa hapo juu hairudiwi. Manikka Vachakar mara nyingi anasisitiza unyenyekevu wa Siva, na Tulsi Das anafikiri vivyo hivyo juu ya Rama. Mwishowe, Manikka anasema juu ya Siva kuwa aliteswa kwa ajili ya watu, na Tulsi Das naye anayakazia mateso ya Rama.
+
+Ni jambo la kustaajabisha sana kwamba sifa bainifu
+
+{436}
+
+za kielelezo kizuri kabisa cha kimaadili kilichowahi kuumbwa katika India, yaani, kielelezo cha watawa wa kujitesa, ambacho tumekwisha kukishughulikia, hazikuhesabiwa kamwe kuwa za Aliyefanyika mwili. Kuukana ulimwengu, kujificha nafsi, upole, unyenyekevu, msamaha, na ustahimilivu vilikuwa alama za mtawa, lakini havikufikiriwa kuwa sifa za avatara, sababu ikiwa ni kwamba daima alikuwa wa kimungu katika vazi la kibinadamu, kamwe si mwanadamu halisi.
+
+Sasa tunageuka kutoka kazi hizi za ajabu za ubunifu ya kidini ya Kihindu hadi kwenye tabia ya Yesu wa kihistoria.
+
+(1) Kwa kuwa alikuwa mwanadamu kwa kweli, tabia yake ni ya kibinadamu kwa halisi. Tunautazama ukuaji wa asili yake ya kimaadili; na tunatambua ndani yake mkazo na mapambano yote ambayo sisi wenyewe tunayapitia. Tabia yake ilikua kidogo kidogo hadi ukomavu. Alipaswa kupigana kwenda juu dhidi ya majaribu, kama vile tunavyopaswa sisi; ila tu hakujitoa kamwe, bali alijilinda huru na dhambi yote. Alimtegemea Baba yake kama watu wa kawaida wanavyomtegemea. Hili linaonekana kabisa tunapoyachunguza maisha yake ya sala. Alijitahidi kujifunza na kuyafanya mapenzi ya Baba yake, akiutiisha moyo wa kibinadamu, ulioelekea kuasi dhidi ya jaribio la kutisha alilopaswa kulipitia. Alisali usiku kucha, na kumlilia Baba yake kwa machozi na mishindano mikuu ya roho. Katika kupigana na majaribu na kustahimili mateso alijifunza utii, na akaupata ukamilifu wa kimo kamili cha kimaadili.
+
+(2) Jambo lisilo la kawaida zaidi juu ya tabia yake ni hili, kwamba Yeye, ambaye ndani yake kielelezo cha kimaadili kilikuwa cha juu sana na chenye kudai sana, aliyeijua dhambi kikamilifu kiasi cha kuichukia kabisa, aliyedai toba, na kuwaleta wengi hivyo kwake, hataji kamwe utambuzi wowote wa dhambi, haonyeshi kamwe dalili ndogo kabisa ya toba au maungamo. Ni wazi alikuwa muujiza ule mkuu kuliko yote, nafsi isiyo na dhambi. Katika utoto, ujana, na utu uzima aliishi karibu sana na Baba yake hata akatunzwa safi kabisa. Ni hili zaidi ya mambo yote linalomtenga na watu wakuu kabisa. Yeye peke yake alikuwa hana doa kabisa. Ndani yake kielelezo cha kimaadili kilitimizwa. Yeye ni mzuri kuliko wanadamu wote, naam, ni mzuri kabisa kabisa. Watu wa mataifa yote
+
+{437}
+
+wametambua kwamba tabia ya Yesu ni kamilifu, kwamba hakuna tofauti kati ya mafundisho yake na maisha yake.
+
+(3) Basi, kwa kuwa Yesu aliishi kwa kadiri ya kielelezo cha juu kabisa cha kimaadili kilichowahi kufikiriwa na mwanadamu, Yeye ndiye mfano wa juu kabisa kwetu. Ndani yake tunaona kile tunachopaswa kuwa. Yeye ni mfano wetu wa kidini na vilevile wa kimaadili; kwa maana, akiwa mwanadamu wa kweli, aliishi kwa sala, kumtegemea Mungu na ibada, kama sisi. Wasomaji watatambua jinsi isivyowezekana kuunda wazo kama hili kwa habari ya umwilisho wa Uhindu.
+
+(4) Lakini, kwa kuwa Yesu alionyesha katika tabia na maisha kielelezo cha kimaadili katika kilele chake chenyewe, alikuwa pia ufunuo wa Mungu. Tunaposema kwamba Mungu ni wa kimaadili, tunamaanisha kwamba Yeye mwenyewe hujilinganisha na kipimo anachotuamuru tukiishi; lakini hakuna dini, isipokuwa Uyahudi na Ukristo, iliyokuwa na ujasiri wa kusema hili waziwazi. Ndio ujumbe wa Agano la Kale. Hupata maelezo ya dhahiri katika tabia ya Yesu, ambaye, akiwa ufunuo wa Baba, chapa ya nafsi ya Mungu mwenye haki, ndiye pia mfano kwa wanadamu.
+
+Ndani yake kielelezo cha Kihindi cha umwilisho kimetimizwa na zaidi. Mchoro wa tabia ya kimungu uliotolewa na waandishi Wahindu hapa umejazwa utukufu na uzuri ambao hawakuwahi kuuota. Na kile ambacho vitabu vya Kihindu vinakitangaza kuwa hakiwezekani, yaani, kwamba Aliyefanyika mwili awe kielelezo kwa watu, kilikamilishwa kwa hakika na Yesu. Katika kumfunua Baba, akawa Mfano wetu. Mambo makuu ya tabia yanayohesabiwa kuwa ya avatara yameinuliwa hadi utukufu ndani yake. Aliishi katika amani ya mikono ya Baba yake, na alitafuta kuwaongoza watu kwenye hiyohiyo. Kutojali kwa watu, ambako ndiko kielelezo cha Kihindi, ndani yake kumeinuliwa kuwa upendo ule kwa jamii ya wanadamu uliokuwa chemchemi kuu ya maisha yake. Unyenyekevu wake unapita mbali sana chochote kinachosimuliwa juu ya Siva. Huruma ilijionyesha katika taabu ya kila siku kwa ajili ya wagonjwa na wenye kuteseka. Tulsi Das na Manikka Vachakar wanawafanya mashujaa wao wastahimili mateso kwa ajili ya watu; lakini hakuna kitu katika mshairi yeyote kati yao cha kulinganishwa na Msalaba wa Kristo.
+
+(5) Lakini ajabu kusema, Yesu anakitimiza kielelezo cha Kihindi cha mtawa wa kujitesa
+
+{438}
+
+pia. Tofauti kuu kati yake na mtawa wa Kihindi ni kwamba hakutafuta mateso wala hakujiumiza mwenyewe. Kudhalilishwa, dharau, masingizio, dhihaka, aibu, kuachwa, usaliti, njaa, kiu, maumivu, mateso makali, kifo—vyote vilimjia katika mwendo wa juhudi yake ya kila siku ya kuwatumikia wanadamu. “Alidharauliwa na kukataliwa na watu; mtu wa huzuni nyingi, ajuaye sikitiko.” “Tazameni, mkaone kama kuna majonzi yo yote mfano wa majonzi yake.” Hata hivyo upole wote, unyenyekevu, na msamaha uliowekwa kuwa kielelezo kwa mtawa huonekana kwa hakika katika maisha yake ya kila siku, ukiwa zao la upendo uliomsukuma.
+
+C. Mungu aliyefanyika mwili wa Uhindu na Ubudha ni mwalimu mkuu.
+
+Upande huu wa kielelezo ni dhaifu sana katika fasihi yote inayomhusu Rama. Katika Ramayana ya Valmiki yeye si mwalimu kabisa; ndivyo ilivyo katika Rama Upanishad za baadaye; na katika Tulsi Das, ingawa hapa na pale hutoa shauri la kidini, halifikii karibu kuwa mafundisho.
+
+Mtu-mungu wa asili Krishna wa hatua ya pili ya Mahabharata naye si mwalimu: kazi yake ilikuwa kuyaangamiza mazimwi. Lakini katika Gita hali ni tofauti sana. Mungu hahitajiki tena kuiondolea dunia mapepo. Hitaji jipya limezuka: mfuasi wa kawaida wa Vishnu anahitaji theolojia ya kumwamini Mungu. Kwa hiyo Krishna anageuzwa kuwa guru wa shule ya Vedanta, na anafundisha elimu ya kale ya Upanishad, pamoja na nyongeza, kwamba yeye mwenyewe ni Brahman aliyefanyika mwili. Kwa hiyo anaitwa “Mwalimu wa ulimwengu, wa kuabudiwa na wa kuheshimiwa kabisa.” [1] Katika Saddharma Pundarika Gautama, akigeuzwa kuwa mungu aliyefanyika mwili, anafundisha kama alivyofanya hasa wakati wa maisha yake, ila tu ujumbe wake ni mpya. Labda ulikuwa mfano wa Krishna ulioongoza kwenye wazo kwamba Siva mara nyingi huonekana duniani kama guru. Manikka Vachakar anahesabia kuongoka kwake mwenyewe kudhihirika kwa namna hii.
+
+Gita imekuwa na mvuto usio wa kawaida katika India kwa
+
+[1] xi. 43.
+
+{439}
+
+angalau karne kumi na saba, na Saddharma Pundarika imekuwa na sehemu karibu kubwa vilevile katika China na Japani. Lakini, ingawa tunaziheshimu kazi zilizoigusa mioyo ya watu kwa kina hivyo, hatuwezi kuzisoma leo kama mafundisho ya Krishna na Gautama. Ni dada, watoto wa kipindi kilekile chenye mimba ya mambo makuu, lakini majina ya watu wakuu walioziandika hayajulikani kabisa.
+
+Katika Injili, kwa upande mwingine, tuna mafundisho yasiyo na shaka ya Yesu wa Nazareti. Kutoka kwake Ukristo ulikuja. Ndivyo Warumi wa kale wanavyotuambia, na Wayahudi, na vilevile wafuasi wake mwenyewe. Juu ya chanzo cha Ukristo hakuna shaka zaidi ya iliyopo juu ya chanzo cha dini ya Muhammad, cha Ubudha, au cha mfumo wa Ramanuja.
+
+Yesu anajifikiri kuwa ndiye Mwalimu wa ulimwengu. Anawaalika wote waje na kujifunza kwake. Anatoa matoleo yake kwa kila mtu. Wanafunzi wake ni chumvi ya dunia, na nuru ya ulimwengu, [1] na Injili yake itahubiriwa katika ulimwengu wote. [2] Hakuna mipaka ya kitaifa katika mafundisho yake. Anawafikiri watu wote kuwa watoto wa Mungu, na upendo wa Mungu kuwa unawabariki watu wote. Atakapoketi kama Hakimu, mataifa yote watakusanyika mbele zake. [3]
+
+Katika sura zilizotangulia za kitabu hiki tumeona kitu kuhusu tabia na nguvu ya mafundisho ya Yesu, hali yake ya kiroho, kuwa kwake ya ulimwengu wote, na jinsi ya ajabu yanavyofaana na mahitaji ya India ya kisasa na kuyavika taji maadili matukufu kabisa ya dini ya zamani. Kama tulivyokwisha kuona, mafundisho yake yanapambanuliwa na mafundisho ya viongozi wengine wote wa dini kwa hili, kwamba haweki sheria za undani za kutuongoza, bali anataja tu kanuni za kiroho za ulimwengu wote zilizo katika msingi wa maisha na mwenendo wa wanadamu. [4] Hii ndiyo siri ya ukweli kwamba mawazo yake ya kimaadili na ya kidini yanaweza kutumika katika kila nchi ulimwenguni na kwa watu katika hatua zote za ustaarabu. Popote ambapo dini imejitwika kuweka sheria ya kidini ya undani, kwa hilo imejifunga mahali
+
+[1] Mt. 5, 13-14. [2] Mt. 26, 13.
+
+[3] Mt. 25, 31-32. [4] Tazama juu, kur. 58-59.
+
+{440}
+
+pamoja. Haidhuru sheria za namna hiyo ziwe bora kiasi gani, haziwezi kutumika kwa ulimwengu wote. Fikiri Manu akitwishwa juu ya Waeskimo, au sheria ya Musa ikitolewa kwa kabila la walaji wa watu katika Afrika ya Kati. Hakuna kitu katika mafundisho ya Kristo kinachoufunga uhuru wa mwanadamu, hakuna kinachokosea dhidi ya sheria za afya, hakuna kinachozuia mahusiano rahisi ya kibinadamu. Anatupa kanuni kuu, na kila taifa linaachwa huru kuutengeneza mwenendo wake lenyewe kwa kupatana na uvumbuzi wa karibuni wa sayansi, na kwa njia ya kuifaa historia yake na mazingira yake ya pekee. Mafundisho ya Kristo yanaweza kutumika ulimwenguni kote, na kila mahali huweka misingi ya uhuru.
+
+Kila mtu aweza kuyaona matokeo ya mambo haya ulimwenguni leo. Mafundisho ya Kristo yanahubiriwa kweli katika ulimwengu wote. Kwa kweli hakuna jamii ya watu yenye umuhimu wowote duniani isiyo na Wakristo. Ujumbe wa Yesu tayari umejithibitisha kuwa wa ulimwengu wote katika uzoefu halisi.
+
+Ingawa Yesu anashughulika na kanuni za ulimwengu wote, maneno yake ni ya juu kabisa kwa usahili wake. Sentensi zake ni fupi, zenye makali, zisizosahaulika. Ni za kinyumbani kabisa, zenye mifano tele, za mafumbo. Matokeo yake ni kwamba mafundisho yake hayafanani kabisa na kipande kingine chochote cha fasihi ulimwenguni. Yametungwa kwa umbo ambalo yanaeleweka na wote, hata na watu waliotoka karibuni tu katika ushenzi. Hii ndiyo sababu Injili zaweza kutafsiriwa kwa urahisi hivyo katika kila lugha duniani. Zikiisha kutafsiriwa, vitabu hivi si tu kwamba vinaeleweka na watu wa kawaida kabisa: vinadumisha nguvu ya asili; vina uwezo uleule wa kuigusa mioyo ya wanadamu, nguvu ileile ya kuzaa toba na imani na utakatifu, kama ya asili yenyewe. Ni wapi katika ulimwengu wote kuna kitabu kingine kinachoonyesha kufaana huku na wote na usahili huu? Fikiri Gita na Chhandogya Upanishad zikitafsiriwa na kuwekwa mikononi mwa walaji wa watu wa Guinea Mpya, washenzi wa Terra del Fuego, au hata Watengwa wa India! Lakini Injili kweli zinajulikana na kutunzwa kama hazina na watu wa jamii hizi, watu ambao kupitia Kristo wameepuka
+
+{441}
+
+ushenzi. Waweza kwenda ukawasikie wakizisoma Injili katika sala za jamaa. Hivyo ndivyo Kristo kila siku anavyojithibitisha kwa hakika kuwa Mwalimu wa jamii ya wanadamu.
+
+D. Aliyefanyika mwili huja kuokoa.
+
+Katika kipindi cha mwanzo kabisa cha fundisho hilo kazi ya kuokoa ya Rama na Krishna ni kuyaua mazimwi. Krishna anamwua Kamsa, mfalme muuaji, Putana, yaya-pepo, na Kaliya, mfalme-nyoka. Rama anamwua mfalme-pepo Ravana. Miungu ndiyo iliyohitaji msaada dhidi ya Ravana: ilikuwa kama Mwokozi wao kwamba Vishnu alifanyika mwili kama wana wanne wa Dasaratha.
+
+Katika Gita tuna mtazamo mpana zaidi sana. Krishna anaonyeshwa akisema:
+
+> Ili kuwaokoa wenye haki, kuwaangamiza watenda mabaya, kuithibitisha sheria, naja katika kuzaliwa zama baada ya zama. [1]
+
+Sasa anawaokoa wenye haki na kuithibitisha dharma [2] na vilevile kuwaangamiza mapepo.
+
+Katika Saddharma Pundarika hatua nyingine mbele inachukuliwa. Uangamizaji unaondolewa katika kazi ya Aliyefanyika mwili. Gautama anaonyeshwa akisema:
+
+> Mara kwa mara nazaliwa katika dunia ya walio hai. Mimi ndimi Tathagata, Bwana, asiye na aliye mkuu kuliko yeye, anayeonekana katika dunia hii ili kuokoa. [3]
+
+Kuna mtazamo uleule katika Asvaghosha. Kuviokoa viumbe vyote kunasemwa kuwa ndiyo shabaha ya Mabuddha. [4]
+
+Siva, kama tulivyoona, hafanyiki mwili, bali hujidhihirisha kwa umbo la kibinadamu. Katika kudhihirika huku Siva kwa kawaida huchipuka kutoka katika linga, au huchukua umbo la guru wa Kisiva; lakini aweza kuja kwa sura yoyote. Huonekana ama kufundisha au kuwasaidia waabudu wake wanaohitaji. Manikka Vachakar asema:
+
+> Akichukua maumbo mbalimbali, na mazoea mbalimbali, [...]
+> Isa, Bwana wa fahali, ili ulimwengu uokolewe—
+> Yeye na Bibi, Mwenzi wake—walikuja kwa neema. [5]
+
+[1] iv. 8. [2] Tazama uk. 218. [3] S. B. E., xxi. 308; 124.
+
+[4] Suzuki, 98. [5] Pope, 9.
+
+{442}
+
+Tulsi Das anajumuisha mambo mengi katika kazi ya Rama, lakini hamwonyeshi kamwe kuwa guru. Haya ndiyo maelezo yake ya sababu za umwilisho wake:
+
+> Kila wema unapooza, na roho waovu, wakizidi kuwa na nguvu katika kiburi, wanapotenda uovu usioweza kusimuliwa, kwa kuwachafulia Wabrahman, ng'ombe, miungu, na dunia yenyewe, Bwana mwenye huruma hujitwalia umbo jipya la mwili, huwaondolea waaminifu dhiki; huwaangamiza roho waovu; huirudisha miungu mahali pake; huitunza njia ya wokovu; na huueneza mng'ao wa utukufu wake ulimwenguni kote. Hayo ndiyo makusudi ya umwilisho wa Rama. [1]
+
+Anakiri waziwazi kwamba Rama hakuwa Mwokozi wa wanadamu alipokuwa duniani; lakini anatangaza kwamba “jina lake” limewaokoa mamilioni:
+
+> Rama mwenyewe alimkomboa mwanamke mmoja tu, mke wa mtawa; [2] lakini jina lake limeyarekebisha makosa ya mamilioni ya wenye dhambi. [3]
+
+Waandishi hawa wawili wa mwisho pia wanaingiza wazo la kugusa moyo la kuteswa kwa ajili ya wengine. Manikka Vachakar asema:
+
+> Ulinifanya wako; ulikula sumu ya moto, ukizihurumia nafsi maskini;
+> Ili mimi niionje ambrosia yako, mimi niliye duni kabisa! [4]
+
+Tulsi Das:
+
+> Kwa upendo aliokuwa nao kwa wafuasi wake, Rama alichukua umbo la mwanadamu, na kwa kustahimili taabu yeye mwenyewe akajipatia furaha yao. [5]
+
+Ni jambo la kustaajabisha sana jinsi wazo la asili lililo ghafi la umwilisho, uliofanywa ili kuiondolea miungu pepo aliyekuwa karibu mwenye nguvu zote, lilivyotakaswa kidogo kidogo katika mwendo wa karne. Maendeleo katika Gita ni makubwa sana, lakini wazo la juu kuliko yote ni kuteswa kwa ajili ya wengine kulikofundishwa na watakatifu wa Kitamil na wa Kihindu.
+
+Kutoka mawazo haya ya kuvutia tunageukia maisha halisi ya Yesu. Mahali hapa jambo lenye maana zaidi kwetu la kuangalia ni kwamba maisha yake yote ya hadharani yalikuwa kipande kimoja kisichokatika cha utendaji wa kuokoa.
+
+Alikuwa mwalimu wa kwanza wa dini kuchukua
+
+[1] Growse, 63. [2] Yaani Ahalya. Tazama uk. 298.
+
+[3] Ib. 16. [4] Pope, 102. [5] Growse, 16.
+
+{443}
+
+msimamo wenye afya kwa mwili wa mwanadamu. Alijua vizuri sana thamani ya nafsi:
+
+> Kwa kuwa itamfaidia mtu nini kuupata ulimwengu wote, akipata hasara ya nafsi yake? [1]
+
+Hata hivyo alitambua nafasi ya mwili, kama fikira zote za kisasa zinavyofanya, na alituachia mfano wake wa kuutunza kwa upendo. Alitumia wakati mwingi sana na nguvu katika kuuponya mwili. Yote ambayo sayansi ya kisasa inayasema juu ya umuhimu wa kuuangalia ustawi wetu wa kimwili yanapatana na roho ya Yesu. Yote tunayoweza kuyafanya kuwaletea wagonjwa msaada wa kitabibu, kuingiza usafi wa mazingira katika vijiji vya Kihindi, kuviharibu viini vya magonjwa, na kuzibadilisha hali zisizo za afya, na mipango yetu yote ya mazoezi ya mwili yenye afya, ya michezo ya nje, ya gwaride na mazoezi ya viungo, yanapatana kabisa na mafundisho yake na matendo yake. India inahitaji kujifunza kuutunza mwili.
+
+Alitafuta kuiokoa jamii ya wanadamu, kuyafanya mahusiano ya kijamii yawe ya furaha, ya afya, safi, na huru. Akiwa na moyo wa ndugu kwa kila mwana wa Adamu, alikuwa mwenye kupenda watu na mkaribishaji kuliko watu wote. Hakutaka watu wakae na njaa wala nafasi ya sherehe iharibike. Hii ndiyo sababu alitandika meza yake juu ya majani tele ya kijani ya Bethsaida kwa ajili ya wageni zaidi ya elfu tano. Alijua vizuri mvuto wa kina juu ya tabia unaoletwa na kila upande wa maisha ya kijamii; na, kwa hiyo, alitaka kuyajaza roho yake mwenyewe ya upendo. Alitaka kuiunda jamii na vilevile dini. Pia alizitumia nafasi za namna hiyo kuivuta mioyo ya wale waliomzunguka, ili kuwavuta kwa Baba yake.
+
+Mojawapo ya makusudi makuu ambayo Yesu alikuwa nayo katika maisha yake ya kijamii ilikuwa kuvibomoa vizuizi vya kijamii, kulithibitisha kwa hakika katika matendo wazo jipya la kijamii, kwamba mtu aweza kwa heshima kula na kunywa pamoja na watu wa kila mbari na wa kila daraja la kijamii. Jinsi wazo hili lilivyokuwa jipya kabisa, la kimapinduzi kwa mlipuko, wakati huo, kila mwanafunzi wa mambo ya kale na wa
+
+[1] Marko 8, 36. (Maelezo haya hayasomeki katika nakala ya kitabu; rejeo hili limewekwa na CTS.)
+
+{444}
+
+India anajua. Yesu alikuwa tayari kuketi na kula na mtu yeyote. Alikula na matajiri wa dhehebu kali kabisa la Kiyahudi, Mafarisayo; alikula na wale waliohesabiwa kuwa wako nje kabisa, bila tumaini, ya mipaka ya jamii ya heshima au ya kidini.
+
+Lakini Yesu anakwenda mbali zaidi bado. Kwake jamii ya wanadamu ni kitu cha siri, cha kimungu, chenye mvuto usiohesabika; mkate wetu wa kila siku huja kutoka mkononi mwa Baba yetu; chakula kinacholiwa pamoja, iwe katika mlo wa jamaa au katika mkusanyiko fulani mkubwa zaidi, kinapaswa kutufunga sisi kwa sisi na vilevile kwa Mpaji mkuu: maana yake haiishi. Kwa hiyo aliuchagua mlo wa mwisho aliokula na wanafunzi wake uwe Ukumbusho wa Upendo wake mwenyewe unaokufa, na uwe sehemu ya katikati na ya thamani zaidi katika ibada ya Kikristo.
+
+Lakini Yesu alikuja ulimwenguni kuwaokoa watu na dhambi; na kwa hiyo kazi kuu ya maisha yake ilikuwa kufundisha, na tendo lake lililo kuu kuliko yote lilikuwa kifo chake cha ukombozi. Manikka Vachakar na Tulsi Das walitambua kwamba Aliyefanyika mwili katika huruma yake na upendo wake angeteswa kwa ajili ya wanadamu: Yesu aliitimiza fikira yao juu ya Msalaba wa Kalvari. Kila mwanafunzi wa Injili anatambua kwamba katika kifo chake Yesu aliutoa uhai wake kwa makusudi, kwa hiari, kwa utii kamili wa mapenzi ya Baba yake, akitambua kwamba Msalaba ulihitajika ili kutupatia ukombozi kutoka minyororo ya dhambi. Damu yake ilikuwa fidia pekee iliyowezekana. Ilimwagwa kwa ajili yetu. Alikufa juu ya mti, amefungwa imara kwenye nguzo ya dhabihu, mwathirika aliyechinjwa kwa ajili ya makosa yetu. Kuhani Mkuu wa jamii ya wanadamu, alijitoa Mwenyewe, kwa wakati uleule Kuhani Mkuu na Dhabihu, ili sisi, tuliokombolewa kwa kifo chake, tushiriki uzima wake hapa na baadaye. Alipokuwa ametundikwa Msalabani, adui zake walisema kwa dhihaka, “Aliponya wengine; hawezi kujiponya mwenyewe,” wasitambue kwamba kejeli yao ilikuwa sifa ya juu kabisa iwezekanavyo, kwamba walikuwa, bila kujua wala kukusudia, wamemtia alama, mara moja na milele, kuwa ndiye Mwokozi wa Kweli.
+
+## Sura ya XI. Mwili wa Kidini (§ V)
+
+{457}
+
+V. Tumekwisha kuona jinsi Kristo anavyotoa utimilifu wa kila moja ya shauku na malengo ya juu kabisa ya Uhindu.
+
+{458}
+
+Kutafakari kidogo juu ya mambo yaliyomo katika sura hii kutaonyesha kwamba kila mstari wa nuru unaoonekana katika sehemu zilizo ghafi kabisa za dini hiyo unaonekana tena ndani yake ukiwa umewekwa katika taasisi zenye afya na ibada ya kiroho. Kila msukumo wa kweli ambao katika Uhindu umepata maelezo katika desturi chafu, za kushusha hadhi, au zisizostahili, hupata ndani yake zoezi lake lililojaa kabisa katika kazi kwa ajili ya waliokandamizwa, wajinga, wagonjwa, na wenye dhambi. Ndani yake kila mwali wa nuru unaong'aa katika Uhindu umekusanywa. Yeye ndiye Taji ya imani ya India.
