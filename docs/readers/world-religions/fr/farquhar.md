@@ -536,3 +536,89 @@ Il a été assez difficile de décider dans quel ordre les divers aspects de l�
 très peu subi l’influence du karma, à savoir la vie du vanaprastha ; mais, comme elle est attachée par tant de liens à la vie du sannyasi, il a semblé préférable de les prendre ensemble et de simplement indiquer les circonstances historiques dans lesquelles la règle prit naissance.[1] Les raisons de l’ordre des autres chapitres sont apparentes.
 
 [1] Voir plus loin, p. 249-253.
+
+## Chapitre V. L’essentiel de l’hindouisme
+
+{211}
+
+I. Quand les envahisseurs aryens entrèrent en Inde, ils cherchaient seulement des terres pour s’établir et pour vivre. Pendant une durée considérable, ils se contentèrent de peu de choses. Mais peu à peu s’éleva parmi eux l’instinct impérial, et il en résulta qu’ils devinrent les maîtres, politiquement et religieusement, de toute l’Inde du Nord et, à une date plus tardive, du Sud aussi.
+
+Au cours de leur conquête graduelle du Nord, la simple religion du Rigveda fut transformée en hindouisme. La pensée et la culture des envahisseurs progressaient spontanément ; le choc des innombrables tribus d’aborigènes, avec leurs religions et leurs modes de vie variés, leur apporta nécessairement beaucoup de matière nouvelle et de stimulation vitale ; tandis que leur nouvelle position impériale exigeait un système pratique applicable à leurs sujets aussi bien qu’à eux-mêmes. Dans ces circonstances, un nouvel ensemble de croyances surgit et une nouvelle organisation sociale et religieuse prit forme. L’hindouisme, la religion de l’Inde, était né. D’innombrables changements ont eu lieu depuis lors ; mais ils sont tous restés dans les lignes du plan originel ; ils ont tous été des branches de l’arbre primitif.
+
+Notre étude de la vie des premiers Indo-Aryens nous a laissé dans l’esprit plusieurs idées clairement définies. Leur religion était un culte polythéiste des puissances de la nature par le moyen de la prière, de l’hymne et du sacrifice, mais sans temples ni images. Nous avons trouvé aussi quelques traces d’une foi plus spirituelle
+
+{212}
+
+et de spéculation philosophique. Le culte des ancêtres tenait une grande place dans leur esprit et dans leur organisation sociale. Pour ce peuple simple, le monde était réel et la vie était bonne. Les hommes priaient pour vivre cent ans. L’ascétisme était inconnu. La famille était encore dans un état sain. Il n’y avait pas de caste. Il n’y avait pas de doctrine de la transmigration. L’homme vivait et mourait une seule fois, et après la mort était conduit par Yama au ciel, où il jouissait d’une immortalité de félicité avec les « pères » et les dieux. De ce système simple se développèrent la théologie élaborée et la communauté hautement organisée de l’hindouisme.
+
+Ce fut la doctrine du karma et de la renaissance qui donna au nouveau système son caractère et sa forme. Si, en surface, elle n’est qu’une théorie de la naissance et de la mort, elle est essentiellement la théorie morale hindoue ; et, comme nous l’avons déjà vu, elle entre comme élément dans toutes les parties de la religion.
+
+Il y avait une autre doctrine qui se montra importante dans la création de la nouvelle pensée, mais elle n’exerça pas une influence comparable à celle de la théorie de la transmigration. L’idée est qu’il existe un seul Être divin suprême, éternel et inconnaissable, qui est manifesté dans tous les dieux et dans toutes les religions des hommes. Il est spirituel et réel ; il est dans la nature et dans l’homme ; il est la cause de toutes choses, le Véda et la caste compris ; en un sens, il est toutes choses ; et pourtant il est libre du karma, qui gouverne toutes choses. Puisqu’il se tient à part du karma, il est sans action. Étant inconnaissable, il ne peut être adoré ; mais, puisqu’il est manifesté dans tous les dieux, le culte de n’importe quel dieu est tout à fait légitime. Les Brahmanes développèrent ainsi une simple philosophie de la religion, dont ils se servaient pour expliquer les choses à eux-mêmes et à tous ceux qui s’informaient avec ardeur, à mesure qu’ils avançaient dans leur œuvre, qui était d’amener les peuples de l’Inde sous leur influence. Ils durent rencontrer bien des formes de religion, dont certaines vraiment très étranges, à mesure qu’ils étendaient leur domination sur le pays ; et pourtant toute forme de croyance et tout culte pouvaient être ramenés à cette simple formule. C’est cette idée du Dieu unique derrière tous les dieux dont
+
+{213}
+
+se sert aujourd’hui le villageois hindou, quand quelqu’un lui demande pourquoi il reconnaît de nombreux dieux.
+
+Mais plus ils se représentaient clairement le Suprême comme réel, plus le monde perdait pour eux de sa valeur. Ainsi, depuis que ces idées ont pris forme, l’Hindou a tenu que toutes les choses du monde sont vaines, sans valeur, vides, en comparaison de Dieu. La doctrine que toutes les choses matérielles sont illusion est un développement bien plus tardif, et n’est pas une partie nécessaire de l’hindouisme essentiel ; mais l’absence de valeur du monde est l’une des idées centrales de la religion.
+
+Mais tandis qu’en comparaison de Dieu le monde paraissait mesquin, à la lumière de la doctrine du karma et de la renaissance on le tenait pour éternel, coéternel à Dieu. C’était un système transitoire, phénoménal, complètement gouverné par le karma, et pourtant sans commencement et sans fin. Le cours de l’histoire du monde est un processus continu de dégénérescence, depuis l’âge d’or jusqu’à l’âge de fer. Le progrès est impossible. Mais quand les choses atteignent leur pire état, le monde entier passe dans l’invisibilité et repose dans la paix et le silence pendant des âges innombrables ; et, quand il est de nouveau manifesté, les choses sont une fois de plus à leur mieux.
+
+Toutes les âmes, qu’elles vivent comme dieux, démons, hommes, animaux ou plantes, flottent sur le courant de la transmigration (samsara). Leur vie est à la fois rétribution du passé et occasion pour l’avenir. Mais, bien qu’un homme puisse s’élever, par une bonne conduite persévérante, par le sacrifice et l’austérité, jusqu’à la plus haute position parmi les hommes, ou même au rang d’un dieu, la libération de la roue toujours tournante de la naissance et de la mort ne se gagne pas par une vie ordinaire, mais seulement en sortant du cours commun de l’existence pour entrer dans la vie du renoncement au monde.
+
+Les dieux peuvent être adorés, selon l’ancien culte, par le moyen du sacrifice, de la prière et de l’hymne, célébrés en plein air, ou par le moyen du temple et de l’image ; mais, que l’on suive l’ancienne méthode ou la nouvelle, seul un Brahmane a le droit d’officier comme prêtre ; et les Védas doivent être reconnus comme l’unique Révélation. Il faut remarquer, cependant,
+
+{214}
+
+que l’ancien culte n’est ouvert qu’aux trois castes des deux-fois-nés, et qu’aucune femme ne peut sacrifier sans son mari ; tandis que tous les temples hindous sont ouverts aux quatre castes, et aux femmes aussi bien qu’aux hommes.[1]
+
+La caste est la forme hindoue de l’organisation sociale. Nul ne peut être hindou s’il n’appartient à une caste ; et si un groupe de gens du dehors est admis dans la communauté, il doit s’organiser en caste.
+
+Aux temps du Rigveda, il y avait des écoles pour les jeunes prêtres. Elles grandirent en importance avec la croissance du rituel et de la puissance des prêtres. L’étudiant au sacerdoce devait maîtriser une littérature de plus en plus étendue. Seul le Brahmane pouvait enseigner, et seuls les hommes des trois castes les plus hautes étaient admis aux écoles. Toutes les femmes étaient exclues. Durant cette période de reconstruction, la coutume s’établit d’envoyer tout garçon des castes brahmane, kshatriya et vaisya à l’école, pour recevoir l’éducation sacrée. Chaque garçon subissait une initiation avant de commencer son cours. De nos jours, très peu reçoivent l’ancienne éducation.
+
+Ce système radical était professé par les Brahmanes et enseigné par eux, en tout ou en partie, selon les circonstances, tandis qu’ils poursuivaient leur œuvre, qui était de soumettre à leur autorité les races de l’Inde. On n’enseignait aux ignorants que ce qui était nécessaire pour leur permettre de prendre leur place dans la grande organisation ; mais, quand des hommes réfléchis posaient des questions, une réponse était prête pour eux. On ne trouvera ce système de pensée et de vie, sous cette forme toute faite, séparé de tout le reste, dans aucun manuel hindou ; et pourtant il se trouve derrière toute forme de religion et de philosophie indiennes qui paraît sur la scène de l’histoire au cours des siècles. Dans le bouddhisme, le jaïnisme, la philosophie Sankhya et les grandes sectes, l’un ou l’autre élément a été quelque peu modifié ; mais les formes de ces systèmes nous seraient à peine compréhensibles, si nous ne connaissions le grand ancêtre dont elles sont issues.
+
+II. On trouvera que les principaux éléments constitutifs de ce système
+
+[1] Voir plus haut, p. 164.
+
+{215}
+
+s’accordent très bien ensemble. Si nous tenons que le Dieu invisible qui est derrière toutes choses ne prend aucune part à l’activité de l’univers phénoménal, alors nous pouvons aisément croire que le monde entier est dépourvu de valeur et de substance. De plus, si le monde est si nettement une vaine apparence, il n’est pas contre nature de penser que des âmes, une fois prises dans ses mailles, puissent vivre obscurcies et éblouies pendant des âges, sans trouver le chemin du retour vers la Source divine, jusqu’à ce que leurs yeux aveugles soient ouverts pour voir, à travers les apparences du Temps, l’unique Réalité. Dans ces circonstances, la caste paraît aussitôt raisonnable et juste, comme marquant les étapes du progrès de l’âme vers l’illumination. L’avancement de l’âme est d’une telle importance que le système social peut bien être rendu sévère et inflexible, afin de conserver les gains à mesure qu’ils sont faits ; et l’avancement spirituel que l’on croit se trouver derrière la naissance de tout Brahmane est une base tout à fait raisonnable pour l’autorité religieuse que l’on réclame pour lui. De même, la conception selon laquelle le Véda est la parole éternelle de l’Esprit divin, révélée de nouveau en diverses portions aux Rishis à l’ouverture de chaque ère du monde, est un fondement raisonnable de l’autorité pratique que l’on revendique pour lui.
+
+Ce qu’il y a peut-être de plus remarquable dans ce système, c’est la manière dont il s’adapte en pratique aux circonstances du temps. Il est, d’abord, l’ancien système auquel le peuple était accoutumé ; car il est la religion du Rigveda ; et pourtant il est transformé de manière à satisfaire l’intelligence des Aryens les plus avancés de l’époque. Il est, d’un autre côté, une philosophie de la religion, qui permet d’inclure le plus grossier des cultes païens des aborigènes dans le même système impérial que les plus hautes spéculations de la philosophie et que les célébrations sacrificielles élaborées des Brahmanes. S’il n’y avait pas eu de caste pour lier ensemble les gens, les idées religieuses spéculatives auraient été sans effet ; tandis que, sans la doctrine de la transmigration, la caste n’aurait eu aucune justification intellectuelle ou morale, et n’aurait jamais pu s’emparer de la conscience populaire.
+
+{216}
+
+La force et la grandeur de tout ce groupe d’idées apparaîtront aussitôt. La pensée de l’absence de valeur du monde, en contraste avec la gloire et la spiritualité du Brahman, est de celles qui s’emparent de l’intelligence et qui ont bien des intérêts pour la philosophie. Le vide du monde est une puissante conception morale, et a été l’une des principales sources de toutes les formes de religion spirituelle que l’Inde a montrées au cours des siècles. Toute religion a trouvé nécessaire de persuader l’homme de chercher l’émancipation de la puissance du monde des sens. L’hindouisme n’a pas besoin de chercher des raisons à l’appui de cet enseignement : il jaillit inévitablement de la conception hindoue des choses. Puis, d’un autre côté, si le système prive le monde de toute prétention à la réalité dernière, la doctrine de la transmigration et du karma exprime de la manière la plus puissante possible son actualité et son emprise sur l’esprit humain. La loi inflexible et sans remords du karma a une grandeur cosmique et une sorte de perfection scientifique qui, à première vue, sont très captivantes. Ces conceptions étant données, l’organisation élaborée et les règles strictes de la caste paraissent à l’esprit réfléchi comme un système ordonné et raisonnable.
+
+Nous avons donc ici la théorie hindoue du monde dans tous ses éléments essentiels permanents : Dieu réel, le monde sans valeur ; le Dieu unique inconnaissable, les autres dieux à ne pas mépriser ; les Brahmanes, avec leurs Védas, seule autorité religieuse ; la caste, institution divine, servant de principal instrument de récompense et de châtiment ; l’homme condamné à des naissances et à des morts répétées, parce que toute action mène à la renaissance ; la fuite du monde, seule noble voie pour l’homme éveillé et seul espoir d’échapper aux filets des sens et de la transmigration.
+
+III. Nous avons été accoutumés à penser à l’hindouisme comme à un système immuable, la demeure de tous les conservatismes. Or il est très vrai que l’Hindou cherche à vivre, en la plupart des choses, exactement comme ses ancêtres vivaient il y a des siècles ; et pourtant le conservatisme et la stagnation ne sont pas toute l’histoire. Dans l’hindouisme, il y a certaines grandes libertés. Aux yeux de l’Européen, ces
+
+{217}
+
+libertés sont, à première vue, sans valeur : l’Hindou semble être libre là où il devrait être lié, et lié là où il devrait être libre. Pourtant, à tort ou à raison, ces libertés existent ; et, pour comprendre l’hindouisme et son fonctionnement, il est très nécessaire de reconnaître quelles parties de la vie hindoue sont libres et quelles parties sont sous une réglementation sévère. Dans ce chapitre, nous isolons les choses que l’Hindou regarde comme éternelles, et donc comme n’admettant aucune liberté.
+
+Les ordonnances auxquelles un Hindou doit se conformer se répartissent en trois groupes : la famille, la caste et la religion.
+
+A. Un Hindou orthodoxe doit être né dans une famille hindoue, doit avoir subi toutes les cérémonies nécessaires, enfant et jeune homme, et doit continuer à vivre en membre de sa famille, obéissant à tous les règlements et remplissant tous les devoirs d’un chef de maison. Ces devoirs comprennent les rites de famille mentionnés dans notre deuxième chapitre, à savoir les sacrements, le culte des ancêtres, le culte des dieux de la famille, et l’observation des fêtes annuelles et des temps de culte. S’il est un Hindou deux-fois-né, il doit aussi observer chaque jour, matin et soir, les ablutions, les prières et les offrandes prescrites.
+
+B. Un Hindou orthodoxe doit être né dans une caste hindoue, doit avoir subi l’initiation s’il est Brahmane, Kshatriya ou Vaisya, ou quelque autre cérémonie équivalente s’il appartient à une caste inférieure ; et il doit continuer d’observer toutes les règles et tous les règlements qui sont traditionnels dans sa propre caste, comme on l’a exposé au chapitre IV.
+
+C. Un Hindou orthodoxe doit adorer les dieux, soit à l’ancienne manière védique, soit dans les temples. Il doit reconnaître les Védas comme l’unique révélation, et il doit employer des Brahmanes pour toutes les fonctions sacerdotales, dans sa maison ou ailleurs. Nul autre qu’un Brahmane ne peut sacrifier, diriger les cérémonies religieuses, agir comme maître religieux, ou proclamer la loi.
+
+Tout cela, donc, est obligatoire pour l’Hindou. En ces matières, il est lié. L’observation de ces lois et de ces coutumes est
+
+{218}
+
+appelée dharma, c’est-à-dire la conduite juste. Le dharma est expliqué et discuté en détail dans les livres connus sous le nom de Dharmasastras, dont le plus grand est le Manava Dharmasastra, ou code de Manou. Voici ce que posent sur ce point les plus hautes autorités. Nous citons d’abord la Gita :
+
+> C’est pourquoi, reconnaissant le sastra comme la norme pour déterminer le juste et l’injuste, tu devrais accomplir ici les œuvres spécifiées dans les ordonnances du sastra.[1]
+
+Puis Sankara :
+
+> La connaissance qu’une action est juste et une autre injuste est fondée sur l’écriture seule. [2]
+
+Les libertés de l’Hindou sont hors du cercle du dharma. Un homme peut demeurer un Hindou orthodoxe sans croire à aucun dieu ni à aucune théologie, et sans connaître ni lire aucun livre sacré. Il peut être chrétien, mahométan, agnostique ou athée dans ses convictions. Aucune question n’est soulevée, aussi longtemps qu’il se conforme à l’usage.
+
+[1] XVI, 24. [2] S. B. E., XXXVIII, 131.
