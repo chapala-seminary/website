@@ -55,6 +55,8 @@ node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
 # Course certificates in Portuguese, Swahili, Tamil and Creole: no English unit names, citation or verse.
 node --test test/certificate-languages.test.mjs
+# The name on a certificate is read from the student record and never replaces it.
+node --test test/certificate-name.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs
