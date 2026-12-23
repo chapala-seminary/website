@@ -46,6 +46,8 @@ node --test correspondence/test/*.test.mjs
 # Faculty-review World Library catalog; counts, URLs, filters, accessibility.
 node --test test/world-library-v1.test.mjs
 node --test test/ethics-unit-links.test.mjs
+# No "[CHECK ...]", TBD or other note to the writer on any published page.
+node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
@@ -73,15 +75,23 @@ node test/single-completion.test.mjs
 node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
+# Emails are limited, registrations are not; the student code travels in a header.
+node --test test/email-limits.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
 # engine's own functions, copied questions, the pass rules per track, which
 # text is held for a person, what the model's reply must satisfy.
 node test/grading-unit.test.mjs
+node test/regrade.test.mjs
+node --test test/regrade-db.test.mjs
 node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
 node --test test/paste-check-note.test.mjs
+# Where new students stop: after registering, after the last multiple choice, and on coming back.
+node --test test/retention-small-fixes.test.mjs
+# First pages a student meets: placeholders, raw markup, language notices, required tests, Bible texts.
+node --test test/student-page-polish.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs

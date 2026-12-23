@@ -213,7 +213,7 @@ window.addEventListener('load', paint);
 document.getElementById('show-held').addEventListener('click', function(){
   var note = document.getElementById('see-note'), box = document.getElementById('held');
   var api = (window.CTS_SYNC_API || '/api');
-  fetch(api + '/student/' + encodeURIComponent(window.CTS_SYNC.code()), { credentials:'omit' })
+  fetch(api + '/student', { headers: { 'x-cts-code': String(window.CTS_SYNC.code()).replace(/[^0-9A-Za-z-]/g, '') }, credentials:'omit' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(state){
       if (!state) { say(note, w('No record was found for this code.', 'No se encontró ningún registro para este código.', 'Aucun dossier ne correspond à ce code.'), 'warn'); return; }

@@ -62,7 +62,8 @@ if (fs.existsSync('dist/index.html')) {
   const pages = [];
   const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.html')) pages.push(p); } };
   walk('dist');
-  const offer = pages.filter((p) => { const s = fs.readFileSync(p, 'utf8'); return /value="jts"|data-jts/.test(s); });
+  // (search-engine data marked data-jts offers nothing and shows nothing: the Worker takes it out, checked below)
+  const offer = pages.filter((p) => { const s = fs.readFileSync(p, 'utf8').replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>/g, ''); return /value="jts"|data-jts/.test(s); });
   const ungated = offer.filter((p) => !/cts-jts-gate\.js|cts-track\.js/.test(fs.readFileSync(p, 'utf8')));
   check(offer.length > 0, 'the build has pages that offer the JTS track');
   check(ungated.length === 0, `every one of the ${offer.length} built pages offering JTS loads a gate`, ungated.slice(0, 5));
@@ -97,6 +98,24 @@ try {
   execFileSync('npx', ['wrangler', 'd1', 'execute', 'chapala-students', '--local', '--persist-to', dir, '--config', config, '--file', setup], { stdio: 'pipe' });
   await start();
   const RUN = Date.now().toString(36);
+
+  // Search engines and AI assistants read the page as sent, its application/ld+json included.
+  const JTS = /\bJTS\b|Jamaica Theological/;
+  const programs = async (origin, path) => {
+    const html = await (await fetch(origin + path)).text();
+    return [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).filter((x) => x.includes('EducationalOccupationalProgram'));
+  };
+  for (const path of ['/CTSBeforeYouBegin.html', '/es/CTSBeforeYouBegin.html', '/fr/CTSBeforeYouBegin.html']) {
+    const closed = await programs(base, path);
+    check(closed.length === 4 && !closed.some((x) => JTS.test(x)), `${path}: where the track is closed, its search-engine data lists the four other programs only`, closed.length);
+    const open = await programs(process.env.API_BASE || 'http://127.0.0.1:8798', path);
+    check(open.length === 5 && open.some((x) => JTS.test(x)), `${path}: where the track is open, it lists JTS too`, open.length);
+  }
+  for (const path of ['/llms.txt', '/llms-full.txt', '/robots.txt', '/sitemap.xml']) {
+    const r = await fetch(base + path);
+    const text = await r.text();
+    check(r.status === 200 && !JTS.test(text) && !text.includes('CTSJTSCertificate'), `${path} does not name JTS`, r.status);
+  }
   const who = (i) => ({ name: `JTS Hold Tester ${RUN} ${i}`, email: `jts-hold-${RUN}-${i}@example.test`, country: 'JM' });
 
   const reg = await post('/api/register', { ...who(1), track: 'jts' });

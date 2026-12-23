@@ -25,7 +25,7 @@
  *      cts_record_levels) holds the course, its level wins over the degree
  *      lists: those lists only ever grow in the browser, so a stale or
  *      mistaken master's entry there would keep a Certificate-level course
- *      closed (Cristian's case, 22 Nov 2026). Nothing is removed from them.
+ *      closed (a student's case, 22 Nov 2026). Nothing is removed from them.
  *   3. otherwise unknown, and the pass is honoured as before. A student part
  *      way through a course is never sent back over units already passed.
  *

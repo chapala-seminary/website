@@ -1,5 +1,5 @@
 import {canonicalReadingScope} from '../src/lib/reading-bank-scope.mjs';
-import { SENDABLE_EMAIL } from './email-address.js';
+import { SENDABLE_EMAIL, oneLine } from './email-address.js';
 import { loadThmStudyPlan } from './study-plans.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { canonicalCountry } from '../src/lib/countries.mjs';
@@ -294,7 +294,7 @@ function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
 
 async function register(request, env, ctx) {
   const b = await body(request);
-  const name = str(b.name, MAX.name, { required: true, field: 'name' });
+  const name = oneLine(str(b.name, MAX.name, { required: true, field: 'name' }));
   const track = trackName((str(b.track, MAX.track, { required: true, field: 'track' }) || '').toLowerCase());
   if (!TRACKS.has(track)) throw new HttpError(400, 'track must be one of: ' + [...TRACKS].join(', '));
   if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
@@ -337,13 +337,22 @@ async function register(request, env, ctx) {
          after the response, so registering never waits on the mail service
          or fails because of it. No address, no note. */
       if (email) {
-        const welcome = sendWelcome(env, id);
+        const welcome = welcomeWithinLimits(request, env, id, email);
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(welcome); else await welcome;
       }
       return json({ code: id, student: (await loadState(env, id)).student }, 201);
     }
   }
   throw new HttpError(503, 'could not allocate a student code, please try again');
+}
+
+/* Registering always works; only the note is limited (EMAIL_SENDS). Never throws. */
+async function welcomeWithinLimits(request, env, id, email) {
+  if (env.WELCOME_MODE !== 'send') return;
+  try {
+    if (await reserveEmail(request, env, 'welcome', email)) await sendWelcome(env, id);
+    else console.log('welcome note not sent: limit reached');
+  } catch (e) { console.error('welcome note error', e && e.stack || e); }
 }
 
 async function sync(request, env) {
@@ -367,7 +376,7 @@ async function sync(request, env) {
     // is not. The one exception is a VERIFIED email: only /api/email/confirm
     // changes it, so a stale device cannot swap it for an address nobody
     // confirmed.
-    const name = str(s.name, MAX.name, { field: 'name' });
+    const name = oneLine(str(s.name, MAX.name, { field: 'name' }));
     const track = trackName((str(s.track, MAX.track, { field: 'track' }) || '').toLowerCase()) || null;
     if (track && !TRACKS.has(track)) throw new HttpError(400, 'unknown track: ' + track);
     if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
@@ -694,6 +703,37 @@ async function hashed(text) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(d).slice(0, 16)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
+/* Notes sent because of something typed into a page: the welcome after
+ * registering, and the confirmation code. Emails are limited, never
+ * registrations: a classroom on one connection signs up and studies as before.
+ * Counted per address and day (UTC) and per connection and hour, hashed, apart
+ * for each kind. Five confirmations a day is what one student could always
+ * ask for (CHALLENGE.perDay). */
+export const EMAIL_SENDS = {
+  welcome: { perAddressPerDay: 3, perConnectionPerHour: 40 },
+  confirm: { perAddressPerDay: 5, perConnectionPerHour: 40 },
+};
+/* Takes one send, counted and checked in a single statement so requests at the
+   same moment cannot pass together. Null when a limit is reached; otherwise a
+   function that gives the send back, for an email that could not go out. */
+async function reserveEmail(request, env, kind, email) {
+  const limit = EMAIL_SENDS[kind], t = unix();
+  // the test suite registers a whole seminary from one address
+  const perConnection = Number(env.TEST_EMAILS_PER_CONNECTION) || limit.perConnectionPerHour;
+  const byAddress = await hashed(`${kind}-email\u0000${email.toLowerCase().trim()}`);
+  const byConnection = await bucketOf(request, `${kind}-email`);
+  await env.DB.prepare('DELETE FROM code_email_requests WHERE at < ?').bind(t - 86400).run();
+  const taken = await env.DB.prepare(
+    `INSERT INTO code_email_requests (bucket, at)
+     SELECT b.bucket, ?1 FROM (SELECT ?2 AS bucket UNION ALL SELECT ?3) b
+     WHERE (SELECT COUNT(*) FROM code_email_requests WHERE bucket = ?2 AND at >= ?4) < ?5
+       AND (SELECT COUNT(*) FROM code_email_requests WHERE bucket = ?3 AND at >= ?6) < ?7`)
+    .bind(t, byAddress, byConnection, t - (t % 86400), limit.perAddressPerDay, t - 3600, perConnection).run();
+  if (!taken.meta?.changes) return null;
+  return () => env.DB.batch([byAddress, byConnection].map((bucket) => env.DB.prepare(
+    'DELETE FROM code_email_requests WHERE rowid = (SELECT rowid FROM code_email_requests WHERE bucket = ? AND at = ? LIMIT 1)').bind(bucket, t)));
+}
+
 async function emailMyCode(request, env) {
   const b = await body(request);
   const email = (str(b.email, MAX.email, { required: true, field: 'email' }) || '').toLowerCase();
@@ -740,6 +780,8 @@ async function emailStart(request, env) {
     if (prev.sends_day === today && prev.sends_today >= CHALLENGE.perDay)
       return json({ error: 'too many codes today. Try again tomorrow.' }, 429);
   }
+  const release = await reserveEmail(request, env, 'confirm', email);
+  if (!release) return json({ error: 'too many codes for now. Try again later.' }, 429);
   const sendsToday = prev && prev.sends_day === today ? prev.sends_today + 1 : 1;
 
   const code = sixDigits();
@@ -769,6 +811,7 @@ async function emailStart(request, env) {
   } catch (e) {
     await env.DB.prepare('DELETE FROM email_challenges WHERE student_id = ? AND code_hash = ?')
       .bind(id, await hashCode(id, code)).run();
+    await release();
     throw new HttpError(e.status || 502, e.message || 'the email could not be sent');
   }
 }
@@ -839,6 +882,9 @@ async function deleteStudent(env, rawCode) {
   // The foreign keys cascade, but D1 does not enable them by default, so the
   // dependent rows are removed explicitly rather than on trust.
   const gone = [id, ...merged];
+  // the staff re-grade's log (migration 0023) knows a student only through the attempt, so it goes before the attempts do
+  try { await env.DB.batch(gone.map((g) => env.DB.prepare('DELETE FROM regrade_log WHERE attempt_id IN (SELECT id FROM attempts WHERE student_id = ?)').bind(g))); }
+  catch (e) { console.error('re-grade log not deleted', e?.message || e); }
   await env.DB.batch([
     ...merged.map((m) => env.DB.prepare('DELETE FROM students WHERE id = ?').bind(m)),
     ...gone.flatMap((g) => [
@@ -1087,6 +1133,9 @@ async function guarded(request, env, kind, run) {
   return res;
 }
 
+/* The student code a page sends in a header, or null when it sends none. */
+const headerCode = (request) => request.headers.get('x-cts-code') || null;
+
 export async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -1116,16 +1165,20 @@ export async function handle(request, env, ctx) {
       return await guarded(request, env, 'student', () => sync(request, env));
 
     let m;
-    if ((m = /^\/api\/student\/([^/]+)$/.exec(path))) {
+    /* The code comes in the x-cts-code header. The older form, with the code
+       in the address, still answers: a page opened before an update uses it. */
+    if ((m = /^\/api\/student(?:\/([^/]+))?$/.exec(path))) {
+      const code = headerCode(request) ?? (m[1] === undefined ? null : decodeURIComponent(m[1]));
       if (method === 'GET')
-        return await guarded(request, env, 'student', () => hydrate(env, decodeURIComponent(m[1])));
+        return await guarded(request, env, 'student', () => hydrate(env, code));
       /* Throttled too, and for a sharper reason than the others: a guessed
          code here does not read somebody's record, it destroys it. */
       if (method === 'DELETE')
-        return await guarded(request, env, 'student', () => deleteStudent(env, decodeURIComponent(m[1])));
+        return await guarded(request, env, 'student', () => deleteStudent(env, code));
       return fail(405, 'method not allowed');
     }
-    if (path === '/api/certificate' && method === 'POST') return await issueCertificate(request, env);
+    if (path === '/api/certificate' && method === 'POST')
+      return await guarded(request, env, 'student', () => issueCertificate(request, env));
     if (path === '/api/code/email' && method === 'POST') return await emailMyCode(request, env);
     if (path === '/api/email/start' && method === 'POST')
       return await guarded(request, env, 'student', () => emailStart(request, env));
@@ -1162,13 +1215,13 @@ export async function handle(request, env, ctx) {
     // AI grading: attempts, multiple choice, written answers, appeals, the shadow trial.
     if (path === '/api/attempt' || path.startsWith('/api/attempt/') || path === '/api/mc' || path === '/api/grade'
         || path === '/api/appeal' || path === '/api/shadow' || path.startsWith('/api/oral/')) {
-      const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
+      const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded, headerCode });
       if (res) return res;
       return fail(405, 'method not allowed');
     }
     // Ministry papers: submit, and the result (worker/assignments.js).
     if (path === '/api/assignment') {
-      const res = await assignmentRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
+      const res = await assignmentRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded, headerCode });
       if (res) return res;
       return fail(405, 'method not allowed');
     }

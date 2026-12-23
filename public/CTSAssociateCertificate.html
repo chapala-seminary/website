@@ -17,6 +17,8 @@ body.lang-es .lang-en{display:none;} body.lang-es .lang-es{display:inline;}
 
 .lead { margin:6px 0 18px; color:#45513f; }
 .progress-wrap { background:#e3ebe3; border-radius:30px; height:26px; overflow:hidden; margin:18px 0 8px; border:1px solid #c5d0c5; }
+.progress-wrap { position:relative; }
+.progress-num { position:absolute; top:0; line-height:26px; font-size:.9rem; font-weight:700; color:#1f331f; }
 .progress-bar { height:100%; width:0; background:linear-gradient(90deg,#2f4f2f,#3f6b3f); color:#fff; font-size:.8rem; text-align:right; line-height:26px; padding-right:10px; white-space:nowrap; transition:width .6s ease; }
 .count-line { font-size:1.15rem; color:#2f4f2f; font-weight:bold; margin:6px 0 4px; }
 .milestone { font-size:.9rem; color:#6a7a66; margin-bottom:14px; }
@@ -157,7 +159,7 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
 
         <div class="cert-verse">
           <span class="lang-en">&ldquo;Be diligent to present yourself approved to God, a worker who does not need to be ashamed, rightly dividing the word of truth.&rdquo; &mdash; 2 Timothy 2:15</span>
-          <span class="lang-es">&ldquo;Procura con diligencia presentarte a Dios aprobado, como obrero que no tiene de qu&eacute; avergonzarse, que usa bien la palabra de verdad.&rdquo; &mdash; 2 Timoteo 2:15</span>
+          <span class="lang-es">&ldquo;Estudia con diligencia para presentarte a Dios aprobado, como obrero que no tiene de qu&eacute; avergonzarse, que traza bien la palabra de verdad.&rdquo; &mdash; 2 Timoteo 2:15</span>
         </div>
 
         <div class="cert-foot">
@@ -193,7 +195,6 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
   // French course names, added to French pages by the build (language-pages.mjs).
   var FR_NAMES = window.CTS_COURSE_NAMES_FR || {};
   var REQUIRED = 25;
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzJxatN3_7Dl6WwyZHWDRqO_EiLNY7SGQaZPFECY9QiVyqmoAe7qDVqiPzQo2R2S0IrAg/exec";
   var NOTIFY_EMAIL = "info@chapalaseminary.org";
 
   var _ctsMem = {};
@@ -223,19 +224,6 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
   }
   function show(id){ var e = document.getElementById(id); if (e) e.style.display = "block"; }
   function hide(id){ var e = document.getElementById(id); if (e) e.style.display = "none"; }
-  function encode(o){ return Object.keys(o).map(function(x){ return encodeURIComponent(x)+"="+encodeURIComponent(o[x]); }).join("&"); }
-
-  function notifyDegree(){
-    if (!earned) return;
-    if (lsGet("cts_assoc_recorded")) return;
-    lsSet("cts_assoc_recorded", "1");
-    var payload = { name: name || "(not provided)", course: "Associate of Divinity",
-                    track: "Associate of Divinity (Degree)", date: new Date().toISOString().slice(0,10), email: "" };
-    try {
-      fetch(ENDPOINT, { method:"POST", mode:"no-cors",
-        headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body: encode(payload) }).catch(function(){});
-    } catch(e){}
-  }
 
   if (earned) {
     hide("progressCard"); show("certCard");
@@ -251,13 +239,19 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
       var card = document.getElementById("certCard");
       card.insertBefore(note, card.querySelector(".btn-row"));
     }
-    notifyDegree();
   } else {
     show("progressCard"); hide("certCard");
     var pct = Math.min(Math.round(count / REQUIRED * 100), 100);
     var bar = document.getElementById("bar");
     bar.style.width = pct + "%";
-    bar.textContent = count + " / " + REQUIRED;
+    // White on the green once the bar is long enough to hold it; before that, dark, beside the bar.
+    if (pct >= 30) bar.textContent = count + " / " + REQUIRED;
+    else {
+      var num = document.createElement("span");
+      num.className = "progress-num"; num.style.left = "calc(" + pct + "% + 18px)";
+      num.textContent = count + " / " + REQUIRED;
+      bar.parentNode.appendChild(num);
+    }
     document.getElementById("countLine").innerHTML =
       say(count + ' of ' + REQUIRED + ' courses completed', count + ' de ' + REQUIRED + ' cursos completados',
           count + ' cours terminé' + (count > 1 ? 's' : '') + ' sur ' + REQUIRED);

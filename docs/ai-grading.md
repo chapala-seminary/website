@@ -331,8 +331,9 @@ like `/api/sync`, plus a per-student cap of 150 graded items an hour (429).
 | `POST /api/attempt` | `{ code, scope, lang }` | `{ attemptId, track, needs: {mc, fill, sa}, banked: { mc: bool, fill: [qid], sa: [qid] }, answered: {qid: {verdict, feedback, choice?}}, lock: {until, kind} \| null, items: { mc: [{qid, why?}], fill: [qid], sa: [qid] }, disclosure } }` (`why` only when `disclosure` is `review`) |
 | `POST /api/mc` | `{ code, attemptId, qid, choice }` | `{ right, choice }` (the stored choice; no key while the attempt is open) |
 | `POST /api/grade` | `{ code, attemptId, items: [{qid, answer}] }` | `{ items: [{ qid, verdict, feedback, points? }] }` |
-| `POST /api/attempt/<id>/submit` | `{ code }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
-| `GET /api/attempt/<id>?code=` | — | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `POST /api/attempt/<id>/submit` | `{ code, written? }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
+| `GET /api/attempt/<id>` | the code in the `x-cts-code` header (`?code=` from an older page) | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `POST /api/attempt/<id>/review` | `{ code, written }` (the code may come in the `x-cts-code` header instead) | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
 | `POST /api/appeal` | `{ code, gradeId, note }` | `{ ok }`. At most 3 open per student. Only for `not_met`, `partly` or `wrong` written answers. |
 | `POST /api/shadow` | `{ code, scope, lang, answers: [{qid, answer, choice?}], clientResult }` | `{ ok }`, returned at once; the work runs in `ctx.waitUntil` |
 
@@ -467,7 +468,9 @@ Notes on the routes (as built):
       ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
       never for a negation or a number, never by letters added in front
       (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
-      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      stretch of the answer at most 1.5 times its length plus 3 words (the
+      shortest one that holds the most of them, so a "not" in an earlier
+      clause that shares a first word does not count against it). A quote
       of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
       or fewer; 7+ words may miss a quarter of its words and of its long words;
     - rules (3) and (4) refuse a missed word that is a negation or a limiting
@@ -661,6 +664,48 @@ adds to or differs from the table above:
   open appeals, m answers with faculty, AI and faculty agree on p% of N marked
   answers over 4 weeks", with "BELOW 85%: Robert decides whether to pause AI
   grading" appended when p is under 85, or "no calibration marks yet".
+- **Re-grade** (`/staff/grading/regrade`, `worker/grading/regrade.js`; Dr. Cook,
+  21 Dec 2026, #631). Raises past grades where the grading was unfair, many at
+  once, the way an appeal overturn raises one. It can only change a short
+  answer from partly or not met to **met**, a fill-in from wrong to **right**
+  (when the live key accepts it), and a failed test to **passed**
+  (`regrade-rules.js`, pinned by `test/regrade.test.mjs`); the SQL update
+  repeats the guard. It never lowers, deletes or resets anything, and never
+  settles an open, pending, passed, shadow or oral attempt (an answer in an
+  open or pending unit test may be raised; that test is scored as usual later).
+  An answer with an open appeal, or in an oral, is left. A raised answer is
+  recorded as an overturn is (`graded_by` human, the staff member's email, the
+  AI's verdict and points kept in `points_json`, plus the reason), and every
+  decision is a row in `regrade_log` (migration 0023). A test that now passes
+  is settled by the same `settle()` an overturn uses, so the unit and course
+  are credited and the seminary's completion notice is recorded as usual. **No
+  student email** is sent (`SEND_STUDENT_EMAIL = false`); the one-time
+  fairer-grading notice is separate (#799). Built-in reasons:
+  `grader-bug-16dec` (the AI said met; a quote repair dropped points it was not
+  asked about, graded 22 Oct–17 Dec; an answer whose missing point's own quote
+  failed is left), `rubric-fairness-21dec` (OT/NT Survey keys #269/#270:
+  met by rule when every missing point is no longer essential; the normal
+  grader asked again when a missing essential point was reworded, and only its
+  "met" is used; the point-id changes are in `regrade-changes.json`, made by
+  `tools/regrade-rubric-changes.mjs`), `fairer-rubrics-22dec` (every other
+  course, with no course list: an answer whose `rubric_version` is older than
+  the live one; met by rule when every point required now was credited and is
+  worded as it was then, left when an unchanged point is missing, otherwise
+  graded again by the AI; `regrade-history.json` holds point ids only, made from
+  the keys' history by `tools/regrade-rubric-history.mjs`, and when it does not
+  match the live rubric the AI decides), `fill-forms-22dec` (wrong fill-ins the
+  live key now accepts by the normal exact match, unless a person ruled them
+  wrong), and `pass-rule-8of10` (failed master's
+  unit tests checked against today's pass rules). A staff member can also list
+  answer ids (to met only) or attempt ids under a reason code of their own.
+  A dry run (the default) writes nothing and reports counts by course and
+  reason; Apply needs a ticked box, works in batches (300 answers, 24 AI
+  re-grades, 60 tests passed per press, units not yet credited first) and goes
+  on to the next batch by itself, with a Stop link, while each one gets
+  something done; pressing it again changes nothing already done. A raised answer
+  counts in the student's later failed attempts at the same unit too, as every
+  met answer does. One AI call never holds two students' answers to the same
+  question, because the grader names its results by question.
 
 ## 10. Privacy
 
@@ -768,12 +813,18 @@ that breaks the agreement fails the suite.
   `scores` as `{ mc: {right,total,need,banked}, fill: {...}, sa: {...} }`;
   `lock`; `unitDone`; `courseDone` (true is what makes the browser write
   `cts_done_codes` through `cts-record.js`; `unitDone` is not read); `answered`.
-- **`models`** in a submit or GET reply: `{ qid: {en,es,fr} }` for the short
-  answers of the attempt, sent only once the attempt has PASSED, and only on a
-  track where written answers do not count (Certificate, Associate). Never after
-  a failed attempt, whose model answers would be copied into the retake. The
-  page shows a model answer beside a short answer the student wrote, and not
-  beside one left empty.
+- **`models`** in a submit or `POST /api/attempt/<id>/review` reply:
+  `{ qid: {en,es,fr} }`, sent only once the attempt has PASSED, only on a
+  track where written answers do not count (Certificate, Associate), and only
+  for a question the student answered in their own words. The page sends those
+  answers as `written: { qid: text }`; the server checks each (ten words and
+  fifty characters, and not the question pasted back) and stores none of them.
+  `GET /api/attempt/<id>` and `POST /api/attempt` never carry `models`. Never
+  after a failed attempt, whose model answers would be copied into the retake.
+  Until 21 Dec 2026 a Certificate pass sent every model answer, written or
+  not, and only the page hid the ones beside an empty box. Anyone can switch to
+  the Certificate track, so master's students passed units there with nothing
+  written and pasted the model answers into their graded sitting (issue #631).
 - **`reviews`** in a submit or GET reply of a textbook or reading test that
   passed: `{ qid: { paragraphs, kind, heading, href, lang } }`, the teaching
   passage for each question missed (`tools/exam-review.mjs`). A live build
@@ -783,7 +834,9 @@ that breaks the agreement fails the suite.
   failed attempt the page lists the questions missed with a link to the book,
   and no passage. A shadow build keeps the old per-page script.
 - **A unit already passed, opened again** asks `GET /api/attempt/<id>` for the
-  attempt that passed it, and shows its review.
+  attempt that passed it, and shows its review. On a reflection track with
+  answers written, it asks `POST /api/attempt/<id>/review` with them instead,
+  for their model answers.
 - **`POST /api/appeal`** is sent `{ code, gradeId, attemptId, qid, note }`. The
   Worker acts on `gradeId`, and finds the answer from `attemptId` + `qid` if
   `gradeId` is missing. 429 means three are open.
@@ -1125,7 +1178,7 @@ which it cannot change. No shadow trial; `/api/sync` cannot claim it.
 `worker/assignments.js`, `worker/grading/paper.js`, migration
 `0019_assignments.sql`). The student pastes the paper (a sermon also its
 exegetical notes); `POST /api/assignment {code, slug, format, topic, lang,
-body, notes}` and `GET /api/assignment?code=&slug=`. Refused with 422 (never
+body, notes}` and `GET /api/assignment?slug=` (the code in the `x-cts-code` header). Refused with 422 (never
 stored): over 25,000 characters (notes 12,000), under `minWords` in all, a
 sermon without `minNotesWords` of notes, or text `looksLikeInstruction`
 matches (no faculty step to hold it for). The AI scores each rubric criterion

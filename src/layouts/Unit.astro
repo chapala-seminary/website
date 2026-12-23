@@ -267,7 +267,7 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
           <span>
             <strong><span class="lang-en">Required readings for this course</span><span class="lang-es">Lecturas requeridas de este curso</span><span class="lang-fr">Lectures obligatoires pour ce cours</span></strong>
             {t.requiredFrom === null
-              ? <Fragment><span class="lang-en"> — a separate test on all five readings for M.Div. and Th.M. after activation; see the test page; open to every student: </span><span class="lang-es"> — un examen separado sobre las cinco lecturas para M.Div. y Th.M. después de su activación; consulte la página del examen; abierto a todos los estudiantes: </span><span class="lang-fr"> — un examen distinct sur les cinq lectures, pour les parcours M.Div. et Th.M., après son activation ; voir la page de l’examen ; ouvert à tous les étudiants : </span></Fragment>
+              ? <Fragment><span class="lang-en"> — a separate test on all five readings, not required yet; open to every student: </span><span class="lang-es"> — un examen separado sobre las cinco lecturas, todavía no obligatorio; abierto a todos los estudiantes: </span><span class="lang-fr"> — un examen distinct sur les cinq lectures, pas encore obligatoire ; ouvert à tous les étudiants : </span></Fragment>
               : <Fragment><span class="lang-en"> — required on the M.Div. and Th.M. tracks, open to every student: </span><span class="lang-es"> — obligatorias en los trayectos M.Div. y Th.M., abiertas a todos los estudiantes: </span><span class="lang-fr"> — obligatoires pour les parcours M.Div. et Th.M., ouvertes à tous les étudiants : </span></Fragment>}
             <a href={`/${t.page}.html`}><span class="lang-en">{t.title.en}</span><span class="lang-es">{t.title.es}</span><span class="lang-fr">{t.title.fr}</span></a>
             &nbsp;·&nbsp;
@@ -280,7 +280,7 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
           <span>
             <strong><span class="lang-en">Textbook for this course</span><span class="lang-es">Libro de texto de este curso</span><span class="lang-fr">Manuel pour ce cours</span></strong>
             {t.requiredFrom === null ? (
-              <><span class="lang-en"> — Master’s test after activation; see the test page: </span><span class="lang-es"> — examen de maestría después de su activación; consulte la página del examen: </span><span class="lang-fr"> — examen de master après son activation ; voir la page de l’examen : </span></>
+              <><span class="lang-en"> — Master’s test, not required yet: </span><span class="lang-es"> — examen de maestría, todavía no obligatorio: </span><span class="lang-fr"> — examen de master, pas encore obligatoire : </span></>
             ) : (
               <><span class="lang-en"> — required reading on the M.Div. and Th.M. tracks: </span><span class="lang-es"> — lectura obligatoria en los trayectos M.Div. y Th.M.: </span><span class="lang-fr"> — lecture obligatoire pour les parcours M.Div. et Th.M. : </span></>
             )}
@@ -297,9 +297,9 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
     <footer class="cts-foot" data-cts-chrome>
       <div class="wrap">
         <span>
-          <span class="lang-en">Chapala Theological Seminary · Free theological training in English, Spanish and French.</span>
-          <span class="lang-es">Seminario Teológico de Chapala · Formación teológica gratuita en inglés, español y francés.</span>
-          <span class="lang-fr">Séminaire théologique de Chapala · Formation théologique gratuite en anglais, en espagnol et en français.</span>
+          <span class="lang-en">Chapala Theological Seminary · Free theological training in seven languages.</span>
+          <span class="lang-es">Seminario Teológico de Chapala · Formación teológica gratuita en siete idiomas.</span>
+          <span class="lang-fr">Séminaire théologique de Chapala · Formation théologique gratuite en sept langues.</span>
         </span>
         <span>
           <a href={`/${pagePrefix}Course.html`}><span class="lang-en">Course overview</span><span class="lang-es">Resumen del curso</span><span class="lang-fr">Présentation du cours</span></a>
@@ -332,6 +332,9 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
         dormant until the API exists: one probe per tab, then silence. See
         docs/student-records.md. */}
     <script is:inline src={version('/assets/js/cts-sync.js')} defer></script>
+    {/* Remembers, in this browser only, the unit opened last, for the front page's
+        "Continue where you left off" link (retention, Dec 2026). */}
+    <script is:inline src={version('/assets/js/cts-resume.js')} defer></script>
     {/* Shadow mode only: posts each submitted unit to /api/shadow, so the AI
         can grade real answers before the switch. Students see nothing. */}
     {!live && <script is:inline src={version('/assets/js/cts-shadow.js')} defer></script>}
