@@ -12,6 +12,11 @@
  * The bank may not be switched on (tools/import-readings.mjs) until --strict
  * passes: until then a Spanish-speaking student would be tested on a reading
  * they cannot read in Spanish.
+ *
+ * Any other language works the same way from its own folder: when
+ * docs/readers/world-religions/<lang>/reader.json is there (the words around
+ * the text), its pages are public/CTSWRLectura<n><Name>-<lang>.html, and its
+ * answers are assessment-keys/readings-src/wrreadings.v2.<lang>.json.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,7 +60,7 @@ function render(md) {
     const b = block.trim();
     if (!b) continue;
     if (/^# /.test(b)) { title = b.slice(2).trim(); continue; }
-    if (title && !source && /^\*Fuente:/.test(b)) { source = b.replace(/^\*|\*$/g, ''); continue; }
+    if (title && !source && /^\*\p{L}+\s?:/u.test(b)) { source = b.replace(/^\*|\*$/g, ''); continue; }
     if (/^## /.test(b)) { out.push(`<h3>${inline(b.slice(3).trim())}</h3>`); continue; }
     if (/^>/.test(b)) { out.push(`<blockquote>${b.split('\n').map((l) => inline(l.replace(/^>\s?/, ''))).join('<br>')}</blockquote>`); continue; }
     out.push(`<p>${b.split('\n').map(inline).join('<br>')}</p>`);
@@ -65,16 +70,21 @@ function render(md) {
 
 const NOTE = `<p><b>Nota de CTS.</b> Esta es una traducción íntegra y fiel de un texto histórico, publicada por CTS para que pueda hacer en español las lecturas requeridas de Religiones del Mundo. Conserva los juicios y la terminología del autor y de su época, que CTS no necesariamente comparte; léala críticamente, distinguiendo lo que el autor describe de lo que opina, y compare sus descripciones con lo que las comunidades religiosas dicen hoy de sí mismas. Los números de página (<span class="pg">p.&nbsp;24</span>) son los de la edición inglesa, para que pueda localizar cada pasaje.</p>`;
 
-function page(r, parts) {
-  const toc = parts.length > 1 ? `<nav class="toc"><b>Contenido</b><ol>${parts.map((p, i) => `<li><a href="#parte${i + 1}">${esc(p.title || '')}</a></li>`).join('')}</ol></nav>` : '';
+/* The words around the text; another language gives its own in reader.json. */
+const ES = { lang: 'es', reading: 'Lectura', course: 'Religiones del Mundo', kicker: 'Traducción de CTS', contents: 'Contenido',
+  back: '← Lecturas requeridas de Religiones del Mundo', note: NOTE,
+  footer: 'Traducción al español de Chapala Theological Seminary (Seminario Teológico de Chapala), 2026, de la obra original en inglés, que es de dominio público. Se reconoce al autor y, en su caso, al traductor al inglés. <a href="CTSWRRequired.html">Volver a las lecturas</a> · <a href="CTSWRRequiredTest.html">Examen de lecturas requeridas</a>' };
+
+function page(r, parts, w = ES) {
+  const toc = parts.length > 1 ? `<nav class="toc"><b>${w.contents}</b><ol>${parts.map((p, i) => `<li><a href="#parte${i + 1}">${esc(p.title || '')}</a></li>`).join('')}</ol></nav>` : '';
   const body = parts.map((p, i) => `<section id="parte${i + 1}">\n<h2>${esc(p.title || '')}</h2>\n${p.source ? `<p class="src">${inline(p.source)}</p>` : ''}\n${p.html}\n</section>`).join('\n');
   return `<!DOCTYPE html>
-<!-- Written by tools/wr-readers.mjs from docs/readers/world-religions/es/: edit the translation there, then run node tools/wr-readers.mjs --write. -->
-<html lang="es">
+<!-- Written by tools/wr-readers.mjs from docs/readers/world-religions/${w.lang}/: edit the translation there, then run node tools/wr-readers.mjs --write. -->
+<html lang="${w.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lectura ${r.n}: ${esc(r.title)} — Religiones del Mundo, CTS</title>
+<title>${w.reading} ${r.n}: ${esc(r.title)} — ${w.course}, CTS</title>
 <style>
   :root{--ink:#2b2124; --soft:#6f5b60; --line:#ecdfe3; --paper:#fcf8f9; --accent:#8a4457; --note:#f4e9ec;}
   *{box-sizing:border-box;}
@@ -98,18 +108,18 @@ function page(r, parts) {
   footer.doc{margin-top:2.4rem; padding-top:1rem; border-top:2px solid var(--line); font-size:.84rem; color:var(--soft); line-height:1.5;}
 </style>
 </head>
-<body data-source-lang="es">
-<div class="wrap lang-es">
-<p class="back"><a href="CTSWRRequired.html">← Lecturas requeridas de Religiones del Mundo</a></p>
+<body data-source-lang="${w.lang}">
+<div class="wrap lang-${w.lang}">
+<p class="back"><a href="CTSWRRequired.html">${w.back}</a></p>
 <header class="doc">
-<p class="kicker">Religiones del Mundo · Lectura ${r.n} · Traducción de CTS</p>
+<p class="kicker">${w.course} · ${w.reading} ${r.n} · ${w.kicker}</p>
 <h1>${esc(r.title)}</h1>
 <p class="by">${esc(r.author)} · ${esc(r.year)}</p>
 </header>
-<div class="note">${NOTE}</div>
+<div class="note">${w.note}</div>
 ${toc}
 ${body}
-<footer class="doc">Traducción al español de Chapala Theological Seminary (Seminario Teológico de Chapala), 2026, de la obra original en inglés, que es de dominio público. Se reconoce al autor y, en su caso, al traductor al inglés. <a href="CTSWRRequired.html">Volver a las lecturas</a> · <a href="CTSWRRequiredTest.html">Examen de lecturas requeridas</a></footer>
+<footer class="doc">${w.footer}</footer>
 </div>
 </body>
 </html>
@@ -152,5 +162,31 @@ for (const q of bank.questions) {
   else unread++;
 }
 console.log(`${supported} of ${bank.questions.length} Spanish answers found in their readers${unread ? `; ${unread} on readings not yet (wholly) translated` : ''}`);
+
+/* The other languages, each from its own folder (reader.json and the texts). */
+const ROOT = path.dirname(DIR);
+for (const lang of fs.readdirSync(ROOT).filter((l) => fs.existsSync(path.join(ROOT, l, 'reader.json'))).sort()) {
+  const w = { ...JSON.parse(fs.readFileSync(path.join(ROOT, lang, 'reader.json'), 'utf8')), lang };
+  const bankFile = path.join(KEYS, 'readings-src', `wrreadings.v2.${lang}.json`);
+  const own = fs.existsSync(bankFile) ? JSON.parse(fs.readFileSync(bankFile, 'utf8')).questions : null;
+  if (!own) console.log(`${lang}: no revised-bank translation in assessment-keys, so its answers are not checked`);
+  let found = 0, asked = 0;
+  for (const r of READERS) {
+    const missing = r.files.filter((f) => !fs.existsSync(path.join(ROOT, lang, f)));
+    if (missing.length) { console.log(`${lang} reading ${r.n}: not yet translated: ${missing.join(', ')}`); if (STRICT) problems++; continue; }
+    const mds = r.files.map((f) => fs.readFileSync(path.join(ROOT, lang, f), 'utf8'));
+    const html = page({ ...r, title: w.titles[r.n], author: w.authors?.[r.n] || r.author }, mds.map(render), w), out = path.join('public', `${r.page}-${lang}.html`);
+    if (WRITE) { fs.writeFileSync(out, html); console.log(`  wrote ${out}`); }
+    else if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== html) { console.error(`${out} is not what the translations give: run node tools/wr-readers.mjs --write`); problems++; }
+    const t = ' ' + fold(mds.join('\n')) + ' ';
+    for (const q of own ? bank.questions.filter((x) => x.reading === r.n) : []) {
+      const o = own[String(q.id)]; asked++;
+      if (!o || o.en !== q.en) { console.error(`${lang} #${q.id}: ${o ? 'the English changed after it was translated' : 'no translation'}`); problems++; continue; }
+      if ([o.answer, ...o.accept].some((a) => t.includes(' ' + fold(a) + ' '))) found++;
+      else { console.error(`${lang} #${q.id} (reading ${r.n}, ${q.source}): no answer of [${[o.answer, ...o.accept].join(' / ')}] is in the reader`); problems++; }
+    }
+  }
+  if (own) console.log(`${lang}: ${found} of ${asked} answers found in their readers`);
+}
 if (problems) { console.error(`${problems} problem(s)`); process.exit(1); }
 console.log(pending ? `PASS for the readers translated so far (${READERS.length - pending} of ${READERS.length}); --strict needs all ${READERS.length}.` : `PASS — all ${READERS.length} readers, every Spanish answer supported.`);
