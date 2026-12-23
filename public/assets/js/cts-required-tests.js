@@ -936,6 +936,20 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": "2026-12-21T06:00:00Z"
   }
  ],
+ "CTSST2": [
+  {
+   "slug": "sttwotext",
+   "page": "CTSTextbookSTTwo",
+   "kind": "textbook",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  },
+  {
+   "slug": "sttworeadings",
+   "page": "CTSST2Readings",
+   "kind": "reading",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  }
+ ],
  "CTSHERMENEUTICS": [
   {
    "slug": "studybible",

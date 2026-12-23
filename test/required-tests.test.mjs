@@ -206,13 +206,14 @@ ok(A.textbookShortfall(CODE, 'mdiv', [BOOK], active([{ code: 'CTSGENESIS', track
   // (#318) sit in the same schedule and are checked in masters-assessments.test.mjs
   const dated = Object.entries(SCHED).filter(([slug]) => catalog.textbooks[slug]);
   const electives = dated.filter(([slug]) => slug.startsWith('elec'));
-  ok(dated.length === 131, 'post-activation: 131 explicitly dated examinations in the academic schedule', dated.length);
+  ok(dated.length === 133, 'post-activation: 133 explicitly dated examinations in the academic schedule', dated.length);
   // ...the eight foundation/core reading tests plus the Islam course's textbook and reading tests (Dr. Cook, 5 Dec 2026);
   // the Anglican electives' ten were dated on release (Dr. Cook, 12 Dec 2026: required when put online);
   // every other textbook and reading test from 21 Dec 2026 06:00 UTC (Dr. Cook, 20 Dec 2026: required now),
-  // all but the replaced Teaching textbook (countsAs: never required itself)
-  ok(electives.length === 50 && dated.length - electives.length === 81,
-    'post-activation: 50 elective tests and 81 foundation/core tests', {
+  // all but the replaced Teaching textbook (countsAs: never required itself);
+  // Systematic Theology II's two tests (new 21 Dec 2026) from 1 Jan 2027 06:00 UTC, with its paper
+  ok(electives.length === 50 && dated.length - electives.length === 83,
+    'post-activation: 50 elective tests and 83 foundation/core tests', {
       elective: electives.length, core: dated.length - electives.length,
     });
 
