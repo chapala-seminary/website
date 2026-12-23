@@ -194,7 +194,6 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
   // French course names, added to French pages by the build (language-pages.mjs).
   var FR_NAMES = window.CTS_COURSE_NAMES_FR || {};
   var REQUIRED = 12;
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzJxatN3_7Dl6WwyZHWDRqO_EiLNY7SGQaZPFECY9QiVyqmoAe7qDVqiPzQo2R2S0IrAg/exec";
   var NOTIFY_EMAIL = "info@chapalaseminary.org";
 
   var _ctsMem = {};
@@ -224,19 +223,6 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
   }
   function show(id){ var e = document.getElementById(id); if (e) e.style.display = "block"; }
   function hide(id){ var e = document.getElementById(id); if (e) e.style.display = "none"; }
-  function encode(o){ return Object.keys(o).map(function(x){ return encodeURIComponent(x)+"="+encodeURIComponent(o[x]); }).join("&"); }
-
-  function notifyDegree(){
-    if (!earned) return;
-    if (lsGet("cts_com_recorded")) return;
-    lsSet("cts_com_recorded", "1");
-    var payload = { name: name || "(not provided)", course: "Certificate of Ministry",
-                    track: "Certificate of Ministry", date: new Date().toISOString().slice(0,10), email: "" };
-    try {
-      fetch(ENDPOINT, { method:"POST", mode:"no-cors",
-        headers:{ "Content-Type":"application/x-www-form-urlencoded" }, body: encode(payload) }).catch(function(){});
-    } catch(e){}
-  }
 
   if (earned) {
     hide("progressCard"); show("certCard");
@@ -252,7 +238,6 @@ img.cts-sig { max-height:50px; width:auto; max-width:92%; display:block; margin:
       var card = document.getElementById("certCard");
       card.insertBefore(note, card.querySelector(".btn-row"));
     }
-    notifyDegree();
   } else {
     show("progressCard"); hide("certCard");
     var pct = Math.min(Math.round(count / REQUIRED * 100), 100);

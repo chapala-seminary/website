@@ -796,13 +796,18 @@
     });
   }
 
+  /* The student code travels in a header, not in the address. A header takes
+     plain letters only, and a code may be typed with a long dash or a space;
+     the server ignores everything but its letters and digits. */
+  function codeHeader(c) { return { 'x-cts-code': String(c).replace(/[^0-9A-Za-z]/g, '') }; }
+
   /* Restore a record onto this device from a student code. This is the whole
    * point of the exercise: a student who lost their browser types their code
    * and their degree comes back. It only ever adds. */
   function restore(rawCode) {
     var c = String(rawCode || '').trim();
     if (!c) return Promise.resolve({ ok: false, error: 'no code given' });
-    return fetch(API + '/student/' + encodeURIComponent(c), { credentials: 'omit' })
+    return fetch(API + '/student', { headers: codeHeader(c), credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (state) {
         if (!state) return { ok: false, error: 'no record for that code' };
@@ -835,7 +840,7 @@
   function forget() {
     var c = get(CODE_KEY);
     if (!c) return Promise.resolve({ ok: false, error: 'this browser has no student code' });
-    return fetch(API + '/student/' + encodeURIComponent(c), { method: 'DELETE', credentials: 'omit' })
+    return fetch(API + '/student', { method: 'DELETE', headers: codeHeader(c), credentials: 'omit' })
       .then(function (r) {
         if (!r.ok) return { ok: false, error: 'the seminary could not delete that record' };
         try { localStorage.removeItem(CODE_KEY); } catch (e) {}

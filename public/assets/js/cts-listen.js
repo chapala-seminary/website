@@ -26,7 +26,7 @@
      a unit (main#lesson) reads its lesson; a textbook (data-textbook-page="book") and a reading room
      (body.cts-room) read what is open on screen, block by block. A textbook's TEST page gets no button. */
   var tbPage = document.body.getAttribute("data-textbook-page");
-  /* A fourth kind (Gabe's report, 1 Nov): the three one-page courses (Counseling, Narrative and WiseSpeak
+  /* A fourth kind (a tester's report, 1 Nov): the three one-page courses (Counseling, Narrative and WiseSpeak
      Preaching) keep every unit on one page as div.teaching-block, each followed by its own quiz-section. Each
      unit gets its own button and only that unit's teaching is read, never the quiz beside it. */
   var units = !tbPage && !document.getElementById("lesson") ? document.querySelectorAll(".teaching-block") : [];

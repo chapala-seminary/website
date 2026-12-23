@@ -80,12 +80,15 @@
   /* Always resolves: { ok, status, data } for any answer from the server,
      { ok: false, offline: true } when none came. The caller decides what to
      say; nothing is graded here and nothing is retried silently. */
-  function call(method, path, body) {
+  function call(method, path, body, studentCode) {
+    var headers = {};
+    if (body !== undefined) headers["content-type"] = "application/json";
+    if (studentCode) headers["x-cts-code"] = String(studentCode).replace(/[^0-9A-Za-z-]/g, "");   // never in the address
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, TEST.timeoutMs || 60000) : null;
     return fetch(API + path, {
       method: method,
-      headers: body === undefined ? undefined : { "content-type": "application/json" },
+      headers: headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       credentials: "omit",
       signal: ctl ? ctl.signal : undefined
@@ -108,7 +111,7 @@
        own answers { qid: text }. The server sends the model answer of a passed
        attempt only beside one of them (worker/grading/attempts.js modelAnswersOf). */
     submit: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", written ? { code: c, written: written } : { code: c }); }); },
-    status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId) + "?code=" + encodeURIComponent(c)); }); },
+    status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId), undefined, c); }); },
     review: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/review", { code: c, written: written || {} }); }); },
     appeal: function (o) { return withCode(function (c) { return call("POST", "/appeal", { code: c, gradeId: o.gradeId, attemptId: o.attemptId, qid: o.qid, note: o.note || "" }); }); }
   };

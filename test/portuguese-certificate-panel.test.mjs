@@ -7,7 +7,7 @@ const server=createServer(async(req,res)=>{
  if(u.pathname==='/assets/js/cts-certify.js'){res.setHeader('content-type','text/javascript');return res.end(fs.readFileSync('public/assets/js/cts-certify.js'));}
  if(u.pathname.startsWith('/api/')){
   let raw='';for await(const c of req)raw+=c;const b=raw?JSON.parse(raw):{};
-  let status=200,data=u.pathname.startsWith('/api/student/')?{student:{name:'Synthetic certificate tester'}}:{};
+  let status=200,data=u.pathname==='/api/student'?{student:{name:'Synthetic certificate tester'}}:{};
   if(u.pathname==='/api/email/confirm'){const n=(counts.get(b.lang)||0)+1;counts.set(b.lang,n);status=[410,429,503][n-1]||500;if(n===4)return res.destroy();}
   res.writeHead(status,{'content-type':'application/json'}).end(JSON.stringify(data));return;
  }
