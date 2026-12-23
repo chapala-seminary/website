@@ -118,7 +118,7 @@
   say(document.getElementById("or-nav"), degree ? '<a class="btn" href="/index.html#catalog">← CTS</a>'
     : '<a class="btn" href="/' + esc(C.entry) + '">← ' + t(W.course) + ": " + t(C.title) + "</a>" +
     (practice || C.noMasters ? (C.cert ? ' <a class="btn solid" href="/' + esc(C.cert) + '">← ' + t(W.progress) + "</a>" : "")
-      : ' <a class="btn solid" href="/' + esc(C.pages) + 'Masters.html">← ' + t(W.back) + "</a>"));
+      : ' <a class="btn solid" href="/' + esc(C.masters || C.pages + "Masters.html") + '">← ' + t(W.back) + "</a>"));
   /* A pass is kept in this browser under the key every required test uses
      (cts_textbook_<slug>_passed), so the unit and certificate pages see it at
      once; cts-sync.js brings the same pass from the record on another device. */
