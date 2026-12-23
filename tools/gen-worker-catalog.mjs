@@ -77,7 +77,9 @@ for (const f of fs.readdirSync('public').sort()) {
       // old certificate pages cut only at a dash, which is how "Romans |"
       // reached the seminary's count (Dr. Cook's review, 29 Sept 2026). Courses
       // are matched by code everywhere, never by this name; it is for reading.
-      const parts = t.split(/[\u2014\u2013\-(|\u00b7]/).map((x) => x.trim()).filter(Boolean);
+      // A hyphen inside a word is not a separator: "Thirty-Nine Articles"
+      // was cut to "the Thirty" on the Anglican 2 honors record (21 Dec 2026).
+      const parts = t.split(/[\u2014\u2013(|\u00b7]|(?<!\p{L})-|-(?!\p{L})/u).map((x) => x.trim()).filter(Boolean);
       t = /^chapala theological seminary$/i.test(parts[0] || '') && parts[1] ? parts[1] : (parts[0] || '');
       t = t.replace(/certificate.*$/i, '').trim();
       name = t || f.replace(/\.html$/, '');
