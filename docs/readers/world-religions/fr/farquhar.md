@@ -622,3 +622,388 @@ Puis Sankara :
 Les libertés de l’Hindou sont hors du cercle du dharma. Un homme peut demeurer un Hindou orthodoxe sans croire à aucun dieu ni à aucune théologie, et sans connaître ni lire aucun livre sacré. Il peut être chrétien, mahométan, agnostique ou athée dans ses convictions. Aucune question n’est soulevée, aussi longtemps qu’il se conforme à l’usage.
 
 [1] XVI, 24. [2] S. B. E., XXXVIII, 131.
+
+## Chapitre X. Dieu avec nous (§§ III–IV)
+
+{421}
+
+III. La brève esquisse de la croissance de la croyance indienne aux incarnations, donnée dans notre dernier chapitre, nous met en contact étroit avec l’une des forces les plus puissantes qui agissent dans l’hindouisme. En ces matières, nous n’avons pas affaire simplement aux idées d’individus, ou de groupes isolés d’individus, mais à ces puissances cachées qui refusent de se soumettre au contrôle de l’homme, et qui produisent, au cours des siècles, de vastes résultats historiques. Que la doctrine de l’incarnation, qui apparut à l’origine dans l’ancienne secte vishnouite, ait trouvé son chemin dans presque toutes les divisions du peuple hindou, et dans tous les coins de l’Asie orientale, c’est le témoignage le plus fort possible de la valeur religieuse qu’elle possède pour l’esprit hindou et asiatique. Et il ne peut y avoir aucun doute sur l’élément de la doctrine qui a donné au mouvement sa puissance : c’est la croyance que Dieu est réellement apparu comme un homme, qu’il est né, qu’il a vécu et qu’il est mort parmi les hommes. Ce fait ressort très clairement dans la littérature ; mais il devient plus manifeste encore dans les relations avec le peuple.
+
+A. Nous devons maintenant noter, et chercher à comprendre, certaines modifications assez remarquables que la doctrine de l’incarnation subit depuis quelque temps dans l’esprit des Hindous instruits. Elle a été à la fois rétrécie et élargie.
+
+On se rappellera que, dans les deux grandes sectes, il a
+
+{422}
+
+été habituel, pendant des siècles, d’appeler incarnation tout chef éminent. Sathakopa, Yamunacharya et Ramanuja chez les vishnouites, Sankara, Svetacharya et Nilakantha chez les sivaïtes, et des dizaines de saints et de savants moindres de ces sectes et d’autres, ont été reconnus comme avataras pendant plusieurs siècles. Aucun Hindou réfléchi n’insisterait sérieusement là-dessus aujourd’hui. C’est trop demander que de vouloir que l’on croie que le collier de Vishnu ou son disque soient nés parmi les hommes. Il est tout à fait vrai que quelques disciples enthousiastes ont appelé avataras Ramakrishna Paramahamsa et Mme Besant ; mais aucun homme réfléchi ne prend une telle proposition pour de la théologie : c’est simplement une manière de témoigner de leurs grands services envers l’hindouisme. La foi aux incarnations animales de Vishnu a aussi disparu. Il est tout simplement impossible à l’homme moderne de croire que Dieu soit apparu sur la terre sous la forme d’un monstre, moitié homme, moitié lion. Ces choses sont trop clairement de la mythologie pour être crues aujourd’hui.
+
+Les seules incarnations auxquelles l’Hindou moderne essaie de s’attacher sérieusement sont Rama et Krishna. Il peut accorder quelque sorte de reconnaissance aux récits antérieurs, mais il ne s’en porte pas garant. Rama et Krishna, cependant, il les défend. En vérité, l’une des choses les plus significatives de la littérature néo-hindoue est celle-ci, que des livres ont été écrits pour essayer de prouver que les récits donnés dans les épopées sur Rama et Krishna sont historiques.[1] Des hommes réfléchis ont compris que, si l’on ne peut montrer que ces choses sont réellement historiques, l’ancienne foi à l’incarnation ne peut que disparaître. Ces livres sont d’une triste lecture ; et ce n’est pas étonnant, car ils entreprennent une tâche impossible. Ces dernières années, les Hindous se sont d’ordinaire contentés d’affirmations hardies : autant que l’auteur le sache, aucun traité sérieux sur le sujet n’a été publié récemment.
+
+D’un autre côté, il y a eu un élargissement très significatif de l’ancienne idée, de façon à y comprendre Christ, Mahomet, Confucius
+
+[1] Pour un exposé d’une partie de cette littérature, voir l’appendice de Gita and Gospel, du présent auteur.
+
+{423}
+
+et d’autres chefs religieux ; et plus d’un Hindou moderne croit qu’il professe une philosophie de la religion non seulement raisonnable, mais libérale, parce qu’il reconnaît que tous les grands maîtres de l’humanité ont été des incarnations. Une telle théorie éveille très profondément la sympathie. L’homme moderne ne peut se passer d’une théorie de travail de la religion qui couvre tous les phénomènes. Mais quel changement cela marque dans la croyance hindoue ! Bouddha fut reconnu il y a longtemps comme ayant été une incarnation de Vishnu, mais seulement au sens où Vishnu prit corps en Bouddha pour tromper les hommes et les attirer dans une fausse religion. Ici, nous voyons toutes les grandes religions du monde reconnues comme bonnes, et comme ayant été fondées par de réelles incarnations. Les Hindous se rendent-ils compte de la révolution qu’entraînerait, dans la pensée et la pratique hindoues, l’acceptation sincère d’une telle doctrine ?
+
+B. Nous ne pouvons nous étonner de ce grave ébranlement de l’opinion ; car notre étude de l’histoire a rendu absolument évident que tous les récits indiens d’incarnation sont sans fondement. Rama, Krishna et Gautama le Bouddha, tels qu’ils apparaissent dans la littérature la plus ancienne, sont des hommes, et seulement des hommes, et sont en vérité aussi loin d’être des incarnations que des hommes peuvent l’être. Rama et Krishna ne sont même pas des chefs religieux en aucun sens : ils ne sont que des rois et des guerriers ; et ce ne fut que quelque trois cents ans après leur apparition dans la littérature que naquit la croyance qu’ils étaient des incarnations. Ce fut beaucoup plus tard encore qu’on les appela de pleines incarnations du Suprême. Dans le cas de Gautama, le Bouddha, l’histoire est assez différente. Il fut l’un des plus grands chefs religieux que le monde ait jamais vus. Une grande partie de la race humaine tire encore de lui son inspiration religieuse. Mais son système était résolument opposé aux idées qui se trouvent derrière l’incarnation. Se considérer comme un dieu incarné lui aurait été révoltant ; et ce ne fut qu’au moins cinq cents ans après sa mort que ses disciples osèrent associer son nom à la doctrine du Dieu vivant et unique. Ce n’est que sur la base d’une telle doctrine que l’idée d’incarnation était possible. Gautama
+
+{424}
+
+était mort depuis cinq cents ans avant d’être appelé avatara. Ainsi tout récit indien d’incarnation est un mythe.
+
+L’hindouisme philosophique est indépendant de l’histoire : peu importe quand ou par qui les idées furent d’abord exprimées, elles gardent leur valeur intrinsèque. Les Hindous ont une vive conscience de ce fait et s’y réfèrent souvent. Mais le principe ne s’applique pas à la croyance aux incarnations : la moelle même de la doctrine est l’apparition de Dieu dans l’histoire humaine. Comme nous l’avons vu, le pouvoir qu’exerce la doctrine sur le cœur hindou naît de la croyance qu’à certains moments déterminés Dieu est né, a vécu et est mort comme un homme en Inde.
+
+Puisque donc chacune des incarnations hindoues, sans exception, est entièrement mythique, la doctrine se meurt, et passera inévitablement. Les changements qu’elle a subis dans l’esprit cultivé durant le dernier demi-siècle sont les symptômes de sa condition mourante.
+
+Et l’Hindou patriote ne peut pas non plus souhaiter que la doctrine survive. Il ne peut désirer que les pauvres du peuple soient nourris de mythologie. Une nation indienne forte ne peut jamais être élevée avec un tel régime.
+
+C. C’est l’esprit de l’Occident qui a opéré ces changements dans la doctrine de l’incarnation. Deux formes de l’influence occidentale ont été particulièrement actives dans cette partie de l’hindouisme. Premièrement, le sens de l’histoire s’est emparé des hommes les plus cultivés, et les a amenés à étudier franchement et ouvertement la croissance de l’hindouisme. Il s’en est donc trouvé quelques-uns pour avouer que les récits d’incarnation sont mythiques. Mais la plupart ne disent rien sur le sujet, ou, comme Bankim Chandra Chatterji, essaient de se persuader et de persuader les autres que l’homme-dieu Krishna est historique. Deuxièmement, la présentation du Jésus historique a produit de très grands résultats. Sa place assurée dans l’histoire du monde, Ses revendications personnelles, Son intérêt personnel sans bornes, et la prise historique du Nouveau Testament se sont montrés très puissants pour éveiller l’esprit hindou.
+
+D. D’un autre côté, l’acceptation de ces récits d’incarnation par de si vastes multitudes des peuples de l’Inde et de l’Asie orientale est d’autant plus significative que nous nous rendons compte à quel point
+
+{425}
+
+ils sont sans fondement. Combien profond et combien puissant doit être l’instinct auquel répondent ces récits mythiques ! L’instinct du Dieu vivant est sans aucun doute la plus profonde et la plus pressante de toutes nos facultés religieuses naturelles ; mais, il est clair que, parmi celles qui viennent ensuite, aucune n’est plus vive ni plus puissante que l’ardent désir de Dieu manifesté en chair.
+
+E. Mais la question se pose maintenant : si les avataras sont tous mythiques, que doivent faire les Hindous ? Doivent-ils simplement abandonner la doctrine et s’en passer ? La grande place qu’elle a tenue dans l’hindouisme pendant plus de deux mille ans montre combien l’esprit religieux hindou apprécie l’idée de DIEU AVEC NOUS. Y renoncer serait avouer, non seulement que l’esprit hindou a pris le mythe pour l’histoire, mais qu’il s’est gravement trompé dans l’une de ses principales intuitions religieuses. Si nous ne pouvons nous fier à l’esprit hindou dans une grande question comme celle-ci, en quoi pouvons-nous nous permettre de nous y fier ?
+
+F. Le point de vue chrétien est beaucoup moins sceptique. L’homme qui accepte Jésus comme le Fils de Dieu incarné avoue certainement que l’esprit hindou a pris les mythes de Rama et de Krishna pour de l’histoire ; mais il tient que l’esprit hindou avait raison de chercher Dieu manifesté en chair. Ne doit-ce pas être l’attitude du vrai patriote indien ? Par loyauté envers la vérité, il ne peut qu’avouer que les récits d’incarnation sont mythiques ; mais, s’il a quelque confiance dans les capacités spirituelles de son peuple, il s’attendra à trouver dans l’histoire humaine une réelle descente divine dans la vie humaine. Ainsi Jésus, dont l’enseignement couronne si merveilleusement les idées de l’hindouisme, est nécessaire pour donner stabilité et réalité à la croyance hindoue aux incarnations. Sans Lui, elle doit s’évanouir comme l’édifice sans base d’une vision.
+
+G. Mais les chrétiens ont-ils quelque fondement rationnel pour demander à l’Hindou d’accepter Jésus comme le Fils de Dieu incarné ? Les lignes de pensée suivantes pourront placer devant le lecteur les fondements de la conviction chrétienne.
+
+1. Ceux qui connaissaient le mieux Jésus déclarèrent qu’en Lui ils avaient vu Dieu révélé. Tout le Nouveau Testament est
+
+{426}
+
+la preuve de ce qu’ils pensaient et de la force de leur foi. Voici ce qu’un historien moderne dit de ce fait :
+
+> Où, dans l’histoire de l’humanité, pouvons-nous trouver quelque chose de semblable à ceci, que des hommes qui avaient mangé et bu avec leur Maître le glorifient, non seulement comme le révélateur de Dieu, mais comme le Prince de la vie, comme le Rédempteur et le Juge du monde, comme la puissance vivante de son existence, et qu’un chœur de Juifs et de Gentils, de Grecs et de barbares, de sages et d’insensés, confesse aussitôt avec eux que de la plénitude de ce seul homme ils ont reçu grâce pour grâce ? [1]
+
+2. Toute l’histoire de l’influence chrétienne dans le monde prouve de façon concluante que la vérité chrétienne ne produit ses résultats caractéristiques sur une communauté que lorsque Jésus est reconnu comme le Fils de Dieu. L’unitarisme est une belle plante, mais elle est toujours maladive. Les Hindous ont sous les yeux une leçon de choses dans la vigueur de l’Église chrétienne, comparée à la faiblesse du Brahma Samaj.
+
+3. Quand nous nous tournons vers l’enseignement de Jésus, tel que Ses disciples nous l’ont transmis dans les Évangiles, nous trouvons non seulement que Jésus S’appelle Lui-même le Fils de Dieu, mais que Son enseignement, du commencement à la fin, est imprégné d’idées que seul pouvait avoir un esprit qui se concevait comme possédant une autorité divine.
+
+(a) Jésus appelle Ses auditeurs à se livrer personnellement à Lui, à une obéissance complète, à confesser publiquement leur allégeance envers Lui, à être prêts à souffrir ou même à mourir pour l’amour de Lui :
+
+> Celui qui aime son père ou sa mère plus que moi n’est pas digne de moi, et celui qui aime son fils ou sa fille plus que moi n’est pas digne de moi ; celui qui ne prend pas sa croix, et ne me suit pas, n’est pas digne de moi. Celui qui conservera sa vie la perdra, et celui qui perdra sa vie à cause de moi la retrouvera. [2]
+
+> Pourquoi m’appelez-vous Seigneur, Seigneur ! et ne faites-vous pas ce que je dis ? [3]
+
+> C’est pourquoi, quiconque me confessera devant les hommes, je le confesserai aussi devant mon Père qui est dans les cieux. [4]
+
+[1] Harnack, History of Dogma, I, 76.
+
+[2] Matt. 10, 37-39. [3] Luc 6, 46. [4] Matt. 10, 32.
+
+{427}
+
+> Heureux serez-vous, lorsqu’on vous outragera, qu’on vous persécutera et qu’on dira faussement de vous toute sorte de mal, à cause de moi. [1]
+
+Il S’est aussi présenté comme l’exemple que nous devons imiter :
+
+> Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos. Prenez mon joug sur vous et recevez mes instructions, car je suis doux et humble de cœur ; et vous trouverez du repos pour vos âmes. [2]
+
+Or, ce qui est étrange, c’est que les hommes ont découvert que, pour vivre une vie telle que Jésus nous appelle à la vivre, il est nécessaire non seulement de prêter une attention soigneuse à Son enseignement, mais de nous livrer à Lui comme Seigneur, précisément de la manière que prescrivent les textes ci-dessus. L’exigence de Jésus que nous Lui donnions une obéissance absolue se vérifie, dans l’expérience chrétienne, comme une chose juste sur le plan religieux. Voici ce que dit Harnack :
+
+> L’Évangile ne peut être saisi et tenu ferme que par un don de soi croyant à la personne du Christ. [3]
+
+James Drummond, l’un des principaux écrivains unitariens de ces dernières années, dit :
+
+> Jésus est, pour le cœur qui l’aime, « un esprit vivifiant », quelqu’un qui forme la vie intérieure et la remplit d’une énergie surabondante. [4]
+
+Qu’implique cette merveilleuse relation spirituelle entre Christ et l’âme ?
+
+(b) C’est précisément la question que Jésus Lui-même pose. Il ne nous impose pas Sa personne, mais Il devient notre serviteur et notre aide, faisant d’autant plus pour nous que nous nous livrons plus complètement à Lui. Puis Il pose à chacun de nous, dans le calme de son propre cœur, la question qu’Il posa à Ses disciples :
+
+> Et vous, qui dites-vous que je suis ? [5]
+
+(c) Quand nous faisons d’abord la connaissance de Jésus, l’une
+
+[1] Matt. 5, 11. [2] Matt. 11, 28-29.
+
+[3] Dogmengeschichte, III, 69. Je dois cette citation à Mackintosh, Person of Jesus Christ, 347.
+
+[4] Studies in Christian Doctrine, 291. Voir Mackintosh, 340. [5] Matt. 16, 15.
+
+{428}
+
+des choses qui nous embarrassent le plus est le fait qu’Il S’appelle d’ordinaire le Fils de l’homme. Une étude attentive révèle qu’Il Se considérait comme la tête de la race humaine, et qu’Il Se sentait directement lié à chaque homme, à chaque femme et à chaque enfant.[1] Il croyait que tout homme avait besoin de Lui :
+
+> Heureux celui pour qui je ne serai pas une occasion de chute ! [2]
+
+Comme Fils de l’homme, Il croyait avoir sur la terre l’autorité de pardonner les péchés.[3] Enfin, Il était convaincu que, comme Fils de l’homme, Il devait mourir pour les hommes :
+
+> Car le Fils de l’homme est venu, non pour être servi, mais pour servir et donner sa vie comme la rançon de plusieurs. [4]
+
+(d) Sentant si vivement que tous les hommes avaient besoin de Son enseignement et de Son aide, Il dit que Ses disciples, à qui Il confia la continuation de Son œuvre, occupaient à l’égard de tous les hommes une position de la plus haute responsabilité ; et Il les pressa de la manière la plus solennelle de la remplir :
+
+> Vous êtes le sel de la terre. [5]
+
+> Vous êtes la lumière du monde. [6]
+
+> Allez, faites de toutes les nations des disciples. [7]
+
+(e) Puisque Jésus pensait de cette manière à Sa vie et à Son œuvre, nous ne nous étonnons pas de trouver que, par rapport au peuple juif, Il S’appela le Messie, et dit qu’Il était venu introduire le Royaume de Dieu. Quand Il fut jugé par le conseil juif, le président Lui posa expressément la question. En réponse, Il Se déclara le Messie ; et, finalement, Il Se laissa crucifier plutôt que de renoncer à cette revendication.
+
+(f) Par rapport à Dieu le Père, Jésus S’appela le Fils, et Il affirma que Lui seul pouvait révéler le Père :
+
+> Toutes choses m’ont été données par mon Père, et personne
+
+[1] Matt. 25, 40-45. [2] Matt. 11, 6. [3] Marc 2, 10.
+
+[4] Marc 10, 45. [5] Matt. 5, 13. [6] Matt. 5, 14.
+
+[7] Matt. 28, 19.
+
+{429}
+
+> ne connaît qui est le Fils, si ce n’est le Père, ni qui est le Père, si ce n’est le Fils et celui à qui le Fils veut le révéler. [1]
+
+Tels sont, sous la forme la plus brève et la plus simple, les fondements de la conviction chrétienne que Jésus est le Fils de Dieu incarné. Nous ne parlons pas de prouver qu’Il est le Fils. Comme toutes les choses les plus profondes de la religion, c’est une affaire de perception morale et spirituelle, non de démonstration logique. Jésus vient aujourd’hui à tout Hindou instruit, et dit : « À la lumière de toute l’histoire de l’hindouisme, de l’histoire du monde, de mon enseignement, de ma Croix, de ta propre expérience religieuse, qui dis-tu que je suis ? »
+
+IV. Les paragraphes suivants sont destinés à jeter de la lumière sur le rapport dans lequel le Christ historique se trouve avec les incarnations mythiques de l’Inde.
+
+Les poètes chantèrent les avataras, et des saints de bien des écoles méditèrent sur eux, jusqu’à ce qu’un portrait commun prît une forme définie et devînt un idéal national ; de sorte que les traits principaux se trouvent dans le Krishna de la Gita, le Bouddha du Saddharma Pundarika, le Rama de Tulsi Das, et même dans la conception que Manikka Vachakar se fait des fréquentes théophanies de Siva.
+
+A. La conception centrale de la doctrine est celle-ci, que Dieu est devenu un homme, est né, a vécu et est mort en homme. C’est là, comme nous l’avons vu, que réside la puissance réelle de tout le mouvement sur l’esprit et le cœur de l’Inde et des autres pays qui l’ont accepté. Il y a dans les livres bien des passages qui expriment le sentiment d’émerveillement que crée cette croyance, et l’humble adoration qu’elle éveille. Ainsi, selon la Gita, quand Krishna montra à Arjuna sa forme transcendante, celui-ci éclata en un hymne de louange adoratrice, dont nous citons quelques strophes :
+
+> Salut, salut à Toi ! mille fois salut !
+> Salut à Toi ! encore, encore salut !
+>
+> De puissance sans bornes, de force sans mesure,
+> Tu tiens tout : c’est donc que Toi-même es Tout.
+
+[1] Luc 10, 22.
+
+{430}
+
+> Si, ne Te croyant qu’un ami, importun,
+> Ô Krishna ! ou ô Yadava ! ô ami !
+> J’ai crié, ignorant Ta majesté,
+> Et insouciant dans la tendresse de mon amour ;
+>
+> Si, plaisantant, je T’ai montré de l’irrévérence,
+> Au jeu, au repos, assis ou à table,
+> Seul, ô Toi sans péché, ou avec mes amis,
+> Pardonne mon erreur, ô Toi qui es sans bornes.
+>
+> C’est pourquoi je tombe devant Toi ; de mon corps
+> J’adore comme il convient ; bénis-moi.
+> Comme le père avec le fils, comme l’ami avec l’ami,
+> Comme l’amant avec la bien-aimée, supporte-moi. [1]
+
+Nous voyons l’influence des mêmes émotions dans l’amour passionné des Hindous pour l’enfant Krishna, et dans les innombrables idoles du petit garçon qui se traîne à quatre pattes que l’on trouve dans les foyers indiens de tout le pays. De même, Tulsi Das est rempli d’une révérence émerveillée pour l’humilité et la condescendance de Rama, né comme un homme ; et Manikka Vachakar ne cesse jamais de répandre ses louanges à Siva pour l’amour et l’abaissement volontaire de ses théophanies.
+
+Pourtant, dans le cas de toute incarnation indienne, l’humanité que prend le dieu est irréelle. Son corps humain n’est qu’un déguisement ; sa faiblesse et son émotion humaines sont feintes ; ses limitations ne sont qu’un faux-semblant. La gloire du Suprême est à peine obscurcie par le vêtement boueux de la chair humaine dont le grand Acteur se revêt pour un moment. À l’Hindou, tout ce qui irait au-delà semblerait indigne du Très-Haut. Il n’y a jamais l’idée que le Dieu incarné ait été enfermé dans des conditions humaines, ou limité aux pouvoirs de la nature humaine. Dans la Gita, tout l’accent est mis sur la divinité de Krishna : il a une forme semblable à celle d’un homme, mais il n’est jamais conçu comme un vrai homme. Il est toujours le dieu caché dans une forme humaine en apparence.
+
+Nous rencontrons les mêmes conceptions à propos de Gautama dans le Saddharma Pundarika. Tout ce qu’il fait est lila, un jeu.
+
+[1] XI, 39-44. Traduction de Mme Besant.
+
+{431}
+
+Sa venue sur la terre et son passage au Nirvana sont de simples faux-semblants : il demeure tout le temps sur le Gridhrakuta. Sa mort n’est qu’un artifice, un expédient, une tromperie, nécessaire pour le bien des hommes.
+
+Manikka Vachakar emploie des expressions semblables au sujet de Siva. Toutes ses opérations, dans l’univers ou dans l’âme, ne sont qu’un jeu, lila. Elles sont symbolisées dans sa danse. Toutes ses théophanies sont illusion. Il est constamment appelé le grand Trompeur. Il apparaît et travaille comme un coolie, comme un palefrenier parmi les chevaux, et de diverses autres manières ; mais, à chaque occasion, il est le dieu qui se divertit : il n’y a aucune peine humaine, aucune vraie expérience humaine.
+
+Les mêmes termes reparaissent chez Tulsi Das. Tout ce que fait Rama est un jeu. Il est un acteur ; il est le grand maître de l’irréel ; il se sert constamment de son pouvoir trompeur et illusoire. Il fait semblant de sentir la douleur, le chagrin, l’étonnement ou le plaisir, mais tout cela n’est que comédie :
+
+> Pour l’amour de son peuple fidèle, le vrai Dieu, notre seigneur Rama, s’est incarné comme un roi, et, pour notre suprême sanctification, a vécu, pour ainsi dire, la vie d’un homme ordinaire. Comme un acteur, au cours de sa représentation, prend une variété de costumes et montre différents personnages, mais demeure lui-même le même ; tel est, Garuda, le divertissement de Rama, confusion pour les démons, mais délice pour les fidèles. [1]
+
+Dans le cas de Jésus, cependant, c’est tout l’inverse qui est vrai. Il fut vraiment un homme. Il n’était pas un acteur, ni un illusionniste qui se joue. Tout fut réel, du commencement à la fin. Il naquit petit enfant sans défense, et grandit en connaissance à mesure qu’Il grandissait de corps.[2] Enfant, Il n’avait aucun pouvoir divin à étaler devant une mère terrifiée, comme Rama dans le poème de Tulsi Das.[3] À l’âge de douze ans, Il connaissait et aimait Son Père céleste, mais Il était soumis à Ses parents.[4] Il fut formé au métier de charpentier,[5] et peina à l’établi, gagnant le pain pour Lui-même, pour Sa mère et pour les autres, à la sueur de Son front. Aucun pouvoir divin ne fut employé
+
+[1] Growse, 533. [2] Luc 2, 40. [3] Growse, 96-97.
+
+[4] Luc 2, 41-51. [5] Marc 6, 3.
+
+{432}
+
+pour alléger Son labeur. Ce ne furent pas quelques minutes de travail feint, comme le labeur de coolie de Siva. Il fit des jougs, des charrues et des choses semblables jusqu’à l’âge de trente ans,[1] ennoblissant et sanctifiant ainsi pour l’homme tout travail manuel.
+
+Durant toute Sa vie publique, Il demeura un homme réel, notre frère, vivant notre vie humaine commune sous toutes les restrictions et les limitations qui nous resserrent et nous enferment. Il fut sans demeure,[2] souffrit de la soif,[3] de la faim,[4] de la fatigue.[5] Sa connaissance était limitée : Il demandait fréquemment des renseignements, sans jamais faire semblant d’ignorer, et une fois au moins Il dit qu’Il ne savait pas.[6] Des pouvoirs miraculeux Lui furent donnés pour Son œuvre, mais ils furent toujours employés à aider les autres, jamais une seule fois pour Lui-même, pas même dans la faim qui suivit un jeûne de quarante jours,[7] pas même dans les agonies de la crucifixion.[8] Le nom qu’Il préférait Se donner était « le Fils de l’homme ». C’est la gloire du Fils de l’homme d’avoir partagé toute la peine, tout le chagrin et toutes les souffrances de Ses frères et sœurs de la race humaine.[9]
+
+Nous atteignons ici le point où la divergence entre l’idéal hindou de l’incarnation et Christ est la plus grande. « Comment Jésus peut-il être divin, puisqu’il a été crucifié ? S’il avait été divin, il aurait pu facilement vaincre ses meurtriers. Dieu ne peut être vaincu par l’homme. » Plus d’un Hindou a raisonné de cette façon. Les Juifs qui se tenaient autour de la Croix raisonnaient de même :
+
+> C’était la troisième heure, quand ils le crucifièrent. L’inscription indiquant le sujet de sa condamnation portait ces mots : LE ROI DES JUIFS. Ils crucifièrent avec lui deux brigands, l’un à sa droite, et l’autre à sa gauche. […] Les passants l’injuriaient, et secouaient la tête, en disant : Hé ! toi qui détruis le temple, et qui le rebâtis en trois jours, sauve-toi toi-même, en descendant de la croix ! Les principaux sacrificateurs aussi, avec les scribes, se moquaient entre eux, et disaient : Il a sauvé les autres, et il ne peut se sauver lui-même ! Que le Christ, le roi d’Israël, descende maintenant de la croix, afin que nous voyions et que nous croyions ! [10]
+
+[1] Luc 3, 23. [2] Matt. 8, 20. [3] Jean 4, 7.
+
+[4] Matt. 4, 2. [5] Jean 4, 6. [6] Matt. 24, 36. [7] Matt. 4, 4.
+
+[8] Matt. 27, 39-44. [9] Héb. 2, 14-18. [10] Marc 15, 25-32.
+
+{433}
+
+Mais n’est-il pas évident que, si Jésus est venu sur la terre pour être le Sauveur, Son devoir était de sauver les autres, non Lui-même ? Le secret le plus intime de la méthode du Christ est celui-ci, qu’Il Se donne en sacrifice pour ramener le pécheur à Dieu. La crucifixion n’est que la manifestation finale, devant le monde entier, de ce qui s’accomplissait dans la vie de Jésus depuis le commencement :
+
+> C’est ainsi que le Fils de l’homme est venu, non pour être servi, mais pour servir et donner sa vie comme la rançon de plusieurs. [1]
+
+L’Hindou pieux sera probablement très étonné à l’idée que l’Incarné soit vraiment un homme ; car elle est fort éloignée des conceptions hindoues. Mais c’est ici, dans le mystère central de la Parole faite chair, et du Fils unique et bien-aimé qui Se dévoue Lui-même sur la Croix, que se trouve le cœur même de la foi chrétienne, la source même de la vie chrétienne.
+
+L’instinct religieux indien devina que Dieu deviendrait homme, mais il ne se rendit pas compte des profondeurs de l’humilité et du sacrifice de soi divins. L’idée principale est juste, mais l’exécution détaillée est un échec. Même à son meilleur, l’incarnation hindoue n’est pas une vraie incarnation ; Dieu semble seulement devenir homme. Même si quelques auteurs conçoivent le corps humain comme une réalité, Dieu n’est pas devenu homme, mais apparaît seulement dans une enveloppe humaine. En Christ, au contraire, le Fils de Dieu devient réellement homme, partage nos douleurs et nos chagrins, nos tentations et nos difficultés morales, et vit dans les mêmes conditions que nous. Ainsi Jésus accomplit la pensée indienne. Il est la réalisation de l’idéal indien ; mais dans ce cas, comme dans tous les autres, la réalité envoyée par Dieu est bien meilleure et plus merveilleuse que l’imagination de l’homme.
+
+B. Le caractère de l’Incarné est décrit avec beaucoup de détails dans certains des livres, et il est regardé par les Hindous modernes comme une question d’une importance considérable. Il a deux aspects.
+
+[1] Matt. 20, 28.
+
+{434}
+
+(a) L’idée que l’Incarné doive être un exemple pour les hommes ne se rencontre guère dans la littérature. Pourtant, pendant bien des siècles, le Ramayana de Valmiki a servi de miroir du caractère, Rama étant regardé comme l’homme et le mari idéal, et Sita comme l’épouse idéale. Le peuple hindou est heureux de posséder ce morceau de littérature. Rama et sa fidèle épouse sont vraiment de beaux et sains exemples de la vie hindoue. Les hommes de toute race les admireront de tout cœur. Pourtant, il ne serait pas sage de penser qu’ils puissent exercer sur le monde quelque sérieuse influence morale. Ce sont de bons Hindous ; et il y a dans leurs caractères beaucoup de choses nobles et utiles ; mais ils ne marchent pas à l’avant-garde de la vie humaine. Il est aussi nécessaire de noter que c’est la partie originale du poème, celle où Rama et Sita sont encore des personnages purement humains, qui s’est montrée féconde à cet égard.
+
+À partir du moment où l’on pensa à Rama et à Krishna comme à la Divinité incarnée, il n’y a plus aucune idée que leur vie terrestre puisse offrir aux hommes des exemples moraux. C’est la raison pour laquelle la Gita ne dit pas un mot de la vie terrestre de Krishna, au-delà de ce qu’implique la situation. Si nous voulions étudier le caractère et la conduite que la littérature lui attribue, il nous faudrait nous tourner vers le Mahabharata et les Puranas ; et là, la matière est tout le contraire d’encourageante. Heureusement, la peine de nous en occuper nous est épargnée ; car le Bhagavata Purana, l’une des principales autorités krishnaïtes, nous avertit de la manière la plus sérieuse que les hommes ne doivent en aucun cas imiter les actions des dieux. Tulsi Das partage pleinement ce jugement. Les deux passages ont déjà été cités.[1]
+
+Malgré cet avertissement solennel, un Hindou moderne, poussé à l’émulation par l’attitude chrétienne envers Christ, a écrit un ouvrage intitulé L’Imitation de Srikrishna. C’est un livre de textes quotidiens, composé d’extraits de la Gita, du Mahabharata, et du livre même qui condamne une telle imitation, le Bhagavata Purana.
+
+[1] Ci-dessus, p. 394-395.
+
+{435}
+
+Afin d’éviter un malentendu, nous pouvons faire remarquer que, dans la Bhagavadgita, l’action sans action du Krishna-Brahman transcendantal est proposée aux hommes comme un exemple de karma-yoga à suivre. Ce n’est cependant pas l’action de l’Incarné.
+
+(b) Mais le caractère et la vie de l’Incarné sont partout regardés comme une révélation du Brahman inconnaissable, qu’on le conçoive comme personnel ou impersonnel. Les contours de ce caractère sont décrits dans les divers livres avec beaucoup d’unanimité.
+
+Son trait le plus saillant est l’esprit de jeu : il est plein de jeux, de tours et de faux-semblants. Son pouvoir d’illusion lui permet de tout faire et de paraître sous n’importe quel déguisement. On ne sait jamais ce qu’il fera ensuite. De cette manière, toute l’ancienne mythologie qui avait cours sur Siva, Vishnu, Rama et Krishna, avant que surgît la doctrine des incarnations et des théophanies à forme humaine, est conservée, et elle sert à donner de la variété au caractère et des incidents à la vie. Vient ensuite en importance son indifférence. Il a le même sentiment envers toute créature née. Il est aussi bon pour les méchants que pour les bons. La Gita dit qu’il n’aime ni ne hait. Bien qu’il soit toujours actif, son activité n’est pas une action menée en vue d’un but, mais un simple jeu. Il est donc toujours en paix. Jusque-là, le caractère est exactement le même que celui qui est attribué à l’Atman dans les Upanishads.
+
+Mais, là où Dieu est conçu comme personnel, d’autres traits apparaissent dans le caractère de l’Incarné. Il est compatissant envers tous, et il est prêt à donner sa grâce à ceux qui lui montrent de la dévotion. Il est leur refuge, leur ami et leur consolateur ; et il est prêt à les libérer du péché. À partir du temps des saints poètes tamouls, on dit toujours que l’Incarné est un dieu d’amour. L’affirmation de la Gita citée plus haut n’est donc pas répétée. Manikka Vachakar insiste fréquemment sur l’humilité de Siva, et Tulsi Das pense de même à propos de Rama. Enfin, Manikka parle de Siva comme ayant souffert pour les hommes, et Tulsi Das insiste aussi sur les souffrances de Rama.
+
+C’est un fait des plus remarquables que les traits caractéristiques
+
+{436}
+
+du plus bel idéal moral jamais créé en Inde, à savoir l’idéal des ascètes, dont nous avons déjà traité, n’aient jamais été attribués à l’Incarné. Le renoncement au monde, l’effacement de soi, la douceur, la bonté, le pardon et l’endurance étaient les marques du moine, mais on ne les considérait pas comme caractéristiques de l’avatara, la raison étant qu’il était toujours le divin sous un déguisement humain, jamais un homme réel.
+
+Nous nous tournons maintenant de ces merveilleuses créations de l’imagination religieuse hindoue vers le caractère du Jésus historique.
+
+(1) Comme Il fut vraiment un homme, Son caractère est authentiquement humain. Nous observons la croissance de Sa nature morale ; et nous reconnaissons en Lui tout l’effort et toute la lutte que nous éprouvons nous-mêmes. Son caractère grandit peu à peu jusqu’à la maturité. Il dut se frayer en combattant un chemin vers le haut contre les tentations, tout comme nous devons le faire ; seulement Il ne céda jamais, mais Se garda libre de tout péché. Il dépendait de Son Père comme les hommes ordinaires. Cela devient tout à fait évident quand nous étudions Sa vie de prière. Il lutta pour apprendre et pour faire la volonté de Son Père, domptant le cœur humain, qui tendait à se révolter contre la terrible épreuve par laquelle Il devait passer. Il pria des nuits entières, et cria à Son Père avec des larmes et de puissants combats de l’esprit. En combattant la tentation et en endurant la persécution, Il apprit l’obéissance, et gagna Son chemin jusqu’à la perfection de la pleine stature morale.
+
+(2) Le fait le plus extraordinaire de Son caractère est celui-ci, que Lui, en qui l’idéal moral était si élevé et si exigeant, qui connaissait si à fond le péché qu’Il le haïssait parfaitement, qui exigeait la repentance et y amena tant d’hommes, n’exprime jamais aucune conscience de péché, ne montre jamais la moindre trace de repentance ou de confession. Il est clair qu’Il était ce miracle suprême, une âme sans péché. À travers l’enfance, la jeunesse et l’âge d’homme, Il vécut si près de Son Père qu’Il fut gardé entièrement pur. C’est cela, par-dessus tout, qui Le met à part des plus grands des hommes. Lui seul fut absolument sans tache. En Lui l’idéal moral fut réalisé. Il est le plus beau des fils de l’homme, oui, tout entier aimable. Des hommes de toutes
+
+{437}
+
+les nations ont reconnu que le caractère de Jésus est parfait, qu’il n’y a aucune différence entre Son enseignement et Sa vie.
+
+(3) Puisque Jésus, donc, a vécu à la hauteur du plus noble idéal moral que l’homme ait jamais conçu, Il est pour nous l’exemple le plus élevé. En Lui nous voyons ce que nous devrions être. Il est notre exemple religieux aussi bien que moral ; car, étant un vrai homme, Il vécut par la prière, par la dépendance à l’égard de Dieu et par l’adoration, comme nous. Les lecteurs se rendront compte combien il serait impossible de former une conception comme celle-ci dans le cas des incarnations de l’hindouisme.
+
+(4) Mais, puisque Jésus montra dans Son caractère et dans Sa vie l’idéal moral à son sommet même, Il fut aussi la révélation de Dieu. Quand nous disons que Dieu est moral, nous entendons qu’Il Se conforme Lui-même à la norme selon laquelle Il nous ordonne de vivre ; mais aucune religion, excepté le judaïsme et le christianisme, n’a eu le courage de le dire franchement. C’est le message de l’Ancien Testament. Il reçoit une expression concrète dans le caractère de Jésus, qui, étant la révélation du Père, l’empreinte même du Dieu juste, est aussi l’exemple pour les hommes.
+
+En Lui l’idéal indien de l’incarnation est plus qu’accompli. L’esquisse du caractère divin donnée par les écrivains hindous est ici remplie d’une gloire et d’une beauté dont ils n’ont jamais rêvé. Et ce que les livres hindous déclarent impossible, à savoir que l’Incarné soit un modèle pour les hommes, Jésus l’a réellement accompli. En révélant le Père, Il est devenu notre Modèle. Les principaux traits de caractère attribués à l’avatara sont en Lui élevés jusqu’à la gloire. Il vécut dans la paix des bras de Son Père, et chercha à conduire les hommes à la même paix. L’indifférence envers les hommes, qui est l’idéal indien, est en Lui élevée jusqu’à cet amour de la race humaine qui fut le ressort principal de Sa vie. Son humilité surpasse de loin tout ce que l’on raconte de Siva. La compassion se montra dans une peine quotidienne pour les malades et ceux qui souffrent. Tulsi Das et Manikka Vachakar font endurer à leurs héros la souffrance pour l’amour des hommes ; mais il n’y a, chez aucun des deux poètes, rien de comparable à la Croix du Christ.
+
+(5) Mais, chose étrange à dire, Jésus accomplit aussi l’idéal ascétique
+
+{438}
+
+indien. La principale différence entre Lui et l’ascète indien est qu’Il ne chercha pas la souffrance ni ne S’infligea de douleur. L’humiliation, le mépris, la calomnie, la moquerie, la honte, l’abandon, la trahison, la faim, la soif, la douleur, la torture, la mort, tout cela Lui vint au cours de Son effort quotidien pour servir l’humanité. Il fut « méprisé et abandonné des hommes, homme de douleur et habitué à la souffrance ». « Regardez et voyez s’il est une douleur pareille à sa douleur. » Pourtant, toute la douceur, toute la bonté et tout le pardon posés comme idéal pour le moine apparaissent en fait dans Sa vie quotidienne, fruit de l’amour qui L’inspirait.
+
+C. Le Dieu incarné de l’hindouisme et du bouddhisme est un grand maître.
+
+Cet aspect de l’idéal est très faible dans toute la littérature qui se rapporte à Rama. Dans le Ramayana de Valmiki, il n’est pas du tout un maître ; il en est de même des tardives Upanishads de Rama ; et, chez Tulsi Das, bien qu’il donne çà et là des conseils religieux, cela va à peine jusqu’à l’enseignement.
+
+L’homme-dieu originel, Krishna, du deuxième stade du Mahabharata, n’est pas non plus un maître : son œuvre était la destruction de monstres. Mais dans la Gita, la situation est très différente. On n’a plus besoin que le dieu débarrasse la terre des démons. Un nouveau besoin est né : le laïc vaishnava a besoin d’une théologie théiste. Krishna est donc transformé en un guru de l’école du Vedanta, et enseigne le savoir ancien des Upanishads, en y ajoutant qu’il est lui-même le Brahman incarné. On l’appelle donc « Maître du monde, digne d’adoration et très révérend ».[1] Dans le Saddharma Pundarika, Gautama, transformé en dieu incarné, enseigne comme il le fit réellement durant sa vie, seulement son message est nouveau. Ce fut probablement l’exemple de Krishna qui conduisit à l’idée que Siva apparaît fréquemment sur la terre comme un guru. Manikka Vachakar attribue sa propre conversion à une théophanie de ce type.
+
+La Gita exerce en Inde une influence extraordinaire depuis
+
+[1] XI, 43.
+
+{439}
+
+au moins dix-sept siècles, et le Saddharma Pundarika a joué un rôle presque aussi grand en Chine et au Japon. Mais, tout en vénérant des œuvres qui ont si profondément touché le cœur des hommes, nous ne pouvons les lire aujourd’hui comme l’enseignement de Krishna et de Gautama. Elles sont sœurs, filles de la même période féconde, mais les noms des grands hommes qui les écrivirent sont totalement inconnus.
+
+Dans les Évangiles, au contraire, nous avons l’enseignement incontesté de Jésus de Nazareth. C’est de Lui que vint le christianisme. Ainsi nous le disent les anciens Romains, et les Juifs, aussi bien que Ses propres disciples. Sur la source du christianisme, il n’y a pas plus de doute qu’il n’y en a sur la source du mahométisme, du bouddhisme ou du système de Ramanuja.
+
+Jésus Se conçoit comme le Maître du monde. Il invite tous les hommes à venir apprendre de Lui. Il fait Ses offres à chacun. Ses disciples sont le sel de la terre et la lumière du monde,[1] et Son Évangile sera prêché dans le monde entier.[2] Il n’y a dans Son enseignement aucune limite nationale. Il pense à tous les hommes comme à des enfants de Dieu, et à l’amour de Dieu comme bénissant tous les hommes. Quand Il siégera comme Juge, toutes les nations seront assemblées devant Lui.[3]
+
+Dans les chapitres précédents de ce livre, nous avons vu quelque chose du caractère et de la puissance de l’enseignement de Jésus, sa spiritualité, son universalité, et la manière merveilleuse dont il répond aux besoins de l’Inde moderne et couronne les plus nobles idéaux de l’ancienne religion. Comme nous l’avons déjà vu, Son enseignement se distingue de celui de tous les autres chefs religieux en ceci, qu’Il ne pose aucune loi détaillée pour nous guider, mais énonce simplement les principes spirituels universels qui sont à la base de la vie et de la conduite humaines.[4] C’est là le secret du fait que Ses idées morales et religieuses sont applicables dans tous les pays du monde et aux hommes de tous les stades de civilisation. Partout où une religion a entrepris de poser une loi religieuse détaillée, elle s’est par là localisée
+
+[1] Matt. 5, 13-14. [2] Matt. 26, 13.
+
+[3] Matt. 25, 31-32. [4] Voir ci-dessus, p. 58-59.
+
+{440}
+
+elle-même. Si excellentes que soient de telles lois, elles ne peuvent être appliquées au monde entier. Imaginez Manou imposé aux Esquimaux, ou la loi de Moïse donnée à une tribu cannibale d’Afrique centrale. Il n’y a rien dans l’enseignement du Christ qui enchaîne la liberté humaine, rien qui offense les lois de la santé, rien qui empêche les simples relations humaines. Il nous donne les grands principes, et chaque nation est laissée libre d’élaborer sa propre pratique en harmonie avec les dernières découvertes de la science, et de manière à convenir à son histoire et à son milieu particuliers. L’enseignement du Christ est universellement applicable, et pose partout les fondements de la liberté.
+
+Tout homme peut voir aujourd’hui dans le monde le résultat de ces faits. L’enseignement du Christ est réellement prêché dans le monde entier. En vérité, il n’y a sur la terre aucune race d’hommes de quelque importance qui ne contienne des chrétiens. Le message de Jésus s’est déjà montré universel dans l’expérience réelle.
+
+Bien que Jésus traite de principes universels, Ses paroles sont suprêmes dans leur simplicité. Ses phrases sont concises, épigrammatiques, inoubliables. Elles sont familières à l’extrême, richement illustrées, pleines de paraboles. La conséquence est que Son enseignement ne ressemble absolument à aucun autre morceau de littérature au monde. Il est coulé dans une telle forme qu’il est universellement compréhensible, même par des hommes à peine sortis de la barbarie. C’est la raison pour laquelle les Évangiles peuvent être si aisément traduits dans toutes les langues de la terre. Une fois traduits, ces livres ne sont pas seulement intelligibles aux hommes les plus simples : ils gardent la puissance de l’original ; ils sont aussi forts pour toucher les cœurs humains, aussi puissants pour produire la repentance, la foi et la sainteté, que l’original lui-même. Où y a-t-il dans le monde entier un autre livre qui montre cette faculté universelle d’adaptation et cette simplicité ? Imaginez la Gita et la Chhandogya Upanishad traduites et mises entre les mains des cannibales de Nouvelle-Guinée, des sauvages de la Terre de Feu, ou même des hors-castes de l’Inde ! Mais les Évangiles sont réellement connus et chéris par des hommes de ces races, des hommes qui, par Christ, ont échappé
+
+{441}
+
+à la sauvagerie. Vous pouvez aller les entendre lire les Évangiles à la prière en famille. Ainsi Christ Se montre chaque jour, en fait, le Maître de la race humaine.
+
+D. L’Incarné vient pour sauver.
+
+Dans la plus ancienne période de la doctrine, l’œuvre salvatrice de Rama et de Krishna consiste à tuer des monstres. Krishna tue Kamsa, le roi meurtrier, Putana, la nourrice démone, et Kaliya, le roi-serpent. Rama tue le roi-démon Ravana. C’étaient les dieux qui avaient besoin d’aide contre Ravana : c’est comme leur Sauveur que Vishnu s’incarna dans les quatre fils de Dasaratha.
+
+Dans la Gita, nous avons une perspective bien plus large. Krishna y est représenté comme disant :
+
+> Pour sauver les justes, pour détruire les malfaiteurs, pour établir la loi, je viens à la naissance d’âge en âge. [1]
+
+Maintenant il sauve les justes et établit le dharma,[2] tout en détruisant les démons.
+
+Dans le Saddharma Pundarika, un autre pas en avant est fait. La destruction est retirée de la tâche de l’Incarné. Gautama est représenté comme disant :
+
+> Maintes et maintes fois je nais dans le monde des vivants. Je suis le Tathagata, le Seigneur, qui n’a pas de supérieur, qui paraît dans ce monde pour sauver. [3]
+
+On trouve le même point de vue chez Asvaghosha. Sauver tous les êtres est, dit-on, le but des Bouddhas.[4]
+
+Siva, comme nous l’avons vu, ne s’incarne pas, mais se manifeste sous une forme humaine. Dans ces théophanies, Siva sort d’ordinaire d’un linga, ou bien prend la forme d’un guru saiva ; mais il peut venir sous n’importe quel déguisement. Il apparaît, soit pour enseigner, soit pour aider ses dévots dans le besoin. Manikka Vachakar dit :
+
+> Prenant des formes diverses et des manières diverses, … Isa, Seigneur du taureau, afin que le monde fût sauvé,
+> Lui et la Dame, Sa compagne, vinrent par grâce. [5]
+
+[1] IV, 8. [2] Voir p. 218. [3] S. B. E., XXI, 308 ; 124.
+
+[4] Suzuki, 98. [5] Pope, 9.
+
+{442}
+
+Tulsi Das comprend bien des choses dans l’œuvre de Rama, mais il ne le représente jamais comme un guru. Voici comment il énonce les raisons de son incarnation :
+
+> Chaque fois que la vertu décline, et que les mauvais esprits, croissant en force dans leur orgueil, commettent une iniquité indicible, à la confusion des Brahmanes, des vaches, des dieux et de la terre elle-même, le Seigneur compatissant prend quelque nouvelle forme corporelle, soulage la détresse des fidèles ; détruit les mauvais esprits ; rétablit les dieux ; maintient la voie du salut ; et répand l’éclat de sa gloire à travers le monde. Tels sont les motifs des incarnations de Rama. [1]
+
+Il avoue franchement que Rama ne fut pas un Sauveur des hommes quand il était sur la terre ; mais il déclare que « son nom » en a sauvé des millions :
+
+> Rama lui-même ne racheta qu’une seule femme, l’épouse de l’ascète ;[2] mais son nom a corrigé les erreurs de millions de pécheurs. [3]
+
+Ces deux derniers auteurs introduisent aussi la pensée touchante de la souffrance à la place d’autrui. Manikka Vachakar dit :
+
+> Tu m’as fait tien ; tu as mangé le poison brûlant, ayant pitié des pauvres âmes ;
+> Afin que je goûte ton ambroisie, moi, le plus vil ! [4]
+
+Tulsi Das :
+
+> Par l’amour qu’il portait à ses fidèles, Rama prit la forme d’un homme, et, en endurant lui-même la misère, assura leur bonheur. [5]
+
+Il est très remarquable de voir comment l’idée primitive et grossière d’une incarnation entreprise pour débarrasser les dieux d’un démon presque tout-puissant fut peu à peu purifiée au cours des siècles. Le progrès, dans la Gita, est très grand, mais la pensée la plus haute de toutes est la souffrance à la place d’autrui, enseignée par les saints tamouls et hindous.
+
+De ces imaginations fascinantes, nous nous tournons vers la vie réelle de Jésus. À ce point, la chose la plus significative à remarquer pour nous est que toute Sa vie publique fut une seule et continuelle activité de salut.
+
+Il fut le premier maître religieux à prendre une attitude
+
+[1] Growse, 63. [2] À savoir Ahalya. Voir p. 298.
+
+[3] Ibid., 16. [4] Pope, 102. [5] Growse, 16.
+
+{443}
+
+saine envers le corps humain. Il connaissait parfaitement la valeur de l’âme :
+
+> Et que sert-il à un homme de gagner tout le monde, s’il perd son âme ? [1]
+
+Pourtant, Il reconnut la place du corps, comme le fait toute la pensée moderne, et nous laissa Son exemple de soins affectueux envers lui. Il consacra beaucoup de temps et d’énergie à guérir le corps. Tout ce que la science moderne peut dire de l’importance de veiller à notre bien-être physique est en accord avec l’esprit de Jésus. Tout ce que nous pouvons faire pour apporter un secours médical aux malades, pour introduire l’hygiène dans les villages indiens, pour détruire les germes de la maladie et pour transformer des conditions malsaines, et tous nos projets de sain exercice physique, de jeux en plein air, d’exercices d’ensemble et de gymnastique, sont complètement en accord avec Son enseignement et Sa pratique. L’Inde a besoin d’apprendre à prendre soin du corps.
+
+Il chercha à sauver la société humaine, à rendre les relations sociales heureuses, saines, pures et libres. Ayant un cœur de frère pour tout fils d’Adam, Il fut le plus sociable et le plus hospitalier des hommes. Il ne voulait pas que les gens eussent faim, ni qu’une occasion de fête manquât. C’est la raison pour laquelle Il dressa Sa table sur la riche herbe verte de Bethsaïda pour plus de cinq mille convives. Il connaissait bien l’influence profonde qu’exerce sur le caractère chaque aspect de la vie sociale ; et c’est pourquoi Il souhaitait la remplir de Son propre esprit d’amour. Il souhaitait façonner la société aussi bien que la religion. Il Se servait aussi de telles occasions pour gagner le cœur de ceux qui L’entouraient, de manière à les attirer à Son Père.
+
+L’un des principaux buts que Jésus avait en vue dans Sa vie sociale était d’abattre les barrières sociales, d’établir réellement, dans la pratique, la nouvelle idée sociale selon laquelle un homme peut honorablement manger et boire avec des hommes de toute race et de tout rang social. Combien cette idée était alors complètement nouvelle, combien elle était révolutionnaire et explosive, quiconque étudie l’antiquité et
+
+[1] Marc 8, 36. (Le texte de cette note est perdu dans la numérisation.)
+
+{444}
+
+l’Inde le sait. Jésus était prêt à s’asseoir et à manger avec n’importe qui. Il dîna avec des hommes riches appartenant à la secte juive la plus stricte, les pharisiens ; Il dîna avec ceux que l’on considérait comme irrémédiablement hors des limites de la société respectable ou religieuse.
+
+Mais Jésus va plus loin encore. Pour Lui, la société humaine est une chose mystique, une chose divine, d’une influence incalculable ; notre pain quotidien vient de la main de notre Père ; la nourriture mangée en commun, que ce soit à un repas de famille ou dans quelque réunion plus nombreuse, doit nous lier les uns aux autres aussi bien qu’au grand Pourvoyeur : sa signification est inépuisable. C’est pourquoi Il choisit le dernier repas qu’Il eut avec Ses disciples pour être le Mémorial de Son propre Amour mourant, et pour devenir l’élément central et le plus précieux du culte chrétien.
+
+Mais Jésus est venu dans le monde pour sauver les hommes du péché ; et c’est pourquoi la principale peine de Sa vie fut l’enseignement, et le plus grand de Ses actes fut Sa mort rédemptrice. Manikka Vachakar et Tulsi Das comprirent que l’Incarné, dans Sa compassion et Son amour, souffrirait pour l’amour des hommes : Jésus accomplit leur pensée sur la Croix du Calvaire. Quiconque étudie les Évangiles comprend que, dans Sa mort, Jésus donna Sa vie délibérément, volontairement, en pleine obéissance à la volonté de Son Père, sachant que la Croix était nécessaire pour assurer notre émancipation des chaînes du péché. Son sang était la seule rançon possible. Il fut répandu pour nous. Il mourut sur le bois, solidement attaché au poteau du sacrifice, victime immolée pour nos transgressions. Grand Souverain Sacrificateur de la race humaine, Il S’offrit Lui-même, à la fois Souverain Sacrificateur et Sacrifice, afin que nous, rachetés par Sa mort, nous ayons part à Sa vie ici et dans l’au-delà. Tandis qu’Il était suspendu à la Croix, Ses ennemis dirent par moquerie : « Il a sauvé les autres, et il ne peut se sauver lui-même », sans se rendre compte que leur sarcasme était la plus haute louange possible, que, sans le savoir ni le vouloir, ils L’avaient désigné, une fois pour toutes, comme le vrai Sauveur.
