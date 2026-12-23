@@ -110,6 +110,12 @@ function words(lang) {
   return wordCache.get(lang);
 }
 
+/* The words cts-certify.js uses in the browser. `panel` in the data file is the
+   wording of the panels under a certificate (registering it, honors, the PDF). */
+function addWords(root, data, live) {
+  root.querySelector('body').insertAdjacentHTML('afterbegin', `<script>window.CTS_CERT_WORDS={date:${JSON.stringify(data['@date'])},t:(${makeTranslator.toString()})(${JSON.stringify(live).replace(/</g, '\\u003c')})};</script>`);
+}
+
 /* Puts a certificate page in the language. False on any other page. Called
    by tools/language-pages.mjs after localizeMarkup, before applyDictionary. */
 export function certificateText(root, file, lang) {
@@ -122,6 +128,7 @@ export function certificateText(root, file, lang) {
       if (!Object.hasOwn(data.text, key) || dictionary(lang).t(key) != null) continue;
       node.set_content(data.text[key]); node.setAttribute('lang', lang); node.removeAttribute('data-cts-fallback');
     }
+    if (DEGREE.test(file)) addWords(root, words(lang).data, { ...words(lang).data.panel });
     return false;
   }
   const { data, names } = words(lang), { flat } = dictionary(lang);
@@ -172,7 +179,7 @@ export function certificateText(root, file, lang) {
   const sourceNames = scriptUnitNames(root.querySelectorAll('script').map((s) => s.innerHTML).join('\n'));
   for (const [n, en] of Object.entries(sourceNames)) if (units[n]) live[en] = units[n];
   live['Unit {0}'] = unit(1).replace('1', '{0}');
-  const script = `<script>window.CTS_CERT_WORDS={date:${JSON.stringify(data['@date'])},t:(${makeTranslator.toString()})(${JSON.stringify(live).replace(/</g, '\\u003c')})};</script>`;
-  root.querySelector('body').insertAdjacentHTML('afterbegin', script);
+  Object.assign(live, data.panel);
+  addWords(root, data, live);
   return true;
 }

@@ -93,11 +93,43 @@ test('the wording files match each other, and claim no accreditation', () => {
     assert.equal(data[lang]['@status'], 'machine');
     assert.equal(data[lang]['@date'].months.length, 12);
     assert.deepEqual(Object.keys(data[lang].text), keys, lang);
-    for (const k of keys) {
-      assert.equal(slots(data[lang].text[k]), slots(k), `${lang}: ${k}`);
-      assert.doesNotMatch(data[lang].text[k], /credencia|acredita|idhinish|ithibati|அங்கீகாரம்|akredit/i, `${lang}: ${k}`);
+    assert.deepEqual(Object.keys(data[lang].panel), Object.keys(data.pt.panel), lang);
+    for (const [k, value] of [...Object.entries(data[lang].text), ...Object.entries(data[lang].panel)]) {
+      assert.equal(slots(value), slots(k), `${lang}: ${k}`);
+      assert.doesNotMatch(value, /credencia|acredita|idhinish|ithibati|அங்கீகாரம்|akredit/i, `${lang}: ${k}`);
     }
   }
   assert.equal(certificateCourse('CTSMDivCertificate.html'), null);
   assert.equal(certificateCourse('CTSST2CCertificate.html'), null);
+});
+
+/* A certificate says how many units the student completed: the number must be
+   the course's, in every language. A course that gained units (src/data/unit-legacy.json)
+   gives no number on the certificate, because earlier graduates completed fewer. */
+test('unit counts on certificates are the course\'s own', () => {
+  const NUMBER = { en: ['nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'], es: ['nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince'],
+    fr: ['neuf', 'dix', 'onze', 'douze', 'treize', 'quatorze', 'quinze'], pt: ['nove', 'dez', 'onze', 'doze', 'treze', 'catorze', 'quinze'], ht: ['nèf', 'dis', 'onz', 'douz', 'trèz', 'katòz', 'kenz'] };
+  const UNIT = { en: '(?: |-)units?', es: ' unidades', fr: ' unités', pt: ' unidades', ht: ' inite' };
+  const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8')).courses;
+  const total = Object.fromEntries(Object.values(catalog).map((c) => [c.pages, c]));
+  const problems = [];
+  let read = 0;
+  for (const file of files) {
+    const course = total[certificateCourse(file)];
+    if (!course) continue;
+    for (const lang of Object.keys(NUMBER)) {
+      const root = DICTIONARY_LANGUAGES.includes(lang) ? build(file, lang).root : parse(localizeMarkup(source.get(file), lang, 'en'), { comment: true, parseNoneClosedTags: true });
+      root.querySelectorAll('script, style, li, .cts-source').forEach((n) => n.remove());
+      const text = root.text.replace(/\s+/g, ' ');
+      for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\d])(\\d+|${NUMBER[lang].join('|')})${UNIT[lang]}`, 'giu'))) {
+        const n = /^\d/.test(m[1]) ? Number(m[1]) : NUMBER[lang].indexOf(m[1].toLowerCase()) + 9;
+        read++;
+        const onDiploma = !/must first|debe completar|devez d’abord|precisa primeiro|dwe fini/.test(text.slice(Math.max(0, m.index - 90), m.index));
+        if (n !== course.totalUnits) problems.push(`${file} ${lang}: "${m[0]}", the course has ${course.totalUnits}`);
+        else if (course.legacy && onDiploma) problems.push(`${file} ${lang}: "${m[0]}" on a certificate that earlier graduates of ${course.legacy.units.length} units also open`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+  assert.ok(read > 200, `only ${read} counts read`);
 });

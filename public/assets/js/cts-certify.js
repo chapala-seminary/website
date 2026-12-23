@@ -459,7 +459,7 @@
      the words the build left on the page (tools/certificate-languages.mjs).
      The scripts' Spanish twin is hidden, and their English is translated. */
   if (window.CTS_CERT_WORDS) {
-    st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}' +
+    st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}#cts-honors-prompt .es{display:none!important}' +
       // One printed page: the catalog link took a line of it, and these texts run longer than the English.
       '@media print{a[href$="index.html#catalog"]{display:none!important}body::before{content:"";display:table}' +
       '#certWrap{zoom:.85!important}body > .cert-frame{zoom:.74!important;transform:none!important;height:auto!important}}';
@@ -487,6 +487,12 @@
     function put(node) {
       if (node.nodeType === 3) {
         var el = node.parentNode;
+        // The printed line "Verification: code · link": its first word only.
+        if (el && el.id === 'cts-cert-verify') {
+          var label = /^Verification(?=:)/.exec(node.nodeValue);
+          if (label) node.nodeValue = W.t(label[0]) + node.nodeValue.slice(label[0].length);
+          return;
+        }
         if (!el || !el.closest || el.closest(KEEP) || el.closest('.cts-reading[lang="' + lang + '"]') && !/[A-Za-z]{2}/.test(node.nodeValue)) return;
         var name = student().name;
         if (name && node.nodeValue.trim() === String(name).trim()) return;
