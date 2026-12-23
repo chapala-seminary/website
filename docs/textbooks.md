@@ -11,7 +11,7 @@ every student._
 |---|---|
 | Every unit of a course that has a textbook (and the page of the two single-page courses, Counseling and Narrative Preaching) | A box under the greeting: the book's name, and the way to its test. |
 | The front page, after the course catalog (`index.html#textbooks`) | The nine textbooks, each with the course it belongs to. |
-| `CTSTextbook<Name>.html`, the book | What the book is, a contents list, the whole book in English and Spanish (the usual language control), the two PDFs to download, and the way to the test. |
+| `CTSTextbook<Name>.html`, the book | What the book is, a contents list, the whole book in English and Spanish (the usual language control), the PDFs to download (English, Spanish and the reader’s own language), and the way to the test. |
 | `CTSTextbook<Name>Test.html`, the test | Twenty questions drawn at random from the forty, on a page that does **not** carry the book, so the browser's Find cannot search it for an answer. Each answer is marked the moment Check (or Enter) is pressed, as a unit's fill-ins are. Eighteen right passes. A failed attempt locks the page for the student's usual wait (2 minutes; 15 on the master's tracks), and the next attempt draws a fresh twenty. A reload mid-attempt brings back the same twenty and the answers typed. A pass is kept, dated, goes to the student record, and the book page says so. |
 | On the M.Div. and Th.M. tracks | The course is complete, and its certificate issued, only when the textbook test is passed as well (Dr. Cook, 4 Oct 2026). The last unit's "passed" panel sends the student to the test; the certificate page holds the diploma and says what is missing; passing the test completes the course on the spot. Certificate and Associate students may take the test; nothing of theirs depends on it. |
 
@@ -206,7 +206,7 @@ change at activation (the test pages say whether a test is in force).
 |---|---|
 | `src/content/textbooks/<slug>.json` | One file per book: its names, the book as HTML in both languages, the PDF paths, and the test (`draw`, `pass`, forty `questions` in the same shape as a unit's fill-ins). Validated by `src/content.config.ts`. **Generated — do not edit by hand.** |
 | `src/data/textbooks/<slug>-<lang>.docx` | The Word masters the JSON was made from. The Word file is the master (Dr. Cook's changelog); edit the book there. |
-| `public/textbooks/<slug>-<lang>.pdf` | The PDFs students download. |
+| `public/textbooks/<slug>-<lang>.pdf` | The PDFs students download. English and Spanish come from the Word masters; French, Swahili, Portuguese, Tamil and Haitian Creole are printed from the book on the site by `tools/textbook-pdfs.mjs --lang <codes> --write`. Print them again when that text changes. |
 | `tools/import-textbooks.mjs` | Delivery folder → the three above. Run it again for a content update. |
 | `src/pages/[textbook].astro`, `src/pages/[test].astro` | The two pages, from the collection. |
 | `src/layouts/Textbook.astro` | Their shared layout (masthead, language control, footer). |
