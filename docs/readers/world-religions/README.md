@@ -23,7 +23,7 @@ These are CTS's own Spanish translations of the five assigned World Religions re
 ## Notes for the reviewer
 
 - Clarke §389: the note's text is missing from the Gutenberg edition; the reader says so.
-- Farquhar p. 46: the day of the Chinese government's April prayer request is unreadable in the scan («17 (?)»). The p. 443 footnote is also lost in the scan; the reader cites Mark 8:36.
+- Farquhar p. 46: the day of the Chinese government's April prayer request, unreadable in the scan used, is 17 April (1913); it was read in another Internet Archive copy, `crownofhinduism00farqrich`. The p. 443 footnote is also lost in the scan; the reader cites Mark 8:36.
 - The authors' direct Bible quotations use the Reina-Valera Gómez (RVG) wording, checked 23 Dec 2026; where an author paraphrases or gives his own translation, his sense is kept. Clarke's, Farquhar's and Palgrave's period polemic is translated as written, per `STYLE.md`.
 
 - Carpenter's John 1:1 keeps «el Logos», with his own note that English Bibles say "Word" («Verbo»). The test accepts both.
