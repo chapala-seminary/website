@@ -36,6 +36,8 @@ node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
 # Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
 node test/paper-languages.test.mjs --built
+# Who must pass the paper and from when: the page's words against the catalog date and the server's rule.
+node test/paper-required.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs
