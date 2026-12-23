@@ -33,7 +33,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
 import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { markedLanguage } from '../src/lib/language-content.ts';
+import { markedLanguage, runPartner } from '../src/lib/language-content.ts';
 import { hash } from '../src/lib/lesson.ts';
 import { frenchPageDictionary } from '../src/lib/french-pages.ts';
 import { dictionary } from './language-dictionary.mjs';
@@ -77,6 +77,8 @@ function passages(root) {
         const l = markedLanguage(s);
         if (l && s.text.trim()) beside.set(l, s);
       }
+      // a run of English paragraphs, then as many in the other language: paired in order, as the build does
+      for (const l of LANGS.slice(1)) { const t = runPartner(node, l); if (t?.text.trim()) beside.set(l, t); }
       out.push({ el: node, html: node.innerHTML, beside });
     }
   };
