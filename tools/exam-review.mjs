@@ -70,18 +70,21 @@ function focusedPassage(paragraph, prompt, answers, lang) {
   }
   return best?.passage || paragraph;
 }
-/* A pin names its paragraph by fingerprint. When a translation is corrected in
-   place, ANCHOR_ALIAS_FILE names the corrected paragraph for the old
+/* A pin names its paragraph by fingerprint. When a translation is corrected or
+   restored in place, ANCHOR_ALIAS_FILE names the present paragraph for the old
    fingerprint, so the pin (kept in the private repo) and the frozen links of
-   earlier sittings both follow it. An unlisted change still fails the build. */
-const matchesPin = (item, file, hash) => {
-  if (item.page.file !== file) return false;
-  const now = fingerprint(item.text);
-  return now === hash || anchorAliases[file]?.[`cts-review-${hash}`] === `cts-review-${now}`;
-};
+   earlier sittings both follow it. The pinned paragraph itself always comes
+   first; an unlisted change still fails the build. */
+const matchesPin = (item, file, hash) => item.page.file === file && fingerprint(item.text) === hash;
+function findPinned(items, file, hash, of = (x) => x) {
+  const direct = items.find((x) => matchesPin(of(x), file, hash));
+  if (direct) return direct;
+  const now = anchorAliases[file]?.[`cts-review-${hash}`]?.replace('cts-review-', '');
+  return now ? items.find((x) => matchesPin(of(x), file, now)) : undefined;
+}
 function findPinnedExtra(pool, pinned) {
   if (!pinned?.extra) return null;
-  return pool.find((other) => matchesPin(other, pinned.file, pinned.extra)) ?? null;
+  return findPinned(pool, pinned.file, pinned.extra) ?? null;
 }
 function findFreshExtra(pool, p) {
   if (p.text.length >= 160) return null;
@@ -97,7 +100,7 @@ function resolvePinnedSelection(refresh, { pinned, questionHash, referenceKey, r
     if (refreshMissing) return { fresh: true, best: unpinnedBest, extra: null };
     throw new Error(`Review reference needs editorial refresh: ${referenceKey}`);
   }
-  const best = ranked.find((r) => matchesPin(r.p, pinned.file, pinned.paragraph));
+  const best = findPinned(ranked, pinned.file, pinned.paragraph, (r) => r.p);
   // 'missing' also re-pins a question whose pinned passage or extra passage is gone (its text was revised); the others stay as they are
   if (!best && refreshMissing) return { fresh: true, best: unpinnedBest, extra: null };
   if (!best || !pinned.extra) return { fresh: false, best, extra: null };
