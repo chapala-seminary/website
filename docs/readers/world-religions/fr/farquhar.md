@@ -277,7 +277,7 @@ Pourtant, le 25 février 1912, le gouvernement japonais tint à Tokyo une confé
 
 Il est clair que le gouvernement japonais avait appris une leçon au cours de ces quarante années.
 
-5. Le soulèvement des Boxers, dans lequel bien des missionnaires et bien des milliers de chrétiens furent assassinés comme ennemis de la vie nationale, eut lieu en 1900. Pourtant Sun Yat Sen, le chef de la Révolution qui fit de la Chine une République, est chrétien ; beaucoup des chefs nationalistes les plus en vue sont chrétiens ; Yuan Shi Kai, le président de la République, est un ami personnel des missionnaires, et a eu la fille d’un missionnaire pour instruire ses enfants ; et, le 17 (?) avril dernier, le gouvernement chinois demanda que l’on priât pour la Chine dans toutes les églises chrétiennes de l’Empire.
+5. Le soulèvement des Boxers, dans lequel bien des missionnaires et bien des milliers de chrétiens furent assassinés comme ennemis de la vie nationale, eut lieu en 1900. Pourtant Sun Yat Sen, le chef de la Révolution qui fit de la Chine une République, est chrétien ; beaucoup des chefs nationalistes les plus en vue sont chrétiens ; Yuan Shi Kai, le président de la République, est un ami personnel des missionnaires, et a eu la fille d’un missionnaire pour instruire ses enfants ; et, le 17 avril dernier, le gouvernement chinois demanda que l’on priât pour la Chine dans toutes les églises chrétiennes de l’Empire.
 
 6. Même en Inde, aujourd’hui, nous croyons que le vrai caractère de cette religion devient de plus en plus clair. Il est tout à fait vrai que
 
@@ -514,8 +514,8 @@ Mais il y a un autre point à remarquer. Si fidèle à Christ que pût être un 
 
 Mais un âge nouveau se lève. Nous voyons Jésus déjà couronné de bien des couronnes ; mais nous ne voyons pas encore toutes choses mises sous Lui. Mais, dans cet âge nouveau où nous sommes entrés, Son Royaume continuera de s’étendre rapidement, jusqu’à ce que
 
-> Tous les rois se prosternent devant lui,
-> Toutes les nations le servent. [1]
+> Tous les rois se prosterneront devant lui,
+> Toutes les nations le serviront. [1]
 
 Alors bien des choses qui ne sont maintenant que promesse trouveront une exposition et une incarnation concrètes, et la gloire et l’universalité de notre Seigneur seront placées au-delà de toute contestation. Combien de choses seront possibles, quand le monde entier reconnaîtra, même avec une maigre
 
