@@ -121,6 +121,14 @@ function control(file, lang, sourceLang, translated) {
   const label = fromDictionary(lang) ? showSourceLabel(lang) : lang === 'es' ? `Mostrar ${NAMES[sourceLang] || sourceLang}` : lang === 'fr' ? `Afficher ${sourceLang === 'en' ? 'l’anglais' : NAMES[sourceLang] || sourceLang}` : `Show ${NAMES[sourceLang] || sourceLang}`;
   return `<div class="cts-language-controls"><div class="cts-language-choices" role="group" aria-label="${fromDictionary(lang) ? languageGroupLabel(lang) : lang === 'fr' ? 'Langue' : lang === 'es' ? 'Idioma' : 'Language'}">${choices}</div>${lang !== sourceLang ? `<label class="cts-source-control"><input type="checkbox" id="cts-show-source"${translated ? '' : ' disabled'}> ${label}</label>` : ''}</div>`;
 }
+/* CTSWRLectura<n><Name>.html is the Spanish reader; -fr.html is the French one. */
+const frenchReader = (page) => page.replace(/^(CTSWRLectura\d[A-Za-z]+)\.html$/, '$1-fr.html');
+function frenchReaderLinks(root, files) {
+  for (const a of root.querySelectorAll('a[href^="CTSWRLectura"]')) {
+    const own = frenchReader(a.getAttribute('href'));
+    if (files.has(own)) a.setAttribute('href', own);
+  }
+}
 export function buildLanguagePages(dir) {
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_') && f !== '404.html');
   const fileSet = new Set(files);
@@ -173,6 +181,8 @@ export function buildLanguagePages(dir) {
       const frenchStatic = lang === 'fr' && !lesson && frenchPage(root, file);
       const room = roomsData.rooms[file.replace(/\.html$/, '')];
       if (lang === 'fr' && room && room.kind !== 'honors') frenchRoom(root, frBookTitle);
+      // The World Religions required readings: French students open CTS's French readers (tools/wr-readers.mjs).
+      if (lang === 'fr' && file === 'CTSWRRequired.html') frenchReaderLinks(root, fileSet);
       // A later language's reading-room digests, kept beside the page (tools/import-language-books.mjs).
       // a single-page course's exam is translated question by question (tools/static-exam-languages.mjs)
       const staticPage = fromDictionary(lang) && (addLanguageBlocks(root, file, lang), addStaticPairs(root, file, lang));
@@ -222,7 +232,7 @@ export function buildLanguagePages(dir) {
       if (lang === 'fr') { frenchInterface(root, file); frenchTitle(root, file, lesson, translated); }
       for (const node of h.querySelectorAll('link[rel="alternate"][hreflang], link[rel="canonical"]')) node.remove();
       h.insertAdjacentHTML('beforeend', LANGUAGES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${localeHref(file, l)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${localeHref(file, 'en')}">` + `<link rel="canonical" href="${SITE}${localeHref(file, lang)}"><link rel="stylesheet" href="/assets/css/cts-languages.css">`);
-      if (lang === 'fr' && (!translated || !complete)) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
+      if (lang === 'fr' && (!translated || !complete || /^CTSWRLectura\d[A-Za-z]+-fr\.html$/.test(file))) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
       // A dictionary language (Swahili) is indexed so search engines can find it (Wayne, 3 Nov 2026): readers
       // find translation problems and tell us; the draft notice on each page invites them to.
       // Said in the reader's language. Where the page asks questions, a French
@@ -240,6 +250,7 @@ export function buildLanguagePages(dir) {
           : paperTranslated || testTranslated ? dictPending(testCover === 'some' || root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
+        : lang === 'fr' && frenchReader(file) !== file && fileSet.has(frenchReader(file)) ? `<aside class="cts-translation-pending" lang="fr">Cette page est en espagnol. Ce texte existe en français : <a href="/fr/${frenchReader(file)}">lire la traduction du STC</a>.</aside>`
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
       const controls = control(file, lang, sourceLang, translated);
       const brandRow = root.querySelector('.topbar .wrap');
