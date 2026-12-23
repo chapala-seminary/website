@@ -98,7 +98,7 @@ for (const file of files) {
       : root.querySelector('.cts-reading[lang="fr"]');
     if (lang === 'fr' && !translatedTeaching) {
       ok(!!root.querySelector('.cts-translation-pending'), `${route}: missing fallback notice`);
-      ok(!!root.querySelector('meta[name="robots"][content="noindex,follow"]'), `${route}: untranslated fallback indexable`);
+      ok(!!root.querySelector('meta[name="robots"][content^="noindex"]'), `${route}: untranslated fallback indexable`);
     }
   }
   for (const lang of DICTIONARY_LANGUAGES) {
