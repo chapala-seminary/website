@@ -123,7 +123,7 @@ Não há como enganar-se quanto ao sentido dessas frases. São claras e vão dir
 
 O poder de destruição do missionário está sujeito a um freio automático muito eficaz, e a sua vontade de destruir é limitada pela própria natureza do alvo que tem em vista. Muita gente imagina que os discursos do missionário são uma trama de denúncias e condenações. Nada poderia estar mais longe da verdade. A destruição não presta serviço algum à causa cristã. A perda total da fé não faz de um hindu um cristão. Um cristão só se faz pela submissão pessoal a Cristo e pela união espiritual com ele. Por isso os discursos cristãos têm de estar cheios de sabedoria e poder espirituais, se hão de fazer algum bem. Tenho escutado centenas de discursos proferidos a hindus, maometanos e budistas instruídos por homens de diferentes nacionalidades e igrejas; e creio que pelo menos oitenta e cinco por cento de toda a matéria foi puro ensino cristão, enunciado sem referência a nenhuma outra religião. Cerca de dez por cento dos discursos, penso eu, foram estudos comparativos, que tratavam de algum aspecto do cristianismo e do hinduísmo, ou de alguma outra fé. Mesmo esse pequeno número de discursos mistos não teria sido proferido, se não fosse que os auditórios não cristãos têm muita avidez em ouvir tais comparações. Os missionários teriam
 
-[1] Prof. Har Dayal. A passagem é citada por Coomaraswamy, Essays in National Idealism, p. 56.
+[1] Prof. Har Dayal. A passagem é citada por Coomaraswamy, Essays in National Idealism, p. 156.
 
 {35}
 
