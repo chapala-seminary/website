@@ -460,7 +460,9 @@
      The scripts' Spanish twin is hidden, and their English is translated. */
   if (window.CTS_CERT_WORDS) {
     st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}' +
-      '@media print{a[href$="index.html#catalog"]{display:none!important}}'; // the link took a line of the printed page
+      // One printed page: the catalog link took a line of it, and these texts run longer than the English.
+      '@media print{a[href$="index.html#catalog"]{display:none!important}body::before{content:"";display:table}' +
+      '#certWrap{zoom:.85!important}body > .cert-frame{zoom:.74!important;transform:none!important;height:auto!important}}';
     otherLanguage(window.CTS_CERT_WORDS);
     return;
   }
