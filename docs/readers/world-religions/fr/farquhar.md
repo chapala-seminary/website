@@ -464,3 +464,75 @@ Deuxièmement, la méthode du Christ donne à chaque peuple la liberté, et lui 
 L’Église, dans la liberté, cherchant et suivant fidèlement la conduite de l’Esprit du Christ en appliquant les vérités
 
 [1] Jean 16, 13.
+
+{60}
+
+universelles qu’a enseignées Jésus aux détails de la vie, de la pensée et du culte, trouve son chemin vers la santé et la justice.
+
+La pure originalité de la méthode de Jésus en ces matières est sans parallèle. Aucun autre maître n’en approche. Ceux qui étudient remarqueront avec quelle constance Il a maintenu cette attitude : en toutes circonstances, Il demeure le maître religieux universel ; Il refuse de devenir un simple législateur. En pleine conformité avec cette position, Il refusa aussi d’agir en juge. Dans le cas de l’homme qui Lui demandait de trancher, en matière de biens de famille, entre lui et son frère, Il dit :
+
+> Qui m’a établi pour être votre juge, ou pour faire vos partages ? [1]
+
+et, dans le cas douloureux de la femme amenée devant Lui pour adultère, Il agit de telle sorte que ses accusateurs, accusés par leur propre conscience, s’esquivèrent ; et la femme trouva en Jésus, non un juge pour la condamner, mais le Sauveur de son corps et de son âme.[2]
+
+Le Nouveau Testament lui-même nous présente un exemple pratique de la mise en œuvre de ces principes, qui peut nous être utile. Les premiers disciples du Christ étaient tous Juifs ; mais bientôt la Bonne Nouvelle fut annoncée aux Gentils, et beaucoup y répondirent. La première impulsion des chefs chrétiens fut de faire de ces convertis des Juifs et de leur imposer toute la loi juive. Mais certains protestèrent ; et finalement l’Église tout entière fut amenée, en partie par Pierre, mais surtout par Paul, à voir que Christ Lui-même leur suffisait pleinement sans la loi.[3] De là la parfaite liberté que nous avons en Christ.
+
+Ce qui fut suffisant pour les églises naissantes de Syrie, d’Asie Mineure, de Grèce et d’Italie se montrera assurément suffisant pour l’Inde, la Chine et le Japon. Nous n’avons pas besoin de leur imposer nos théologies élaborées, notre droit canon détaillé, ni les particularités de notre rituel, ni les formes de notre société. C’est une
+
+[1] Luc 12, 13, 14. [2] Jean 8, 1-11.
+
+[3] Actes 15, 1-31.
+
+{61}
+
+tâche difficile que de distinguer, en pleine sagesse, l’esprit vital de son vêtement phénoménal ; mais la volonté de mourir à tout ce qui n’est que nôtre nous rendra capables d’entendre la voix de l’Esprit de Jésus et de reconnaître ce qui est simplement racial, national, sectaire, local ou temporaire dans notre conception du Christ et de Son évangile. Il est bien plus facile de résoudre cela en pratique qu’en théorie. En vérité, on l’a déjà fait dans plus d’une communauté. Ensuite, plus les chrétiens feront de progrès dans la coopération, la fédération et l’union, dans une fidélité consciente au principe de liberté du Christ,[1] d’une part, et à Sa prière suprême pour l’unité,[2] d’autre part, plus il sera facile de faire cette distinction difficile, et pourtant tout à fait nécessaire. Ainsi, en cherchant à transfuser la vie du Christ dans le peuple hindou, les chrétiens doivent être constamment sur leurs gardes, mettant de côté tout ce qui n’est qu’occidental ou temporaire, et n’offrant que le Pain de Vie Lui-même.
+
+F. Nous voudrions inviter l’Hindou aussi à distinguer et à discerner. On écrit et l’on parle quelquefois comme si la politique des missionnaires était d’imposer impérieusement au peuple de l’Inde l’ensemble de leur propre vie religieuse, civile et sociale, sans rien y changer. Une telle politique serait une pure tyrannie, et, si elle réussissait, elle serait gravement subversive de la vie nationale. Mais une telle chose n’est ni possible ni désirable. Les chrétiens sérieux, moins que personne, ne songent à faire une telle violence à l’esprit de l’homme. Nous avons très pleinement conscience des imperfections du christianisme de l’Angleterre et de tout autre pays de l’Occident. Nous ne nous imaginons pas que nous-mêmes, ou quelque autre groupe d’hommes, ayons « atteint le but » ; mais nous tenons très sérieusement qu’en Christ nous avons quelque chose dont les nations ont besoin. L’éducation et la science de l’Angleterre ou de l’Allemagne ne sont pas parfaites ; et pourtant l’Inde, la Chine et le Japon adoptent l’éducation occidentale et la science occidentale aussi vite qu’ils le peuvent. Le gouvernement de la Grande-Bretagne n’est nullement parfait, et pourtant toute nation éveillée de l’Orient, musulmane, hindoue, bouddhiste ou confucéenne, soupire après la liberté britannique.
+
+[1] Matt. 17, 24-26. [2] Jean 17, 20-23.
+
+{62}
+
+La religion spirituelle peut être absorbée sans perte de la nationalité, aussi véritablement que ces autres activités de l’esprit humain. Si la vie intellectuelle de l’Occident est nécessaire au bien-être de l’Orient, bien plus nécessaires encore sont les principes du Christ pour la guérison des nations.
+
+Il ne peut y avoir rien de semblable à une acceptation nationale du Christ. Il ne peut être reçu par les hommes en masse. Chaque âme doit se tourner vers Lui, dans sa personnalité individuelle toute nue, pour trouver l’union avec Lui. Le seul cri possible est :
+
+> Rocher des siècles, fendu pour moi,
+> Que je me cache en toi.
+
+Aucune nation existante n’est donc, à beaucoup près, pleinement chrétienne. Un certain pourcentage de la population se livre à Lui ; d’autres ne Lui accordent qu’une allégeance partielle, et quelques-uns même s’opposent consciemment à Lui. La norme morale et spirituelle que Christ impose à l’âme humaine est si haute et si exigeante que l’homme du monde se révolte, et que beaucoup cherchent à Lui appartenir et pourtant à échapper aux aspects les plus sérieux de Sa Seigneurie. Aucun pays chrétien ne représente donc pleinement Christ. Sa puissance ne doit se mesurer d’après aucun pays. Nous confessons pleinement tous les maux visibles dans la vie des pays chrétiens de l’Occident. Les Hindous écrivent et parlent souvent de ces choses, mais elles sont bien plus douloureusement présentes à l’esprit chrétien. Pourtant, ces choses ne prouvent pas que Christ ait échoué.
+
+L’exemple d’Israël suffit à prouver qu’une nation peut posséder une vérité de la plus haute valeur pour le monde entier, et pourtant qu’une grande partie du peuple peut manquer de s’en servir dans sa vie. L’Ancien Testament est le récit de la suprême révélation religieuse du monde ancien, et pourtant la désobéissance de la masse du peuple est le trait le plus constant de son histoire. D’un autre côté, le noyau de la nation fut fidèle à Jahveh ; et en ceux-là, surtout, mais aussi dans tout le peuple, l’œuvre merveilleuse de Dieu est manifeste. Il en est ainsi en Occident. Malgré notre pitoyable échec, il y a dans notre vie de quoi montrer abondamment la suprématie du Christ. L’Occident surpasse le monde entier en
+
+{63}
+
+philanthropie pratique, en efforts empressés pour servir les hommes, dans la droiture et la pureté de son gouvernement, et dans l’efficacité générale. Cette dernière qualité, que l’Orient désire si ardemment posséder, est en grande partie le résultat de deux forces chrétiennes, la position de la femme dans la famille et la société, et la pureté générale de l’administration publique ; l’une et l’autre jaillissent de la profondeur et de la clarté de l’éthique du Christ. Le simple fait que toutes les nations de l’Orient souhaitent maintenant copier l’Occident est la preuve de la puissante force qui y est à l’œuvre. Mais l’homme réfléchi mettra Christ à l’épreuve, non d’après le monde occidental dans son ensemble, mais d’après son noyau chrétien, et là il reconnaîtra la présence constante d’un type élevé et grand de caractère, qui se distingue surtout par le service héroïque de l’humanité et par la pleine réconciliation de la plus haute culture que connaisse le monde avec une foi entière en Christ.
+
+Mais il y a un autre point à remarquer. Si fidèle à Christ que pût être un seul pays, il ne pourrait L’interpréter pleinement. Il est humain ; et les richesses qui sont en Lui ne peuvent être mises au jour que par les efforts unis de toute la famille humaine. Il y a dans Sa vie et dans Son enseignement bien des éléments que l’Église reconnaît, et qui pourtant n’ont jamais été pleinement développés dans la pensée ou dans la vie :
+
+> Nous ne sommes que des lumières brisées de Toi.
+
+Mais un âge nouveau se lève. Nous voyons Jésus déjà couronné de bien des couronnes ; mais nous ne voyons pas encore toutes choses mises sous Lui. Mais, dans cet âge nouveau où nous sommes entrés, Son Royaume continuera de s’étendre rapidement, jusqu’à ce que
+
+> Tous les rois se prosternent devant lui,
+> Toutes les nations le servent. [1]
+
+Alors bien des choses qui ne sont maintenant que promesse trouveront une exposition et une incarnation concrètes, et la gloire et l’universalité de notre Seigneur seront placées au-delà de toute contestation. Combien de choses seront possibles, quand le monde entier reconnaîtra, même avec une maigre
+
+[1] Ps. 72, 11.
+
+{64}
+
+intelligence, la Seigneurie du Christ ? Combien de réformes viendront inévitablement ? Combien de relèvements de ceux qui sont tombés, individus ou peuples ? Combien de formes de changement entreront alors dans le domaine du possible ?
+
+Alors le merveilleux génie religieux de l’Inde révélera de nouveau sa puissance dans son interprétation du Christ. Des aspects de Son exemple et de Son message qui sont latents en Occident trouveront en Inde une expression libre et pleine. L’attitude du Christ envers la pauvreté ne pourra-t-elle trouver une glorieuse illustration, Son sens profond de la signification et du caractère sacré de la société être montré au monde par un peuple affranchi, certes, de la caste, et pourtant en recueillant les fruits comme jamais auparavant, et la prière et la communion avec Son Père, auxquelles Jésus consacrait si souvent Ses nuits, être mises à profit de façon inestimable par les descendants des rishis et des yogis ? Des aspects du Christ que le dur Occident pratique n’a pas su utiliser se montreront féconds au-delà de nos rêves dans l’expérience chrétienne de la race hindoue si richement douée.
+
+Dans ce volume, donc, en présentant le christianisme comme la Couronne de l’hindouisme, nous nous bornerons à Christ Lui-même, ne tirant nos preuves que de Sa propre vie et de Son propre enseignement, et des parties de l’Ancien Testament qu’Il a acceptées sans changement. Si nous employons çà et là une phrase des apôtres, nous ne le faisons que pour illustrer davantage la pensée du Christ.
+
+Il a été assez difficile de décider dans quel ordre les divers aspects de l’hindouisme devaient être passés en revue ; car chacun a influencé les autres tour à tour. Mais, puisque le karma est l’unique principe qui a pénétré comme un levain toutes les parties de la religion, il fallait nécessairement en traiter de bonne heure. D’un autre côté, il est clair que les principales idées religieuses qui se trouvent derrière la famille hindoue prirent forme avant l’apparition de la théorie du karma ; et, pour l’essentiel, elles ont continué d’agir comme s’il n’y avait pas de telle doctrine. La famille est donc prise en premier et le karma ensuite. Il y a un autre fragment de la religion qui a
+
+{65}
+
+très peu subi l’influence du karma, à savoir la vie du vanaprastha ; mais, comme elle est attachée par tant de liens à la vie du sannyasi, il a semblé préférable de les prendre ensemble et de simplement indiquer les circonstances historiques dans lesquelles la règle prit naissance.[1] Les raisons de l’ordre des autres chapitres sont apparentes.
+
+[1] Voir plus loin, p. 249-253.
