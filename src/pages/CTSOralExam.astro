@@ -64,6 +64,7 @@ const trackData = Object.keys(onTrack).length ? json(onTrack) : null;
       </div>
     </footer>
     <script is:inline set:html={`window.CTS_ORAL = ${data};`} />
+    {trackData && <script is:inline src={version('/assets/js/cts-jts-gate.js')} />}
     {trackData && <script is:inline data-jts set:html={`Object.assign(window.CTS_ORAL.courses, ${trackData});`} />}
     <script is:inline src={version('/assets/js/cts-grading.js')}></script>
     <script is:inline src={version('/assets/js/cts-oral.js')}></script>

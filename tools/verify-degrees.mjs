@@ -57,15 +57,17 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
 
 /* ---- one permanent ID per course (Dr. Cook's review, item 9) --------------
    The completion code is the ID: the browser's lists, the Worker, the
-   database and the certificate names all use it. Exactly 72, no two alike,
+   database and the certificate names all use it. Exactly 72 in the catalog and
+   one more that only JTS students take (Theology in Context), no two alike,
    and every list of courses names only those. */
 {
   const cat = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
   const ids = Object.keys(cat.completions);
-  ok(ids.length === 72 && new Set(ids).size === 72, `the Worker knows exactly 72 course IDs, none repeated (${ids.length})`);
+  const publicIds = ids.filter((c) => !cat.completions[c].track);
+  ok(publicIds.length === 72 && ids.length === 73, `the Worker knows exactly 72 catalog course IDs and one of the JTS track alone (${publicIds.length}, ${ids.length})`);
   const names = new Function('window', fs.readFileSync('public/assets/js/cts-cert-names.js', 'utf8') + '; return window.CTS_COURSE_NAMES;')({});
-  ok(Object.keys(names).length === 72 && Object.keys(names).every((c) => cat.completions[c]),
-    'the certificate names use the same 72 IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
+  ok(Object.keys(names).length === 73 && Object.keys(names).every((c) => cat.completions[c]),
+    'the certificate names use the same IDs', Object.keys(names).filter((c) => !cat.completions[c]).join(' '));
   const unitCodes = Object.values(cat.courses).map((c) => c.code);
   ok(unitCodes.every((c) => cat.completions[c]) && new Set(unitCodes).size === unitCodes.length,
     'every course with unit pages has one of those IDs, and no two share one');
@@ -73,17 +75,19 @@ ok(Object.entries(DEGREES).every(([k, d]) => k === 'jts' ? JSON.stringify(d.leve
   ok([...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].every((c) => cat.completions[c]), 'the JTS required courses and elective pool name only those IDs',
     [...JTS_REQUIRED, ...JTS_ELECTIVE_POOL].filter((c) => !cat.completions[c]).join(' '));
   const names2 = new Set(Object.values(cat.completions).map((c) => c.name));
-  ok(names2.size === 72, 'and no two courses share a name', `${names2.size} distinct names`);
+  ok(names2.size === 73, 'and no two courses share a name', `${names2.size} distinct names`);
 }
 
 /* ---- the boundaries ------------------------------------------------------- */
 const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
-const ALL = Object.keys(catalog.completions);
+// (a course of the JTS track alone counts toward no other award: test/jts-only-course.test.mjs)
+const ALL = Object.keys(catalog.completions).filter((c) => !catalog.completions[c].track || JTS_REQUIRED.includes(c));
+const PUBLIC = ALL.filter((c) => !catalog.completions[c].track);
 ok(JTS_REQUIRED.every((c) => ALL.includes(c)), 'every JTS required course is a course in the catalog', JTS_REQUIRED.filter((c) => !ALL.includes(c)).join(', '));
-const electives = ALL.filter((c) => !MDIV_CORE.includes(c));
+const electives = PUBLIC.filter((c) => !MDIV_CORE.includes(c));
 const at = (codes, track) => codes.map((code) => ({ code, track }));
 const f7 = FOUNDATION, f6 = FOUNDATION.slice(0, 6);
-const pick = (n, base) => [...base, ...ALL.filter((c) => !base.includes(c))].slice(0, n);
+const pick = (n, base) => [...base, ...PUBLIC.filter((c) => !base.includes(c))].slice(0, n);
 const core20 = MDIV_CORE;
 const CASES = [
   // [label, degree, completions, earned?]
@@ -132,6 +136,7 @@ const JTS_CASES = [
   ['JTS: the 23 required at jts', at([...JTS_REQUIRED], 'jts'), true],
   ['JTS: the 23 required and other courses at jts', at([...JTS_REQUIRED, ...JTS_OTHER.slice(0, 5)], 'jts'), true],
   ['JTS: 22 required at jts', at(JTS_REQUIRED.slice(1), 'jts'), false],
+  ['JTS: Systematic Theology II in the place of Theology in Context', at([...JTS_REQUIRED.filter((c) => c !== 'CTSST2C'), 'CTSST2'], 'jts'), true],
   ['JTS: 22 required + another course at jts', at([...JTS_REQUIRED.slice(1), JTS_OTHER[0]], 'jts'), false],
   ['JTS: the same 23 courses at the Th.M. level', at([...JTS_REQUIRED], 'thm'), false],
   ['JTS: the same 23 courses at the M.Div. level', at([...JTS_REQUIRED], 'mdiv'), false],

@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { inventory, compare, csv, readList, LANGS, PARTS } from '../tools/language-coverage.mjs';
+import { writtenIn } from '../tools/written-in.mjs';
 import { questionFields, present } from '../tools/question-language-gaps.mjs';
 
 const gap = (name, n = 1) => ({ gap: name, course: 'X', part: 'lessons', item: 'X/1', lang: 'ht', n, total: 9, sample: 'Some English' });
@@ -57,7 +58,7 @@ test('the site: every course in every language, and no gap that is not listed', 
   assert.equal(LANGS.length, 7);
   assert.ok(inv.courses.length >= 72);
   // every course was looked at: each has a card, lessons or its own page, and unit exams
-  for (const { code } of inv.courses) for (const lang of LANGS) {
+  for (const { code } of inv.courses) for (const lang of LANGS.filter((l) => writtenIn(code, l))) {
     const total = (part) => inv.cells.get(`${code}|${part}|${lang}`)?.total || 0;
     assert.ok(total('catalog') && total('unit_exams') && (total('lessons') || total('course_page')), `${code} ${lang} was not counted`);
   }

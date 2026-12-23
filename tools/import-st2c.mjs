@@ -113,7 +113,7 @@ export function certificate(unitTitles) {
   rep(old.en, TITLE); rep(old.es, TITLE); rep(old.fr, TITLE);
   rep("const COURSE = 'st2';", `const COURSE = '${SLUG}';`);
   rep('CTSST2Unit', `${PREFIX}Unit`);
-  rep('bilingual self-study course', 'self-study course'); rep('curso biling&uuml;e de autoestudio', 'curso de autoestudio');
+  rep('bilingual self-study course', 'self-study course'); rep('curso bilig&uuml;e de autoestudio', 'curso de autoestudio');
   rep('A 12-unit bilingual course (English NKJV / Spanish RVG)', 'A 12-unit course (NKJV)');
   rep('Un curso biling&uuml;e de 12 unidades (Ingl&eacute;s NKJV / Espa&ntilde;ol RVG)', 'Un curso de 12 unidades (NKJV)');
   for (const l of ['En', 'Es']) {
@@ -149,30 +149,38 @@ function blocks(text) {
 const flow = (b) => b.p ? `<p>${b.p}</p>` : b.ul ? `<ul>${b.ul.map((x) => `<li>${x}</li>`).join('')}</ul>` : b.ol ? `<ol>${b.ol.map((x) => `<li>${x}</li>`).join('')}</ol>` : '';
 
 /* Forty questions, eight a part; the public half and the private half. */
-function bank(files, group, parts, where) {
+function bank(files, group, parts, where, notes) {
   const qs = files.flatMap((f) => { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return (j.questions || j).map((q) => ({ ...q, part: q.excerpt ?? q.reading ?? j.reading })); })
     .sort((a, b) => a.part - b.part);
   for (let p = 1; p <= parts; p++) { const n = qs.filter((q) => q.part === p).length; if (n !== 8) throw new Error(`${where} ${p}: ${n} questions, not 8`); }
   if (qs.length !== parts * 8) throw new Error(`${where}: a question on a part that is not there`);
   qs.forEach((q, i) => { if (String(q.prompt).split('____').length !== 2 || !q.answer) throw new Error(`${where} question ${i + 1}: one blank and an answer, please`); });
-  const accept = (q) => [...new Set((q.accept || []).map((x) => x.trim()))].filter((x) => x && x !== q.answer);
+  /* The grader ignores capitals, accents, punctuation and a leading article (public/assets/js/cts-fill.js), so an
+     alternate that differs only there is dropped. At most five answers in all (tools/verify-textbooks.mjs). */
+  const bare = (x) => norm(x).trim().replace(/^(?:a|an|the) /, '');
+  const accept = (q, i) => {
+    const seen = new Set([bare(q.answer)]), out = (q.accept || []).map((x) => x.trim()).filter((x) => bare(x) && !seen.has(bare(x)) && seen.add(bare(x)));
+    if (out.length > 4) notes.push(`${where}, question ${i + 1}: ${out.length} alternates; only the first four are kept`);
+    return out.slice(0, 4);
+  };
   const draw = parts * 4, pub = { draw, pass: Math.ceil(draw * 0.9), [group === 'chapter' ? 'perChapter' : 'perReading']: 4,
     questions: qs.map((q) => ({ prompt: { en: q.prompt }, [group]: q.part })) };
-  return { pub, keys: { questions: qs.map((q) => ({ prompt: { en: q.prompt }, answer: { en: q.answer }, ...(accept(q).length ? { accept: { en: accept(q) } } : {}), [group]: q.part })) } };
+  return { pub, keys: { questions: qs.map((q, i) => { const alt = accept(q, i); return { prompt: { en: q.prompt }, answer: { en: q.answer }, ...(alt.length ? { accept: { en: alt } } : {}), [group]: q.part }; }) } };
 }
 
 /* ---- the textbook: Augustine's Enchiridion --------------------------------- */
-function textbook(dir) {
+function textbook(dir, notes) {
   const read = (f) => blocks(fs.readFileSync(path.join(dir, f), 'utf8'));
   const part = (list, n, strip) => {
     const title = list.find((b) => b.h === 1).text.replace(strip, '');
     let sub = 0;
-    return `<h2 id="en-${n}">${n ? `${n}. ` : ''}${title}</h2>` + list.filter((b) => b.h !== 1 && !b.rule)
+    // every h2 is an assigned excerpt (tools/exam-review.mjs counts them), so the introduction to the book is an h3
+    return (n ? `<h2 id="en-${n}">${n}. ${title}</h2>` : `<h3 id="en-0">${title}</h3>`) + list.filter((b) => b.h !== 1 && !b.rule)
       .map((b) => (b.h === 2 ? `<h3 id="en-${n}-${++sub}">${b.text}</h3>` : b.h ? `<h4>${b.text}</h4>` : flow(b))).join('');
   };
   const body = [part(read('intro.md'), 0, ''), ...[1, 2, 3, 4, 5].map((n) => part(read(`excerpt-${n}.md`), n, /^Textbook Excerpt \d+:\s*/))].join('');
   const tests = fs.readdirSync(dir).filter((f) => /^test.*\.json$/.test(f)).sort().map((f) => path.join(dir, f));
-  const { pub, keys } = bank(tests, 'chapter', 5, 'textbook excerpt');
+  const { pub, keys } = bank(tests, 'chapter', 5, 'textbook excerpt', notes);
   const numbers = fs.readdirSync('src/content/textbooks').filter((f) => f !== `${BOOK}.json`).map((f) => JSON.parse(fs.readFileSync(`src/content/textbooks/${f}`, 'utf8')).number);
   const own = `src/content/textbooks/${BOOK}.json`;
   return { keys, book: {
@@ -294,9 +302,9 @@ function main() {
   const source = (n, what) => fs.readFileSync(path.join(SRC, 'units', `U${n}-en-${what}.md`), 'utf8');
   const units = Array.from({ length: UNITS }, (_, i) => ({ L: parseLesson(source(i + 1, 'lesson'), `U${i + 1} lesson`), E: parseExam(source(i + 1, 'exam'), `U${i + 1} exam`) }));
   const unitTitles = units.map((u, i) => `Unit ${i + 1} - ${u.L.title}`);
-  const tb = textbook(path.join(SRC, 'textbook'));
+  const tb = textbook(path.join(SRC, 'textbook'), notes);
   const readings = Array.from({ length: 5 }, (_, i) => reading(path.join(SRC, 'readings', `reading-${i + 1}.md`), i + 1));
-  const rd = bank(readings.map((r) => path.join(SRC, 'readings', `test-${r.n}.json`)), 'reading', 5, 'reading');
+  const rd = bank(readings.map((r) => path.join(SRC, 'readings', `test-${r.n}.json`)), 'reading', 5, 'reading', notes);
   const task = paper(path.join(SRC, 'course', 'paper-topics.md'));
   const files = units.map(({ L, E }, i) => unitFiles(i + 1, L, E, unitTitles, notes));
   console.log(`${PREFIX}: ${UNITS} units, textbook (40 questions), 5 readings (40 questions), paper (${task.topics.length} topics) read${WRITE ? '' : '; nothing written, add --write'}`);
@@ -346,5 +354,8 @@ function main() {
     const out = execFileSync(process.execPath, [`tools/${step[0]}`, ...step.slice(1)], { encoding: 'utf8', env: { ...process.env, ASSESSMENT_KEYS: KEYS }, maxBuffer: 1 << 26 });
     console.log(`${step[0]}: ${out.trim().split('\n').at(-1).slice(0, 160)}`);
   }
+  // content-baseline.mjs writes one line; the private repository keeps the file one entry a line
+  const base = path.join(KEYS, 'content-baseline.json');
+  fs.writeFileSync(base, JSON.stringify(json(base), null, 1));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();

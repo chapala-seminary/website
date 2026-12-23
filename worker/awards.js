@@ -43,22 +43,24 @@ export const MDIV_CORE = [
    Thompson marked for transfer on 8 Dec 2026, four electives CTS chose (How We
    Got the Bible, Romans, The Gospel of John, The Holy Spirit), and three that
    CTS adds as bridging toward JTS's Bible and theology courses (Systematic
-   Theology II, Language Appreciation, Genesis Intensive). JTS credits 20; the
+   Theology II: Theology in Context, Language Appreciation, Genesis Intensive). JTS credits 20; the
    CTS award needs all 23 (Dr. Cook, 9 Dec 2026). No student-chosen
    electives, so the pool is empty and JTS_ELECTIVES is 0.
    public/assets/js/cts-degrees.js holds the same lists for the award page;
    tools/verify-degrees.mjs holds them equal. */
-export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2', 'CTSLA', 'CTSGENESIS'];
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2C', 'CTSLA', 'CTSGENESIS'];
 /* The three CTS bridging courses (9 Dec 2026): required on the JTS track but
    not among the 20 that JTS credits. The progress page labels each course
    "Transfers to JTS" or "CTS bridging course" from this list. */
-export const JTS_BRIDGING = ['CTSST2', 'CTSLA', 'CTSGENESIS'];
+export const JTS_BRIDGING = ['CTSST2C', 'CTSLA', 'CTSGENESIS'];
 /* A place on the list that either of two courses fills: the course listed, or
-   one a student took before it was. The list below is empty until a course
-   takes another's place. withEither(codes) is the Set of courses held, with
+   one a student took before it was. "Theology in Context" took the place of
+   Systematic Theology II on 23 Dec 2026 (Dr. Cook); a JTS student who has
+   passed Systematic Theology II at level jts keeps it, and one who is part
+   way through may finish either. withEither(codes) is the Set of courses held, with
    the listed course added where the other is held; cts-degrees.js holds the
    same table and rule. */
-export const JTS_EITHER = {};
+export const JTS_EITHER = { CTSST2C: ['CTSST2'] };
 export function withEither(codes) {
   const have = new Set(codes);
   for (const [listed, others] of Object.entries(JTS_EITHER)) if (others.some((c) => have.has(c))) have.add(listed);

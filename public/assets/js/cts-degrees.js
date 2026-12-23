@@ -33,13 +33,13 @@
   /* The JTS Transfer Associate (Dr. Cook, 2 Dec 2026): the same lists as
      worker/awards.js JTS_REQUIRED / JTS_ELECTIVE_POOL / JTS_ELECTIVES. Twenty-three
      fixed courses (9 Dec 2026): no elective pool, JTS_ELECTIVES is 0. */
-  var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2", "CTSLA", "CTSGENESIS"];
+  var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2C", "CTSLA", "CTSGENESIS"];
   // required but not credited by JTS: CTS's bridging courses (worker/awards.js JTS_BRIDGING)
-  var JTS_BRIDGING = ["CTSST2", "CTSLA", "CTSGENESIS"];
+  var JTS_BRIDGING = ["CTSST2C", "CTSLA", "CTSGENESIS"];
   // a place either of two courses fills, and the courses only JTS students take, with the
   // page each opens on (worker/awards.js JTS_EITHER and onlyTrack)
-  var JTS_EITHER = {};
-  var JTS_ONLY = {};
+  var JTS_EITHER = { CTSST2C: ["CTSST2"] };
+  var JTS_ONLY = { CTSST2C: "CTSST2CCourse.html" };
   var JTS_ELECTIVE_POOL = [];
   var JTS_ELECTIVES = 0;
   var DEGREES = {

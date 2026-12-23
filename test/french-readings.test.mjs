@@ -14,6 +14,7 @@
  * English as its source, and the English and Spanish pages carry none of it.
  * Stale French (its English changed) is reported, not failed: lessons work
  * the same way, and `node tools/french-readings.mjs check` lists it. */
+import { writtenIn } from '../tools/written-in.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -80,7 +81,7 @@ if (!BASE) {
   const { memory } = loadStore();
   let digests = 0, sampleDigest = null;
   for (const [page, r] of Object.entries(json('src/data/rooms.json').rooms)) {
-    if (r.kind === 'honors') continue;
+    if (r.kind === 'honors' || !writtenIn(r.course, 'fr')) continue;   // (a course in English only)
     const html = fs.readFileSync(`src/body/rooms/${page}.html`, 'utf8');
     for (const el of parse(html, { comment: true, parseNoneClosedTags: true }).querySelectorAll('.lang-en.dg-block')) {
       const without = markupSegments(el.toString()).filter((s) => !memory.has(s.key));

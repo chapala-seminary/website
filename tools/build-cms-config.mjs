@@ -179,6 +179,8 @@ const unitsCollection = (langs) => ({
     { label: 'Next page', name: 'nextHref', widget: 'hidden' },
     { label: 'File prefix', name: 'filePrefix', widget: 'hidden' },
     { label: 'Unit titles', name: 'unitTitles', widget: 'hidden' },
+    { label: 'Written in (source)', name: 'sourceLang', widget: 'hidden', required: false },
+    { label: 'Languages', name: 'langs', widget: 'hidden', required: false },
     { label: 'Multiple choice', name: 'mc', widget: 'list', label_singular: 'Question',
       summary: '{{fields.stem.en}}',
       fields: [
@@ -263,6 +265,8 @@ const coursesCollection = (langs = courseLangs()) => ({
     { label: 'Order within the group', name: 'order', widget: 'number', value_type: 'int', min: 1 },
     named('title', 'Title', undefined, langs),
     named('description', 'Description', 'text', langs),
+    { label: 'Offered on one track only', name: 'track', widget: 'hidden', required: false },
+    { label: 'Languages, when not all', name: 'languages', widget: 'hidden', required: false },
   ],
 });
 
