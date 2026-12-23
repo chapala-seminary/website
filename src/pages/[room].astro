@@ -26,7 +26,7 @@ export async function getStaticPaths() {
     if (room.course && !course) throw new Error(`src/data/rooms.json: ${page} belongs to course "${room.course}", which has no catalog card in src/content/courses`);
     return {
       params: { room: page },
-      props: { page, room, course: course ? { entry: course.entry, title: course.title } : null,
+      props: { page, room, course: course ? { entry: course.entry, title: course.title, ...(course.track ? { track: course.track } : {}) } : null,
                accent: room.course ? slugOf.get(room.course) ?? null : null },
     };
   });

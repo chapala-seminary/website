@@ -108,7 +108,8 @@ const open = OPEN_BEFORE_FOUNDATION.includes(code);
 const start = course.entry;
 const file = landingFile(course.entry);
 const meta = courseLandingMeta(course.title, course.description, 'en');
-const languages = ['en', 'es', 'fr'] as string[];
+const englishOnly = course.languages?.join() === 'en';
+const languages = course.languages ?? ['en', 'es', 'fr'] as string[];
 const jsonLd = [
   courseJsonLd({
     lang: 'en',
@@ -188,9 +189,9 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
         </span>
       </nav>
       <p class="kicker">
-        <span class="lang-en">{statusLabel(status, 'en')}{open ? ' · Open before the foundation' : ''}</span>
-        <span class="lang-es">{statusLabel(status, 'es')}{open ? ' · Abierto antes del fundamento' : ''}</span>
-        <span class="lang-fr">{statusLabel(status, 'fr')}{open ? ' · Ouvert avant les fondements' : ''}</span>
+        <span class="lang-en">{course.track ? tracks[0].en : statusLabel(status, 'en')}{open ? ' · Open before the foundation' : ''}</span>
+        <span class="lang-es">{course.track ? tracks[0].es : statusLabel(status, 'es')}{open ? ' · Abierto antes del fundamento' : ''}</span>
+        <span class="lang-fr">{course.track ? tracks[0].fr : statusLabel(status, 'fr')}{open ? ' · Ouvert avant les fondements' : ''}</span>
       </p>
       <h1>
         <span class="lang-en">{course.title.en}</span>
@@ -223,9 +224,15 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
           <span class="lang-fr">Auteur : {author.fr}</span>
         </li>
         <li>
+          {englishOnly ? <Fragment>
+          <span class="lang-en">Language: English.</span>
+          <span class="lang-es">Idioma: inglés.</span>
+          <span class="lang-fr">Langue : anglais.</span>
+          </Fragment> : <Fragment>
           <span class="lang-en">Languages: English, Spanish, French, Swahili, Portuguese, Tamil and Haitian Creole.</span>
           <span class="lang-es">Idiomas: español, inglés, francés, suajili, portugués, tamil y criollo haitiano.</span>
           <span class="lang-fr">Langues : français, anglais, espagnol, swahili, portugais, tamoul et créole haïtien.</span>
+          </Fragment>}
         </li>
         <li>
           <span class="lang-en">Units: {unitList.length}</span>

@@ -16,7 +16,7 @@ assert.ok(Object.entries(catalog.textbooks).every(([, t]) => t.requiredFrom !== 
 assert.ok([...PENDING_FACULTY_REVIEW].every((slug) => !(slug in live)), 'none of the eight is required');
 assert.ok(Object.values(live).every((d) => d === cutoff), 'every other test keeps the production cutoff unchanged');
 assert.deepEqual(activatedTests({}), {}, 'nothing is required without an activation date');
-assert.ok([...NEW_COURSE_TESTS_PENDING].every((slug) => slug in catalog.textbooks && !(slug in live)), 'the Islam course tests are in the catalog and optional (8 Nov 2026)');
+assert.ok([...NEW_COURSE_TESTS_PENDING].every((slug) => slug in catalog.textbooks && !(slug in live)), 'the Islam (8 Nov 2026) and Systematic Theology II (Dec 2026) course tests are in the catalog and never switched on by the cutoff');
 // The elective tests (Oct 2026): optional when they arrive, whatever the cutoff.
 assert.ok(Object.keys(catalog.textbooks).filter((slug) => ELECTIVE_TESTS_PENDING.has(slug)).every((slug) => !(slug in live)), 'no elective test in the catalog is required');
 assert.ok(ELECTIVE_TESTS_PENDING.has('elecbaponereadings') && ELECTIVE_TESTS_PENDING.has('elecpc') && !ELECTIVE_TESTS_PENDING.has('evangelismreadings') && !ELECTIVE_TESTS_PENDING.has('selecreadings') && !ELECTIVE_TESTS_PENDING.has(undefined), 'the elective set is exactly the slugs that start with "elec"');
