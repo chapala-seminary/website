@@ -536,3 +536,89 @@ Foi um tanto difícil decidir em que ordem deviam ser examinados os vários aspe
 ficou muito pouco sob a influência do karma, a saber, a vida do vanaprastha; mas, como essa está ligada por tantos laços à vida do sannyasi, pareceu melhor tratá-los juntos, e simplesmente assinalar as circunstâncias históricas em que surgiu a regra.[1] As razões para a ordem dos outros capítulos estão à vista.
 
 [1] Ver abaixo, pp. 249-253.
+
+## Capítulo V. Os elementos essenciais do hinduísmo
+
+{211}
+
+I. Quando os invasores arianos entraram na Índia, buscavam apenas terras em que se estabelecer e viver. Por um período considerável contentaram-se com coisas pequenas. Mas gradualmente surgiu entre eles o instinto imperial, e como resultado tornaram-se senhores, política e religiosamente, de todo o norte da Índia e, em data posterior, também do sul.
+
+No curso da sua conquista gradual do norte, a simples religião do Rigveda foi transformada em hinduísmo. O pensamento e a cultura dos invasores avançavam espontaneamente; o impacto das inumeráveis tribos de aborígines, com as suas variadas religiões e modos de vida, necessariamente lhes trouxe muito material novo e vivificação; enquanto a sua nova posição imperial exigia um sistema prático aplicável aos seus súditos, bem como a eles mesmos. Nessas circunstâncias surgiu um novo conjunto de crenças, e tomou forma uma nova organização social e religiosa. Nasceu o hinduísmo, a religião da Índia. Inumeráveis mudanças ocorreram desde então; mas todas estiveram dentro das linhas do plano original; todas foram ramos da árvore primeva.
+
+O nosso estudo da vida dos primeiros indo-arianos deixou-nos várias ideias claramente definidas diante da mente. A sua religião era um culto politeísta dos poderes da natureza por meio de oração, hino e sacrifício, mas sem templos nem imagens. Encontramos também alguns poucos vestígios de uma fé mais espiritual
+
+{212}
+
+e de especulação filosófica. O culto dos antepassados ocupava um grande lugar em suas mentes e em sua organização social. Para esse povo simples, o mundo era real e a vida era boa. Os homens oravam para viver cem anos. O ascetismo era desconhecido. A família ainda estava em condição sadia. Não havia casta. Não havia doutrina da transmigração. O homem vivia e morria uma vez, e depois da morte era conduzido por Yama ao céu, onde gozava de uma imortalidade de bem-aventurança com os «pais» e os deuses. Desse sistema simples desenvolveram-se a elaborada teologia e a comunidade altamente organizada do hinduísmo.
+
+Foi a doutrina do karma e do renascimento que deu caráter e forma ao novo sistema. Embora na superfície seja apenas uma teoria do nascimento e da morte, ela é essencialmente a teoria moral hindu; e, como já vimos, entra como elemento em toda parte da religião.
+
+Houve outra doutrina que se mostrou importante na criação do novo pensamento, mas não exerceu tanta influência como a teoria da transmigração. A ideia é que existe um Ser divino supremo, eterno e incognoscível, que se manifesta em todos os deuses e em todas as religiões dos homens. Ele é espiritual e real; está na natureza e no homem; é a causa de todas as coisas, incluídos o Veda e a casta; em certo sentido, ele é todas as coisas; e, no entanto, está livre do karma, que controla todas as coisas. Visto que está à parte do karma, é sem ação. Sendo incognoscível, não pode ser adorado; mas, visto que se manifesta em todos os deuses, o culto de qualquer deus é inteiramente legítimo. Os brâmanes desenvolveram, assim, uma simples filosofia da religião, que usavam para explicar as coisas a si mesmos e a todos os indagadores ávidos, à medida que prosseguiam em seu trabalho de trazer os povos da Índia sob a sua influência. Devem ter encontrado muitas formas de religião, algumas delas muito estranhas de fato, à medida que estendiam o seu domínio sobre a terra; no entanto, toda forma de crença e todo culto podiam ser postos sob essa fórmula simples. É essa ideia do Deus único por trás de todos os deuses que o
+
+{213}
+
+aldeão hindu usa hoje quando alguém lhe pergunta por que reconhece muitos deuses.
+
+Mas, quanto mais claramente concebiam o Supremo como real, mais sem valor se tornava para eles o mundo. Assim, desde que essas ideias tomaram forma, o hindu tem sustentado que todas as coisas mundanas são vãs, sem valor, vazias, em comparação com Deus. A doutrina de que todas as coisas materiais são ilusão é um desenvolvimento muito posterior, e não é parte necessária do hinduísmo essencial; mas a falta de valor do mundo é uma das ideias centrais da religião.
+
+Mas, embora em comparação com Deus o mundo parecesse mesquinho, à luz da doutrina do karma e do renascimento sustentava-se que ele era eterno, coevo de Deus. Era um sistema transitório, fenomênico, completamente controlado pelo karma, mas sem começo e sem fim. O curso da história do mundo é um processo contínuo de degeneração da Idade de Ouro à Idade de Ferro. O progresso é impossível. Mas, quando as coisas chegam ao seu pior ponto, o mundo inteiro passa à invisibilidade e jaz em paz e silêncio por eras incontáveis; e, quando é de novo manifestado, as coisas estão mais uma vez no seu melhor.
+
+Todas as almas, quer vivam como deuses, demônios, homens, animais ou plantas, flutuam na corrente da transmigração (samsara). A vida delas é ao mesmo tempo retribuição pelo passado e oportunidade para o futuro. Mas, embora um homem possa subir, por persistente boa conduta, por sacrifício e austeridade, à mais alta posição entre os homens, ou até à condição de um deus, a libertação da roda sempre a girar do nascimento e da morte não se há de ganhar por uma vida comum, mas somente saindo do curso comum da existência para a vida de renúncia ao mundo.
+
+Os deuses podem ser adorados, de acordo com o culto antigo, por meio de sacrifício, oração e hino, realizados ao ar livre, ou por meio de templo e imagem; mas, quer se siga o método antigo, quer o novo, só a um brâmane é permitido oficiar como sacerdote; e os Vedas têm de ser reconhecidos como a única Revelação. Deve-se notar, porém,
+
+{214}
+
+que o culto antigo só está aberto às três castas nascidas duas vezes, e nenhuma mulher pode sacrificar sem o marido; enquanto todos os templos hindus estão abertos às quatro castas, e às mulheres bem como aos homens.[1]
+
+A casta é a forma hindu de organização social. Nenhum homem que não esteja em casta pode ser hindu; e, se um grupo de estranhos é admitido na comunidade, tem de organizar-se como casta.
+
+Nos tempos do Rigveda havia escolas para jovens sacerdotes. Estas cresceram em importância com o crescimento do ritual e do poder dos sacerdotes. Cada vez mais literatura tinha de ser dominada pelo estudante sacerdotal. Só o brâmane podia ensinar, e só homens das três castas mais altas eram admitidos às escolas. Todas as mulheres eram excluídas. Durante esse período de reconstrução tornou-se costume enviar todo menino das castas Brahman, Kshatriya e Vaisya à escola para receber a educação sagrada. Cada menino passava pela iniciação antes de começar o seu curso. Hoje em dia, muito poucos recebem a antiga educação.
+
+Esse sistema radical era sustentado pelos brâmanes e ensinado por eles, no todo ou em parte, segundo as circunstâncias, à medida que prosseguiam em seu trabalho de sujeitar as raças da Índia à sua autoridade. Aos ignorantes ensinava-se somente o que era necessário para capacitá-los a tomar o seu lugar na grande organização; mas, quando homens que pensavam faziam perguntas, havia uma resposta pronta para eles. Esse sistema de pensamento e de vida não se encontrará nessa forma seca e acabada, separado de tudo o mais, em nenhum manual hindu; no entanto, está por trás de toda forma de religião e filosofia indianas que aparece no palco da história através dos séculos. No budismo, no jainismo, na filosofia Sankhya e nas grandes seitas, um ou outro elemento foi um tanto modificado; contudo, as formas desses sistemas dificilmente nos seriam compreensíveis, se não conhecêssemos o grande antepassado de que brotaram.
+
+II. Verificar-se-á que os principais constituintes desse sistema
+
+[1] Ver acima, p. 164.
+
+{215}
+
+se ajustam muito bem uns aos outros. Se sustentamos que o Deus invisível por trás de todas as coisas não toma parte na atividade do universo fenomênico, então podemos prontamente crer que o mundo inteiro é destituído de valor e de substância. Do mesmo modo, se o mundo é tão distintamente um vão espetáculo, não é antinatural pensar que as almas, uma vez apanhadas em suas malhas, possam viver enevoadas e deslumbradas durante eras, sem achar caminho de volta à Fonte divina, até que os seus olhos cegos se abram para ver, através dos espetáculos do Tempo, a única Realidade. Nessas circunstâncias, a casta aparece de imediato como razoável e justa, marcando estágios do progresso da alma em direção à iluminação. O avanço da alma é de tanta importância que o sistema social bem pode ser feito severo e inflexível, a fim de conservar os ganhos à medida que são feitos; e o avanço espiritual que se crê estar por trás do nascimento de todo brâmane é uma base bem razoável para a autoridade religiosa que se exige para ele. De modo semelhante, a concepção de que o Veda é a expressão eterna da Mente divina, revelada de novo, em diversas porções, aos Rishis na abertura de cada era do mundo, é um fundamento razoável para a autoridade prática que se reivindica para ele.
+
+Talvez a coisa mais notável no sistema seja o modo como se ajusta praticamente às circunstâncias do tempo. É, antes de tudo, o antigo sistema a que o povo estava acostumado; pois é a religião do Rigveda; mas está de tal modo transformado que satisfaz o intelecto dos arianos mais avançados da época. É, por outro lado, uma filosofia da religião, que permite que os mais grosseiros dos cultos pagãos dos aborígines sejam incluídos no mesmo sistema imperial com as mais altas especulações da filosofia e com as elaboradas realizações sacrificiais dos brâmanes. Se não houvesse casta para ligar o povo, as ideias religiosas especulativas teriam sido ineficazes; ao passo que, sem a doutrina da transmigração, a casta não teria tido justificação intelectual nem moral, e nunca poderia ter-se apoderado da consciência popular.
+
+{216}
+
+A força e a grandeza de todo o grupo de ideias serão de imediato visíveis. O pensamento da falta de valor do mundo, em contraste com a glória e a espiritualidade do Brahman, é daqueles que se apoderam do intelecto e têm muitos interesses para a filosofia. O vazio do mundo é uma poderosa concepção moral, e tem sido uma das principais fontes de todas as formas de religiões espirituais que a Índia exibiu durante os séculos. Toda religião achou necessário persuadir o homem a buscar a emancipação do poder do mundo dos sentidos. O hinduísmo não tem necessidade de procurar razões para apoiar esse ensino: ele brota inevitavelmente da concepção hindu das coisas. Depois, por outro lado, se o sistema priva o mundo de toda pretensão à realidade final, a doutrina da transmigração e do karma exprime do modo mais poderoso possível a sua atualidade e o seu domínio sobre o espírito humano. A lei inflexível e sem remorso do karma tem uma grandeza cósmica e uma espécie de inteireza científica que à primeira vista são muito cativantes. Dadas essas concepções, a elaborada organização e as regras estritas da casta recomendam-se à mente que pensa como um sistema ordenado e razoável.
+
+Aqui, então, temos a teoria hindu do mundo em todos os seus elementos essenciais permanentes: Deus real, o mundo sem valor; o Deus único incognoscível, os outros deuses não para serem desprezados; os brâmanes com os seus Vedas, a única autoridade religiosa; a casta, uma instituição divina, que serve como principal instrumento de recompensa e castigo; o homem condenado a repetido nascimento e morte, porque toda ação leva ao renascimento; a fuga do mundo, o único curso nobre para o homem desperto, e a única esperança de escapar aos enredos dos sentidos e da transmigração.
+
+III. Temos estado acostumados a pensar no hinduísmo como um sistema imutável, o lar de todos os conservadorismos. Ora, é bem verdade que o hindu procura viver, na maioria das coisas, precisamente como os seus antepassados viveram há séculos; contudo, o conservadorismo e a estagnação não são a história inteira. No hinduísmo há certas grandes liberdades. Ao europeu essas
+
+{217}
+
+liberdades são à primeira vista sem valor: o hindu parece ser livre onde devia estar preso, e preso onde devia ser livre. No entanto, com ou sem razão, há essas liberdades; e, para compreender o hinduísmo e o seu funcionamento, é muito necessário perceber que partes da vida hindu são livres e que partes estão sob severa regulamentação. Neste capítulo isolamos as coisas que são consideradas pelo hindu eternas e, portanto, que não admitem liberdade alguma.
+
+As ordenanças a que um hindu tem de conformar-se dividem-se em três grupos: a família, a casta e a religião.
+
+A. Um hindu ortodoxo deve ter nascido numa família hindu, deve ter passado por todas as cerimônias necessárias em criança e em jovem, e deve continuar a viver como membro da sua família, obedecendo a todos os regulamentos e cumprindo todos os deveres de um chefe de família. Esses deveres incluem os ritos da família mencionados em nosso segundo capítulo, a saber, os sacramentos, o culto dos antepassados, o culto dos deuses da família e a observância das festas anuais e das épocas de culto. Se é um hindu nascido duas vezes, deve também observar diariamente, de manhã e à tarde, as abluções, orações e ofertas prescritas.
+
+B. Um hindu ortodoxo deve ter nascido numa casta hindu, deve ter passado pela iniciação, se é Brahman, Kshatriya ou Vaisya, ou por alguma outra cerimônia equivalente, se pertence a uma casta inferior; e deve continuar a observar todas as regras e regulamentos que são tradicionais em sua própria casta, como se expôs no capítulo IV.
+
+C. Um hindu ortodoxo deve adorar os deuses ou à antiga maneira védica ou nos templos. Deve reconhecer os Vedas como a única revelação, e deve empregar brâmanes para todos os deveres sacerdotais, seja em seu lar, seja em outra parte. Ninguém senão um brâmane pode sacrificar, conduzir cerimônias religiosas, agir como mestre religioso ou proclamar a lei.
+
+Tudo isso, portanto, é obrigatório para o hindu. Nesses assuntos ele está preso. A observância dessas leis e costumes é
+
+{218}
+
+chamada dharma, isto é, reta conduta. O dharma é explicado e discutido em pormenor nos livros conhecidos como Dharmasastras, o maior dos quais é o Manava Dharmasastra, ou código de Manu. Eis aqui o que as mais altas autoridades estabelecem sobre este ponto. Citamos primeiro o Gita:
+
+> Portanto, percebendo que o sastra é o padrão para determinar o certo e o errado, deves fazer aqui as obras especificadas nas ordenanças do sastra. [1]
+
+Depois Sankara:
+
+> O conhecimento de que uma ação é certa e outra errada baseia-se somente na escritura. [2]
+
+As liberdades do hindu estão fora do círculo do dharma. Um homem pode permanecer hindu ortodoxo sem crer em deus algum nem em teologia alguma, e sem conhecer nem ler nenhum livro sagrado. Pode ser cristão, maometano, agnóstico ou ateu em suas convicções. Nenhuma questão se levanta, enquanto ele se conforma ao uso.
+
+[1] xvi. 24. [2] S.B.E., xxxviii. 131.
