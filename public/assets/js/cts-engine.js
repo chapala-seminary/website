@@ -22,9 +22,10 @@
                     review and do not count.
                     A unit with no fill-ins is graded without them (every unit
                     has ten since 26 Sept 2026; the rule stays for new units).
-     Short answer   Required on the Th.M. and M.Div. tracks, 90% of the
-                    questions, each credited by keyword coverage (to be
-                    replaced by AI grading). On the Certificate of Ministry and
+     Short answer   Required on the Th.M. and M.Div. tracks: 8 of 10 must
+                    meet the standard (Dr. Cook, 21 Dec 2026; it was 90%).
+                    Live pages take the number from the server's reply;
+                    offline pages credit each answer by keyword coverage. On the Certificate of Ministry and
                     the Associate of Divinity the short-answer prompts are for
                     the student's own reflection and do not count; the model
                     answers are shown on submit. (Associate was briefly
@@ -84,7 +85,8 @@
   var G = window.CTSGrading || null;
 
   // ---- policy ------------------------------------------------------------
-  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins and short answer where they count
+  var PASS_RATIO      = 0.90;   // of multiple-choice questions, and of fill-ins where they count
+  var SA_PASS_TENTHS  = 8;      // short answers: 8 of 10 (Dr. Cook, 21 Dec 2026)
   var SA_HIT_MIN      = 3;      // keyword matches needed to credit one answer
   var LOCK_MASTERS_MIN = 15;
   var LOCK_CERT_MIN    = 2;
@@ -500,6 +502,41 @@
       var n = parseInt(links[i].getAttribute("data-unit"), 10);
       if (n !== U.unit && progress["unit" + n]) links[i].classList.add("done");
     }
+    renderEarlierUnpassed(links);
+  }
+
+  /* The unit numbers open any unit (Robert's decision, 1 Oct 2026), so a
+     student can move on past a unit that was never passed without being told
+     (a master's student's report, Dec 2026). Say so at the top of a later
+     unit. Only for a student with some progress here, so visitors browsing are not nagged.
+     sw, ta, ht are machine translations, not yet reviewed by a speaker. */
+  function renderEarlierUnpassed(links) {
+    var old = el("cts-earlier-unpassed");
+    if (old) old.remove();
+    var g = greetEl();
+    if (!g || !g.parentNode || !links || !passedCount()) return;
+    var missing = [];
+    for (var i = 0; i < links.length; i++) {
+      var n = parseInt(links[i].getAttribute("data-unit"), 10);
+      if (n === U.unit) break;
+      if (!progress["unit" + n]) missing.push({ href: links[i].getAttribute("href"), label: (links[i].textContent || String(n)).trim() });
+    }
+    if (!missing.length) return;
+    var names = missing.map(function (m) { return '<a href="' + attr(m.href) + '">' + m.label + "</a>"; }).join(", ");
+    var p = document.createElement("p");
+    p.id = "cts-earlier-unpassed";
+    p.setAttribute("role", "status");
+    p.style.cssText = "margin:0 0 16px;padding:10px 14px;border-left:4px solid #8a5a00;background:#fbf6ec";
+    p.innerHTML = bi({
+      en: (missing.length > 1 ? "Earlier units not passed yet: " : "An earlier unit is not passed yet: Unit ") + names + ". You may keep studying here, but the course certificate needs every unit passed.",
+      es: (missing.length > 1 ? "Unidades anteriores aún no aprobadas: " : "Una unidad anterior aún no está aprobada: Unidad ") + names + ". Puede seguir estudiando aquí, pero el certificado del curso requiere todas las unidades aprobadas.",
+      fr: (missing.length > 1 ? "Unités précédentes pas encore réussies : " : "Une unité précédente n’est pas encore réussie : unité ") + names + ". Vous pouvez continuer ici, mais le certificat du cours exige que toutes les unités soient réussies.",
+      pt: (missing.length > 1 ? "Unidades anteriores ainda não aprovadas: " : "Uma unidade anterior ainda não foi aprovada: Unidade ") + names + ". Você pode continuar estudando aqui, mas o certificado do curso exige todas as unidades aprovadas.",
+      sw: (missing.length > 1 ? "Sehemu za awali ambazo bado hujafaulu: " : "Kuna sehemu ya awali ambayo bado hujafaulu: Sehemu ya ") + names + ". Unaweza kuendelea kujifunza hapa, lakini cheti cha kozi kinahitaji ufaulu sehemu zote.",
+      ta: (missing.length > 1 ? "இன்னும் தேர்ச்சி பெறாத முந்தைய அலகுகள்: " : "முந்தைய அலகு ஒன்றில் இன்னும் தேர்ச்சி பெறவில்லை: அலகு ") + names + ". நீங்கள் இங்கே தொடர்ந்து படிக்கலாம்; ஆனால் பாடநெறிச் சான்றிதழ் பெற எல்லா அலகுகளிலும் தேர்ச்சி பெற வேண்டும்.",
+      ht: (missing.length > 1 ? "Inite anvan ou poko reyisi: " : "Gen yon inite anvan ou poko reyisi: Inite ") + names + ". Ou ka kontinye etidye isit la, men pou w jwenn sètifika kou a, fòk ou reyisi tout inite yo."
+    });
+    g.parentNode.insertBefore(p, g.nextSibling);
   }
 
   /* A passed unit says so plainly, with where to go next (Dr. Cook's beta
@@ -625,14 +662,17 @@
     p.className = "cts-next-step";
     p.setAttribute("role", "status");
     p.style.cssText = "margin:0 0 16px;padding:10px 14px;border-left:4px solid #1f5a2e;background:#f3f7f2";
+    /* The questions are not in view at the end of the lesson: the student
+       ticks the honesty box and presses "Take the exam" (cts-exam-view.js,
+       cts-integrity.js). The button is named here as the page names it. */
     p.textContent = pick({
-      en: "You are registered. Next: read the lesson below, then answer the questions at the end of the page. Take your time; you can come back to this page whenever you like.",
-      es: "Ya está inscrito. Siguiente paso: lea la lección de abajo y luego responda las preguntas al final de la página. Tómese su tiempo; puede volver a esta página cuando quiera.",
-      fr: "Vous êtes inscrit. Étape suivante : lisez la leçon ci-dessous, puis répondez aux questions en bas de la page. Prenez votre temps ; vous pouvez revenir à cette page quand vous voulez.",
-      sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini, kisha jibu maswali yaliyo mwishoni mwa ukurasa. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
-      pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo e depois responda às perguntas no final da página. Não tenha pressa; você pode voltar a esta página quando quiser.",
-      ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படித்து, பக்கத்தின் இறுதியில் உள்ள கேள்விகளுக்குப் பதிலளியுங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
-      ht: "Ou enskri. Pwochen etap: li leson ki anba a, epi reponn kesyon ki nan fen paj la. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
+      en: "You are registered. Next: read the lesson below. At the end of it, tick the box and press “Take the exam” to see the questions. Take your time; you can come back to this page whenever you like.",
+      es: "Ya está inscrito. Siguiente paso: lea la lección de abajo. Al final, marque la casilla y pulse «Presentar el examen» para ver las preguntas. Tómese su tiempo; puede volver a esta página cuando quiera.",
+      fr: "Vous êtes inscrit. Étape suivante : lisez la leçon ci-dessous. À la fin, cochez la case et appuyez sur « Passer l’examen » pour voir les questions. Prenez votre temps ; vous pouvez revenir à cette page quand vous voulez.",
+      sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini. Mwishoni, weka alama kwenye kisanduku na ubonyeze “Fanya mtihani” ili uone maswali. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
+      pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo. No final, marque a caixa e pressione “Fazer o exame” para ver as perguntas. Não tenha pressa; você pode voltar a esta página quando quiser.",
+      ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படியுங்கள். அதன் இறுதியில் பெட்டியில் குறியிட்டு, வினாக்களைக் காண “தேர்வை எழுதுங்கள்” என்பதை அழுத்துங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
+      ht: "Ou enskri. Pwochen etap: li leson ki anba a. Nan fen li, tcheke ti kare a epi peze “Pran egzamen an” pou wè kesyon yo. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
     });
     if (g.parentNode) g.parentNode.insertBefore(p, g.nextSibling);
     try { p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { p.scrollIntoView(); }
@@ -955,7 +995,11 @@
   function gradeSA() {
     return sa.filter(function (q, i) { return shortAnswerRight(q, saAnswers[i]); }).length;
   }
-  function needSA() { return Math.ceil(sa.length * PASS_RATIO); }
+  // 8 of 10 (Dr. Cook, 21 Dec 2026); the server's number when there is one (worker/grading/rules.js needSa).
+  function needSA() {
+    if (LIVE && live && live.S && live.S.needs && typeof live.S.needs.sa === "number" && live.S.needs.sa > 0) return live.S.needs.sa;
+    return Math.ceil(sa.length * SA_PASS_TENTHS / 10);
+  }
 
   /* A fill-in is right when the student's words, normalised, are exactly the
      answer or one of the accepted alternatives in the requested languages. Exact, not "contains": typing
@@ -1228,6 +1272,7 @@
   function applyAttempt(S) {
     live.S = S; live.attemptId = S.attemptId || null;
     live.mcRes = {}; live.fillRes = {}; live.saRes = {}; live.busy = {};
+    live.models = null;          // model answers belong to the passed attempt that earned them
     var banked = S.banked || {}, ans = G.verdictsOf(S), same = !!(savedAttempt && savedAttempt === live.attemptId);
     if (!same) {
       // a new attempt: the multiple choice and fill-ins start empty; written
@@ -1280,6 +1325,7 @@
   }
 
   function trouble(r, retry) {
+    if (G && G.attemptGone && G.attemptGone(r)) retry = liveStart;   // #289: never resend to a closed attempt
     live.working = ""; live.trouble = { r: r, retry: retry }; renderQuestions();
     if (G) G.showExpansion(r, sa.map(function (q, i) { return { qid: q.qid, field: document.querySelector('textarea[data-sa="' + i + '"]') }; }));
   }
@@ -1331,10 +1377,11 @@
      the server does not say "passed", nothing is shown. */
   function liveReview() {
     if (!savedAttempt || !G || !G.calls.status) return;
-    G.calls.status(savedAttempt).then(function (r) {
+    var w = writtenOwn();
+    (w && G.calls.review ? G.calls.review(savedAttempt, w) : G.calls.status(savedAttempt)).then(function (r) {
       if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed" || r.data.disclosure !== "review") return;
       absorb(G.verdictsOf(r.data));
-      if (r.data.models) live.models = r.data.models;
+      live.models = r.data.models || null;
       renderQuestions();
     }, function () {});
   }
@@ -1456,6 +1503,27 @@
     liveSubmit();
   }
 
+  /* The student's own short answers on a track where they are not graded,
+     { qid: text }, each a real attempt. The server sends a model answer only
+     beside one of these (#631: a Certificate pass used to send every model
+     answer, and master's students harvested them there). */
+  function writtenOwn() {
+    if (saCounts()) return null;
+    var out = {}, any = false;
+    sa.forEach(function (q, i) { if (q.qid && attempted(saAnswers[i])) { out[q.qid] = String(saAnswers[i]); any = true; } });
+    return any ? out : null;
+  }
+  /* A passed reflection attempt: ask for the model answers of what was written. */
+  function fetchModels(attemptId) {
+    var w = writtenOwn();
+    if (!w || !attemptId || !G.calls.review) return;
+    G.calls.review(attemptId, w).then(function (r) {
+      if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed") return;
+      live.models = r.data.models || null;
+      renderQuestions();
+    }, function () {});
+  }
+
   // ---- Submit: the unchecked fill-ins, the written answers, then the attempt ----
   function liveSubmit() {
     var m = lockedMinutes();
@@ -1526,7 +1594,7 @@
     }).then(function (ok) {
       if (!ok) return;
       live.working = "submitting"; renderQuestions();
-      return G.calls.submit(live.attemptId).then(function (r) {
+      return G.calls.submit(live.attemptId, writtenOwn()).then(function (r) {
         if (!r.ok || !r.data) return trouble(r, again);
         live.working = "";
         applyResult(r.data, false);
@@ -1539,7 +1607,7 @@
     var ans = G.verdictsOf(R);
     absorb(ans);
     var st = String(R.status || "");
-    if (R.models) live.models = R.models;
+    live.models = R.models || null;
     if (st === "passed") return livePass(R, quiet);
     if (st === "failed") return liveFail(R, quiet);
     return livePending(live.attemptId, R);
@@ -1561,12 +1629,14 @@
     if (r) r.innerHTML = passedPanel();
     renderPassedBanner();
     var nb = el("nextUnitBtn"); if (nb) nb.disabled = false;
+    if (R && !R.models && R.attemptId) fetchModels(R.attemptId);
     renderQuestions();
   }
 
   function partText(name, sc, counts) {
     if (!sc || !counts) return null;
-    var need = sc.need != null ? sc.need : Math.ceil(sc.total * PASS_RATIO);
+    var need = sc.need != null ? sc.need
+      : name === "sa" ? Math.ceil(sc.total * SA_PASS_TENTHS / 10) : Math.ceil(sc.total * PASS_RATIO);
     if (sc.right >= need) return null;
     var w = { mc: ["multiple choice", "opción múltiple", "choix multiple"], fill: ["fill in the blank", "complete el espacio", "texte à compléter"],
               sa: ["short answer", "respuesta corta", "réponse courte"] }[name];
@@ -1667,6 +1737,44 @@
     return h;
   }
 
+  /* The last multiple choice is answered (retention, Dec 2026). Below it come
+     up to twenty more questions, and the only words on where the attempt
+     stands were at the top of the exam and beside Submit: students who had too
+     few right to pass, or enough right with other parts still to do, stopped
+     here. Says it at this point in the page. Nothing new is disclosed (each
+     question already says right or wrong), and nothing is submitted: the
+     button only goes to Submit. */
+  function afterChoiceNote() {
+    if (unitPassed || mcPassed || graded || live.status !== "ready" || lockedMinutes() || !mc.length) return "";
+    var right = 0;
+    for (var i = 0; i < mc.length; i++) {
+      var r = live.mcRes[mc[i].qid];
+      if (!r) return "";
+      if (r.right) right++;
+    }
+    var n = mc.length, need = needMC(), wait = lockMinutes(), short = right < need;
+    if (!short && !(fillCounts() && fill.length) && !(saCounts() && sa.length)) return "";
+    var msg = short
+      ? { en: "Multiple choice: " + right + " of " + n + " right, and " + need + " are needed. You may retake the exam. Press Submit at the end; you do not have to finish the other questions first. The exam opens again, empty, after " + wait + " minutes.",
+          es: "Opción múltiple: " + right + " de " + n + " correctas, y se necesitan " + need + ". Puede volver a presentar el examen. Pulse Enviar al final; no tiene que terminar antes las demás preguntas. El examen se abre de nuevo, vacío, después de " + wait + " minutos.",
+          fr: "Choix multiple : " + right + " bonnes réponses sur " + n + " ; il en faut " + need + ". Vous pouvez repasser l’examen. Appuyez sur Envoyer à la fin ; vous n’avez pas à terminer d’abord les autres questions. L’examen s’ouvre de nouveau, vide, après " + wait + " minutes.",
+          pt: "Múltipla escolha: " + right + " de " + n + " corretas, e são necessárias " + need + ". Você pode refazer o exame. Pressione Enviar no final; não é preciso terminar antes as outras perguntas. O exame abre de novo, vazio, depois de " + wait + " minutos.",
+          sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi, na " + need + " yanahitajika. Unaweza kurudia mtihani. Bonyeza Wasilisha mwishoni; si lazima umalize maswali mengine kwanza. Mtihani utafunguka tena, ukiwa mtupu, baada ya dakika " + wait + ".",
+          ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி; " + need + " தேவை. நீங்கள் தேர்வை மீண்டும் எழுதலாம். இறுதியில் உள்ள «சமர்ப்பி» என்பதை அழுத்துங்கள்; மற்ற வினாக்களை முதலில் முடிக்க வேண்டியதில்லை. " + wait + " நிமிடங்களுக்குப் பிறகு தேர்வு வெறுமையாக மீண்டும் திறக்கும்.",
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk, epi fòk ou gen " + need + ". Ou ka repran egzamen an. Peze Soumèt nan fen an; ou pa oblije fini lòt kesyon yo anvan. Egzamen an ap louvri ankò, vid, apre " + wait + " minit." }
+      : { en: "Multiple choice: " + right + " of " + n + " right. That is enough to pass this part. The other parts are below. Your checked answers are saved, so you may stop here and come back to finish.",
+          es: "Opción múltiple: " + right + " de " + n + " correctas. Es suficiente para aprobar esta parte. Las demás partes están abajo. Sus respuestas ya revisadas quedan guardadas; puede detenerse aquí y volver para terminar.",
+          fr: "Choix multiple : " + right + " bonnes réponses sur " + n + ". C’est suffisant pour réussir cette partie. Les autres parties sont ci-dessous. Vos réponses déjà vérifiées sont enregistrées ; vous pouvez vous arrêter ici et revenir pour terminer.",
+          pt: "Múltipla escolha: " + right + " de " + n + " corretas. É o suficiente para passar nesta parte. As outras partes estão abaixo. Suas respostas já verificadas ficam salvas; você pode parar aqui e voltar para terminar.",
+          sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi. Hayo yanatosha kufaulu sehemu hii. Sehemu nyingine ziko hapa chini. Majibu yako yaliyokwisha kukaguliwa yamehifadhiwa; unaweza kusimama hapa na kurudi kumaliza.",
+          ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி. இந்தப் பகுதியில் தேர்ச்சி பெற இது போதும். மற்ற பகுதிகள் கீழே உள்ளன. சரிபார்க்கப்பட்ட உங்கள் விடைகள் சேமிக்கப்பட்டுள்ளன; இங்கே நிறுத்திவிட்டு, பிறகு வந்து முடிக்கலாம்.",
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk. Sa ase pou pase pati sa a. Lòt pati yo anba a. Repons ou ki deja tcheke yo anrejistre; ou ka kanpe la epi retounen pou fini." };
+    var c = short ? C_BAD : C_GOOD;
+    return '<div class="cts-after-mc" role="status" style="margin:16px 0;padding:12px 16px;border-left:4px solid ' + c + '"><p style="margin:0">' + bi(msg) + "</p>" +
+      (short ? '<p style="margin:10px 0 0"><button type="button" class="btn" data-cts-go-submit>' +
+        bi({ en: "Go to Submit", es: "Ir a Enviar", fr: "Aller à Envoyer", pt: "Ir para Enviar", sw: "Nenda kwenye Wasilisha", ta: "«சமர்ப்பி» பகுதிக்குச் செல்லுங்கள்", ht: "Ale nan Soumèt" }) + "</button></p>" : "") + "</div>";
+  }
+
   function renderLive() {
     var hMc = mcHost(), hSa = saHost();
     var split = hSa && hSa !== hMc;
@@ -1719,6 +1827,7 @@
         }
         out += "</div>";
       });
+      out += afterChoiceNote();
     }
 
     if (show && fill.length) {
@@ -1749,6 +1858,38 @@
       var block = "";
       if (!split) block += "<h3>" + bi({ en: "Short Answer", es: "Respuesta Corta", fr: "Réponse courte" }) + "</h3>";
       block += '<p class="small cts-ai-note">' + bi(saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      block += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
+      /* On a retake, say plainly how many written answers were kept and how
+         many still have to be rewritten (a master's student's report, Dec
+         2026: kept answers marked "Meets the standard" read as all ten
+         passing). When the kept answers already reach the pass mark (8 of 10
+         since 21 Dec 2026, or another part of the exam failed), nothing has to
+         be rewritten, and the notice says that instead.
+         sw, ta, ht are machine translations, not yet reviewed by a speaker. */
+      if (saCounts() && !unitPassed) {
+        var nAll = sa.length;
+        var nKept = sa.filter(function (q) { var r = live.saRes[q.qid]; return r && r.banked; }).length;
+        if (nKept && nKept < nAll) {
+          var nLeft = nAll - nKept, nNeed = needSA();
+          block += '<p class="small cts-sa-retake" role="status" style="border-left:3px solid #8a5a00;padding-left:.6em;font-weight:bold">' + bi(nKept >= nNeed ? {
+            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. That is enough for the written part (" + nNeed + " of " + nAll + "). This unit is not passed yet: complete the other parts of the exam and press Submit.",
+            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Eso basta para la parte escrita (" + nNeed + " de " + nAll + "). Esta unidad aún no está aprobada: complete las demás partes del examen y pulse Enviar.",
+            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cela suffit pour la partie écrite (" + nNeed + " sur " + nAll + "). Cette unité n’est pas encore réussie : terminez les autres parties de l’examen et appuyez sur Envoyer.",
+            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Isso basta para a parte escrita (" + nNeed + " de " + nAll + "). Esta unidade ainda não foi aprovada: complete as outras partes do exame e pressione Enviar.",
+            sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Hayo yanatosha kwa majibu ya maandishi (" + nNeed + " kati ya " + nAll + "). Sehemu hii ya kozi bado haijafaulu: kamilisha maswali mengine ya mtihani kisha ubonyeze Wasilisha.",
+            ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. எழுத்துப் பகுதிக்கு இது போதும் (" + nAll + "-இல் " + nNeed + "). இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: தேர்வின் மற்றப் பகுதிகளை முடித்து «சமர்ப்பி» அழுத்துங்கள்.",
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Sa ase pou pati ekri a (" + nNeed + " sou " + nAll + "). Ou poko reyisi inite sa a: fini lòt pati egzamen an epi peze Soumèt."
+          } : {
+            en: nKept + " of your written answers met the standard on your earlier attempt and are kept. This unit is not passed yet: rewrite the other " + nLeft + " and press Submit. You need " + nNeed + " of " + nAll + " to pass.",
+            es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Esta unidad aún no está aprobada: vuelva a escribir las otras " + nLeft + " y pulse Enviar. Necesita " + nNeed + " de " + nAll + " para aprobar.",
+            fr: nKept + " de vos réponses écrites répondaient à l’exigence lors de votre tentative précédente et sont conservées. Cette unité n’est pas encore réussie : réécrivez les " + nLeft + " autres et appuyez sur Envoyer. Il en faut " + nNeed + " sur " + nAll + " pour réussir.",
+            pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Esta unidade ainda não foi aprovada: reescreva as outras " + nLeft + " e pressione Enviar. Você precisa de " + nNeed + " de " + nAll + " para ser aprovado.",
+            sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Sehemu hii ya kozi bado haijafaulu: andika upya majibu mengine " + nLeft + " kisha ubonyeze Wasilisha. Unahitaji " + nNeed + " kati ya " + nAll + " ili kufaulu.",
+            ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: மீதமுள்ள " + nLeft + " விடைகளை மீண்டும் எழுதி «சமர்ப்பி» அழுத்துங்கள். தேர்ச்சி பெற " + nAll + "-இல் " + nNeed + " தேவை.",
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Ou poko reyisi inite sa a: reekri lòt " + nLeft + " yo epi peze Soumèt. Ou bezwen " + nNeed + " sou " + nAll + " pou w reyisi."
+          }) + "</p>";
+        }
+      }
       sa.forEach(function (q, i) {
         var res = live.saRes[q.qid], banked = !!(res && res.banked);
         var closed = !!res || live.status !== "ready" || !!lockedMinutes() || unitPassed;
@@ -1759,7 +1900,7 @@
         else block += '<textarea data-sa="' + i + '" rows="4" style="width:100%;"' + (closed ? " readonly" : "") + (banked ? " aria-readonly=\"true\"" : "") + ">" +
                  txt.replace(/</g, "&lt;") + "</textarea>";
         if (res) block += verdictLine("sa", res, q);
-        if (live.models && live.models[q.qid] && txt.trim()) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
+        if (live.models && live.models[q.qid] && attempted(txt)) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
         block += "</div>";
       });
       if (split) outSa = block; else out += block;
@@ -1789,6 +1930,14 @@
         b.addEventListener("click", function () {
           var i = +b.dataset.fillCheck, t = node.querySelector('input[data-fill="' + i + '"]');
           liveFill(i, t ? t.value : fillAnswers[i]);
+        });
+      });
+      node.querySelectorAll("[data-cts-go-submit]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = submitEl();
+          if (!s) return;
+          s.scrollIntoView({ block: "center" });
+          s.focus({ preventScroll: true });
         });
       });
       node.querySelectorAll("[data-cts-retry]").forEach(function (b) {

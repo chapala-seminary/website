@@ -22,6 +22,8 @@ node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
 node --test test/legacy-reminder.test.mjs
+# The one-time fairer-grading notice to master's students: selection, versions, 7 languages, once only.
+node --test test/fair-grading-notice.test.mjs
 node test/swahili-pentecostal-release.test.mjs --built
 node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
@@ -44,6 +46,8 @@ node --test correspondence/test/*.test.mjs
 # Faculty-review World Library catalog; counts, URLs, filters, accessibility.
 node --test test/world-library-v1.test.mjs
 node --test test/ethics-unit-links.test.mjs
+# No "[CHECK ...]", TBD or other note to the writer on any published page.
+node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
@@ -57,7 +61,7 @@ node test/grading-mode.test.mjs
 node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
 # Portuguese inventory counts and redaction of private audit diagnostics.
-node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs
+node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs test/course-language-fields.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
 node --test test/finals-keys.test.mjs
 node test/countries.test.mjs
@@ -66,15 +70,24 @@ node test/catalog-landing.test.mjs
 node --test test/ot-survey-offline-books.test.mjs
 node --test test/donation.test.mjs
 node test/review-assets.test.mjs
+node --test test/exam-review-refresh-missing.test.mjs
 node test/single-completion.test.mjs
+node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
 # engine's own functions, copied questions, the pass rules per track, which
 # text is held for a person, what the model's reply must satisfy.
 node test/grading-unit.test.mjs
+node test/regrade.test.mjs
+node --test test/regrade-db.test.mjs
 node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
+# The master's "too soon to submit" notice names the time submit opens (#620).
+node --test test/too-soon-notice.test.mjs
+node --test test/paste-check-note.test.mjs
+# Where new students stop: after registering, after the last multiple choice, and on coming back.
+node --test test/retention-small-fixes.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs
@@ -96,6 +109,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
+node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary
 # folders, then the built test pages of any private bank installed.
 node test/private-readings.test.mjs dist
@@ -219,6 +234,7 @@ node tools/verify-sitemap.mjs dist
 node tools/verify-seo.mjs dist
 node tools/verify-seo-links.mjs dist
 node tools/verify-seo-html.mjs dist
+node tools/verify-seo-meta.mjs dist
 
 # The Master's textbooks (Oct 2026): each belongs to a course that links to
 # it, its test stands on a page apart from the book, every answer the bank
@@ -351,6 +367,8 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/staf
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/earned-level.test.mjs
 # The JTS Transfer Associate (2 Dec 2026): its own track and level, never over another.
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/jts-track.api.mjs
+# ... and held off the live site: the server refuses it where JTS_TRACK is not "open".
+API_BASE="http://127.0.0.1:$PORT" node test/jts-production-hold.api.mjs
 
 # The student tracker: the staff roster behind Cloudflare Access, and the notes
 # to students who have gone quiet (worker/staff.js, worker/outreach.js).

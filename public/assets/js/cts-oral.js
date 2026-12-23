@@ -94,9 +94,10 @@
   };
 
   var slug = (location.search.match(/[?&]course=([a-z0-9]+)/i) || [])[1];
-  var degree = ((location.search.match(/[?&]degree=(thm|mdiv)\b/i) || [])[1] || "").toLowerCase();
+  var degree = ((location.search.match(/[?&]degree=(thm|mdiv|jts)\b/i) || [])[1] || "").toLowerCase();
   var DEG = { thm: { en: "Master of Theology (Th.M.)", es: "Maestría en Teología (Th.M.)", fr: "Maîtrise en théologie (Th.M.)", pt: "Mestrado em Teologia (Th.M.)", sw: "Shahada ya Uzamili ya Theolojia (Th.M.)", ta: "இறையியல் முதுநிலை (Th.M.)", ht: "Metriz nan Teyoloji (Th.M.)" },
-    mdiv: { en: "Master of Divinity (M.Div.)", es: "Maestría en Divinidad (M.Div.)", fr: "Maîtrise en divinité (M.Div.)", pt: "Mestrado em Divindade (M.Div.)", sw: "Shahada ya Uzamili ya Uungu (M.Div.)", ta: "தெய்வீகத்தில் முதுநிலை (M.Div.)", ht: "Metriz nan Divinite (M.Div.)" } };
+    mdiv: { en: "Master of Divinity (M.Div.)", es: "Maestría en Divinidad (M.Div.)", fr: "Maîtrise en divinité (M.Div.)", pt: "Mestrado em Divindade (M.Div.)", sw: "Shahada ya Uzamili ya Uungu (M.Div.)", ta: "தெய்வீகத்தில் முதுநிலை (M.Div.)", ht: "Metriz nan Divinite (M.Div.)" },
+    jts: { en: "JTS Transfer Associate", es: "Asociado de Transferencia JTS", fr: "Associé de transfert JTS", pt: "Associado de Transferência JTS", sw: "Shahada Shirikishi ya Uhamisho ya JTS", ta: "JTS மாற்று இணைப் பட்டம்", ht: "Asosye Transfè JTS" } };
   var C = degree ? { title: DEG[degree], scope: "od:" + degree } : slug && D.courses[slug.toLowerCase()];
   if (C && !degree) C.scope = "or:" + C.pages;
   /* A course oral is open to every track (Dr. Cook, 12 Dec 2026): for a

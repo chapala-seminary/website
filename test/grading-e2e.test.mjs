@@ -332,7 +332,7 @@ for (let i = 0; i < 10; i++) await m.locator(`textarea[data-sa="${i}"]`).fill(es
 const before = Date.now();
 await m.locator('#submitExamBtn').click();
 ok(await waitText(m, 'Not yet', 60000), 'five of ten short answers met: the server fails the attempt');
-ok(/short answer 5\/10, need 9/.test(await body(m)), "the page's score line comes from the server's scores", (await body(m)).match(/Not yet[^\n]*/)?.[0]);
+ok(/short answer 5\/10, need 8/.test(await body(m)), "the page's score line comes from the server's scores", (await body(m)).match(/Not yet[^\n]*/)?.[0]);
 {
   const lock = lockMs(await ls(m, 'cts_john_u1_sa_lock')) + (Date.now() - before);
   ok(lock > 13 * 60000 && lock < 16 * 60000, "the master's 15-minute lock is mirrored into cts_john_u1_sa_lock (multiple choice kept)", lock);
@@ -387,10 +387,10 @@ ok(await has(m, '.question[data-fill="0"] .feedback-text', 'Kept from your earli
   && await m.locator('button[data-fill-check="0"]').count() === 0
   && (await m.locator('input[data-fill="0"]').inputValue()).trim().length > 0,
   'a fill-in answered right is kept on the retake, with its answer and no Check button');
-const hints2 = { 5: '[[met]]', 6: '[[met]]', 7: '[[met]]', 8: '[[error]] [[met]]', 9: '[[not_met]]' };
+const hints2 = { 5: '[[met]]', 6: '[[met]]', 7: '[[not_met]]', 8: '[[error]] [[met]]', 9: '[[not_met]]' };
 for (const i of [5, 6, 7, 8, 9]) await m.locator(`textarea[data-sa="${i}"]`).fill(essay(hints2[i]));
 await m.locator('#submitExamBtn').click();
-ok(await waitText(m, 'Submitted — grading pending.', 60000), 'eight met and one the model could not grade: the attempt is pending');
+ok(await waitText(m, 'Submitted — grading pending.', 60000), 'seven met and one the model could not grade: the attempt is pending (8 of 10 needed)');
 {
   const q = q1(`SELECT a.status, (SELECT COUNT(*) FROM grade_queue) AS queued FROM attempts a WHERE a.student_id = '${codeM}' ORDER BY a.rowid DESC LIMIT 1`)[0];
   ok(q.status === 'pending' && q.queued >= 1, 'D1: the attempt is pending, with the answer in the grade queue', q);
@@ -429,7 +429,7 @@ await dm.ctx.close();
   await p.locator('#cts-track-ctl .tg').click();
   await Promise.all([p.waitForEvent('load'), p.locator('#cts-track-ctl [data-t="mdiv"]').click()]);
   await p.waitForFunction(() => window.CTS_ENGINE?.live()?.status === 'ready');
-  ok(await p.evaluate(id => CTS_ENGINE.live().attemptId === id && CTS_ENGINE.live().S.track === 'mdiv' && CTS_ENGINE.live().S.needs.sa === 9, id), 'track change: server resumes the same sitting with master’s requirements');
+  ok(await p.evaluate(id => CTS_ENGINE.live().attemptId === id && CTS_ENGINE.live().S.track === 'mdiv' && CTS_ENGINE.live().S.needs.sa === 8, id), 'track change: server resumes the same sitting with master’s requirements');
   ok(!(await has(p, '.cts-ai-note', 'not graded')), 'track change: reflection notice disappears');
   ok(await p.locator('textarea[data-sa="3"]').inputValue() === 'Synthetic short response', 'track change: saved written answer survives the reload');
   await p.locator('#submitExamBtn').click();
@@ -451,10 +451,21 @@ await dm.ctx.close();
   for (const r of grading) {
     if (r.method === 'GET') { if (!/^\?code=CTS-[A-Z0-9-]+$/.test(r.search)) stray.push(`GET ${r.path}${r.search}`); continue; }
     const b = JSON.parse(r.body || '{}');
-    const submit = /^\/api\/attempt\/[^/]+\/submit$/.test(r.path);
-    const want = submit ? ['code'] : allowed[r.path];
+    /* "written" (#805): on a track where short answers are not graded, the
+       student's own reflections, { question id: text }. The server sends the
+       model answer of a passed attempt only beside one of them, checks the text
+       and stores none of it. Submit may carry it, and /review asks again for a
+       pass already recorded. Nowhere else, always in the body and never in the
+       address, and holding nothing but short-answer ids and typed text. */
+    const own = /^\/api\/attempt\/[^/]+\/(submit|review)$/.test(r.path);
+    const want = own ? ['code', 'written'] : allowed[r.path];
     if (!want) { stray.push('unexpected route ' + r.path); continue; }
+    if (r.search) stray.push(`${r.path} has a query string`);
     for (const k of Object.keys(b)) if (!want.includes(k)) stray.push(`${r.path} carries "${k}"`);
+    if (own && 'written' in b) {
+      if (!b.written || typeof b.written !== 'object' || Array.isArray(b.written)) stray.push(`${r.path}: "written" is not { qid: text }`);
+      else for (const [q, t] of Object.entries(b.written)) if (!/^[a-z]+:[^/]+(\/[^/]+)*\/sa\/\d+$/.test(q) || typeof t !== 'string') stray.push(`${r.path}: "written" carries "${q}"`);
+    }
     if (r.path === '/api/grade') for (const it of b.items) for (const k of Object.keys(it)) if (!['qid', 'answer'].includes(k)) stray.push(`/api/grade item carries "${k}"`);
   }
   ok(stray.length === 0, 'no grading request carries anything but the code, the ids and what the student typed or clicked', stray.slice(0, 5));

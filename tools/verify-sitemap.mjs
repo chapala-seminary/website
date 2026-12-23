@@ -26,7 +26,7 @@ if (!fs.existsSync(MAP)) { console.error(`no sitemap at ${MAP} — build first`)
 const EXCLUDE = new Set([
   'cts-confirm-email.html', // private email-confirmation utility
   'cts-backup.html', 'CTS_ARCHIVE_INDEX.html', 'START_HERE.html',
-  'Apologetics_Self_Contained_Unlocked_Preview.html', 'Romans_Digest_01_Haldane_EN.html',
+  'Romans_Digest_01_Haldane_EN.html',
   '404.html',
 ]);
 const isDigest = (f) => /_digest\.html$/i.test(f) || /_Digest_/i.test(f);
@@ -40,7 +40,11 @@ const xml = fs.readFileSync(MAP, 'utf8');
 const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map((m) => m[1].replace(/^https?:\/\/[^/]+\//, '') || 'index.html');
 const listedSet = new Set(listed);
-const built = ['', 'es/'].flatMap(prefix => fs.readdirSync(path.join(DIST,prefix)).filter(f => f.endsWith('.html')).map(f=>prefix+f));
+/* A noindex page (a working draft, for example) must not be listed, so it is
+   not "missing" either (issue #631). */
+const noindex = (f) => /<meta name="robots" content="[^"]*noindex/i.test(fs.readFileSync(path.join(DIST, f), 'utf8'));
+const built = ['', 'es/'].flatMap(prefix => fs.readdirSync(path.join(DIST,prefix)).filter(f => f.endsWith('.html')).map(f=>prefix+f))
+  .filter((f) => !noindex(f));
 const basename = p => p.split('/').pop();
 
 const fails = [];

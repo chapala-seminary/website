@@ -15,8 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { normalise, fold, bare, exactFill, copiedOnly, wordCount, ownWords } from '../worker/grading/text.js';
 import { earliestSubmit, MASTERS_EXTRA_SA_WORDS, MIN_SA_WORDS, isMasters } from '../worker/grading/rules.js';
-import { requirements, evaluate, need, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
-import { validate, deriveVerdict, quoteFound, gradeBatch } from '../worker/grading/model.js';
+import { requirements, evaluate, need, needSa, lockMinutes, lockKind, looksLikeInstruction, paperInstruction, counts } from '../worker/grading/rules.js';
+import { validate, deriveVerdict, quoteFound, quoteWords, gradeBatch, parseJson } from '../worker/grading/model.js';
 import { buildMessages, pickText } from '../worker/grading/prompt.js';
 import { fakeAIRun } from '../worker/grading/fake-ai.js';
 import { checkPaperReply, paperMessages, gradePaper, PAPER_INSTRUCTIONS } from '../worker/grading/paper.js';
@@ -112,11 +112,11 @@ const unit = { mc: 20, fill: 10, sa: 10 };
 eq(requirements('cert', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 0 }, sa: { total: 10, need: 0 } }, 'Certificate: multiple choice only');
 eq(requirements('assoc', unit, null).fill.need, 9, 'Associate: multiple choice and fill-in');
 eq(requirements('assoc', unit, null).sa.need, 0, 'Associate: not short answer');
-for (const t of ['thm', 'mdiv']) eq(requirements(t, unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, `${t}: all three`);
+for (const t of ['thm', 'mdiv']) eq(requirements(t, unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 8 } }, `${t}: all three (short answers 8 of 10, Dr. Cook 21 Dec 2026)`);
 eq(counts('cert'), { mc: true, fill: false, sa: false }, 'what counts on the Certificate');
 // The JTS Transfer Associate: the full master's standard (Dr. Cook, 2 Dec 2026)
 eq(['cert', 'assoc', 'thm', 'mdiv', 'jts'].map(isMasters), [false, false, true, true, true], 'isMasters: Th.M., M.Div. and the JTS Transfer Associate');
-eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 9 } }, 'jts: all three, as on the master\'s tracks');
+eq(requirements('jts', unit, null), { mc: { total: 20, need: 18 }, fill: { total: 10, need: 9 }, sa: { total: 10, need: 8 } }, 'jts: all three, as on the master\'s tracks');
 eq(lockMinutes('jts'), 15, 'jts: the master\'s lockout');
 ok(earliestSubmit('jts', 'unit', '2026-01-01T00:00:00Z', Date.parse('2026-01-01T00:01:00Z')) === '2026-01-01T00:15:00.000Z', 'jts: the master\'s pace (15 minutes for a unit)');
 eq(requirements('cert', { mc: 0, fill: 20, sa: 0 }, { pass: 18 }).fill, { total: 20, need: 18 }, 'a textbook test: 18 of 20 on any track');
@@ -127,10 +127,13 @@ const req = requirements('thm', unit, null);
 const st = (o) => evaluate(req, { mcRight: 20, mcBanked: false, mcPending: 0, fillRight: 10, fillPending: 0, saMet: 10, saPending: 0, ...o });
 eq(st({}).status, 'passed', 'everything right passes');
 eq(st({ saMet: 9 }).status, 'passed', '9 of 10 short answers passes');
-eq(st({ saMet: 8 }).status, 'failed', '8 of 10 fails');
-eq(st({ saMet: 8, saPending: 1 }).status, 'pending', '8 met and one pending: it could still pass');
-eq(st({ saMet: 7, saPending: 1 }).status, 'failed', '7 met and one pending cannot pass');
-eq(st({ saMet: 9, saPending: 1 }).status, 'passed', 'a pass does not wait for a pending item it does not need');
+eq(st({ saMet: 8 }).status, 'passed', '8 of 10 short answers passes (Dr. Cook, 21 Dec 2026)');
+eq(st({ saMet: 7 }).status, 'failed', '7 of 10 fails');
+eq(st({ saMet: 7, saPending: 1 }).status, 'pending', '7 met and one pending: it could still pass');
+eq(st({ saMet: 6, saPending: 1 }).status, 'failed', '6 met and one pending cannot pass');
+eq(st({ saMet: 8, saPending: 1 }).status, 'passed', 'a pass does not wait for a pending item it does not need');
+eq([needSa(10), need(10), needSa(5), needSa(4), needSa(0)], [8, 9, 4, 4, 0], 'short answers: 8 of 10; multiple choice and fill-ins stay at 90%');
+eq(requirements('assoc', unit, null).sa.need, 0, 'the 8 of 10 rule does not make short answers count on the Associate');
 eq(st({ mcRight: 17 }).status, 'failed', '17 of 20 multiple choice fails');
 eq(st({ mcRight: 3, mcBanked: true }).status, 'passed', 'banked multiple choice passes');
 eq(st({ fillRight: 8, saMet: 9 }).status, 'failed', 'fill-in short of 9 fails');
@@ -225,7 +228,7 @@ v = validate('fill', { items: [{ qid: 'f1', verdict: 'right', points: [], feedba
 ok(v.ok.get('f1')?.verdict === 'right' && !v.ok.has('f2'), 'fill-in verdicts are right, wrong or pending');
 
 /* quote matching (docs/ai-grading.md section 8): accents folded on both sides, "..." joins, 90% in order */
-const hayOf = (s) => normalise(fold(s)).trim().split(' ').filter(Boolean);
+const hayOf = (s) => quoteWords(s);
 const qf = (quote, answer) => quoteFound(quote, hayOf(answer)).ok;
 const ES = 'Él nos santificó por completo; la fe viene por el oír, y el oír por la palabra de Cristo. La orientación constante de la vida diaria nace de la dependencia continua de Él.';
 const FR = 'Dieu est amour. Le Seigneur nous a sauvés par sa grâce, et non par nos œuvres, afin que personne ne se glorifie.';
@@ -258,6 +261,70 @@ eq(v.ok.get('q1')?.record?.quote_dropped, true, 'validate: quote_dropped is set 
 eq(v.ok.get('q1')?.feedback, '', 'validate: the model\'s feedback is kept out then');
 v = validate('sa', { items: [good('q1', 'partly', [pt('a', true, 'Jesus is merely a prophet'), pt('b', true), pt('c', false)]), good('q2')] }, items);
 eq([v.ok.get('q1')?.verdict, v.ok.get('q1')?.record?.quote_dropped], ['partly', undefined], 'validate: no flag when the derived verdict is the model\'s own');
+
+/* 21 Dec 2026: loosely copied quotes, apostrophes, the key's words, and replies broken by quote marks.
+   All texts below are written for these tests; none is a student's. */
+{
+  const EN = 'Fear of sharing the gospel must be overcome through the Holy Spirit, who gives us boldness; the results belong to God.';
+  const ES2 = 'Debemos mantener la pasión evangelística, porque el amor de Cristo nos constriñe y no podemos callar.';
+  const FR2 = "Morija, Dieu pourvut un sacrifice : le bélier pris dans le buisson annonce l’Agneau de Dieu qui ôte le péché du monde.";
+  const PT = 'Os cristãos devem seguir Mateus 18 quando um irmão peca, indo primeiro a ele em particular.';
+  const HT = "Bondye pa janm abandone pèp li a; li kenbe pwomès li yo menm lè yo pa fidèl.";
+  const SW = "Mchungaji mwema huwalisha kondoo na ng'ombe wake, na huwatafuta waliopotea.";
+  const TA = 'தேவன் தம்முடைய வாக்குத்தத்தங்களுக்கு உண்மையுள்ளவர், அவர் தம் ஜனங்களைக் கைவிடவில்லை.';
+  // a few student words left out of one place: accepted ("loose")
+  eq(quoteFound('overcome fear through the Holy Spirit', hayOf(EN)).ok, false, 'loose: word order changed ("fear must be overcome" -> "overcome fear") is still refused');
+  ok(qf('fear must be overcome through the Holy Spirit who gives boldness', EN), 'loose: a quote that leaves out a student word ("us") from one place is accepted');
+  ok(qf('pasión evangelística porque amor de Cristo', ES2), 'loose: Spanish, "el" and "nos constriñe" left out of one place is accepted');
+  eq(quoteFound('deben mantener la pasión evangelística', hayOf(ES2)).how, 'loose', 'loose: Spanish, "debemos" copied as "deben" (same stem) is accepted');
+  eq(quoteFound('Moria, Dieu pourvut un sacrifice', hayOf(FR2)).how, 'loose', 'loose: French, a one-letter slip in a name (Morija / Moria) is accepted');
+  ok(qf("l'Agneau de Dieu qui ôte le péché du monde", FR2), "apostrophe: the student's ’ and the model's ' are the same mark");
+  ok(qf('lʼAgneau de Dieu', FR2), 'apostrophe: ʼ (modifier letter) is the same mark too');
+  ok(qf('segue Mateus 18 quando um irmão peca', PT), 'loose: Portuguese, "seguir" copied as "segue" is accepted');
+  ok(qf("Bondye pa janm abandone pèp li", HT), 'Creole: an exact quote with its accents dropped or kept is accepted');
+  ok(qf('huwalisha kondoo na ngombe wake', SW), "Swahili: ng'ombe without its apostrophe is the same word");
+  ok(qf("huwalisha kondoo na ng’ombe wake", SW), "Swahili: ng’ombe with a curly apostrophe is the same word");
+  ok(qf('தேவன் தம்முடைய வாக்குத்தத்தங்களுக்கு உண்மையுள்ளவர்', TA), 'Tamil: an exact quote is accepted');
+  eq(quoteFound('the results belong to God and are in his hands alone', hayOf(EN)).ok, false, 'loose: a quote that goes on past what the student wrote is refused');
+  // still refused: inserted negations, limiting words, a dropped negation, scattered words, other words
+  ok(!qf('Bondye abandone pèp li a', HT), 'adversarial: Creole, a quote that leaves out the student\'s "pa janm" (never) is refused');
+  ok(!qf('fear must be overcome only through the Holy Spirit who gives us boldness', EN), 'adversarial: an added "only" is refused');
+  ok(!qf('fear must not be overcome through the Holy Spirit', EN), 'adversarial: an added "not" is refused');
+  ok(!qf('fear belongs to God', EN), 'adversarial: words from all over the answer, not one place, are refused');
+  ok(!qf('the growth was Brazilian', 'In 1910 the Lord was calling them to Brazil to preach.'), 'adversarial: a 4-word quote with a long word the student never wrote is refused');
+  ok(!qf('the believer is amoral', 'The believer is moral in Christ.'), 'adversarial: a letter added in front (moral / amoral) is not a slip');
+  ok(!qf('a faithless servant of God', 'Moses was a faithful servant of God.'), 'adversarial: faithful / faithless are different words');
+  ok(!qf('Romans 3:16', 'As Romans 3:23 says, all have sinned.'), 'adversarial: a number is never a slip');
+  // the key's words, not the student's: refused when the quote is closer to the rubric than to the answer
+  const kKey = { prompt: { en: 'Why did David say he sinned against God alone?' }, model: { en: 'Every sin is ultimately against God, who made the law.' },
+    rubric: { v: 1, points: [{ id: 'a', essential: true, en: 'Every sin is ultimately an offense against God.' }, { id: 'b', essential: false, en: 'David repented.' }] } };
+  const kAns = 'David understood that every sin is an offense against God first of all, and he repented with tears.';
+  const kItems = [{ qid: 'k1', key: kKey, answer: kAns }];
+  const kReply = (quoteA) => ({ items: [{ qid: 'k1', contradicts: false, verdict: 'met', feedback: 'ok', points: [{ id: 'a', made: true, quote: quoteA }, { id: 'b', made: true, quote: 'he repented with tears' }] }] });
+  let kv = validate('sa', kReply('every sin is ultimately against God'), kItems);
+  eq([kv.ok.get('k1')?.verdict, kv.ok.get('k1')?.record?.dropped?.[0]?.id], ['partly', 'a'], 'key: a quote that is the model answer\'s words, not the student\'s, earns nothing');
+  kv = validate('sa', kReply('Every sin is ultimately an offense against God.'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'partly', 'key: a quote copied from the rubric point is refused even though most of its words are the student\'s');
+  kv = validate('sa', kReply('every sin is an offense against God'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'met', 'key: the student\'s own words stand, even where they resemble the rubric');
+  kv = validate('sa', kReply('every sin is an offense against God first'), kItems);
+  eq([kv.ok.get('k1')?.verdict, kv.ok.get('k1')?.record?.quote_dropped], ['met', undefined], 'key: the met verdict is saved as met, not partly (16 Dec regression guard)');
+  kv = validate('sa', kReply('David understood every sin is an offense against God'), kItems);
+  eq(kv.ok.get('k1')?.verdict, 'met', 'key: a loosely copied student sentence (a word left out) is met');
+}
+/* replies the model broke on quote marks: mended, never guessed */
+{
+  const fr = '{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"l\\\'Agneau de Dieu"}],"verdict":"met","feedback":"Bien."}]}';
+  eq(parseJson(fr)?.items?.[0]?.points?.[0]?.quote, "l'Agneau de Dieu", 'parse: French \\\' in a reply is read as an apostrophe');
+  const inner = '{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"Jesus said "follow me" to them"}],"verdict":"met","feedback":"ok"}]}';
+  eq(parseJson(inner)?.items?.[0]?.points?.[0]?.quote, 'Jesus said "follow me" to them', 'parse: the student\'s own "..." left unescaped inside a quote is mended');
+  const nl = '{"items":[{"qid":"q1","contradicts":false,"points":[],"verdict":"not_met","feedback":"Línea uno\nlínea dos"}]}';
+  eq(parseJson(nl)?.items?.[0]?.feedback, 'Línea uno\nlínea dos', 'parse: a raw line break inside a string is mended');
+  const pt2 = 'Aqui está:\n```json\n{"items":[{"qid":"q1","contradicts":false,"points":[{"id":"a","made":true,"quote":"d\\\'água viva"}],"verdict":"met","feedback":"ok"}]}\n```';
+  eq(parseJson(pt2)?.items?.[0]?.points?.[0]?.quote, "d'água viva", 'parse: Portuguese reply with text before it and \\\' inside');
+  eq(parseJson('{"items": [ {"qid": "q1" '), null, 'parse: a cut-off reply is still refused');
+  eq(parseJson('not json at all'), null, 'parse: prose is refused');
+}
 
 /* the repair call: ONE more call on the same model for the failed points */
 {
@@ -439,6 +506,21 @@ eq([m2.expected, m2.expected_language], ['Genèse', 'French'], 'fill-in: the exp
   ok(earliestSubmit('assoc', 'unit', t0, at(1)) === null, 'Associate: no minimum');
   ok(earliestSubmit('thm', 'fn', t0, at(1)) === null, 'finals are not timed');
   ok(MIN_SA_WORDS + MASTERS_EXTRA_SA_WORDS === 25, "master's short answers need 25 words");
+}
+
+/* Scripture references are never required unless the question asks (Dr. Cook, 21 Dec 2026):
+   the short-answer grader's standing instructions say so, in every language's call. */
+{
+  const sys = (lang) => buildMessages('sa', lang, [{ qid: 'q', key: { prompt: { en: 'Q' }, model: { en: 'M' } }, answer: 'A' }], 'v')[0].content;
+  for (const lang of ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht']) {
+    const s = sys(lang);
+    ok(/Scripture references are never required unless the question asks for them/.test(s), `${lang}: the grader is told Scripture references are not required`);
+    ok(/unless the question itself explicitly asks for the reference/.test(s), `${lang}: only a question that asks for the reference may require it`);
+    ok(/quoting or paraphrasing the verse, or describing the passage or event, makes the point/.test(s), `${lang}: quoting, paraphrasing or describing counts the same as citing`);
+    ok(!/Bible reference or reason is not grounds/.test(s), `${lang}: a rubric point naming a reference no longer makes the number itself required`);
+  }
+  ok(!/Scripture references are never required/.test(buildMessages('fill', 'en', [{ qid: 'f', key: { prompt: { en: 'S ____' }, answer: { en: 'x' } }, answer: 'x' }], 'v')[0].content),
+    'fill-ins are unchanged: a blank that asks for a reference still needs it');
 }
 
 console.log(`${checks} assertions on the grading rules`);

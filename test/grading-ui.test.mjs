@@ -228,9 +228,9 @@ if (want(4)) {
   const { ctx, p } = await open(stub);
   await ready(p);
   await mcAll(p); await fillAll(p);
-  await saAll(p, ['[[met]]', '[[met]]', '[[met]]', '[[pending]]', '[[pending]]']);
+  await saAll(p, ['[[met]]', '[[met]]', '[[met]]', '[[pending]]', '[[pending]]', '[[not_met]]', '[[not_met]]']);
   await p.locator('#submitExamBtn').click();
-  ok(await waitText(p, 'Submitted — grading pending.'), 'one answer pending: the unit is pending');
+  ok(await waitText(p, 'Submitted — grading pending.'), 'six met and two pending (8 of 10 needed): the unit is pending');
   ok(JSON.parse((await ls(p, KEYS.progress)) || '{}').unit1 !== true, 'and gives no credit yet');
   stub.settle([...stub.attempts.keys()][0], 'met');
   ok(await waitText(p, 'Unit 1 passed', 8000), 'the open page polls, and a pass appears');
@@ -253,7 +253,7 @@ if (want(5)) {
   await p.locator('#submitExamBtn').click();
   ok(await waitText(p, 'Not yet'), 'the server said failed: the page says Not yet');
   const t = await body(p);
-  ok(/short answer 5\/10, need 9/.test(t), 'the score line comes from the server\'s scores', t.match(/Not yet[^\n]*/)?.[0]);
+  ok(/short answer 5\/10, need 8/.test(t), 'the score line comes from the server\'s scores', t.match(/Not yet[^\n]*/)?.[0]);
   const lock = Number(await ls(p, KEYS.sa));
   ok(lock > Date.now() && lock < Date.now() + 10000, 'the server\'s lock is mirrored into cts_john_u1_sa_lock (multiple choice kept)');
   ok(await ls(p, KEYS.full) === null, 'and not into the full lock');
@@ -571,6 +571,31 @@ if (want(15)) {
   ok(stub.calls('/attempt/' + id + '/submit').length === 1, 'the sitting is finalized once after the late answer is graded');
   ok(await ls(p, 'cts_textbook_cults_lock') === null, 'including the late answer avoids an unwarranted failed-exam lock');
   ok(errs.length === 0, 'no browser errors while grading the late answer', errs[0]);
+  await ctx.close();
+}
+
+// 16. An attempt submitted in another tab or on another device (#289): the
+// page says so and reloads the attempt; it never resends to a closed attempt.
+if (want(16)) {
+  const stub = new GradingStub();
+  const { ctx, p, errs } = await open(stub);
+  await ready(p);
+  for (const [status, json] of [[409, { error: 'this attempt is already submitted', closed: true }], [404, { error: 'no such attempt', gone: true }]]) {
+    stub.failNext = { status, json };
+    await p.locator('input[data-fill="0"]').fill(bank.fill[0].answer.en);
+    await p.locator('button[data-fill-check="0"]').click();
+    ok(await waitText(p, 'This test was already submitted or changed in another tab'), `${status}: the page says the test was submitted elsewhere`);
+    ok(!(await body(p)).includes('The grading service had a problem'), `${status}: not reported as a server error`);
+    ok(!(await body(p)).includes('could not find your student record'), `${status}: not reported as a missing student record`);
+    ok(await has(p, '[data-cts-retry]', 'Load it again'), `${status}: the button offers to load the test again`);
+    const grades = stub.calls('/grade').length, starts = attemptCalls(stub).length;
+    await p.locator('[data-cts-retry]').click();
+    ok(await waitGone(p, 'This test was already submitted'), `${status}: the notice clears once the test is loaded again`);
+    ok(attemptCalls(stub).length === starts + 1, `${status}: the button asks the server for the attempt again`);
+    ok(stub.calls('/grade').length === grades, `${status}: the button does not resend the answer to the closed attempt`);
+    await p.reload({ waitUntil: 'load' }); await ready(p);
+  }
+  ok(errs.length === 0, 'no browser errors when an attempt is gone', errs[0]);
   await ctx.close();
 }
 

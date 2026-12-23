@@ -104,8 +104,12 @@
     attempt: function (scope, lang) { return withCode(function (c) { return call("POST", "/attempt", { code: c, scope: scope, lang: lang }); }); },
     mc: function (attemptId, qid, choice) { return withCode(function (c) { return call("POST", "/mc", { code: c, attemptId: attemptId, qid: qid, choice: choice }); }); },
     grade: function (attemptId, items) { return withCode(function (c) { return call("POST", "/grade", { code: c, attemptId: attemptId, items: items }); }); },
-    submit: function (attemptId) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", { code: c }); }); },
+    /* written: on a track where short answers are not graded, the student's
+       own answers { qid: text }. The server sends the model answer of a passed
+       attempt only beside one of them (worker/grading/attempts.js modelAnswersOf). */
+    submit: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", written ? { code: c, written: written } : { code: c }); }); },
     status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId) + "?code=" + encodeURIComponent(c)); }); },
+    review: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/review", { code: c, written: written || {} }); }); },
     appeal: function (o) { return withCode(function (c) { return call("POST", "/appeal", { code: c, gradeId: o.gradeId, attemptId: o.attemptId, qid: o.qid, note: o.note || "" }); }); }
   };
 
@@ -215,9 +219,23 @@
       fr: "Nous n’avons pas pu confirmer le résultat de la correction. Vérifiez votre connexion et réessayez. Vos réponses sont conservées."
     },
     tooSoon: {
-      en: "On the master's tracks a unit test cannot be submitted until 15 minutes after it opened (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
-      es: "En los programas de maestría un examen de unidad no puede enviarse hasta 15 minutos después de abrirlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
-      fr: "Dans les programmes de master, un examen d’unité ne peut être envoyé que 15 minutes après son ouverture (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton."
+      en: "On the master's tracks a unit test can be submitted 15 minutes after it starts (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
+      es: "En los programas de maestría un examen de unidad puede enviarse 15 minutos después de comenzarlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
+      fr: "Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après son début (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton.",
+      pt: "Nos programas de mestrado, um teste de unidade pode ser enviado 15 minutos depois de começar (um teste do livro-texto ou das leituras, 10 minutos). Suas respostas estão salvas. Aproveite o tempo para revisá-las e depois pressione o botão novamente.",
+      sw: "Katika programu za uzamili, mtihani wa sehemu unaweza kuwasilishwa dakika 15 baada ya kuanza (mtihani wa kitabu cha kiada au wa masomo, dakika 10). Majibu yako yamehifadhiwa. Tumia muda huu kuyapitia, kisha ubonyeze kitufe tena.",
+      ta: "முதுநிலைப் படிப்புகளில், ஒரு அலகுத் தேர்வைத் தொடங்கி 15 நிமிடங்களுக்குப் பிறகு சமர்ப்பிக்கலாம் (பாடநூல் அல்லது வாசிப்புத் தேர்வு என்றால் 10 நிமிடங்கள்). உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன. அந்த நேரத்தில் அவற்றைச் சரிபாருங்கள்; பிறகு பொத்தானை மீண்டும் அழுத்துங்கள்.",
+      ht: "Nan pwogram metriz yo, ou ka voye yon egzamen inite 15 minit apre li kòmanse (yon egzamen liv kou oswa lekti, 10 minit). Repons ou yo anrejistre. Pwofite tan an pou revize yo, epi peze bouton an ankò."
+    },
+    // {time} and {min} are filled from the server's `earliest` (#620).
+    tooSoonAt: {
+      en: "You can submit this test at {time} (in {min} min).",
+      es: "Podrá enviar este examen a las {time} (dentro de {min} min).",
+      fr: "Vous pourrez envoyer cet examen à {time} (dans {min} min).",
+      pt: "Você poderá enviar este teste às {time} (daqui a {min} min).",
+      sw: "Utaweza kuwasilisha mtihani huu saa {time} (baada ya dakika {min}).",
+      ta: "இந்தத் தேர்வை {time} மணிக்குச் சமர்ப்பிக்கலாம் (இன்னும் {min} நிமிடத்தில்).",
+      ht: "Ou ka voye egzamen sa a a {time} (nan {min} minit)."
     },
     otherOpen: {
       en: "On the master's tracks only one test may be open at a time. Finish and submit the test you already started, then come back to this one.",
@@ -229,6 +247,14 @@
       es: "El servicio de calificación tuvo un problema. Sus respuestas están guardadas; inténtelo de nuevo para comprobar el resultado.",
       fr: "Le service de correction a rencontré un problème. Vos réponses sont conservées ; réessayez pour vérifier le résultat."
     },
+    // The attempt this page holds was submitted or replaced elsewhere (another
+    // tab or device). Sending again cannot succeed: reload it from the record.
+    attemptGone: {
+      en: "This test was already submitted or changed in another tab or on another device. Press the button to load where it stands now in your record.",
+      es: "Este examen ya se envió o se cambió en otra pestaña o en otro dispositivo. Pulse el botón para cargar cómo está ahora en su registro.",
+      fr: "Cet examen a déjà été envoyé ou modifié dans un autre onglet ou sur un autre appareil. Appuyez sur le bouton pour charger son état actuel dans votre dossier."
+    },
+    reload: { en: "Load it again", es: "Volver a cargar", fr: "Recharger" },
     throttled: {
       en: "Too many answers were checked in a short time. Please wait a few minutes and try again.",
       es: "Se comprobaron demasiadas respuestas en poco tiempo. Espere unos minutos e inténtelo de nuevo.",
@@ -264,6 +290,19 @@
       es: "Responda cada pregunta en un párrafo breve que demuestre su comprensión del material. Un asistente de IA califica las respuestas escritas según los estándares del curso. Puede pedir una revisión humana de cualquier resultado.",
       fr: "Veuillez répondre à chaque question par un court paragraphe qui démontre votre compréhension du cours. Les réponses écrites sont corrigées par un assistant d’IA selon les exigences du cours. Vous pouvez demander une révision par une personne pour n’importe quel résultat."
     },
+    /* Shown above the short answers (#631): students sometimes paste one
+       answer twice and every later answer slides down a box. en/es from the
+       #631 findings; fr, pt, sw, ta, ht are machine translations, not yet
+       reviewed by a speaker. */
+    pasteCheck: {
+      en: "Before you submit, check that each answer is under its own question, especially if you pasted it in.",
+      es: "Antes de enviar, verifique que cada respuesta esté debajo de su propia pregunta, sobre todo si la pegó.",
+      fr: "Avant d’envoyer, vérifiez que chaque réponse se trouve sous sa propre question, surtout si vous l’avez collée.",
+      pt: "Antes de enviar, verifique se cada resposta está abaixo da sua própria pergunta, sobretudo se você a colou.",
+      sw: "Kabla ya kuwasilisha, hakikisha kwamba kila jibu liko chini ya swali lake, hasa kama ulilibandika.",
+      ta: "சமர்ப்பிக்கும் முன், ஒவ்வொரு பதிலும் அதற்குரிய கேள்வியின் கீழ் இருக்கிறதா என்று சரிபாருங்கள், குறிப்பாக நீங்கள் அதை ஒட்டியிருந்தால்.",
+      ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li."
+    },
     notGraded: {
       en: "For your own reflection: written answers do not count on your track and are not graded.",
       es: "Para su propia reflexión: las respuestas escritas no cuentan en su trayecto y no se califican.",
@@ -295,8 +334,14 @@
   function plain(bi, key) { return bi(S[key]); }
 
   /* What to say for a call that did not succeed, from { ok:false, ... }. */
+  /* A call about an attempt the server has closed (409 closed) or does not
+     hold for this student (404 gone). Retrying the same call cannot succeed,
+     so the page must start again from the record (#289). */
+  function attemptGone(r) { return !!(r && r.data && (r.data.closed === true || r.data.gone === true)); }
+
   function troubleKey(r) {
     if (r.unregistered) return "register";
+    if (attemptGone(r)) return "attemptGone";
     if (r.status === 422 && r.data && r.data.needsExpansion) return "expansion";
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
@@ -309,11 +354,29 @@
 
   /* A notice with a retry button. `bi` renders a language map as the screen
      does; the button is wired by the caller through [data-cts-retry]. */
+  /* When a master's test may be submitted, from the 425 reply's `earliest`
+     (ISO): the local clock time and the whole minutes left (at least 1), or
+     null when the time is missing or unreadable. */
+  function tooSoonWhen(earliest, now) {
+    var t = Date.parse(earliest);
+    if (!isFinite(t)) return null;
+    var ms = t - (now === undefined ? Date.now() : now);
+    var time;
+    try { time = new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+    catch (e) { time = new Date(t).toTimeString().slice(0, 5); }
+    return { time: time, min: Math.max(1, Math.ceil(ms / 60000)) };
+  }
+  function tooSoonLine(r, bi) {
+    var w = r && r.data ? tooSoonWhen(r.data.earliest) : null;
+    if (!w) return "";
+    return bi(S.tooSoonAt).replace(/\{time\}/g, esc(w.time)).replace(/\{min\}/g, String(w.min)) + " ";
+  }
+
   function troubleHtml(r, bi, attrs) {
     var key = troubleKey(r);
     return '<div class="cts-grade-trouble" role="alert" style="margin:12px 0;padding:12px 16px;border-left:4px solid #8a1f1f;background:rgba(138,31,31,.06);color:#8a1f1f;font-weight:600">' +
-      bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
-        ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(S.retry) + "</button>") + "</div>";
+      (key === "tooSoon" ? tooSoonLine(r, bi) : "") + bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
+        ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(key === "attemptGone" ? S.reload : S.retry) + "</button>") + "</div>";
   }
 
   // Use the server's question IDs; the browser does not duplicate word rules.
@@ -433,7 +496,7 @@
     poll: poll,
     S: S, plain: plain, esc: esc,
     showExpansion: showExpansion, clearExpansion: clearExpansion,
-    troubleHtml: troubleHtml, troubleKey: troubleKey, registerHtml: registerHtml,
+    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonWhen: tooSoonWhen, attemptGone: attemptGone, registerHtml: registerHtml,
     appeal: { html: appealHtml, remember: appealRemember, onChange: function (fn) { redraw = fn; } }
   };
 })();

@@ -40,8 +40,16 @@ jobs:
           test -d .assessment-keys/units || { echo "The private assessment-keys checkout is missing; set ASSESSMENT_KEYS_TOKEN for the production environment."; exit 1; }
           echo "ASSESSMENT_KEYS=${GITHUB_WORKSPACE}/.assessment-keys" >> "$GITHUB_ENV"
       - run: npm run build
+      # The grader eval set (test/eval/gen-*.json) is derived from the answer keys;
+      # regenerate it from the keys checked out above so a keys merge cannot leave
+      # it stale. The test then runs eval-build --strict (deterministic and current).
+      - name: Regenerate the grader eval set from the checked-out keys
+        run: node tools/eval-build.mjs
       - name: Run the full test suite
         run: npm test
+      # Put the committed copies back so the clean-checkout check below still holds.
+      - name: Restore the committed grader eval set
+        run: git checkout -- test/eval
       - name: Refuse an outdated or dirty production checkout
         run: node tools/verify-production-branch.mjs
       - name: Deploy the tested main commit
@@ -53,3 +61,9 @@ jobs:
           npm run deploy
       - name: Verify the published production release
         run: node tools/check-production-release.mjs
+      # Tell Bing and the other IndexNow engines about the live pages
+      # (tools/indexnow.mjs, issue #631). Production only; a failure here
+      # never fails the release.
+      - name: Announce the live sitemap to IndexNow
+        continue-on-error: true
+        run: node tools/indexnow.mjs --production

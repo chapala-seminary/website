@@ -22,7 +22,7 @@ const CI = !!process.env.CI;
 // /api/sync, while two-devices seeded a finished course). The production D1
 // has no second writer, so these run on their own, after everything else.
 // A new spec that calls db() belongs in this list.
-const SEEDS_D1 = /two-devices\.spec\.mjs$/;
+const SEEDS_D1 = /(two-devices|degree-oral)\.spec\.mjs$/;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -55,7 +55,10 @@ export default defineConfig({
     { name: 'journeys', testIgnore: SEEDS_D1 },
     // Runs once 'journeys' has finished (and is skipped if it failed), so no
     // other spec is talking to the Worker while it writes to D1.
-    { name: 'seeded', testMatch: SEEDS_D1, dependencies: ['journeys'] },
+    // One file at a time, too: two-devices and degree-oral side by side
+    // collided the same way (beta run 50965501327, 22 Dec 2026: HTTP 500 for
+    // /api/mc in two-devices while degree-oral wrote the finished courses).
+    { name: 'seeded', testMatch: SEEDS_D1, dependencies: ['journeys'], workers: 1 },
   ],
   webServer: {
     command: 'node e2e/serve.mjs',

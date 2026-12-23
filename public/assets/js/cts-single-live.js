@@ -98,6 +98,18 @@
     function idxOf(a) { return typeof a === "number" ? a : typeof a === "string" && /^\d+$/.test(a) ? +a : -1; }
     c.lockedMin = function () { var l = cfg.lock(); return l > Date.now() ? Math.max(1, Math.ceil((l - Date.now()) / 60000)) : 0; };
     c.saCounts = function () { return c.S && c.S.needs ? !!c.S.needs.sa : cfg.guess().sa; };
+    /* A real attempt at a short answer: ten words and fifty characters
+       (Dr. Cook, 2 Oct 2026), as cts-engine.js and the server count it. */
+    function attempted(t) { t = String(t || "").trim().replace(/\s+/g, " "); return t.length >= 50 && t.split(" ").length >= 10; }
+    c.attempted = attempted;
+    /* The student's own short answers where they are not graded, { qid: text }.
+       The server sends a model answer only beside one of these (#631). */
+    function writtenOwn() {
+      if (c.saCounts()) return null;
+      var out = {}, any = false;
+      for (var i = 0; i < (cfg.n.sa || 0); i++) if (attempted(cfg.getSa(i))) { out[qid("sa", i)] = String(cfg.getSa(i)); any = true; }
+      return any ? out : null;
+    }
     c.fillCounts = function () { return c.S && c.S.needs ? !!c.S.needs.fill : cfg.guess().fill; };
 
     function absorb(ans) {
@@ -126,7 +138,7 @@
 
     function applyAttempt(S) {
       c.S = S; c.attemptId = S.attemptId || null;
-      c.mcRes = {}; c.saRes = {}; c.busy = {}; c.fillAns = {};
+      c.mcRes = {}; c.saRes = {}; c.busy = {}; c.fillAns = {}; c.models = null;
       var same = lsGet(cfg.keys.attempt) === c.attemptId;
       if (!same) cfg.resetAnswers();          // a new attempt: choices and fill-ins start empty, typed text stays
       lsSet(cfg.keys.attempt, c.attemptId);
@@ -148,6 +160,7 @@
     }
 
     function trouble(r, retry) {
+      if (G && G.attemptGone && G.attemptGone(r)) retry = c.start;   // #289: never resend to a closed attempt
       c.working = ""; c.trouble = { r: r, retry: retry }; cfg.draw();
       var fields = [];
       for (var i = 0; i < cfg.n.sa; i++) fields.push({ qid: qid("sa", i), field: cfg.saField(i) });
@@ -255,7 +268,7 @@
         }).then(function (good) {
           if (!good) return;
           c.working = "submitting"; cfg.draw();
-          return G.calls.submit(c.attemptId).then(function (r) {
+          return G.calls.submit(c.attemptId, writtenOwn()).then(function (r) {
             if (!r.ok || !r.data) return trouble(r, function () { c.trouble = null; c.submit(); });
             c.working = "";
             c.applyResult(r.data, false);
@@ -266,7 +279,7 @@
 
     c.applyResult = function (R, quiet) {
       absorb(G.verdictsOf(R));
-      if (R.models) c.models = R.models;
+      c.models = R.models || null;
       var st = String(R.status || "");
       if (st === "passed") return c.pass(R, quiet);
       if (st === "failed") return c.fail(R, quiet);
@@ -281,6 +294,12 @@
       cfg.markPassed(R);
       cfg.say(bi(T.passed), C_GOOD, "pass");
       cfg.draw();
+      // a pass reached by polling or on opening the page: ask for the model answers of what was written
+      var w = R && !R.models && R.attemptId ? writtenOwn() : null;
+      if (w && G.calls.review) G.calls.review(R.attemptId, w).then(function (r) {
+        if (!r || !r.ok || !r.data || String(r.data.status || "") !== "passed") return;
+        c.models = r.data.models || null; cfg.draw();
+      }, function () {});
     };
 
     function part(name, sc, counts) {
@@ -512,6 +531,7 @@
       if (saHost && unit[o.saKey]) {
         var counts = c.saCounts(), sh = '<div class="essay-header"><small>' + bi(T.written) + "</small></div>";
         sh += '<div class="essay-optional-note"><span class="small cts-ai-note">' + bi(counts ? G.S.aiNote : G.S.notGraded) + "</span></div>";
+        sh += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
         unit[o.saKey].forEach(function (q, i) {
           var res = c.saRes[c.qid("sa", i)], txt = String(c.cfg.getSa(i) || ""), banked = !!(res && res.banked);
           var ro = !!res || closed;
@@ -519,7 +539,7 @@
           if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
           else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
           sh += c.verdict("sa", c.qid("sa", i), res, i);
-          if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
+          if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
           sh += "</div>";
         });
         saHost.innerHTML = sh; saHost.style.display = "block";
@@ -647,13 +667,14 @@
       var wd = widget(); if (wd) wd.render();
       var sh = '<h3 style="margin-top:30px;">' + bi({ en: "Short Answer (21–30) — M.Div. / Th.M. Track", es: "Respuesta corta (21–30) — M.Div. / Th.M.", fr: "Réponse courte (21 à 30) — parcours M.Div. / Th.M." }) + "</h3>";
       sh += '<p class="small cts-ai-note">' + bi(c.saCounts() ? G.S.aiNote : G.S.notGraded) + "</p>";
+      sh += '<p class="small cts-paste-check">' + bi(G.S.pasteCheck) + "</p>";
       kwQuestions.forEach(function (q, i) {
         var res = c.saRes[c.qid("sa", i)], txt = String(cfg.getSa(i) || ""), banked = !!(res && res.banked), ro = !!res || closed;
         sh += '<div class="question"><p style="font-weight:bold;">' + (currentLang === "en" ? q.textEn : q.textEs) + "</p>";
         if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
         else sh += '<textarea class="kw-answer" rows="3" data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
         sh += c.verdict("sa", c.qid("sa", i), res, i).replace(/class="feedback /, 'class="feedback-text ');
-        if (c.models && c.models[c.qid("sa", i)] && txt.trim()) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
+        if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
         sh += "</div>";
       });
       var tail = document.createElement("div"); tail.id = "cts-live-sa"; tail.innerHTML = sh; box.appendChild(tail);

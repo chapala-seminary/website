@@ -121,7 +121,7 @@ for (const p of PILOT) {
   const { activatedTests } = await import('../worker/test-activation.js');
   const on = activatedTests({ MASTER_TESTS_ACTIVE_FROM: '2026-10-01T00:00:00.000Z' });
   // since 24 Nov 2026 every textbook and reading test carries a date, so there may be none left undated
-  const undated = Object.values(JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8')).textbooks || {}).filter((t) => t.requiredFrom === null).length;
+  const undated = Object.values(JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8')).textbooks || {}).filter((t) => t.requiredFrom === null && !t.countsAs).length;
   ok(undated === 0 || Object.keys(on).length > 0, 'beta activation does activate undated textbook tests (sanity)', { undated });
   ok(!Object.keys(on).some((s) => catalog.assessments[s]), 'beta activation never activates a final or paper: only an explicit date does', Object.keys(on).filter((s) => catalog.assessments[s]));
   const { testContext } = await import('../worker/test-context.js');

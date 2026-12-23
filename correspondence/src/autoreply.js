@@ -31,7 +31,7 @@ import { buildMime, gmailSend } from './send.js';
 import { updateSummary } from './summary.js';
 
 export const AUTO_CATEGORIES = new Set(['enrollment_login', 'exam_certificate', 'general']);
-const BLOCKING_FLAGS = ['injection', 'commitment', 'suppressed_contact', 'duplicate_question', 'completion_report', 'cross_mailbox_unconfirmed'];
+const BLOCKING_FLAGS = ['injection', 'commitment', 'institution_agreement', 'suppressed_contact', 'duplicate_question', 'completion_report', 'cross_mailbox_unconfirmed'];
 export const MAX_AGE_HOURS = 48;          // older mail (a first read of past weeks) is never auto-answered
 export const MAX_CHARS = 1200;            // a long letter deserves a person
 export const ONE_PER_CASE_DAYS = 14;      // one automatic reply per case; the follow-up goes to a person
@@ -187,7 +187,12 @@ export async function processAutoReplies(env) {
   const due = await all(db, "SELECT * FROM auto_replies WHERE status = 'pending' AND not_before <= ? ORDER BY not_before, id LIMIT 100", at);
 
   for (const row of due) {
-    const trig = await one(db, 'SELECT m.*, k.display_name FROM messages m JOIN contacts k ON k.address_norm = m.from_norm WHERE m.id = ?', row.message_id);
+    // LEFT JOIN: a message whose sender has no contact row must not stop every other reply in the run
+    const trig = await one(db, 'SELECT m.*, k.display_name FROM messages m LEFT JOIN contacts k ON k.address_norm = m.from_norm WHERE m.id = ?', row.message_id);
+    if (!trig) {
+      await setRow(db, row.id, 'blocked', at, { reason: 'the message this reply answers is no longer in the ledger' });
+      await needsPerson(db, row.case_id, at, 'original message missing'); stats.blocked++; continue;
+    }
     const sup = await supersededBy(db, row, trig);
     if (sup) { await setRow(db, row.id, 'superseded', at, { reason: sup }); await event(db, at, row.case_id, row.message_id, 'auto_superseded', { reason: sup }); stats.superseded++; continue; }
     const live = await liveReasons(db, row);

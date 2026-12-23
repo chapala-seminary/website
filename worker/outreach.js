@@ -50,6 +50,7 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                      still shows any site's summary on request.
  */
 import { emailConfigured, emailLogOnly, sendEmail } from './email.js';
+import { MAX_FAILED_SENDS, sendable } from './email-address.js';
 import { LEGACY_REMINDER, legacyNote, legacyReminderCandidates } from './legacy-reminder.js';
 import { degreeShortfall, studentLevel } from './awards.js';
 import catalog from './catalog.json';
@@ -227,26 +228,30 @@ export async function candidates(env, asOf = new Date()) {
   const iso = (ms) => new Date(ms).toISOString();
   const rows = (await env.DB.prepare(
     // Only notes that actually went out count. A failed send (status 'failed') must not
-    // stop the next day's run from trying that student again.
+    // stop the next day's run from trying that student again -- but after MAX_FAILED_SENDS
+    // failures the address is taken as bad and that note is not tried again.
     `SELECT a.*, (SELECT MAX(o.sent_at) FROM outreach o WHERE o.student_id = a.student_id AND o.kind = 'quiet' AND o.status = 'sent') AS last_quiet_note,
-            (SELECT COUNT(*) FROM outreach o WHERE o.student_id = a.student_id AND o.kind = 'not_started' AND o.status = 'sent') AS not_started_notes
+            (SELECT COUNT(*) FROM outreach o WHERE o.student_id = a.student_id AND o.kind = 'not_started' AND o.status = 'sent') AS not_started_notes,
+            (SELECT COUNT(*) FROM outreach o WHERE o.student_id = a.student_id AND o.kind = 'not_started' AND o.status = 'failed') AS not_started_failed,
+            (SELECT COUNT(*) FROM outreach o WHERE o.student_id = a.student_id AND o.kind = 'quiet' AND o.status = 'failed' AND o.sent_at >= a.last_progress_at) AS quiet_failed
      FROM student_activity a
      WHERE a.email IS NOT NULL AND a.email <> '' AND a.contact_opt_out_at IS NULL AND lower(a.email) <> ?
        AND a.last_progress_at <= ?`)
     .bind(TESTER_EMAIL, iso(t - NOT_STARTED_DAYS * DAY)).all()).results ?? [];
   const out = [];
   for (const st of rows) {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(st.email)) continue;
+    if (!sendable(st.email)) continue;
     const started = st.units_passed > 0 || st.courses_done > 0;
     if (!started) {
-      if (st.not_started_notes === 0 && st.created_at <= iso(t - NOT_STARTED_DAYS * DAY)) out.push({ kind: 'not_started', st });
+      if (st.not_started_notes === 0 && st.not_started_failed < MAX_FAILED_SENDS && st.created_at <= iso(t - NOT_STARTED_DAYS * DAY)) out.push({ kind: 'not_started', st });
       continue;
     }
     // Students who stop after their first unit or two are the ones most likely to drop out; past Units 2-3
     // most finish the course (retention check, 19 Nov 2026). They hear from us after a week, not three.
     const early = st.units_passed <= EARLY_UNITS && !(st.courses_done > 0);
     if (st.last_progress_at > iso(t - (early ? EARLY_QUIET_DAYS : QUIET_DAYS) * DAY)) continue;
-    if (st.last_quiet_note && st.last_quiet_note >= st.last_progress_at) continue;      // already written to this spell
+    if (st.last_quiet_note && st.last_quiet_note >= st.last_progress_at) continue;
+    if (st.quiet_failed >= MAX_FAILED_SENDS) continue;      // already written to this spell
     const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?')
       .bind(st.student_id).all()).results ?? [];
     const plan = programLevel(st.track, st.goal) === 'thm' ? await loadThmStudyPlan(env, st.student_id) : null;
@@ -378,7 +383,7 @@ export async function sendWelcome(env, studentId, { asOf = new Date() } = {}) {
     const st = await env.DB.prepare('SELECT id, name, email, lang, contact_opt_out_at, merged_into FROM students WHERE id = ?').bind(studentId).first();
     if (!st || st.merged_into || st.contact_opt_out_at) return { status: 'skipped' };
     const email = String(st.email || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.toLowerCase() === TESTER_EMAIL) return { status: 'skipped' };
+    if (!sendable(email) || email.toLowerCase() === TESTER_EMAIL) return { status: 'skipped' };
     const sent = await env.DB.prepare("SELECT 1 FROM outreach WHERE student_id = ? AND kind = 'welcome' AND status = 'sent' LIMIT 1").bind(st.id).first();
     if (sent) return { status: 'already' };
     const site = origin(env);
@@ -453,7 +458,7 @@ export async function digest(env, asOf = new Date()) {
   const byStudent = {};
   for (const f of finished) (byStudent[f.name] ??= []).push(courseName(f.code));
   const gradingLine = await gradingDigestLine(env, asOf);
-  const KIND = { quiet: 'quiet 3 weeks', not_started: 'not started after a week', confirm_invite: 'please confirm your registration', welcome: 'welcome on registering', legacy_reminder: 'open the site before browser credit closes' };
+  const KIND = { quiet: 'quiet 3 weeks', not_started: 'not started after a week', confirm_invite: 'please confirm your registration', welcome: 'welcome on registering', legacy_reminder: 'open the site before browser credit closes', fair_grading: 'fairer grading (one-time)' };
   const lines = [
     `The week to ${day(asOf.toISOString())}`,
     `${total} students; ${active} made progress in the last ${QUIET_DAYS} days.`,

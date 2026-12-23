@@ -49,7 +49,11 @@ export const MDIV_CORE = [
    public/assets/js/cts-degrees.js holds the same lists for the award page;
    tools/verify-degrees.mjs holds them equal. */
 export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2', 'CTSLA', 'CTSGENESIS'];
-export const JTS_ELECTIVE_POOL = [];  // none: all 20 are fixed (9 Dec 2026)
+/* The three CTS bridging courses (9 Dec 2026): required on the JTS track but
+   not among the 20 that JTS credits. The progress page labels each course
+   "Transfers to JTS" or "CTS bridging course" from this list. */
+export const JTS_BRIDGING = ['CTSST2', 'CTSLA', 'CTSGENESIS'];
+export const JTS_ELECTIVE_POOL = [];  // none: all 23 are fixed (9 Dec 2026)
 export const JTS_ELECTIVES = 0;
 
 /* The levels done to the master's standard: the Th.M., the M.Div. and the JTS

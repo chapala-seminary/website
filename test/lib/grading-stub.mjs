@@ -120,7 +120,7 @@ export class GradingStub {
     this.log.push({ method: req.method(), path: p, body });
     if (this.offline) return route.abort('failed');
     if (this.delay[p]) await sleep(this.delay[p]);
-    if (this.failNext) { const status = this.failNext; this.failNext = null; return route.fulfill({ status, json: { error: 'stub failure' } }); }
+    if (this.failNext) { const f = this.failNext; this.failNext = null; return typeof f === 'object' ? route.fulfill(f) : route.fulfill({ status: f, json: { error: 'stub failure' } }); }
     let r;
     try { r = this.route(req.method(), p, url, body); } catch (e) { r = { status: e.status || 500, json: { error: String(e.message) } }; }
     return route.fulfill({ status: r.status || 200, json: r.json });
@@ -133,6 +133,8 @@ export class GradingStub {
     if (method === 'POST' && p === '/appeal') return this.appeal(body);
     let m = /^\/attempt\/([^/]+)\/submit$/.exec(p);
     if (method === 'POST' && m) return this.submit(m[1], body);
+    m = /^\/attempt\/([^/]+)\/review$/.exec(p);
+    if (method === 'POST' && m) return { json: this.report(this.need(m[1]), body && body.written) };
     m = /^\/attempt\/([^/]+)$/.exec(p);
     if (method === 'GET' && m) return { json: this.report(this.need(m[1])) };
     return { status: 404, json: { error: 'no such route ' + p } };
@@ -244,12 +246,16 @@ export class GradingStub {
     const mcOK = test || !total.mc || c.mc >= need(total.mc) || this.mcBanked(a.scope);
     const fillReq = test || t !== 'cert', saReq = !test && /^(thm|mdiv)$/.test(t);
     const fillOK = !fillReq || (test ? c.fill >= a.bank.pass : c.fill >= need(total.fill));
-    const saOK = !saReq || !total.sa || c.sa >= need(total.sa);
+    const saOK = !saReq || !total.sa || c.sa >= Math.ceil(total.sa * 8 / 10);
     const pending = (fillReq && pend.fill > 0 && !fillOK) || (saReq && pend.sa > 0 && !saOK);
     return { c, total, mcOK, fillOK, saOK, pending, pass: mcOK && fillOK && saOK };
   }
-  report(a) {
+  report(a, written = null) {
     const e = this.evaluate(a);
+    // as the Worker does (attempts.js modelAnswersOf): a model answer only beside the student's own words
+    const own = (t) => { t = String(t || '').trim().replace(/\s+/g, ' '); return t.length >= 50 && t.split(' ').length >= 10; };
+    const models = a.status === 'passed' && a.bank.sa.length && !/^(thm|mdiv)$/.test(this.track) && written
+      ? Object.fromEntries(a.bank.sa.map((q, i) => [qidOf(a.scope, 'sa', i), q.model]).filter(([k, m]) => m && own(written[k]))) : {};
     const lock = this.locks.get(a.scope);
     const prompts = promptsFor(a);
     return {
@@ -260,11 +266,10 @@ export class GradingStub {
       disclosure: a.status === 'passed' ? 'review' : 'verdict',
       answered: this.answeredOut(a),
       ...(prompts ? { prompts } : {}),
-      ...(a.status === 'passed' && a.bank.sa.length && !/^(thm|mdiv)$/.test(this.track)
-        ? { models: Object.fromEntries(a.bank.sa.map((q, i) => [qidOf(a.scope, 'sa', i), q.model]).filter(([, m]) => m)) } : {}),
+      ...(Object.keys(models).length ? { models } : {}),
     };
   }
-  submit(id) {
+  submit(id, body) {
     const a = this.need(id);
     if (a.status === 'open') {
       const e = this.evaluate(a);
@@ -279,7 +284,7 @@ export class GradingStub {
         this.bankedSa.set(a.scope, set);
       }
     }
-    return { json: this.report(a) };
+    return { json: this.report(a, body && body.written) };
   }
   /* The grader catches up: every pending answer becomes `to`, and the attempt
      is judged again, as the cron does. */

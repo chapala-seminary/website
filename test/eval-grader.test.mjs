@@ -104,10 +104,17 @@ const items = readItemFiles();
 }
 
 // ---- the generator is deterministic and the files are current ------------
+// CI regenerates test/eval/gen-*.json from the keys it checked out before the tests
+// (docs/ai-grading.md section 13), so there --strict must pass: a failure means the regenerate
+// step is missing. Locally a stale file is only a warning with the refresh command.
+// Both modes build twice and fail if the generator is not deterministic.
 {
-  const r = node(['tools/eval-build.mjs', '--check']);
+  const strict = !!process.env.CI;
+  const r = node(['tools/eval-build.mjs', strict ? '--strict' : '--check']);
   assert.equal(r.status, 0, r.stderr);
-  ok('tools/eval-build.mjs --check: generated files are current');
+  assert.match(r.stderr, /eval-build: deterministic/);
+  if (/WARNING: stale/.test(r.stderr)) console.log(r.stderr.split('\n').filter(l => /WARNING|refresh|private-units/.test(l)).map(l => `  warn ${l.trim()}`).join('\n'));
+  ok(`tools/eval-build.mjs ${strict ? '--strict' : '--check'}: deterministic${strict ? ', files current' : ''}`);
 }
 
 // ---- the grader, dry run, no network --------------------------------------
@@ -191,7 +198,7 @@ const items = readItemFiles();
 
   let { env, tally } = mk(() => reply(quote));
   let r = await gradeOne({ item: answer, key: skey, env });
-  assert.equal(r.verdict, 'met'); assert.equal(r.via, 'ai'); assert.equal(r.model, '@cf/meta/llama-3.3-70b-instruct-fp8-fast'); assert.equal(r.prompt_version, '2026-10-19.1');
+  assert.equal(r.verdict, 'met'); assert.equal(r.via, 'ai'); assert.equal(r.model, '@cf/meta/llama-3.3-70b-instruct-fp8-fast'); assert.equal(r.prompt_version, '2026-12-21.3');
   assert.equal(calls.length, 1); assert.equal(calls[0].p.temperature, 0); assert.equal(calls[0].p.response_format.type, 'json_schema'); assert.equal(calls[0].p.messages[0].role, 'system');
   assert.equal(tally.input_tokens, 900); assert.equal(tally.output_tokens, 80); assert.equal(tally.byModel['@cf/meta/llama-3.3-70b-instruct-fp8-fast'].calls, 1);
 
@@ -421,17 +428,19 @@ const items = readItemFiles();
   ok('real run: no cap -> exit 2, ceiling over 3x cap -> exit 2, both before any network call');
 
   // the cap, in a dry run with the fake model's usage scaled up so it costs something
+  // (0.13 -> 0.15 on 21 Dec 2026: the Scripture-reference rule lengthened the prompt, so the
+  //  ceiling estimate crossed 3x the old cap and the run refused before starting)
   const out = path.join(dir, 'cap.json');
-  r = node(['tools/eval-grader.mjs', '--dry-run', '--limit', '300', '--max-cost', '0.13', '--fake-usage-scale', '5', '--concurrency', '1', '--out', out]);
+  r = node(['tools/eval-grader.mjs', '--dry-run', '--limit', '300', '--max-cost', '0.15', '--fake-usage-scale', '5', '--concurrency', '1', '--out', out]);
   assert.equal(r.status, 3, r.stdout + r.stderr);
   const res = JSON.parse(fs.readFileSync(out, 'utf8')), b = res.meta.budget;
   assert.equal(b.partial, true); assert.equal(b.bar_evaluated, false); assert.ok(b.items_not_run > 0 && b.items_run > 0);
   assert.equal(res.items.filter(i => i.verdict === 'not_run').length, b.items_not_run);
   assert.ok(res.items.filter(i => i.verdict === 'not_run').every(i => i.via === 'budget' && i.error === 'not run (budget)'));
   assert.ok(res.items.some(i => i.via.startsWith('rule:')), 'items settled by rules (free) still ran');
-  assert.ok(b.spent_usd > 0.05 && b.spent_usd < 0.14 && b.calls_refused > 0);
+  assert.ok(b.spent_usd > 0.05 && b.spent_usd < 0.16 && b.calls_refused > 0);
   assert.equal(res.bar.evaluated, false); assert.equal(res.bar.passed, false);
-  assert.match(r.stdout, /PARTIAL RUN[\s\S]*not run \(budget\)/); assert.match(r.stdout, /THE BAR: NOT EVALUATED/); assert.match(r.stdout, /Spent \$0\.\d+ of the \$0\.13 cap/);
+  assert.match(r.stdout, /PARTIAL RUN[\s\S]*not run \(budget\)/); assert.match(r.stdout, /THE BAR: NOT EVALUATED/); assert.match(r.stdout, /Spent \$0\.\d+ of the \$0\.15 cap/);
   assert.ok(Object.keys(res.summary.counts.byCategory).length > 0 && res.summary.counts.items === b.items_run, 'the summary covers only items that ran');
   // one category with >= 30 graded items: the bar is evaluated, and labelled partial
   const out2 = path.join(dir, 'cap2.json');

@@ -5,6 +5,8 @@
  *   POST /api/grade               written answers, 1 to 10 at a time
  *   POST /api/attempt/<id>/submit settle the attempt: credit, or the lockout
  *   GET  /api/attempt/<id>?code=  where the attempt stands (collect pending results)
+ *   POST /api/attempt/<id>/review the same, with the student's own reflections
+ *                                 (`written`), for the model answers they earned
  *   POST /api/appeal              ask a person to look at a result again
  *   POST /api/shadow              the production trial: grade and record, change nothing
  *
@@ -44,6 +46,8 @@ export async function gradingRoute(path, method, request, env, ctx, h) {
     return await guard(() => followupAnswerRoute(request, env, h, { loadStudent, loadAttempt, loadScope, itemsOf, loadKeys }));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/submit$/.exec(path)) && method === 'POST')
     return await guard(() => submit(request, env, h, m[1]));
+  if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})\/review$/.exec(path)) && method === 'POST')
+    return await guard(() => review(request, env, h, m[1]));
   if ((m = /^\/api\/attempt\/([A-Za-z0-9-]{8,64})$/.exec(path)) && method === 'GET')
     return await guard(() => collect(request, env, h, m[1]));
   return null;
@@ -59,6 +63,11 @@ async function studentFor(env, h, raw) {
 const noStudent = (h) => h.fail(404, 'no record for that student code');
 
 /* An attempt the student owns. A missing one and somebody else's look alike. */
+/* A page holding an attempt that is gone or already submitted (another tab or
+   device) must reload, not resend: the flags tell the page so (#289). */
+const attemptGone = (h) => h.json({ error: 'no such attempt', gone: true }, 404);
+const attemptClosed = (h) => h.json({ error: 'this attempt is already submitted', closed: true }, 409);
+
 async function ownAttempt(env, h, student, attemptId) {
   const a = await loadAttempt(env, attemptId);
   return a && a.student_id === student.id ? a : null;
@@ -117,7 +126,7 @@ async function startAttempt(request, env, h) {
     await env.DB.prepare("UPDATE attempts SET lang = ?, track = ? WHERE id = ? AND status = 'open'").bind(lang, track, attempt.id).run();
     // A simultaneous submission may have closed it while the profile loaded.
     attempt = await loadAttempt(env, attempt.id);
-    if (!attempt) return h.fail(404, 'no such attempt');
+    if (!attempt) return attemptGone(h);
   }
   // Master's tracks: one unit, textbook or readings test open at a time. A sitting
   // left open longer than the window no longer blocks (it was abandoned).
@@ -147,8 +156,8 @@ async function answerMC(request, env, h) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, b.attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
-  if (attempt.status !== 'open') throw new h.HttpError(409, 'this attempt is already submitted');
+  if (!attempt) return attemptGone(h);
+  if (attempt.status !== 'open') return attemptClosed(h);
   const qid = String(b.qid || '');
   const choice = b.choice;
   if (!Number.isInteger(choice) || choice < 0 || choice > 9) throw new h.HttpError(400, 'choice must be a whole number');
@@ -183,8 +192,8 @@ async function gradeAnswers(request, env, h) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, b.attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
-  if (attempt.status !== 'open') throw new h.HttpError(409, 'this attempt is already submitted');
+  if (!attempt) return attemptGone(h);
+  if (attempt.status !== 'open') return attemptClosed(h);
   if (!Array.isArray(b.items) || b.items.length < 1 || b.items.length > MAX_ITEMS) throw new h.HttpError(400, `send 1 to ${MAX_ITEMS} items`);
   const scope = await loadScope(env, attempt.scope);
   if (!scope) throw new h.HttpError(409, 'the test is no longer on the server');
@@ -261,20 +270,45 @@ async function submit(request, env, h, attemptId) {
   const student = await studentFor(env, h, b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
-  if (attempt.status !== 'open') return h.json(await view(env, attempt));
+  if (!attempt) return attemptGone(h);
+  const written = writtenOf(b);
+  if (attempt.status !== 'open') return h.json(await view(env, attempt, written));
   const scope = await loadScope(env, attempt.scope);
   const crossVersionLock = await readingFamilyLock(env, student.id, scope);
   if (crossVersionLock) return familyLockReply(h, crossVersionLock);
   const earliest = scope && env.MASTERS_PACE !== 'off' ? earliestSubmit(attempt.track, scope.type, attempt.started_at) : null;
   if (earliest) return h.json({ error: 'too soon to submit this test', earliest }, 425);
-  const r = await settle(env, attempt.id, { submitting: true });
+  const r = await settle(env, attempt.id, { submitting: true, written });
   return h.json(r.result);
 }
 
-async function view(env, attempt) {
+/* The student's own short answers on a track where they are not graded,
+   { qid: text }, sent so the server can tell which model answers were earned
+   (attempts.js modelAnswersOf). Read, never stored. */
+const MAX_WRITTEN = 40;
+function writtenOf(b) {
+  const w = b && b.written;
+  if (!w || typeof w !== 'object' || Array.isArray(w)) return null;
+  const out = {};
+  for (const [q, t] of Object.entries(w).slice(0, MAX_WRITTEN)) if (typeof q === 'string' && typeof t === 'string') out[q] = t.slice(0, MAX_SA_CHARS + 1);
+  return out;
+}
+
+async function view(env, attempt, written = null) {
   const scope = await loadScope(env, attempt.scope);
-  return await resultOf(env, attempt, scope);
+  return await resultOf(env, attempt, scope, undefined, { written });
+}
+
+/* POST /api/attempt/<id>/review: where the attempt stands, as GET says, and
+   the model answers of a passed reflection attempt for the questions the
+   student answered in `written`. Changes nothing. */
+async function review(request, env, h, attemptId) {
+  const b = await h.body(request);
+  const student = await studentFor(env, h, b.code);
+  if (!student) return noStudent(h);
+  const attempt = await ownAttempt(env, h, student, attemptId);
+  if (!attempt) return attemptGone(h);
+  return h.json(await view(env, attempt, writtenOf(b)));
 }
 
 async function collect(request, env, h, attemptId) {
@@ -282,7 +316,7 @@ async function collect(request, env, h, attemptId) {
   const student = await studentFor(env, h, url.searchParams.get('code'));
   if (!student) return noStudent(h);
   let attempt = await ownAttempt(env, h, student, attemptId);
-  if (!attempt) return h.fail(404, 'no such attempt');
+  if (!attempt) return attemptGone(h);
   if (attempt.status === 'pending') {
     // A pending item may have been graded by a person since: settle if nothing is left waiting.
     const scope = await loadScope(env, attempt.scope);

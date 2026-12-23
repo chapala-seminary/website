@@ -255,9 +255,9 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
         </div>
         <p id="regError" role="alert" hidden></p>
         <p class="small" style="margin-bottom:0">
-          <span class="lang-en">The Certificate track answers the multiple choice. The Associate adds the fill-in-the-blank questions; M.Div. and Th.M. add those and the short-answer questions. 90% of each part is required to pass.</span>
-          <span class="lang-es">El trayecto de Certificado responde la opción múltiple. El Asociado añade las preguntas de completar el espacio en blanco; M.Div. y Th.M. añaden esas y las preguntas de desarrollo. Se requiere 90% en cada parte para aprobar.</span>
-          <span class="lang-fr">Le parcours Certificat comprend les questions à choix multiple. Le diplôme associé ajoute les questions à compléter ; les parcours M.Div. et Th.M. ajoutent aussi les questions à réponse courte. Il faut 90 % dans chaque partie pour réussir.</span>
+          <span class="lang-en">The Certificate track answers the multiple choice. The Associate adds the fill-in-the-blank questions; M.Div. and Th.M. add those and the short-answer questions. Multiple choice and fill-ins require 90% to pass; on the short answers, 8 of 10 must meet the standard.</span>
+          <span class="lang-es">El trayecto de Certificado responde la opción múltiple. El Asociado añade las preguntas de completar el espacio en blanco; M.Div. y Th.M. añaden esas y las preguntas de desarrollo. La opción múltiple y completar el espacio requieren 90% para aprobar; en las preguntas de desarrollo, 8 de 10 deben cumplir el estándar.</span>
+          <span class="lang-fr">Le parcours Certificat comprend les questions à choix multiple. Le diplôme associé ajoute les questions à compléter ; les parcours M.Div. et Th.M. ajoutent aussi les questions à réponse courte. Il faut obtenir 90 % aux questions à choix multiples et aux phrases à compléter pour réussir ; pour les réponses courtes, 8 sur 10 doivent répondre à l’exigence.</span>
         </p>
       </section>
       <p id="greeting" class="muted" style="margin-top:0"></p>
@@ -332,6 +332,9 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
         dormant until the API exists: one probe per tab, then silence. See
         docs/student-records.md. */}
     <script is:inline src={version('/assets/js/cts-sync.js')} defer></script>
+    {/* Remembers, in this browser only, the unit opened last, for the front page's
+        "Continue where you left off" link (retention, Dec 2026). */}
+    <script is:inline src={version('/assets/js/cts-resume.js')} defer></script>
     {/* Shadow mode only: posts each submitted unit to /api/shadow, so the AI
         can grade real answers before the switch. Students see nothing. */}
     {!live && <script is:inline src={version('/assets/js/cts-shadow.js')} defer></script>}

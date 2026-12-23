@@ -1,4 +1,5 @@
 import {canonicalReadingScope} from '../src/lib/reading-bank-scope.mjs';
+import { SENDABLE_EMAIL } from './email-address.js';
 import { loadThmStudyPlan } from './study-plans.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { canonicalCountry } from '../src/lib/countries.mjs';
@@ -135,13 +136,14 @@ async function loadState(env, id) {
     'SELECT id, name, email, email_verified_at, country, track, goal, heard, bachelor, lang, created_at, updated_at FROM students WHERE id = ?')
     .bind(id).first();
   if (!student) return null;
-  const [progress, completions, certs, textbooks, honors] = await Promise.all([
+  const [progress, completions, certs, textbooks, honors, unitPasses] = await Promise.all([
     env.DB.prepare('SELECT course, unit, completed_at FROM unit_progress WHERE student_id = ? ORDER BY course, unit').bind(id).all(),
     env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
     env.DB.prepare('SELECT verify_code, level, course, title, issued_at, revoked_at FROM certificates WHERE student_id = ? ORDER BY issued_at').bind(id).all(),
     env.DB.prepare('SELECT textbook, passed_at FROM textbook_results WHERE student_id = ? ORDER BY textbook').bind(id).all(),
     // before migration 0020 is applied there is no table: no honors, not a failed load
     env.DB.prepare('SELECT course, data, recorded_at FROM honors_readings WHERE student_id = ? ORDER BY course').bind(id).all().catch(() => ({ results: [] })),
+    env.DB.prepare("SELECT scope, track FROM attempts WHERE student_id = ? AND status = 'passed' AND shadow = 0 AND scope >= 'u:' AND scope < 'u;'").bind(id).all(),
   ]);
   // Each completion carries the track it was earned on and the course name
   // the certificate page wrote, so a device restored from a code can rebuild
@@ -174,7 +176,28 @@ async function loadState(env, id) {
     // (worker/awards.js exemptBefore). The browser keeps them so its pages say
     // what the record says (cts-sync.js). Never a pass: passes are above.
     exemptions: exemptionsFor(done, testContext(env, done)),
+    // The highest level each unit was passed at live, Associate and above
+    // (#298): a new device, or one from before the pages stored it, would
+    // otherwise take the course's level for every unit and reopen units the
+    // student already passed at the master's level (cts-level-gate.js).
+    unitLevels: unitLevelsOf(unitPasses.results ?? []),
   };
+}
+
+const UNIT_RANK = { assoc: 1, thm: 2, mdiv: 2, jts: 2 };
+const SLUG_OF_PAGES = new Map(Object.entries(catalog.courses || {}).map(([slug, c]) => [c.pages, slug]));
+function unitLevelsOf(rows) {
+  const best = new Map();
+  for (const r of rows) {
+    const m = /^u:([^/]+)\/(\d+)$/.exec(String(r.scope || ''));
+    const course = m && SLUG_OF_PAGES.get(m[1]);
+    const level = studentLevel(r.track);
+    const rank = UNIT_RANK[level];
+    if (!course || !rank) continue;
+    const key = `${course}/${m[2]}`;
+    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
+  }
+  return [...best.values()];
 }
 
 /* Honors readings the browser holds (cts_honors_v1:<course>). They are the
@@ -240,9 +263,11 @@ function progressRows(id, raw) {
  * lists mean. A browser that sends no map at all predates it (or the sync
  * client is older), and there the student's own track is the best answer.
  * 'jts' (the JTS Transfer Associate, cts_jts_done_codes) ranks with the master's
- * levels: it is done to the same standard. */
+ * levels: it is done to the same standard. Where the JTS track is closed (the
+ * live site until the JTS agreement is signed, worker/jts-gate.js) a browser
+ * cannot record a course at level jts either: the declared level is ignored. */
 const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
-function completionRows(id, raw, tracks, studentTrack) {
+function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
   if (!Array.isArray(raw)) return [];
   const sent = tracks && typeof tracks === 'object';
   const t = sent ? tracks : {};
@@ -255,7 +280,7 @@ function completionRows(id, raw, tracks, studentTrack) {
     const up = canonicalCode(code);
     if (!up) continue;
     const declared = String(t[code.toUpperCase()] ?? t[code] ?? t[up] ?? '').toLowerCase();
-    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || declared === 'jts' ? declared : fallback;
+    let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || (declared === 'jts' && jtsAllowed) ? declared : fallback;
     const named = certificateLevel(code);      // CTSOTSTHMCERTIFICATE was earned on the Th.M.
     if (named && RANK[named] > RANK[track]) track = named;
     const had = out.get(up);                   // an old and a new code for one course: keep the higher level
@@ -425,7 +450,7 @@ async function sync(request, env) {
   // never over an existing row, and a 'jts' row is never changed.
   // An old device's track is not the student's (#298): only a chosen change counts.
   const trackNow = (s && typeof s === 'object' && s.trackChange === true && String(s.track || '').toLowerCase()) || exists.track;
-  let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow) : [];
+  let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow, jtsOpen(env)) : [];
   /* A master's-level completion of a course with a textbook is not recorded
      until the record holds a pass on its textbook test (Dr. Cook, 4 Oct
      2026). The browser reports its completions on every sync, so the course
@@ -641,7 +666,7 @@ async function issueCertificate(request, env) {
  * Limits: one send a minute and five a day per student; five wrong guesses
  * per code, after which a new one must be asked for. The code is stored only
  * as a hash and expires in 15 minutes. */
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = SENDABLE_EMAIL;   // no "gmail..com" slips at sign-up (21 Dec 2026)
 const CHALLENGE = { ttlMin: 15, resendSec: 60, perDay: 5, attempts: 5 };
 
 async function hashCode(id, code) {
@@ -814,6 +839,9 @@ async function deleteStudent(env, rawCode) {
   // The foreign keys cascade, but D1 does not enable them by default, so the
   // dependent rows are removed explicitly rather than on trust.
   const gone = [id, ...merged];
+  // the staff re-grade's log (migration 0023) knows a student only through the attempt, so it goes before the attempts do
+  try { await env.DB.batch(gone.map((g) => env.DB.prepare('DELETE FROM regrade_log WHERE attempt_id IN (SELECT id FROM attempts WHERE student_id = ?)').bind(g))); }
+  catch (e) { console.error('re-grade log not deleted', e?.message || e); }
   await env.DB.batch([
     ...merged.map((m) => env.DB.prepare('DELETE FROM students WHERE id = ?').bind(m)),
     ...gone.flatMap((g) => [

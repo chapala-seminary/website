@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { MOVED_PAGES } from '../worker/moved-pages.js';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const LIST = args.find((a) => !fs.existsSync(path.join(a, 'index.html')));
@@ -80,7 +81,8 @@ const isPage = (f) => f.endsWith('.html');
 const explained = new Map();
 const unexplained = [];
 for (const f of gone) {
-  const rule = DELIBERATE.find(([re]) => re.test(f));
+  const rule = DELIBERATE.find(([re]) => re.test(f))
+    || (Object.hasOwn(MOVED_PAGES, f) && built.has(MOVED_PAGES[f]) && [null, 'page(s) taken down — the Worker sends the old address to the course page']);
   if (rule) { explained.set(rule[1], (explained.get(rule[1]) || 0) + 1); continue; }
   unexplained.push(f);
 }

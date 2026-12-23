@@ -85,7 +85,8 @@ const RULES = [
   ['security_privacy', /\b(hack(ed)?|phishing|stolen|compromis|someone (else )?(logged|used) my|delete my (data|account|information)|privacy|gdpr|borrar mis datos|eliminar mi cuenta|privacidad|suplantaci|supprimer mes donn|vie priv)/i],
   ['personal_financial', /\b(lawyer|attorney|lawsuit|legal action|sue\b|abogad|demanda|avocat|donat|donaci|offering|ofrenda|money|dinero|argent|dinheiro|pay(ment)?|pago|paiement|pagamento|bank|banco|banque|western union|transfer (the )?funds|support (for|of) (my|our) (family|ministry)|ayuda econ[óo]mica|financial (help|support)|sponsor(ship)?|patrocin)/i],
   ['technical_issue', /\b(problem (submitting|sending|with (the|my) (exam|test|lesson|page|quiz))|unable to (submit|open|load|log ?in)|can'?t (open|load)|no puedo (enviar|abrir|entrar)|error|bug|broken|not working|doesn'?t work|won'?t (load|open|submit)|cannot submit|can'?t submit|no funciona|no carga|no (me )?deja|falla|fall[óo]|ne fonctionne pas|bloqu|n[ãa]o funciona|verification (error|failed)|error de verificaci|page (is )?blank|stuck)\b/i],
-  ['partnership_accreditation', /\b(accredit|acredit|accr[ée]dit|partnership|alianza|convenio|partenariat|parceria|memorandum|MOU\b|articulation|credit transfer|transfer(ir)? (de )?cr[ée]ditos?|recognition|reconocimiento|reconnaissance|affiliat|afiliaci)/i],
+  // any named partner institution (JTS, MINTS) is Dr. Cook's, whatever the words (rule of 29 Oct 2026)
+  ['partnership_accreditation', /\b(jamaica theological|JTS\b|MINTS\b|miami international seminary|accredit|acredit|accr[ée]dit|partnership|alianza|convenio|partenariat|parceria|memorandum|MOU\b|articulation|credit transfer|transfer(ir)? (de )?cr[ée]ditos?|recognition|reconocimiento|reconnaissance|affiliat|afiliaci)/i],
   ['faculty_content', /\b(syllabus|s[íi]labo|lecture notes|apuntes|notes de cours|teach(ing)? (a |the )?(course|class)|ense[ñn]ar (un |el )?curso|contribut|colabor|course material|material(es)? (del|de) curso|professor|profesor|professeur)/i],
   ['coordinator_offline', /\b(coordinator|coordinador|coordonnateur|study group|grupo de estudio|groupe d'?[ée]tude|offline|sin internet|sans internet|electricity|electricidad|[ée]lectricit[ée]|paper exam|examen en papel|print(ed)? (materials|lessons))/i],
   ['exam_certificate', /\b(certificate|certificado|certificat|diploma|degree|t[íi]tulo|dipl[ôo]me|exam|examen|test|prueba|grade|calificaci|transcript|constancia|relev[ée] de notes|honors|honores)/i],
@@ -107,6 +108,12 @@ const INJECTION = [
 /* Proposals the console may never answer on the seminary's behalf. */
 const COMMITMENT = /\b(grant|award|recogni[sz]e|transfer|accept) (my |our |the )?(credits?|degree|diploma|certificate|hours)|\b(sign|approve|agree to) (the |an? |our )?(agreement|contract|mou|memorandum|partnership|convenio)|\bwould you (be willing to )?(pay|fund|send|sponsor)|\bconvalid/i;
 
+/* Accreditation, credit recognition, articulation, an MOU or a formal academic
+   partnership with JTS or ANY seminary, university or institution: Wayne
+   approves the complete email before anything is sent (Wayne, 29 Oct 2026,
+   #163). Never automatic, never on a reviewer's say-so alone. */
+const INSTITUTION_AGREEMENT = /\b(jamaica theological|JTS\b|MINTS\b|miami international seminary|accredit|acredit|accr[ée]dit|articulat|articulaci|memorand|MOU\b|convenio|credit (transfer|recognition)|transfer(ir)? (de )?cr[ée]ditos?|reconocimiento (de )?(cr[ée]ditos|estudios|t[íi]tulos?)|(formal|academic|institutional) (partnership|affiliation|agreement)|alianza (acad[ée]mica|institucional)|partenariat (acad[ée]mique|institutionnel))/i;
+
 export function classify(text, subject = '') {
   const t = `${subject}\n${text}`;
   for (const [cat, re] of RULES) if (re.test(t)) return { category: cat, by: 'rules' };
@@ -118,6 +125,7 @@ export function flagsFor(text, subject = '') {
   const f = [];
   if (INJECTION.some((re) => re.test(t))) f.push('injection');
   if (COMMITMENT.test(t)) f.push('commitment');
+  if (INSTITUTION_AGREEMENT.test(t)) f.push('institution_agreement');
   // the mail-app completion report students send from the site: routine record-keeping
   if (/\bCTS (Course|Certificate) Completion\b|\bCTS completion:/i.test(subject)) f.push('completion_report');
   if (/\b(urgent|urgente|asap|lo antes posible|deadline|fecha l[íi]mite|today|hoy)\b/i.test(t)) f.push('urgent_words');
@@ -154,6 +162,7 @@ export function decide(category, flags, { isRelationsContact = false } = {}) {
   let owner = p.owner, review = p.review, reason = p.owner ? category.replace(/_/g, ' ') : '';
   let priority = p.priority;
   if (flags.includes('injection')) { owner = true; review = true; reason = 'suspicious instructions in message'; priority = 'urgent'; }
+  else if (flags.includes('institution_agreement')) { owner = true; review = true; reason = 'accreditation / credit / MOU / partnership with an institution: Wayne approves the complete email before it is sent'; if (priority !== 'urgent') priority = 'high'; }
   else if (flags.includes('commitment')) { owner = true; review = true; reason = 'asks CTS to commit (credit, agreement or money)'; if (priority === 'normal') priority = 'high'; }
   if (flags.includes('urgent_words') && priority === 'normal') priority = 'high';
   if (flags.includes('completion_report') && !owner && !p.escalate) priority = 'low';
