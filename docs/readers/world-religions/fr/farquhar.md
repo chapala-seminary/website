@@ -123,7 +123,7 @@ Il est tout à fait vrai que la destruction dont parle l’auteur est en cours. 
 
 Le pouvoir de destruction du missionnaire est soumis à un frein automatique très efficace, et sa volonté de détruire est limitée par la nature même du but qu’il a en vue. Bien des gens s’imaginent que les discours du missionnaire sont un tissu de dénonciations et de condamnations. Rien ne pourrait être plus éloigné de la vérité. La destruction ne rend aucun service à la cause chrétienne. La perte totale de la foi ne fait pas d’un Hindou un chrétien. Un chrétien ne se fait que par la soumission personnelle à Christ et l’union spirituelle avec Lui. Les discours chrétiens doivent donc être remplis de sagesse et de puissance spirituelles s’ils doivent faire quelque bien. J’ai écouté des centaines de discours adressés à des Hindous, à des mahométans et à des bouddhistes instruits par des hommes de différentes nationalités et de différentes églises ; et je crois qu’au moins quatre-vingt-cinq pour cent de toute la matière était un pur enseignement chrétien, donné sans référence à aucune autre religion. Environ dix pour cent des discours, je pense, ont été des études comparatives, traitant de quelque aspect du christianisme et de l’hindouisme, ou de quelque autre croyance. Même ce petit nombre de discours mixtes n’aurait pas été prononcé, si les auditoires non chrétiens n’étaient très désireux d’entendre de telles comparaisons. Les missionnaires auraient de plus
 
-[1] Prof. Har Dayal. Le passage est cité par Coomaraswamy, Essays in National Idealism, p. 56.
+[1] Prof. Har Dayal. Le passage est cité par Coomaraswamy, Essays in National Idealism, p. 156.
 
 {35}
 
