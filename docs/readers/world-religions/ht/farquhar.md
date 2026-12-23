@@ -377,17 +377,13 @@ Kris te konsidere Ansyen Testaman an kòm yon bagay ki t ap montre devan, bò ko
 > Li vini Nazarèt, kote li te grandi a. Jou repo a, li antre nan sinagòg la, jan l te toujou fè l la. Li leve kanpe pou li Ekriti a. Yo ba li liv pwofèt Ezayi a. Li louvri liv la, li jwenn kote ki te ekri:
 
 > Lespri Senyè a sou mwen.
-
 > Paske li chwazi m pou m anonse bon nouvèl la bay pòv yo.
-
 > Li voye m pou m fè prizonye yo konnen yo lage,
 
 {53}
 
 > pou m fè avèg yo konnen yo ka wè ankò,
-
 > pou m delivre moun y ap peze yo,
-
 > pou m fè konnen lè a rive pou Senyè a vin sove pèp li a.
 
 > Apre sa, li fèmen liv la, li renmèt li bay gadyen an, epi li chita. Tout moun nan sinagòg la te gen je yo fikse sou li. Lè sa a, li kòmanse di yo: Pawòl nou sot tande ki ekri a, li rive jòdi a. [1]
