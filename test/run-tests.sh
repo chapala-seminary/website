@@ -36,6 +36,8 @@ node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
 # Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
 node test/paper-languages.test.mjs --built
+# Who must pass the paper and from when: the page's words against the catalog date and the server's rule.
+node test/paper-required.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs
@@ -62,6 +64,10 @@ node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
 # Portuguese inventory counts and redaction of private audit diagnostics.
 node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs test/course-language-fields.test.mjs
+# What every course has in all seven languages: a new gap fails, a listed one needs a reason.
+node --test test/language-coverage.test.mjs
+# English paragraphs in a row, then the Spanish ones: paired in order; unit names on the landing pages.
+node --test test/spanish-runs.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
 node --test test/finals-keys.test.mjs
 node test/countries.test.mjs
