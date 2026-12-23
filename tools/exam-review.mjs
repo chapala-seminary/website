@@ -70,7 +70,15 @@ function focusedPassage(paragraph, prompt, answers, lang) {
   }
   return best?.passage || paragraph;
 }
-const matchesPin = (item, file, hash) => item.page.file === file && fingerprint(item.text) === hash;
+/* A pin names its paragraph by fingerprint. When a translation is corrected in
+   place, ANCHOR_ALIAS_FILE names the corrected paragraph for the old
+   fingerprint, so the pin (kept in the private repo) and the frozen links of
+   earlier sittings both follow it. An unlisted change still fails the build. */
+const matchesPin = (item, file, hash) => {
+  if (item.page.file !== file) return false;
+  const now = fingerprint(item.text);
+  return now === hash || anchorAliases[file]?.[`cts-review-${hash}`] === `cts-review-${now}`;
+};
 function findPinnedExtra(pool, pinned) {
   if (!pinned?.extra) return null;
   return pool.find((other) => matchesPin(other, pinned.file, pinned.extra)) ?? null;

@@ -15,13 +15,16 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {readingKeyRows,resolveKeysRoot} from '../tools/grading-keys-lib.mjs';
 import {previousReadingBanks,readingReviewLanguages} from '../tools/legacy-reading-bank.mjs';
+import {withoutAddedDisplayText} from './lib/pinned-display-text.mjs';
 const releases=[
  {revision:'ta2-bap-20261207',previous:['pt-bap-20261206','ht-bap-20261203','ta-bap-20261203','wayne-20261130'],languages:['en','es','fr','ta','ht','pt'],slugs:['elecbaptworeadings','elecbapthreereadings','elecbapfourreadings'],page:i=>`CTSElecBap${i+2}Readings`,changed:{elecbaptworeadings:5,elecbapthreereadings:0,elecbapfourreadings:6}},
  {revision:'ta2-pc-20261207',previous:['pt-pc-20261206','ht-pc-20261203','ta-pc-20261203','sw-pc-20261201','wayne-20261130'],languages:['en','es','fr','sw','ta','ht','pt'],slugs:['elecpcthreereadings','elecpcfourreadings','elecpcfivereadings'],page:i=>`CTSElecPC${i+3}Readings`,changed:{elecpcthreereadings:0,elecpcfourreadings:2,elecpcfivereadings:1}},
  {revision:'ta2-pc2-20261207',previous:['pt-pc2-20261206','ta-pc-20261203','sw-pc-20261201','wayne-20261130'],languages:['en','es','fr','sw','ta','pt'],slugs:['elecpctworeadings'],page:()=>'CTSElecPC2Readings',changed:{elecpctworeadings:3}},
 ];
 const sha=b=>createHash('sha256').update(b).digest('hex'),built=process.argv.includes('--built');
-const aliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
+const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
+// Creole and French room pages may be listed too (paragraphs corrected or restored 22 Dec 2026); this test proves the Tamil ones.
+const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!/^(ht|fr)\//.test(file)));
 let stage='setup';
 try{
  const keys=resolveKeysRoot('.'),rows=readingKeyRows({root:'.',keysRoot:keys,catalog:JSON.parse(fs.readFileSync('worker/catalog.json'))});
@@ -30,6 +33,7 @@ try{
  const bap5=JSON.parse(fs.readFileSync('src/content/readings/elecbapfivereadings.json')).keyRevision;
  assert.ok(bap5==='pt-bap-20261206'||previousReadingBanks(keys,bap5,'elecbapfivereadings').some(p=>p.reading.keyRevision==='pt-bap-20261206'));
  stage='anchor aliases';
+ for(const[file,map]of Object.entries(allAliases)){if(!/^(ht|fr)\//.test(file))continue;assert.match(file,/^(ht|fr)\/CTS\w+\.html$/);for(const pair of Object.entries(map))for(const id of pair)assert.match(id,/^cts-review-[a-f0-9]{16}$/);}
  // Only Tamil room pages, old and new fingerprints only.
  for(const[file,map]of Object.entries(aliases)){assert.match(file,/^ta\/CTSElec(Bap[2-4]|PC[2-5])Readings\.html$/);for(const[a,b]of Object.entries(map)){assert.match(a,/^cts-review-[a-f0-9]{16}$/);assert.match(b,/^cts-review-[a-f0-9]{16}$/);assert.notEqual(a,b);}}
  const usedAliases=new Set();
@@ -56,7 +60,8 @@ try{
    const prev=olds[0];
    stage=`${slug} bank re-pinned unchanged`;
    // Public and private banks are the previous ones with only the revision pointers changed.
-   const expectPub=structuredClone(pub);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
+   // (A title or room name added in a further language is display text, not part of the bank.)
+   const expectPub=withoutAddedDisplayText(pub,prev.reading);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
    assert.deepEqual(expectPub,prev.reading);
    const expectPriv={...priv,keyRevision:prior};
    assert.deepEqual(expectPriv,JSON.parse(fs.readFileSync(path.join(snapshot,'keys','readings',`${slug}.json`))));
