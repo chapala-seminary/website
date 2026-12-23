@@ -97,11 +97,11 @@ Dieu n’étant pas reconnu dans ce système, on l’appelle souvent athéisme. 
 Chaque âme est revêtue de deux corps : le corps originel intérieur, la force individualisante, qui est éternelle comme elle et l’accompagne à travers toutes ses migrations ; et le corps matériel, secondaire, fait des cinq éléments, l’éther, l’air, le feu, l’eau et la terre. Le corps originel est subtil et spirituel. C’est l’office de la Nature de libérer l’Âme. La Nature n’est pas ce que nous percevons par les sens, mais un principe plastique invisible, placé derrière, qui doit être connu par l’intellect. Tandis que l’Âme s’élève par la bonté, elle est libérée par la connaissance. Le résultat final de cette émancipation est la certitude de la non-existence — « ni je ne suis, ni rien n’est à moi, ni je n’existe » —, ce qui semble être le même résultat que celui de Hegel, Être = Non-Être. Voici deux ou trois des aphorismes de la Karika :
 
 > « LIX. Comme une danseuse, s’étant montrée au spectateur, cesse de danser, ainsi cesse la Nature, s’étant manifestée à l’Âme. »
-
+>
 > « LX. La Nature généreuse, douée de qualités, accomplit par de multiples moyens, sans profit (pour elle-même), le souhait de l’Âme ingrate, dépourvue de qualités. »
 
 > « LXI. Rien, à mon avis, n’est plus délicat que la Nature ; une fois qu’elle s’est aperçue qu’elle a été vue, elle ne s’expose plus au regard de l’Âme. »
-
+>
 > « LXVI. L’Âme cesse, parce qu’elle a vu la Nature. La Nature cesse, parce qu’elle a été vue. Dans leur (simple) union, il n’y a pas de motif de création. »
 
 En conséquence, le résultat de la connaissance est de mettre fin à la création, et de laisser l’Âme émancipée du désir, du changement, du corps matériel, dans un état qui est Être, mais non Existence (_esse_, non _existere_ ; Seyn, non Da-seyn).
@@ -115,7 +115,7 @@ Une des définitions de la Karika rappellera la quadruple division de l’univer
 M. Muir (Sanskrit Texts, Part III, p. 96) cite les passages suivants pour preuve de l’antiquité de Kapila, et du respect porté à sa doctrine dans des temps très anciens :
 
 > _Svet. Upanishad._ « Le Dieu qui préside à tout mode de production et à toutes les formes, qui autrefois nourrit de connaissances variées son fils Kapila le rishi, et le contempla à sa naissance. »
-
+>
 > « Le _Bhagavat Purana_ (I. 3, 10) fait de Kapila une incarnation de Vischnu. Dans sa cinquième incarnation, sous la forme de Kapila, il exposa à Asuri le Sankhya, qui définit la collection des principes. »
 
 > « Le _Bhagavat Purana_ (IX. 8, 12) rapporte que Kapila, attaqué par les fils du roi Sangara, les détruisit par un feu qui sortit de son corps. Mais l’auteur du Purana nie que cela ait été fait par _colère_. “Comment le sage, par qui fut lancé le solide navire du Sankhya, sur lequel l’homme qui cherche l’émancipation traverse l’océan de l’existence, pourrait-il entretenir la distinction d’ami et d’ennemi ?” »
@@ -222,11 +222,11 @@ Pour l’esprit du Bouddha, donc, le monde consistait en deux ordres d’existen
 La doctrine fondamentale du bouddhisme, enseignée par son fondateur et reçue par tous les bouddhistes sans exception, au Nord et au Sud, en Birmanie et au Tibet, à Ceylan et en Chine, est la doctrine des quatre vérités sublimes, à savoir :
 
 > 1. Toute existence est un mal, parce que toute existence est sujette au changement et au déclin.
-
+>
 > 2. La source de ce mal est le désir de choses qui doivent changer et passer.
 
 > 3. Ce désir, et le mal qui le suit, ne sont pas inévitables ; car, si nous le voulons, nous pouvons arriver au Nirvana, où l’un et l’autre cesseront entièrement.
-
+>
 > 4. Il y a une méthode fixe et certaine à adopter, par laquelle, en la suivant, nous atteignons cette fin, sans possibilité d’échec.
 
 Ces quatre vérités sont la base du système. Ce sont : 1° le mal ; 2° sa cause ; 3° sa fin ; 4° la manière d’atteindre cette fin.
@@ -234,19 +234,19 @@ Ces quatre vérités sont la base du système. Ce sont : 1° le mal ; 2° sa c
 Suivent alors les huit degrés de cette voie, à savoir :
 
 > 1. La croyance juste, ou la foi correcte.
-
+>
 > 2. Le jugement juste, ou la sage application de cette foi à la vie.
 
 > 3. La parole juste, ou la parfaite vérité dans tout ce que nous disons et faisons.
-
+>
 > 4. Les motifs justes, ou le fait de se proposer toujours une fin et un but convenables.
 
 > 5. L’occupation juste, ou une vie extérieure qui n’entraîne pas de péché.
-
+>
 > 6. L’obéissance juste, ou l’observation fidèle du devoir.
 
 > 7. La mémoire juste, ou un souvenir convenable de la conduite passée.
-
+>
 > 8. La méditation juste, ou le fait de garder l’esprit fixé sur la vérité permanente.
 
 Après ce système de doctrine viennent certains commandements et certaines défenses d’ordre moral, à savoir cinq qui s’appliquent à tous les hommes, et cinq autres qui ne s’appliquent qu’aux novices ou aux moines. Les cinq premiers commandements sont : 1° ne pas tuer ; 2° ne pas voler ; 3° ne pas commettre d’adultère ; 4° ne pas mentir ; 5° ne pas s’enivrer. Les cinq autres sont : 1° ne prendre aucune nourriture solide après midi ; 2° ne pas assister aux danses, aux chants ou aux représentations théâtrales ; 3° n’employer ni ornements ni parfums dans la toilette ; 4° ne pas user de lits luxueux ; 5° n’accepter ni or ni argent.
@@ -266,7 +266,7 @@ Mais, d’un autre côté, des savants du plus haut rang nient cette vue. En par
 L’exposé suivant du NIRVANA est tiré des livres sacrés palis :
 
 > « Le roi de Ságal dit encore à Nágaséna : “La joie du Nirvana est-elle sans mélange, ou est-elle associée au chagrin ?” Le prêtre répondit que c’est une satisfaction sans mélange, entièrement exempte de chagrin.
-
+>
 > « Le roi de Ságal dit encore à Nágaséna : “Le Nirvana est-il à l’est, à l’ouest, au sud ou au nord ; en haut ou en bas ? Y a-t-il un lieu tel que le Nirvana ? S’il y en a un, où est-il ?” Nágaséna : “Ni à l’est, ni au sud, ni à l’ouest, ni au nord, ni dans le ciel en haut, ni dans la terre en bas, ni dans aucun des sakwalas infinis, il n’y a de lieu tel que le Nirvana.” Milinda : “Alors, si le Nirvana n’a pas de lieu, il ne peut exister pareille chose ; et quand on dit que quelqu’un atteint le Nirvana, la déclaration est fausse.” Nágaséna : “Il n’y a pas de lieu tel que le Nirvana, et pourtant il existe ; le prêtre qui le cherche de la bonne manière l’atteindra.” “Quand le Nirvana est atteint, y a-t-il un tel lieu ?” Nágaséna : “Quand un prêtre atteint le Nirvana, il y a un tel lieu.” Milinda : “Où est ce lieu ?” Nágaséna : “Partout où les préceptes peuvent être observés ; il peut être n’importe où ; tout comme celui qui a deux yeux peut voir le ciel de n’importe quel lieu ou de tous ; ou comme tous les lieux peuvent avoir un côté oriental.” »
 
 Le bouddhiste affirme le Nirvana comme l’objet de toute son espérance, et pourtant, si vous lui demandez ce que c’est, il peut répondre : « Rien. » Mais cela ne peut signifier que le plus grand bien de l’homme soit l’anéantissement. Aucun pessimisme ne pourrait être plus extrême qu’une telle doctrine. Une telle croyance n’est pas en accord avec la nature humaine. Tennyson est plus sage quand il écrit :
@@ -274,7 +274,7 @@ Le bouddhiste affirme le Nirvana comme l’objet de toute son espérance, et pou
 > « Quoi que dise le chagrin égaré,
 > Aucune vie qui respire d’un souffle humain
 > N’a jamais vraiment soupiré après la mort.
-
+>
 > « C’est de la VIE que nos nerfs sont pauvres,
 > Ô vie, non la mort, après quoi nous haletons ;
 > Plus de vie, et plus pleine, c’est ce que je veux. »
@@ -341,7 +341,7 @@ Nous voyons donc qu’ici, comme ailleurs, la supériorité du christianisme se 
 Mais ce ne fut pas comme soldat ni comme conquérant ambitieux que Mahomet commença sa carrière. Les quarante premières années de sa vie se passèrent dans les occupations paisibles du commerce, ou à prendre soin des biens de Khadîjah. Sérieux, réfléchi, pieux, il se fit des amis de tous ceux qui l’entouraient. Sa jeunesse ne fut pas souillée par le vice, et son caractère honorable lui valut de bonne heure le titre, donné d’un commun accord, d’Al Amîn, « le fidèle ». À une époque, il garda des brebis et des chèvres sur les collines près de La Mecque. À Médine, après être devenu illustre, il y fit allusion en disant : « Cueillez-moi les plus noires de ces baies ; ce sont de celles que je ramassais quand je paissais les troupeaux à La Mecque. En vérité, aucun prophète n’a été suscité qui n’ait fait le travail d’un berger. » À l’âge de vingt-cinq ans, il entra au service de Khadîjah, une riche veuve, comme son agent, pour prendre soin de ses marchandises et les vendre à Damas. Quand la caravane revint, et que son entreprise se fut montrée heureuse, Khadîjah, alors âgée de quarante ans, s’intéressa au jeune homme ; elle était sage, vertueuse et attrayante ; ils se marièrent et, jusqu’à la mort de sa femme, Mahomet fut un mari bon et aimant. Khadîjah sympathisa avec son mari dans ses tendances religieuses, et fut sa première convertie. Il avait l’habitude de se retirer dans une caverne du mont Hira pour prier et méditer. La tristesse l’envahit à la vue des maux du monde. L’une des sourates du Coran, que l’on suppose appartenir à cette période, est la suivante :
 
 > _Sourate 103._
-
+>
 > « Par le jour qui décline, je le jure !
 > En vérité, l’homme est sur la voie de la ruine ;
 > Excepté ceux qui possèdent la foi,
@@ -355,7 +355,7 @@ Mais ces dernières sourates vinrent plus tard que la période dont il est quest
 Or, il est impossible de lire les récits détaillés de cette partie de la vie de Mahomet et d’avoir aucun doute sur sa profonde sincérité. Ses premiers convertis furent ses amis intimes et les gens de sa maison, qui connaissaient de près sa vie privée. Et un homme ne commence pas facilement une carrière ambitieuse de tromperie à l’âge de quarante ans ; ayant vécu jusqu’alors en citoyen tranquille, paisible et discret,[390] que devait-il gagner à cette carrière ? De longues années passèrent avant qu’il pût faire plus d’une poignée de convertis. Durant ces pénibles années, il fut l’objet du mépris et de la haine de la tribu dominante de La Mecque. Sa vie n’était guère en sûreté. Rien ne pouvait être plus désespéré que sa position pendant les douze premières années de sa prédication publique. Seule une forte conviction de la réalité de sa mission put le soutenir durant cette longue période d’échec, de solitude et de mépris. Pendant toutes ces années, l’imagination la plus folle n’aurait pu se représenter le succès qui devait venir. Voici une sourate dans laquelle il trouve du réconfort en Dieu et en ses promesses :
 
 > _Sourate 93._
-
+>
 > « Par le soleil qui se lève !
 > Par la nuit quand elle s’obscurcit !
 > Ton Seigneur ne s’est pas éloigné de toi, et il n’a pas été mécontent.
@@ -392,7 +392,7 @@ Mahomet n’encourageait pas ses disciples au martyre. Au contraire, il leur per
 Un jour que les principaux citoyens étaient assis près de la Kaaba, Mahomet vint et commença à réciter devant eux l’une des sourates du Coran. Dans cette sourate, trois des déesses adorées par les Koreish étaient mentionnées. Quand il en vint à leurs noms, il ajouta deux lignes dans lesquelles il concédait que leur intercession pouvait avoir du pouvoir auprès de Dieu. Les Koreish furent si ravis de cette reconnaissance de leurs divinités que, lorsqu’il ajouta une autre ligne les appelant à adorer Allah, ils se prosternèrent tous à terre et adorèrent Dieu. Puis ils se levèrent, et exprimèrent leur satisfaction, et consentirent à être ses disciples et à recevoir l’islam, avec cette légère modification que leurs déesses et leurs idoles favorites seraient respectées. Mahomet rentra chez lui et commença à être malheureux dans son esprit. Le compromis, semble-t-il, dura assez longtemps pour que les exilés d’Abyssinie en entendissent parler et revinssent chez eux. Mais à la fin le prophète se ressaisit, et retira sa concession. Le verset de la sourate fut annulé, et un autre inséré, déclarant que ces déesses n’étaient que des noms, inventés par les idolâtres. À jamais ensuite, l’intercession des idoles fut condamnée avec mépris. Mais Mahomet consigne ainsi sa défaillance dans la dix-septième sourate du Coran :
 
 > « Et en vérité, ils furent près de te tenter loin de ce que nous t’avions enseigné, pour que tu inventes une révélation différente ; et alors ils se seraient inclinés vers toi.
-
+>
 > Et si nous ne t’avions pas fortifié, en vérité tu aurais incliné un peu vers eux.
 
 > Alors tu n’aurais trouvé contre nous aucun aide. »
@@ -412,3 +412,153 @@ Les Koreish, stupéfaits de ces événements, ne savaient que faire. Pourquoi le
 Pendant ce temps, où étaient les fugitifs ? Au lieu d’aller au nord vers Médine, ils s’étaient cachés dans une caverne, sur une montagne, à cinq ou six milles environ au sud de La Mecque. Ils y restèrent cachés trois jours et trois nuits, en danger imminent de la part de leurs poursuivants, qui, dit-on, vinrent une fois à l’entrée de la caverne, mais, voyant des toiles d’araignées tissées en travers de l’ouverture, conclurent que personne ne pouvait y être entré récemment. Il y avait dans la voûte une fente par laquelle entrait la lumière du matin, et Abu Bakr dit : « Si l’un d’eux regardait en bas, il nous verrait. » « Ne pense pas ainsi, Abu Bakr », dit le prophète. « Nous sommes deux, mais Dieu est au milieu, un troisième. »
 
 Le jour suivant, convaincus que l’ardeur de la poursuite s’était calmée, ils prirent les chameaux que le fils d’Abu Bakr leur avait amenés en secret de la ville, et partirent pour Médine, laissant La Mecque sur la droite. Selon les calculs de M. Caussin de Perceval, c’était le 20 juin de l’an 622 après J.-C.
+
+## § 5. Doctrines et pratiques religieuses chez les mahométans
+
+Quant à la religion de Mahomet et à ses effets sur le monde, il est plus facile de se faire une opinion que sur son propre caractère. Sa doctrine essentielle, comme on l’a déjà indiqué, est l’unité et la suprématie absolues de Dieu, par opposition à l’ancien polythéisme arabe d’une part et à la Trinité chrétienne de l’autre. Elle admet cependant des anges et des génies. Gabriel et Michel sont les anges de la puissance ; Azriel, l’ange de la mort ; Israfeel, l’ange de la résurrection. Eblis, ou Satan, joue un rôle important dans cette mythologie. Le Coran enseigne aussi la doctrine des Décrets éternels, ou de la Prédestination absolue ; celle de prophètes antérieurs à Mahomet, dont il est le successeur, comme Adam, Noé, Moïse et Jésus ; celle de livres sacrés, dont tous ceux qui restent sont le Pentateuque, les Psaumes, les Évangiles et le Coran ; celle d’un état intermédiaire après la mort ; celle de la résurrection et du jugement. Tous ceux qui ne croient pas à l’islam vont au feu éternel. Il y a des enfers séparés pour les chrétiens, les Juifs, les Sabéens, les Mages, les idolâtres, et les hypocrites de toutes les religions. Le musulman est jugé d’après ses actions. Une balance est tenue par Gabriel, un plateau suspendu au-dessus du ciel et l’autre au-dessus de l’enfer, et ses bonnes actions sont placées dans l’un et ses mauvaises dans l’autre. Selon que penche sa balance, il va au ciel ou en enfer. S’il va au ciel, il y trouve soixante-douze houris, plus belles que des anges, qui l’attendent, avec des jardins, des bosquets, des palais de marbre et de la musique. Si les femmes sont de vraies croyantes et justes, elles iront aussi au ciel, mais rien n’est dit de maris dont elles seraient pourvues. On insiste sur la prière, l’ablution, le jeûne, l’aumône et le pèlerinage à La Mecque. Le vin et le jeu sont défendus. Il n’y a, dans le Coran, aucune reconnaissance de la fraternité humaine. C’est un devoir de premier rang que de haïr les infidèles et de leur faire la guerre. Mahomet fit un devoir aux musulmans de trahir et de tuer leurs propres frères quand ceux-ci étaient infidèles ; et il fut obéi en plus d’un cas. Les sectes musulmanes sont aussi nombreuses que celles des chrétiens. Le Dabistan en mentionne soixante-treize. Les deux principales divisions sont les sunnites et les chiites. Les Persans sont pour la plupart chiites, et refusent de recevoir les traditions sunnites. Ils acceptent Ali, et dénoncent Omar. Des guerres et des cruautés terribles ont eu lieu entre ces sectes. Quelques docteurs sunnites seulement reconnaissent les chiites pour musulmans. Ils ont un dicton : « détruire un chiite est plus agréable que de tuer soixante-dix autres infidèles de quelque sorte que ce soit ».
+
+Les Turcs sont les plus zélés des musulmans. Le vendredi, qui est le sabbat de l’islam, toutes les affaires sont suspendues. On lit des prières et l’on prêche des sermons dans les mosquées. Personne n’a la permission d’être absent. Le jeûne du ramadan est universellement observé. Quiconque le rompt deux fois est considéré comme digne de mort. Le jeûne dure du lever au coucher du soleil. Mais les riches festoient la nuit, et dorment pendant le jour. Les Turcs n’ont aucun désir de faire des prosélytes, mais ils ont une haine intolérante pour tous ceux qui sont hors de l’islam. Le calife est le souverain pontife. L’Oulema, ou Parlement, est composé des imans, ou docteurs religieux, des muftis, ou docteurs de la loi, et des kadis, ou ministres de la justice. Les prêtres, en Turquie, sont subordonnés au magistrat civil, qui est leur diocésain et peut les révoquer à son gré. Les prêtres, dans la vie quotidienne, sont comme les laïcs, se livrent aux mêmes affaires, et ne sont pas plus austères qu’eux.
+
+M. Forster dit, à propos de leur dévotion : « Quand je compare le silence d’une mosquée turque, à l’heure de la prière publique, avec le bruit et le tumulte si fréquents dans les temples chrétiens, je demeure étonné de l’étrange inversion, dans les deux religions, de l’ordre de choses auquel on pourrait naturellement s’attendre. » « J’ai vu », dit un autre, « une assemblée d’au moins deux mille âmes réunie dans la mosquée de Sainte-Sophie, dans un silence si profond que, jusqu’au moment où j’entrai dans le corps de l’édifice, je ne savais pas qu’il contenait un seul fidèle. »
+
+L’évêque Southgate, longtemps évêque missionnaire de l’Église épiscopale des États-Unis, dit : « J’ai souvent rencontré des musulmans qui semblent posséder un sentiment religieux profond, et avec lesquels j’ai pu entretenir quelque chose comme une communion religieuse. J’ai eu quelquefois mon propre esprit vivifié et édifié par la révérence avec laquelle ils parlaient de la Divinité, et je me suis quelquefois mêlé avec eux à d’harmonieux entretiens sur les choses saintes. Je les ai entendus insister avec beaucoup de sérieux sur le devoir de la prière, quand ils paraissaient avoir quelque sens spirituel de sa nature et de son importance. Je les ai quelquefois trouvés nourrissant des vues élevées du devoir moral, et regardant avec mépris les plaisirs de ce monde. Ce sont là, il est vrai, des caractères rares, mais je ferais tort à ma propre conviction si je n’avouais pas que je les ai trouvés. Dans ces cas, j’ai été toujours frappé d’une forte ressemblance avec la piété patriarcale. » Il continue : « Quand nous nous assîmes pour manger, le vieux bey turc implora une bénédiction avec une grande solennité, et rendit grâces quand nous nous levâmes. Avant de nous quitter, il étendit son tapis, et offrit ses dévotions du soir avec une apparence de douceur et d’humilité ; et je ne pus m’empêcher de sentir combien sont impressionnantes les formes orientales du culte, quand je vis sa tête âgée courbée jusqu’à terre en hommage religieux. »
+
+L’évêque Southgate ajoute encore : « Je n’ai jamais connu de musulman, sincère dans sa foi, dévot et ponctuel dans ses devoirs religieux, chez qui la droiture morale n’ait semblé une qualité active et un principe vivant. »
+
+En temps de peste, « les Turcs paraissent parfaitement sans crainte. Ils n’évitent pas les relations habituelles et le contact avec leurs amis. Ils restent auprès des malades et les soignent, avec une assiduité qui ne recule devant rien… En vérité, il y a quelque chose d’imposant dans le calme sans affectation des Turcs en de tels moments. C’est un esprit de résignation qui devient vraiment noble quand il s’exerce sur des calamités qui les ont déjà frappés. La fidélité avec laquelle ils restent au chevet d’un ami est au moins aussi louable que l’empressement presque universel des Francs à l’abandonner. »
+
+Cinq fois par jour, le muezzin proclame du haut du minaret l’heure de la prière en ces mots : « Il n’y a de Dieu que Dieu. Mahomet est son prophète. Venez à la prière. » À l’appel du matin, il ajoute : « La prière vaut mieux que le sommeil. » Aussitôt tout musulman quitte son occupation, et se prosterne sur le plancher ou sur le sol, où qu’il se trouve. Il est très mal vu d’omettre cela.
+
+Un récit intéressant de la vie domestique des femmes musulmanes en Syrie est donné par Mlle Rogers, dans son petit livre intitulé « Domestic Life in Palestine », publié en 1862.
+
+Mlle Rogers voyageait en Palestine avec son frère, qui était consul britannique à Damas. Le passage suivant illustre le caractère des femmes (Mlle Rogers fut obligée de dormir dans la même chambre que les femmes du gouverneur d’Arrabeh, près de Naplouse) :
+
+« Quand je commençai à me déshabiller, les femmes me regardèrent avec curiosité ; et quand je mis ma chemise de nuit, elles furent extrêmement étonnées, et s’écrièrent : “Où vas-tu ? Pourquoi ta robe est-elle blanche ?” Elles ne changèrent rien pour dormir, et les voilà, dans leurs vêtements aux vives couleurs, prêtes pour le lit en une minute. Mais elles se tinrent autour de moi jusqu’à ce que je dise “Bonne nuit”, et alors toutes m’embrassèrent, en me souhaitant de beaux rêves. Puis je m’agenouillai, et bientôt, sans leur parler de nouveau, je me mis au lit, et tournai mon visage vers le mur, repensant à l’étrange journée que j’avais passée. J’essayai de me disposer au sommeil, bien que j’entendisse les femmes chuchoter ensemble. Quand ma tête eut reposé environ cinq minutes sur le doux oreiller de soie rouge, je sentis une main me caresser le front, et j’entendis une voix dire, très doucement : “Ya Habibi”, c’est-à-dire “Ô bien-aimée”. Mais je ne voulus pas répondre tout de suite, car je ne désirais pas être tirée inutilement du repos. J’attendis un peu, et mon visage fut touché de nouveau. Je sentis un baiser sur mon front, et une voix dit : “Miriam, parle-nous ; parle, Miriam, ma chérie.” Je ne pus résister plus longtemps ; je me retournai donc et vis Helweh, la plus jolie femme de Saleh Bek, penchée sur moi. Je dis : “Qu’y a-t-il, ma douce, que puis-je faire pour toi ?” Elle répondit : “Qu’as-tu fait tout à l’heure, quand tu t’es agenouillée et que tu as couvert ton visage de tes mains ?” Je me redressai, et dis très solennellement : “J’ai parlé à Dieu, Helweh.” “Que lui as-tu dit ?” dit Helweh. Je répondis : “Je souhaite dormir. Dieu ne dort jamais. Je lui ai demandé de veiller sur moi, et que je puisse m’endormir en me souvenant qu’il ne dort jamais, et m’éveiller en me souvenant de sa présence. Je suis très faible. Dieu est tout-puissant. Je lui ai demandé de me fortifier de sa force.” À ce moment, toutes les dames étaient assises autour de moi sur le lit, et les esclaves vinrent se tenir auprès. Je leur dis que je ne connaissais pas assez bien leur langue pour leur expliquer tout ce que je pensais et disais. Mais comme j’avais appris par cœur le Notre Père en arabe, je le leur répétai, phrase par phrase, lentement. Quand je commençai : “Notre Père qui es aux cieux”, Helweh dit aussitôt : “Tu m’as dit que ton père était à Londres.” Je répondis : “J’ai deux pères, Helweh ; l’un à Londres, qui ne sait pas que je suis ici, et ne peut le savoir jusqu’à ce que je lui écrive et le lui dise ; et un Père céleste, qui est ici maintenant, qui est toujours avec moi, et qui nous voit et nous entend. Il est ton Père aussi. Il nous apprend à connaître le bien du mal, si nous l’écoutons et lui obéissons.”
+
+« Pendant un moment il y eut un silence parfait. Elles paraissaient toutes saisies, et comme si elles sentaient qu’elles étaient en présence de quelque puissance invisible. Puis Helweh dit : “Qu’as-tu dit de plus ?” Je continuai le Notre Père, et quand j’en vins aux mots : “Donne-nous chaque jour notre pain quotidien”, elles dirent : “Ne peux-tu faire du pain toi-même ?” Le passage : “Pardonne-nous nos offenses, comme nous aussi nous pardonnons à ceux qui nous ont offensés”, est particulièrement fort dans la langue arabe ; et l’une des femmes les plus âgées, qui avait un air particulièrement sévère et implacable, dit : “Es-tu obligée de dire cela tous les jours ?”, comme si elle pensait qu’il serait parfois difficile de le faire. Elles dirent : “Es-tu musulmane ?” Je dis : “On ne m’appelle pas musulmane. Mais je suis votre sœur, faite par le même Dieu, qui est le seul et unique Dieu, le Dieu de tous, mon Père et votre Père.” Elles me demandèrent si je connaissais le Coran, et furent surprises d’apprendre que je l’avais lu. Elles me tendirent un chapelet, en disant : “Connais-tu cela ?” Je répétai très soigneusement et lentement quelques-uns des attributs les plus frappants et les plus étendus. Alors elles s’écrièrent : “Mashallah, la jeune Anglaise est une vraie croyante” ; et les jeunes esclaves abyssiniennes, impressionnables et d’apparence sensible, dirent d’une seule voix : “Elle est vraiment un ange.”
+
+« Les musulmans, hommes et femmes, ont constamment le nom d’Allah sur les lèvres, mais il semble être devenu une simple formule. Cela peut expliquer pourquoi elles furent si saisies quand je dis : “Je parlais à Dieu.” » Elle ajoute que si elle avait seulement dit : « Je disais mes prières », ou : « J’étais à mes dévotions », cela ne les aurait pas impressionnées.
+
+Le lendemain matin, à son réveil, Mlle Rogers trouva que les femmes du voisinage étaient venues « pour entendre la jeune Anglaise parler à Dieu », et Helweh dit : « Maintenant, Miriam, ma chérie, veux-tu parler à Dieu ? » À la fin, elle leur demanda si elles pouvaient dire Amen, et après un moment d’hésitation elles s’écrièrent : « Amên, amên ! » Alors l’une d’elles dit : « Parle encore, ma fille, parle du _pain_. » Elle répéta donc le Notre Père avec des explications. Quand elle partit, elles se pressèrent affectueusement autour d’elle, en disant : « Reviens encore, ô Miriam, bien-aimée ! »
+
+Après ce petit tableau agréable, nous pouvons entendre quelque chose de l’autre côté. Deux voyageurs récents, M. Palgrave et M. Vambéry, ont décrit l’état présent du mahométisme en Arabie centrale et au Turkistan, ou Asie centrale. Barth l’a décrit tel qu’il existe parmi les nègres d’Afrique du Nord. Le comte Gobineau nous a parlé de l’islam tel qu’il est en Perse à l’heure présente[397]. M. MacFarlane, dans son livre « Kismet, or the Doom of Turkey », a montré le déclin graduel de cette puissance et la corruption complète de son administration. Après avoir lu des ouvrages comme ceux-ci — et parmi eux n’oublions pas les « Modern Egyptians » de M. Lane —, la conclusion à laquelle nous devons inévitablement arriver est que le pire gouvernement chrétien, que ce soit celui du pape ou celui du tsar, est de beaucoup meilleur que le meilleur gouvernement mahométan. Partout nous trouvons la volonté arbitraire prenant la place de la loi. Dans la plupart des lieux, le peuple n’a aucune protection pour sa vie ni pour ses biens, et ne connaît le gouvernement que par ses percepteurs d’impôts. Et tout cela dérive nécessairement et logiquement du principe fondamental de la théologie mahométane. Dieu est pure volonté, non justice, non raison, non amour. Le christianisme dit : « Dieu est amour » ; le mahométisme dit : « Dieu est volonté. » Le christianisme dit : « Aie confiance en Dieu » ; le mahométisme dit : « Soumets-toi à Dieu. » De là la dureté, la froideur et la cruauté du système ; de là son incapacité complète à établir aucun bon gouvernement. Selon M. MacFarlane, ce serait une bénédiction pour l’humanité que les Turcs fussent chassés d’Europe et d’Asie Mineure, et que Constantinople devînt la capitale de la Russie. La religion de l’islam est une forme extérieure, une dure coquille d’autorité, creuse au cœur. Elle tend constamment aux deux vices opposés, mais apparentés, du luxe et de la cruauté. Sous la profession de l’islam, le polythéisme et l’idolâtrie ont toujours prévalu en Arabie. Au Turkistan, où l’esclavage est un système extrêmement cruel, on fait esclaves des musulmans, au mépris du Coran. Un chef à qui Vambéry (qui voyageait en derviche) en appelait répondit : « Nous achetons et vendons le Coran lui-même, qui est la chose la plus sainte de toutes ; pourquoi ne pas acheter et vendre des musulmans, qui sont moins saints ? »
+
+## § 6. La critique de la théologie mahométane par M. Palgrave
+
+M. Palgrave, qui a donné l’exposé le plus récent et le meilleur de l’état de l’Arabie centrale et méridionale,[398] sous le grand réveil wahhabite, résume toute la théologie mahométane comme enseignant une unité divine de pure volonté. Dieu est la seule force dans l’univers. L’homme est entièrement passif et impuissant. Il appelle le système « un panthéisme de la force ». Dieu n’a d’autre règle que la volonté arbitraire. Il est un autocrate terrible et sans sympathie, et pourtant jaloux de ses créatures, de peur qu’elles ne s’attribuent quelque chose qui lui appartient. Il se plaît à faire sentir à toutes les créatures qu’elles sont ses esclaves. Telle est, affirme M. Palgrave, l’idée principale du mahométisme et du Coran, et c’est là ce qui était dans l’esprit de Mahomet. « De cela », dit-il, « nous avons bien des échantillons authentiques : le Saheeh, les Commentaires de Beydāwee, le Mishkat-el-Mesabeeh, et cinquante ouvrages semblables, fournissent d’amples témoignages sur ce point. Mais, au profit de mes lecteurs en général, qui peuvent n’avoir pas tous bu aussi profondément aux sources du dogme islamique, j’ajouterai un spécimen, connu peut-être de beaucoup d’orientalistes, mais trop caractéristique pour être omis ici, et dont j’ai enduré la répétition un nombre de fois incalculable de la part de wahhabites admiratifs et approbateurs, dans le Nejed.
+
+« Donc, quand Dieu — ainsi le rapporte la tradition, j’aurais mieux fait de dire le blasphème — résolut de créer la race humaine, il prit dans ses mains une masse de terre, celle-là même dont tous les hommes devaient être formés, et dans laquelle ils préexistaient d’une certaine façon ; et, ayant alors divisé la motte en deux parties égales, il jeta une moitié en enfer, en disant : “Ceux-ci au feu éternel, et peu m’importe” ; et il lança l’autre moitié dans le ciel, en ajoutant : “Et ceux-ci au paradis, et peu m’importe.”
+
+« Tout commentaire serait ici superflu. Mais nous avons là devant nous l’idée adéquate de la prédestination, ou, pour lui donner un nom plus vrai, de la pré-damnation, telle qu’elle est tenue et enseignée dans l’école du Coran. Le paradis et l’enfer sont l’un et l’autre totalement indépendants de l’amour et de la haine de la part de la Divinité, et des mérites et démérites, de la bonne ou mauvaise conduite, de la part de la créature ; et, dans la théorie correspondante, à juste titre, puisque les actions mêmes que nous appelons de bon ou de mauvais mérite, justes ou injustes, mauvaises ou vertueuses, sont dans leur essence toutes une seule et même chose et d’un seul, et ne méritent en conséquence ni louange ni blâme, ni châtiment ni récompense, sinon simplement selon la valeur arbitraire que la volonté du grand despote, qui règle tout, peut choisir de leur assigner ou de leur imputer. En un mot, il brûle un individu durant toute l’éternité, au milieu de chaînes rougies au feu et de mers de feu liquide, et il en installe un autre dans la pleine jouissance d’un lupanar sans fin, entre quarante concubines célestes, exactement et également pour son propre bon plaisir, et parce qu’il le veut.
+
+« Les hommes sont donc tous à un seul niveau commun, ici et dans l’au-delà, sous leur aspect physique, social et moral : le niveau d’esclaves d’un seul maître, d’outils d’un seul agent universel. Mais le nivellement ne s’arrête pas là : bêtes, oiseaux, poissons, insectes, tous participent au même honneur ou au même abaissement ; tous sont, comme l’homme, les esclaves de Dieu, les outils et les automates de sa volonté ; et de là vient que Mahomet est simplement logique et conséquent avec lui-même quand, dans le Coran, il informe ses disciples que les oiseaux, les bêtes et le reste sont des “nations” comme eux-mêmes, et qu’il n’existe entre eux et l’espèce humaine aucune distinction intrinsèque, sauf la diversité accidentelle que le “Roi”, le “Superbe”, le “Puissant”, le “Géant”, etc., comme il nomme son Dieu, a pu se plaire à faire, tout comme il l’a voulu, et aussi longtemps qu’il pourra le vouloir. »
+
+« Le réformateur wahhabite », continue M. Palgrave, « forma le dessein de ramener l’aiguille des heures de l’islam à son point de départ ; et en cela il fit bien, car cette aiguille était dès l’origine destinée à être fixe. L’islam est par essence stationnaire, et il fut construit pour le demeurer. Stérile comme son Dieu, sans vie comme son Premier Principe et Suprême Original, en tout ce qui constitue la vraie vie — car la vie est amour, participation et progrès, et de cela la Divinité coranique n’a rien —, il répudie à juste titre tout changement, toute avance, tout développement. Pour emprunter les paroles vigoureuses de lord Houghton, le “livre écrit” est la “main du mort”, raide et immobile ; tout ce qui a quelque saveur de vitalité est par cela seul convaincu d’hérésie et de défection.
+
+« Mais le christianisme, avec son Dieu vivant et aimant, engendrant et engendré, esprit et mouvement ; bien plus, un Créateur fait créature, Celui qui fait et ce qui est fait existant en un seul ; une Divinité se communiquant par une gradation ininterrompue de degrés, depuis l’union la plus intime jusqu’à la plus faible irradiation lointaine, à travers tout ce qu’elle a fait par amour et gouverne avec amour ; un Dieu qui appelle ses créatures non esclaves, non serviteurs, mais amis, bien plus, fils, bien plus, dieux : en somme, une religion dans le sceau et le secret de laquelle “Dieu dans l’homme est un avec l’homme en Dieu”, doit aussi être nécessairement une religion de vitalité, de progrès, d’avancement. Le contraste entre elle et l’islam est celui du mouvement et de la fixité, de la participation et de la stérilité, du développement et de l’aridité, de la vie et de la pétrification. Le premier principe vital et l’esprit qui animait sa naissance doivent, il est vrai, demeurer toujours les mêmes, mais la forme extérieure doit changer avec les jours qui changent, et de nouveaux rejetons, pleins de sève fraîche et de verdure, doivent être continuellement poussés, comme témoins de la vitalité intérieure ; autrement la vigne serait desséchée et les sarments morts. Je n’ai pas ici l’intention — ce serait tout à fait hors de propos — d’entrer dans le labyrinthe de la controverse, ni de discuter si quelque tentative dogmatique de reproduire la phase religieuse d’un âge antérieur a des chances de succès. Je dis seulement que la vie suppose le mouvement et la croissance, et que l’un et l’autre impliquent le changement ; que blâmer une chose vivante de croître et de changer est absurde ; et que tenter de l’en empêcher en l’épinglant sur une étiquette écrite, ou en la clouant à un cadre de Procuste, équivaut à la tuer tout à fait. Or le christianisme est vivant, et, parce qu’il est vivant, il doit croître, il doit avancer, il doit changer, et il était destiné à le faire : en avant, toujours en avant, est une condition de son existence même ; et je ne puis m’empêcher de penser que ceux qui ne le reconnaissent pas se montrent, en cela, ignorants de sa vraie nature et de son essence. D’un autre côté, l’islam est sans vie, et, parce qu’il est sans vie, il ne peut croître, il ne peut avancer, il ne peut changer, et il n’a jamais été destiné à le faire ; l’immobilité est sa devise et sa condition la plus essentielle ; et c’est pourquoi le fils d’Abd-el-Wahhāb, en faisant de son mieux pour le ramener à sa simplicité primitive, et en faisant son but de son point de départ, avait en cela raison, et se montra bien informé de la nature et des premiers principes de sa religion. »
+
+## Notes de Clarke
+
+[1] C’est une des remarques pleines de sagacité de Goethe que « le dix-huitième siècle tendait à l’analyse, mais que le dix-neuvième s’occupera de la synthèse ».
+
+[2] Il faudrait aussi mentionner l’ouvrage du professeur Cocker, "Christianity and Greek Philosophy".
+
+[3] James Foster a un sermon sur "The Advantages of a Revelation", dans lequel il déclare qu’au temps de la venue du Christ « les justes notions de Dieu étaient, en général, effacées de l’esprit des hommes. Son culte était avili et souillé, et l’on pouvait à peine discerner quelques traces de la religion véritable et immuable de la nature ».
+
+[4] John Locke, dans sa "Reasonableness of Christianity", dit que, quand le Christ vint, « les hommes s’étaient livrés aux mains de leurs prêtres, pour que ceux-ci leur remplissent la tête de fausses notions de la Divinité, et leur culte de rites insensés, comme il leur plaisait ; et ce que la crainte ou la ruse avait une fois commencé, la dévotion le rendit bientôt sacré, et la religion immuable ». « Dans cet état de ténèbres et d’ignorance du vrai Dieu, le vice et la superstition tenaient le monde. » On pourrait multiplier indéfiniment les citations de cette sorte. Voir un article du présent auteur dans le "Christian Examiner", mars 1857.
+
+[5] Mosheim, Church History, vol. I, chap. I.
+
+[6] Neander, Church History, vol. I, p. 540 (éd. américaine).
+
+[53] Geschichte der Arier, livre V, § 8.
+
+[54] Lassen, I. 830.
+
+[55] Les Lois de Manou (XII. 50) parlent des « deux principes de la nature dans la philosophie de Kapila ».
+
+[56] Duncker, comme ci-dessus.
+
+[57] Müller, Ancient Sanskrit Literature, p. 102.
+
+[58] Colebrooke, Miscellaneous Essays, I. 349.
+
+[59] Lassen, I. 834.
+
+[60] Colebrooke, I. 350, 352.
+
+[61] Duncker, I. 204 (troisième édition, 1867).
+
+[62] The Sánkhya-Káriká, traduite par Colebrooke. Oxford, 1837.
+
+[63] Essay on the Vedanta, par Chunder Dutt. Calcutta, 1854.
+
+[64] Colebrooke, I. 262.
+
+[65] The Religious Aspects of Hindu Philosophy: A Prize Essay, par Joseph Mullens, p. 43. Londres, 1860. Voir aussi Dialogues on the Hindu Philosophy, par le rév. K. M. Banerjea. Londres, 1861.
+
+[66] Mullens, p. 44.
+
+[67] Duncker, I. 205. Il renvoie à Manou, II. 160.
+
+[68] La Bhagavat-Gita, épisode du Maha-Bharata, est une autorité pour les védantistes.
+
+[69] Burnouf, Introduction à l'Histoire du Buddhisme Indien, I. 511, 520. Il dit que Sakya-muni commença sa carrière avec les idées de la philosophie Sánkhya, à savoir : l’absence de Dieu ; la multiplicité et l’éternité des âmes humaines ; une nature plastique éternelle ; la transmigration ; et le Nirvana, ou la délivrance par la connaissance.
+
+[70] Cours de l'Histoire de Philosophie, I. 200 (Paris, 1829) ; cité par Hardwick, I. 211.
+
+[71] Karika, 8. « C’est à cause de la subtilité de la Nature… qu’elle n’est pas appréhendée par les sens. »
+
+[72] Karika, 19.
+
+[73] Karika, 58, 62, 63, 68.
+
+[74] Cité du Lalita Vistara dans Dialogues on the Hindu Philosophy, par le rév. K. M. Banerjea. Londres : Williams and Norgate, 1861.
+
+[81] Lassen, Ind. Alterthum, I. 357.
+
+[82] Max Müller, Sanskrit Lit., 37.
+
+[83] Ibid., p. 46.
+
+[84] Ind. Alterthum, I. 483-499. Müller, Sanskrit Lit., 62, note.
+
+[85] Comme celui de l’athée du Ramayana, Javali, qui conseille à Rama de désobéir aux ordres de son père mort, pour la raison que les morts ne sont rien.
+
+[86] Préface au Vischnu Purana, traduit par Horace Hayman Wilson. Londres, 1864.
+
+[87] Duncker, Geschichte, etc., II. 318.
+
+[88] Préface à sa traduction anglaise du Vischnu Purana.
+
+[89] Traduit en français par E. Burnouf.
+
+[90] The Ramayana, etc., par Monier Williams, professeur Boden de sanscrit à Oxford.
+
+[91] Préface à la traduction du Vischnu Purana, par H. H. Wilson.
+
+[101] À la fin du quatrième siècle de notre ère, un bouddhiste chinois fit un pèlerinage au lieu de naissance de Bouddha, et trouva la ville en ruines. Un autre pèlerin chinois la visita en 632 après J.-C., et put retrouver les restes du palais en ruines, et vit une chambre qui avait été occupée par Bouddha. Ces voyages ont été traduits du chinois par M. Stanislas Julien.
+
+[102] _Bouddha_ n’est pas un nom propre, mais un titre officiel. De même que nous ne devrions pas dire Jésus-Christ, mais toujours Jésus _le_ Christ, nous devrions dire _Siddârtha_ le Bouddha, ou _Sakya-muni_ le Bouddha, ou _Gautama_ le Bouddha. Le premier de ces noms, Siddârtha (contracté de _Sarvârtha-siddha_), était le nom de baptême donné par son père, et signifie « l’accomplissement de tout souhait ». Sakya-muni signifie « l’ermite de la race de Sakya », Sakya étant le nom ancestral de la race de son père. Koeppen affirme que le nom _Gautama_ est « der priesterliche Beiname des Geschlechts der Sakya », quoi que cela puisse signifier.
+
+[103] La racine sanscrite, d’où viennent les mots anglais « bode » et « forebode », signifie « connaître ».
+
+[104] Saint-Hilaire.
+
+[105] Bhilsa Topes.
+
+[106] Goethe, Faust.
+
+[389] (Le texte de cette note manque dans l’édition de Project Gutenberg.)
+
+[390] La même remarque s’appliquera à Cromwell.
+
+[391] « Mahomet demanda un jour à Hassan s’il avait fait quelque poésie sur Abu Bakr, et le poète répéta ces lignes ; sur quoi Mahomet rit de si bon cœur qu’il montra ses dents du fond, et dit : “Tu as dit vrai, ô Hassan ! C’est exactement comme tu l’as dit.” » — Muir, vol. II, p. 256.
+
+[392] Muir, vol. II, p. 128.
+
+[393] Coran, sourate 80.
+
+[397] Les Religions et les Philosophies dans l’Asie Centrale. Par M. le Comte Gobineau. Paris.
+
+[398] A Year's Journey through Central and Eastern Arabia. Par William Gifford Palgrave. Troisième édition. 1866. Londres.
