@@ -73,6 +73,7 @@ main{ max-width:1100px; margin:0 auto; padding:24px; }
   .cert-footer{ flex-direction:column; gap:18px; }
 }
 img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px auto 3px;}
+#print-btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <style>/* CTS-PRINT-FIX genB */
 @media print{
@@ -157,8 +158,8 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
 
 <main>
   <div id="partial-msg" class="partial" style="display:none;">
-    <h2 class="en-only">Almost There!</h2>
-    <h2 class="es-only">¡Casi está!</h2><h2 class="fr-only">Vous y êtes presque&#8239;!</h2>
+    <h2 class="en-only">Your progress so far</h2>
+    <h2 class="es-only">Su progreso hasta ahora</h2><h2 class="fr-only">Votre progression jusqu’ici</h2>
     <p class="en-only">You haven't completed all ten units of the Church History course yet. Below is your current progress.</p>
     <p class="es-only">Aún no ha completado las diez unidades del curso de Historia de la Iglesia. Abajo está su progreso actual.</p><p class="fr-only">Vous n’avez pas encore terminé les dix unités du cours Histoire de l’Église. Votre progression actuelle est indiquée ci-dessous.</p>
     <div class="units-status" id="units-status"></div>
@@ -265,7 +266,7 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
   document.getElementById('back-btn').addEventListener('click',()=>{ window.location.href='CTSCHUnit11.html'; });
   document.getElementById('print-btn').addEventListener('click',()=>{ window.print(); });
 
-  if(!allDone){
+  if(!allDone){document.getElementById('print-btn').disabled=true;
     partialMsg.style.display='block';
     const statusDiv=document.getElementById('units-status');
     for(let n=1;n<=11;n++){

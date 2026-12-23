@@ -179,7 +179,7 @@
     if (DEGREE_PAGES.indexOf(code) !== -1) return true;
     /* A master's-track student must have the course at that level, not only an
        earlier Certificate/Associate pass: otherwise the M.Div. page offered
-       "Notify the seminary" and mailed false M.Div. completions (Rafael, 17 Nov 2026). */
+       "Notify the seminary" and mailed false M.Div. completions (17 Nov 2026). */
     var t = track();
     var key = /M\.Div/.test(t) ? "cts_mdiv_done_codes" : /Th\.M/.test(t) ? "cts_thm_done_codes" : "cts_done_codes";
     try {

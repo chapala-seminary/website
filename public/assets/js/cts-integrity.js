@@ -35,7 +35,7 @@
     fr: "Je passe cet examen moi-même, et mes réponses sont les miennes."
   };
   var VERSE = {
-    en: "“And whatsoever ye do, do it heartily, as to the Lord, and not unto men.” — Colossians 3:23",
+    en: "“And whatever you do, do it heartily, as to the Lord and not to men.” — Colossians 3:23 (NKJV)",
     es: "“Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.” — Colosenses 3:23",
     fr: "« Tout ce que vous faites, faites-le de bon cœur, comme pour le Seigneur et non pour des hommes. » — Colossiens 3:23"
   };
@@ -59,9 +59,10 @@
   css.textContent =
     ".cts-sr-note{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}" +
     ".cts-pledge{margin:0 auto 14px;max-width:640px;text-align:left}" +
-    ".cts-pledge label{display:flex;gap:10px;align-items:flex-start;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:normal}" +
+    ".cts-pledge label{display:flex;gap:10px;align-items:flex-start;font-family:inherit;font-size:1rem;line-height:1.45;color:#2a241d;font-weight:700;cursor:pointer;text-transform:none;letter-spacing:normal}" +
     ".cts-pledge p{text-transform:none;letter-spacing:normal}" +
-    ".cts-pledge input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}" +
+    ".cts-pledge input{width:22px;height:22px;flex:0 0 auto;margin:0}" +
+    "#cts-exam-open[aria-disabled=true]{background:#6f6c68!important;border-color:#6f6c68!important;color:#fff!important;cursor:not-allowed}" +
     ".cts-pledge .cts-verse{margin:6px 0 0 32px;font-size:.9em;font-style:italic}" +
     ".cts-pledge .cts-pledge-need{margin:6px 0 0 32px;font-size:.88em}" +
     ".cts-pledge.is-done .cts-pledge-need{display:none}" +

@@ -50,7 +50,7 @@ export const CERTIFICATE_FR = [
   ['Certificate of Completion &mdash; Church History (Certificate Track)', 'Certificat de réussite &mdash; Histoire de l’Église (parcours Certificat)'],
   ['Print Certificate', 'Imprimer le certificat'],
   ['Back to Unit 10', 'Retour à l’unité 10'],
-  ['Almost There!', 'Vous y êtes presque&#8239;!'],
+  ['Your progress so far', 'Votre progression jusqu’ici'],
   ['You haven\'t completed all ten units of the Church History course yet. Below is your current progress. Complete the remaining units to receive your certificate.', 'Vous n’avez pas encore terminé les dix unités du cours Histoire de l’Église. Votre progression actuelle est indiquée ci-dessous. Terminez les unités restantes pour recevoir votre certificat.'],
   ['Continue to Next Unit', 'Passer à l’unité suivante'],
   ['Enter Your Name for the Certificate', 'Saisissez votre nom pour le certificat'],

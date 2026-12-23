@@ -75,6 +75,8 @@ node test/single-completion.test.mjs
 node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
+# Emails are limited, registrations are not; the student code travels in a header.
+node --test test/email-limits.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
 # engine's own functions, copied questions, the pass rules per track, which
 # text is held for a person, what the model's reply must satisfy.
@@ -88,6 +90,8 @@ node --test test/too-soon-notice.test.mjs
 node --test test/paste-check-note.test.mjs
 # Where new students stop: after registering, after the last multiple choice, and on coming back.
 node --test test/retention-small-fixes.test.mjs
+# First pages a student meets: placeholders, raw markup, language notices, required tests, Bible texts.
+node --test test/student-page-polish.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs

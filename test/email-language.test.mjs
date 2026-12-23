@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {verificationEmail,codeEmail,certificateEmail,emailLanguage,languageLink} from '../worker/email.js';
+import {mailName} from '../worker/email-address.js';
 import fs from 'node:fs';
 const catalog=JSON.parse(fs.readFileSync('worker/catalog.json','utf8'));
 // outreach.js and award-names.js import catalog.json, which plain Node will not
@@ -9,7 +10,7 @@ const {awardTitle,PROGRAM_NAMES}=pure('worker/award-names.js','export const PROG
 const outreach=fs.readFileSync('worker/outreach.js','utf8');
 const noteStart=outreach.indexOf('export function whereTheyWere');
 const noteEnd=outreach.indexOf('/* Who would be written to today');
-const {note,whereTheyWere}=new Function('catalog',outreach.slice(noteStart,noteEnd).replaceAll('export function','function')+'return {note,whereTheyWere};')(catalog);
+const {note,whereTheyWere}=new Function('catalog','mailName',outreach.slice(noteStart,noteEnd).replaceAll('export function','function')+'return {note,whereTheyWere};')(catalog,mailName);
 const site='https://beta.chapalaseminary.org';
 let checks=0;
 // Every course a note can name has a title in each language.

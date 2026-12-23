@@ -1955,16 +1955,6 @@ updateProgress();
 <script src="cts-track.js" defer></script>
 <script>
 (function(){
-  var ENDPOINT="https://script.google.com/macros/s/AKfycbzJxatN3_7Dl6WwyZHWDRqO_EiLNY7SGQaZPFECY9QiVyqmoAe7qDVqiPzQo2R2S0IrAg/exec";
-  var POST_KEY="cts_cc_recorded_narrative_preaching";
-  function enc(d){return Object.keys(d).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(d[k]);}).join("&");}
-  function submitGoogle(p){try{fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:enc(p)}).catch(function(){});}catch(e){}}
-  function trackLabel(tk){
-    if(tk==="mdiv")return "Master of Divinity (M.Div.)";
-    if(tk==="mtheol"||tk==="thm"||tk==="mth")return "Master of Theology (Th.M.)";
-    if(tk==="jts")return "JTS Transfer Associate";
-    return "Certificate of Ministry";
-  }
   function unitsComplete(){
     for(var i=1;i<=TOTAL_UNITS;i++) if(!state.unitState[i]?.passed) return false;
     return true;
@@ -1980,19 +1970,6 @@ updateProgress();
       return false;
     }
     if(!CTSRecord.course(course)) return false;
-    try{
-      var reg=null; try{ if(typeof state!=='undefined'&&state&&state.registration) reg=state.registration; }catch(e){}
-      if(reg&&reg.name&&!localStorage.getItem(POST_KEY)){   // log to the seminary sheet once
-        localStorage.setItem(POST_KEY,'1');
-        submitGoogle({
-          name:reg.name,
-          course:'Narrative Preaching',
-          track:trackLabel(reg.track),
-          date:new Date().toISOString().slice(0,10),
-          email:reg.email||''
-        });
-      }
-    }catch(e){}
     var s=document.getElementById('cts-st-status'); if(s)s.style.display='block';
   }
   window.ctsStorytelComplete=recordCompletion;
@@ -2016,7 +1993,7 @@ updateProgress();
 </script>
 <script src="/assets/js/cts-countries.js"></script>
 <script src="/assets/js/cts-sync.js" defer></script>
-<!-- Listen to each unit with the device's own voice (Gabe's report, 1 Nov 2026). -->
+<!-- Listen to each unit with the device's own voice (a tester's report, 1 Nov 2026). -->
 <script src="/assets/js/cts-listen.js" defer></script>
 </body>
 </html>

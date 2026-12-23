@@ -717,15 +717,15 @@ Students also receive their certificate by email once it is registered
 
 ### 8v. The catalog unlocks for students from the old site; tester mode needs a key; the student tracker (28 Sept) — 4 scripts, 12 lesson templates, the privacy page and the Preaching page changed
 
-* **Why:** Wayne's tracker of 27 Sept: Paul Cox finished the foundation but the
-  catalog stayed locked until he was given `?ctstest=on`, and Daniel Johnson
+* **Why:** Wayne's tracker of 27 Sept: Student A finished the foundation but the
+  catalog stayed locked until given `?ctstest=on`, and Student B
   was given the same link. Wayne also asked for a way to follow each student's
   progress and write to the ones who go quiet.
 * **The lock (what students see).** On the old site a course was recorded as
   finished only when its certificate page was opened, and the notice to the
-  seminary was sent at the same moment. Paul's three missing notices (OT
+  seminary was sent at the same moment. Student A's three missing notices (OT
   Survey, NT Survey, Preaching) are three of the seven foundation courses, so
-  his catalog stayed locked. The new site records a course when its last unit
+  the catalog stayed locked. The new site records a course when its last unit
   is passed, and the front page catches up any course finished earlier. That
   catch-up missed two cases, now fixed in `public/assets/js/cts-record.js`:
   * courses whose progress is still under the old per-course storage names
@@ -928,8 +928,8 @@ Students also receive their certificate by email once it is registered
 * **One email per history:** the browser no longer posts to the old Apps
   Script Sheet; the Worker's single notice is the only one.
 * **Tester mode** turns itself off twelve hours after the key is given.
-* **Tests:** `test/migration.test.mjs` (three returning students modelled on
-  Paul, Ignacio and Ken), `tools/verify-degrees.mjs` (boundaries, 44 course
+* **Tests:** `test/migration.test.mjs` (three returning students, one at each
+  level), `tools/verify-degrees.mjs` (boundaries, 44 course
   IDs), `tools/verify-devmode.mjs` (the twelve hours; no records sent).
 * **Backups:** `docs/disaster-recovery.md`.
 * **Lesson and exam shown separately (30 Sept).** Every unit page opens on

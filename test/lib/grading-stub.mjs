@@ -114,7 +114,7 @@ export class GradingStub {
     try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch { body = null; }
     if (p === '/health') return route.fulfill({ json: { ok: true, requiredFrom: {} } });
     if (p === '/register') return route.fulfill({ json: { code: CODE } });
-    if (p === '/sync' || p.startsWith('/student/')) {
+    if (p === '/sync' || p === '/student' || p.startsWith('/student/')) {
       return route.fulfill({ json: { student: { id: CODE, name: 'Stub Student', track: this.track }, doneCodes: [], completions: [], progress: [], textbooks: [], exemptions: [] } });
     }
     this.log.push({ method: req.method(), path: p, body });

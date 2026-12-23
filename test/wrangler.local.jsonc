@@ -20,6 +20,10 @@
   "vars": {
     "AI_FAKE": "1", "JTS_TRACK": "open", "GRADING_MODE": "live", "MASTERS_PACE": "off",
     "GRADER_MODEL": "@cf/test/primary", "GRADER_MODEL_FALLBACK": "@cf/test/fallback", "GRADER_PROMPT_VERSION": "test.1",
+    // TEST_EMAILS_PER_CONNECTION: every suite registers from this one address, so
+    // the hourly limit on notes per connection (worker/api.js EMAIL_SENDS) is lifted
+    // here; test/email-limits.test.mjs tests the real one. Never in wrangler.jsonc.
+    "TEST_EMAILS_PER_CONNECTION": "100000",
     "EMAIL_MODE": "log", "NOTIFY_TO": "info@example.test",
     // The staff pages, checked against the suite's own signing key instead of
     // Cloudflare Access's (test/fixtures/access-test-key.json holds the private
