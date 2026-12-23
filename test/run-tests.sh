@@ -121,6 +121,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# The course only JTS students take: hidden, English only, counted once; Systematic Theology II unchanged.
+node --test test/jts-only-course.test.mjs
 # Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
 node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary

@@ -806,6 +806,15 @@ window.CTS_CERT_NAMES = {
    "rogers"
   ]
  },
+ "ctsst2ccertificate.html": {
+  "en": "Systematic Theology II: Theology in Context",
+  "es": "Systematic Theology II: Theology in Context",
+  "fr": "Systematic Theology II: Theology in Context",
+  "pt": "Systematic Theology II: Theology in Context",
+  "authors": [
+   "cook"
+  ]
+ },
  "ctsst2certificate.html": {
   "en": "Systematic Theology II: Christian Doctrine in Depth",
   "es": "Teología Sistemática II: La doctrina cristiana a fondo",
@@ -1291,6 +1300,12 @@ window.CTS_COURSE_NAMES = {
   "es": "Romanos",
   "fr": "L’Épître aux Romains",
   "pt": "Epístola aos Romanos"
+ },
+ "CTSST2C": {
+  "en": "Systematic Theology II: Theology in Context",
+  "es": "Systematic Theology II: Theology in Context",
+  "fr": "Systematic Theology II: Theology in Context",
+  "pt": "Systematic Theology II: Theology in Context"
  },
  "CTSST2": {
   "en": "Systematic Theology II: Christian Doctrine in Depth",

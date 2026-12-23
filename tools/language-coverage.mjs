@@ -35,6 +35,7 @@ import { parse } from 'node-html-parser';
 import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
 import { markedLanguage, runPartner } from '../src/lib/language-content.ts';
 import { hash } from '../src/lib/lesson.ts';
+import { writtenIn } from './written-in.mjs';
 import { frenchPageDictionary } from '../src/lib/french-pages.ts';
 import { dictionary } from './language-dictionary.mjs';
 import { languageFields, questionFields, present } from './question-language-gaps.mjs';
@@ -139,6 +140,7 @@ export function inventory() {
     return cells.get(k);
   };
   const add = (course, part, item, lang, total, missing, sample) => {
+    if (!writtenIn(course, lang)) return;
     const c = cell(course, part, lang);
     c.total += total; c.done += total - Math.min(missing, total);
     if (!missing) return;
@@ -154,7 +156,7 @@ export function inventory() {
   /* The same long text in both languages is text nobody translated. It must read
      as a sentence (two of these small words): book titles stay in English on purpose. */
   const identical = (course, part, item, lang, en, t) => {
-    if (lang === 'en' || typeof en !== 'string' || typeof t !== 'string') return;
+    if (!writtenIn(course, lang) || lang === 'en' || typeof en !== 'string' || typeof t !== 'string') return;
     const a = plain(en);
     if (a.length < 40 || (a.match(SENTENCE) || []).length < 2) return;
     if (a === plain(t)) warnings.identical.push({ course, part, item, lang, text: a.slice(0, 110) });

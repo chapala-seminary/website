@@ -92,7 +92,7 @@ ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 23, 'the JTS track 
 {
   const r = await register('jts');
   const code = r.body.code;
-  const others = Object.keys(catalog.completions).filter((c) => !JTS_REQUIRED.includes(c));
+  const others = Object.keys(catalog.completions).filter((c) => !JTS_REQUIRED.includes(c));   // Systematic Theology II among them
   const all = [...JTS_REQUIRED, ...others];
   const tracks = Object.fromEntries(all.map((c) => [c, 'jts']));
   const st = await post('/api/sync', { code, progress: [], textbooks: passes(all), doneCodes: all, completionTracks: tracks });
@@ -108,6 +108,22 @@ ok(JTS_ELECTIVE_POOL.length === 0 && JTS_REQUIRED.length === 23, 'the JTS track 
   ok(award.status === 201 && award.body?.verifyCode, 'the JTS award is granted when all 23 required courses are done at level jts (degree oral skipped here)', award);
   const thm = await post('/api/certificate', { code, level: 'thm', title: 'Master of Theology' });
   ok(thm.status === 409, 'JTS-level courses do not make a Th.M.', thm);
+}
+
+/* 3a. Theology in Context is for this track alone: its exams are refused to
+   anyone else, a completion of it is kept on no other track, and a JTS student
+   may open it. */
+{
+  const start = (code, scope) => post('/api/attempt', { code, scope, lang: 'en' }, { 'x-test-grading-mode': 'live' });
+  const cert = (await register('cert')).body.code, jts = (await register('jts')).body.code;
+  for (const scope of ['u:CTSST2C/1', 'tb:theologyincontext', 'rd:contextreadings', 'or:CTSST2C']) {
+    const no = await start(cert, scope), yes = await start(jts, scope);
+    ok(no.status === 403, `${scope}: refused to a Certificate student`, no);
+    ok(yes.status !== 403 && yes.status !== 400, `${scope}: a JTS student is not refused for the track`, yes);
+  }
+  ok((await start(cert, 'u:CTSST2/1')).status < 300, 'Systematic Theology II is open to a Certificate student as before');
+  const st = await post('/api/sync', { code: cert, progress: [], textbooks: passes(['CTSST2C']), doneCodes: ['CTSST2C'], completionTracks: { CTSST2C: 'thm' } });
+  ok(level(st, 'CTSST2C') === undefined, 'a completion of it is not kept on another track', st.body?.completions);
 }
 
 // 4. A course certificate earned on the JTS track names it

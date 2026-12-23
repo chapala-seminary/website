@@ -116,6 +116,16 @@ try {
     const text = await r.text();
     check(r.status === 200 && !JTS.test(text) && !text.includes('CTSJTSCertificate'), `${path} does not name JTS`, r.status);
   }
+  // The course only JTS students take: its pages answer with the front page here, and are served where the track is open.
+  for (const page of ['CTSST2CCourse', 'CTSST2CUnit1', 'CTSST2CCertificate', 'CTSST2CPaper', 'CTSST2CReadings', 'CTSTextbookTheologyInContext', 'CTSTextbookTheologyInContextTest']) for (const lang of ['', '/es']) {
+    const closed = await fetch(`${base}${lang}/${page}.html`, { redirect: 'manual' });
+    check(closed.status === 302 && closed.headers.get('location') === `${lang}/index.html`, `${lang}/${page}.html is held where the track is closed`, closed.status);
+    const open = await fetch(`${process.env.API_BASE || 'http://127.0.0.1:8798'}${lang}/${page}.html`, { redirect: 'manual' });
+    check(open.status === 200, `${lang}/${page}.html is served where the track is open`, open.status);
+  }
+  check((await fetch(`${base}/CTSST2Certificate.html`, { redirect: 'manual' })).status === 200, 'Systematic Theology II is served as before');
+  check(!/Theology in Context/.test(await (await fetch(`${base}/CTSOralExam.html`)).text()), 'the oral exam page does not name the course');
+
   const who = (i) => ({ name: `JTS Hold Tester ${RUN} ${i}`, email: `jts-hold-${RUN}-${i}@example.test`, country: 'JM' });
 
   const reg = await post('/api/register', { ...who(1), track: 'jts' });

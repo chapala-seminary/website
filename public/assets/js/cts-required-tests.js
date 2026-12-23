@@ -964,6 +964,20 @@ window.CTS_REQUIRED_TESTS = {
    "requiredFrom": "2026-10-28T06:00:00Z"
   }
  ],
+ "CTSST2C": [
+  {
+   "slug": "theologyincontext",
+   "page": "CTSTextbookTheologyInContext",
+   "kind": "textbook",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  },
+  {
+   "slug": "contextreadings",
+   "page": "CTSST2CReadings",
+   "kind": "reading",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  }
+ ],
  "CTSLOC": [
   {
    "slug": "trainingtwelve",
@@ -2000,6 +2014,21 @@ window.CTS_REQUIRED_ASSESSMENTS = {
    "kind": "oral",
    "requiredFrom": "2027-01-01T06:00:00Z",
    "course": "romans"
+  }
+ ],
+ "CTSST2C": [
+  {
+   "slug": "st2cpaper",
+   "page": "CTSST2CPaper",
+   "kind": "paper",
+   "requiredFrom": "2027-01-01T06:00:00Z"
+  },
+  {
+   "slug": "oral-ctsst2c",
+   "page": "CTSOralExam",
+   "kind": "oral",
+   "requiredFrom": "2027-01-01T06:00:00Z",
+   "course": "st2c"
   }
  ],
  "CTSST2": [

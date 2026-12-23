@@ -6,6 +6,11 @@ import { glob } from 'astro/loaders';
    student, which is what every hand-written engine used to risk. */
 
 const bilingual = z.object({ en: z.string(), es: z.string() }).catchall(z.string());
+/* A unit's questions are in English and Spanish, unless the unit says it is in
+   English only (langs: ["en"], tools/import-st2c.mjs). The language is optional
+   in these four so that the unit can decide; `units` below requires it. */
+const words = z.object({ en: z.string(), es: z.string().optional() }).catchall(z.string());
+const wordList = z.object({ en: z.array(z.string()).min(2), es: z.array(z.string()).min(2).optional() }).catchall(z.array(z.string()).min(2));
 const translationState = z.record(z.string(), z.object({
   status: z.enum(['human', 'machine', 'machine-edited']), from: z.string().length(12),
 }));
@@ -25,10 +30,10 @@ const completeQuestionLanguages = (question: Record<string, any>, ctx: any) => {
 
 const multipleChoice = z
   .object({
-    stem: bilingual,
-    options: z.object({ en: z.array(z.string()).min(2), es: z.array(z.string()).min(2) }).catchall(z.array(z.string()).min(2)),
+    stem: words,
+    options: wordList,
     answer: z.number().int().nonnegative(),
-    why: bilingual.optional(),
+    why: words.optional(),
     tr: translationState.optional(),
   })
   .refine((q) => q.answer < q.options.en.length, {
@@ -42,8 +47,8 @@ const multipleChoice = z
 const keyword = z.union([z.string(), z.array(z.string()).min(1)]);
 
 const shortAnswer = z.object({
-  prompt: bilingual,
-  keywords: z.object({ en: z.array(keyword), es: z.array(keyword) }).catchall(z.array(keyword)).optional(),
+  prompt: words,
+  keywords: z.object({ en: z.array(keyword), es: z.array(keyword).optional() }).catchall(z.array(keyword)).optional(),
   model: z.object({ en: z.string().optional(), es: z.string().optional() }).catchall(z.string()).optional(),
   minHits: z.number().int().positive().optional(),
   // AI-grading rubric, English only (docs/ai-grading.md section 3)
@@ -64,10 +69,10 @@ const shortAnswer = z.object({
 const BLANK = '____';
 const oneBlank = (s: string) => s.split(BLANK).length === 2;
 const fillIn = z.object({
-  prompt: bilingual.refine((p) => Object.values(p).every(oneBlank), {
+  prompt: words.refine((p) => Object.values(p).every(oneBlank), {
     message: `a fill-in prompt must contain exactly one blank, written ${BLANK}, in each language`,
   }),
-  answer: z.object({ en: z.string().min(1), es: z.string().min(1) }).catchall(z.string().min(1)),
+  answer: z.object({ en: z.string().min(1), es: z.string().min(1).optional() }).catchall(z.string().min(1)),
   accept: z.object({ en: z.array(z.string().min(1)).optional(),
                      es: z.array(z.string().min(1)).optional() }).catchall(z.array(z.string().min(1))).optional(),
   tr: translationState.optional(),
@@ -98,6 +103,17 @@ const units = defineCollection({
     sa: z.array(shortAnswer),
     // optional until every course has them; a unit that has them has ten
     fill: z.array(fillIn).length(10, 'a unit with fill-ins has exactly ten').optional(),
+    // only on a unit that is not in English and Spanish: what the engine falls back to, and what the unit has
+    sourceLang: z.literal('en').optional(),
+    langs: z.array(z.string()).min(1).optional(),
+  }).superRefine((u, ctx) => {
+    if (u.langs && !u.langs.includes('es')) return;
+    for (const kind of ['mc', 'sa', 'fill'] as const) (u[kind] ?? []).forEach((q: Record<string, any>, i) => {
+      for (const key of ['stem', 'options', 'why', 'prompt', 'keywords', 'answer']) {
+        const v = q[key];
+        if (v && typeof v === 'object' && v.es == null) ctx.addIssue({ code: 'custom', path: [kind, i, key], message: `${kind} ${i + 1} has no Spanish ${key}` });
+      }
+    });
   }),
 });
 
@@ -119,6 +135,15 @@ const courses = defineCollection({
     order: z.number().int().positive(),
     title: bilingual,
     description: bilingual,
+    /* Offered on one track only (Dr. Cook, 23 Dec 2026: "Theology in Context"
+       for the JTS track). Such a course is not in the public catalog, the site
+       map, the Study Library or the course counts; the Worker answers for its
+       pages with the front page where the track is closed (worker/jts-gate.js);
+       and it counts toward no other award (worker/awards.js). */
+    track: z.literal('jts').optional(),
+    /* The languages the course is written in, when not all seven. A language
+       not named here shows the English with the usual notice. */
+    languages: z.array(z.string()).min(1).optional(),
   }),
 });
 
@@ -244,14 +269,21 @@ const lessons = defineCollection({
    (src/data/textbooks/). The test is forty fill-in-the-blank questions, of
    which the page draws `draw` at random and asks for `pass` right, graded by
    the same fillRight() as every unit's fill-ins. */
+/* Every question of a bank is in English and Spanish, unless the bank says otherwise (langs). */
+const needsSpanish = (b: { langs?: string[]; test: { questions: any[] } }, ctx: any) => {
+  if (b.langs && !b.langs.includes('es')) return;
+  b.test.questions.forEach((q, i) => {
+    if (q.prompt.es == null || (q.answer && q.answer.es == null)) ctx.addIssue({ code: 'custom', message: `question ${i + 1} has no Spanish` });
+  });
+};
 const textbookFillFields = {
-  prompt: bilingual.refine((p) => Object.values(p).every(oneBlank), {
+  prompt: words.refine((p) => Object.values(p).every(oneBlank), {
     message: `a textbook question must contain exactly one blank, written ${BLANK}, in each language`,
   }),
   // Textbook answers live in the private assessment-keys checkout. Public
   // textbook JSON keeps prompt (and chapter); answer/accept are optional so
   // the public files can omit them. Reading banks still require answers here.
-  answer: z.object({ en: z.string().min(1), es: z.string().min(1) }).catchall(z.string().min(1)).optional(),
+  answer: z.object({ en: z.string().min(1), es: z.string().min(1).optional() }).catchall(z.string().min(1)).optional(),
   accept: z.object({ en: z.array(z.string().min(1)).optional(),
                      es: z.array(z.string().min(1)).optional() }).catchall(z.array(z.string().min(1))).optional(),
   // the reading the question is on, in a bank drawn by reading (tools/import-readings.mjs)
@@ -310,7 +342,9 @@ const textbooks = defineCollection({
        of its own: tools/gen-worker-catalog.mjs, worker/awards.js. */
     countsAs: z.string().regex(/^[a-z]+$/).optional(),
     // a further language (fr) is the English markup with its words translated
-    body: z.object({ en: bookHtml, es: bookHtml }).catchall(bookHtml),
+    body: z.object({ en: bookHtml, es: bookHtml.optional() }).catchall(bookHtml),
+    // only on a book that is not in English and Spanish (a course in English only): what it has
+    langs: z.array(z.string()).min(1).optional(),
     tr: fieldTranslations.optional(),
     /* "private": a new bank (the electives' textbooks, tools/build-elective-textbook.mjs)
        whose questions' French stamps (tr) are in assessment-keys with the
@@ -337,6 +371,8 @@ const textbooks = defineCollection({
       for (const [g, n] of counts) if (n < t.perChapter) ctx.addIssue({ code: 'custom', message: `textbook group ${g} has too few questions` });
     }),
   }).superRefine((b, ctx) => {
+    needsSpanish(b, ctx);
+    if (!b.body.es && (!b.langs || b.langs.includes('es'))) ctx.addIssue({ code: 'custom', message: 'the book has no Spanish body' });
     if (b.keys !== 'private') return;
     b.test.questions.forEach((q, i) => {
       for (const f of ['answer', 'accept', 'tr'] as const) if (q[f] !== undefined) ctx.addIssue({ code: 'custom',
@@ -376,6 +412,7 @@ const readings = defineCollection({
     // "private": the answers are in the assessment-keys checkout (tools/import-readings.mjs)
     keys: z.literal('private').optional(),
     keyRevision: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/).optional(),
+    langs: z.array(z.string()).min(1).optional(),   // as a textbook's
     test: z.object({
       draw: z.number().int().positive(),
       pass: z.number().int().positive(),
@@ -410,6 +447,7 @@ const readings = defineCollection({
     /* A public bank holds every answer; a private one (keys: "private")
        holds none of answer, accept or tr -- those are in the private
        assessment-keys checkout, joined at build time. */
+    needsSpanish(r, ctx);
     r.test.questions.forEach((q, i) => {
       if (r.keys === 'private') {
         for (const f of ['answer', 'accept', 'tr'] as const) if (q[f] !== undefined) ctx.addIssue({ code: 'custom',

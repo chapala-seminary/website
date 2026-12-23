@@ -63,26 +63,31 @@ export const GET: APIRoute = async () => {
   // textbook and reading directories that used to be on the front page.
   add('CTSStudyLibrary.html', 0.8);
 
+  // A course offered on one track only (its card says which) is left out, with its tests and room.
+  const cards = await getCollection('courses');
+  const unlisted = new Set(cards.filter((c) => c.data.track).map((c) => c.data.code));
+
   // Generated course units, straight from the collection that builds them.
   for (const entry of await getCollection('units'))
-    add(`${entry.data.pagePrefix}Unit${entry.data.unit}.html`, 0.8);
+    if (!unlisted.has(entry.data.pagePrefix)) add(`${entry.data.pagePrefix}Unit${entry.data.unit}.html`, 0.8);
   // One overview page per course. The first unit keeps its old URL.
-  for (const entry of await getCollection('courses'))
-    add(landingFile(entry.data.entry), 0.9);
+  for (const entry of cards)
+    if (!entry.data.track) add(landingFile(entry.data.entry), 0.9);
   // The Master's textbooks and their tests, generated from the same collection
   // that builds them (src/pages/[textbook].astro, [test].astro).
   for (const entry of await getCollection('textbooks')) {
+    if (unlisted.has(entry.data.course)) continue;
     add(`${entry.data.page}.html`, 0.7);
     add(`${entry.data.page}Test.html`, 0.5);
   }
   // The required-reading tests (src/pages/[readingtest].astro); the readings
   // themselves are static pages, classified below.
-  for (const entry of await getCollection('readings')) add(`${entry.data.page}Test.html`, 0.5);
+  for (const entry of await getCollection('readings')) if (!unlisted.has(entry.data.course)) add(`${entry.data.page}Test.html`, 0.5);
 
   // The reading rooms, the World Religions required readings and the honors
   // page (src/pages/[room].astro), from the data that builds them.
-  for (const [page, room] of Object.entries(rooms.rooms as Record<string, { kind: string }>))
-    add(`${page}.html`, room.kind === 'honors' ? 0.7 : 0.6);
+  for (const [page, room] of Object.entries(rooms.rooms as Record<string, { kind: string; course?: string }>))
+    if (!unlisted.has(room.course ?? '')) add(`${page}.html`, room.kind === 'honors' ? 0.7 : 0.6);
 
   // Everything else is a static page; classify by what it is.
   for (const f of fs.readdirSync('public').filter((f) => f.endsWith('.html'))) {

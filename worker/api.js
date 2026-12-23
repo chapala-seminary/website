@@ -35,7 +35,7 @@ import { DEGREES_WITH_ORAL, degreeOralSlug, watchStatus } from './grading/oral.j
 import { isLive, legacySyncOpen, legacyCohortMember } from './grading/mode.js';
 import { completeCourseIfDone, completeSingleIfDone, loadStudent } from './grading/attempts.js';
 import { SINGLES } from './grading/singles.js';
-import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES } from './awards.js';
+import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES, onlyTrack } from './awards.js';
 import catalog from './catalog.json';
 import { emailConfigured, emailLogOnly, sendEmail, verificationEmail, certificateEmail, codeEmail } from './email.js';
 import { sendWelcome } from './outreach.js';
@@ -283,6 +283,7 @@ function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
     let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || (declared === 'jts' && jtsAllowed) ? declared : fallback;
     const named = certificateLevel(code);      // CTSOTSTHMCERTIFICATE was earned on the Th.M.
     if (named && RANK[named] > RANK[track]) track = named;
+    if (onlyTrack(up) && onlyTrack(up) !== track) continue;   // a course of one track is recorded on that track only
     const had = out.get(up);                   // an old and a new code for one course: keep the higher level
     if (had && (RANK[had[2]] > RANK[track] || (RANK[had[2]] === RANK[track] && had[2] !== 'jts'))) continue;
     out.set(up, [id, up, track, now()]);

@@ -17,6 +17,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { isJtsCoursePage } from '../worker/jts-gate.js';
 
 const DIST = process.argv[2] || 'dist';
 const MAP = path.join(DIST, 'sitemap.xml');
@@ -32,6 +33,8 @@ const EXCLUDE = new Set([
 const isDigest = (f) => /_digest\.html$/i.test(f) || /_Digest_/i.test(f);
 const isUnit = (f) => /Unit\d+\.html$/i.test(f) || /^ethics_unit\d+\.html$/i.test(f);
 const isCertificate = (f) => /Certificate\.html$/i.test(f);
+/* A course offered on one track only is left out on purpose (src/content.config.ts `track`; its pages: worker/jts-gate.js). */
+const onTrack = (f) => isJtsCoursePage('/' + f);
 const isLanding = (f) => /Course\.html$/i.test(f);
 const isReadingRoom = (f) => /Readings\.html$/i.test(f);
 const isTextbook = (f) => /^CTSTextbook[A-Za-z0-9]+(Test)?\.html$/.test(f);
@@ -44,7 +47,7 @@ const listedSet = new Set(listed);
    not "missing" either (issue #631). */
 const noindex = (f) => /<meta name="robots" content="[^"]*noindex/i.test(fs.readFileSync(path.join(DIST, f), 'utf8'));
 const built = ['', 'es/'].flatMap(prefix => fs.readdirSync(path.join(DIST,prefix)).filter(f => f.endsWith('.html')).map(f=>prefix+f))
-  .filter((f) => !noindex(f));
+  .filter((f) => !noindex(f) && !onTrack(f));
 const basename = p => p.split('/').pop();
 
 const fails = [];
@@ -60,6 +63,7 @@ report('certificates listed that should not be', listed.filter((p) => isCertific
 report('reading rooms missing from the sitemap', built.filter((f) => isReadingRoom(f) && !listedSet.has(f)));
 report('textbook pages missing from the sitemap', built.filter((f) => isTextbook(basename(f)) && !listedSet.has(f)));
 report('reading digests that should not be listed', listed.filter(isDigest));
+report('pages of a one-track course that should not be listed', listed.filter(onTrack));
 report('excluded pages that should not be listed', listed.filter((p) => EXCLUDE.has(basename(p))));
 /* The editing interface is not content. It is also the one page on the site
    where being found by a search engine is actively unhelpful. */
