@@ -44,6 +44,8 @@ export async function getStaticPaths() {
       if (me?.[1] || ms?.[1]) return { ...others(i, true), en: clean(me?.[1]), es: clean(ms?.[1]) };
       // "Course — Unit 1" with the title on the next heading line
       const next = head.slice(i + 1).find((x) => ['title', 'masthead', 'heading'].includes(x.type) && x.es && x.es.length < 140);
+      // Hermeneutics: that line is the old language button; its title is on a later "Unit N: Title" line
+      if (next?.es === 'English') continue;
       if (next) return { ...others(head.indexOf(next), false), en: clean(next.en), es: clean(next.es) };
       return {};
     }

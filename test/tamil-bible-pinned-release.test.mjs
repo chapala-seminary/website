@@ -15,6 +15,7 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {readingKeyRows,resolveKeysRoot} from '../tools/grading-keys-lib.mjs';
 import {previousReadingBanks,readingReviewLanguages} from '../tools/legacy-reading-bank.mjs';
+import {withoutAddedDisplayText} from './lib/pinned-display-text.mjs';
 const releases=[
  {revision:'ta2-bap-20261207',previous:['pt-bap-20261206','ht-bap-20261203','ta-bap-20261203','wayne-20261130'],languages:['en','es','fr','ta','ht','pt'],slugs:['elecbaptworeadings','elecbapthreereadings','elecbapfourreadings'],page:i=>`CTSElecBap${i+2}Readings`,changed:{elecbaptworeadings:5,elecbapthreereadings:0,elecbapfourreadings:6}},
  {revision:'ta2-pc-20261207',previous:['pt-pc-20261206','ht-pc-20261203','ta-pc-20261203','sw-pc-20261201','wayne-20261130'],languages:['en','es','fr','sw','ta','ht','pt'],slugs:['elecpcthreereadings','elecpcfourreadings','elecpcfivereadings'],page:i=>`CTSElecPC${i+3}Readings`,changed:{elecpcthreereadings:0,elecpcfourreadings:2,elecpcfivereadings:1}},
@@ -56,7 +57,8 @@ try{
    const prev=olds[0];
    stage=`${slug} bank re-pinned unchanged`;
    // Public and private banks are the previous ones with only the revision pointers changed.
-   const expectPub=structuredClone(pub);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
+   // (A title or room name added in a further language is display text, not part of the bank.)
+   const expectPub=withoutAddedDisplayText(pub,prev.reading);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
    assert.deepEqual(expectPub,prev.reading);
    const expectPriv={...priv,keyRevision:prior};
    assert.deepEqual(expectPriv,JSON.parse(fs.readFileSync(path.join(snapshot,'keys','readings',`${slug}.json`))));
