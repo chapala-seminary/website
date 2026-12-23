@@ -42,7 +42,10 @@
   function jget(k, d) { try { return JSON.parse(lsGet(k)) || d; } catch (e) { return d; } }
 
   // ---- the student ------------------------------------------------------
-  function student() { return jget("cts_student", null); }
+  function student() {
+    var s = jget("cts_student", null);
+    return s && typeof s === "object" && !Array.isArray(s) ? s : null;   // anything else is not a record
+  }
   function registered() { var s = student(); return !!(s && s.name); }
   function code() { return lsGet("cts_student_code") || (window.CTS_SYNC && window.CTS_SYNC.code && window.CTS_SYNC.code()) || null; }
 

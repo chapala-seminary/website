@@ -290,18 +290,43 @@ function render(){
   $('printBtn').disabled=!canPrint();
 }
 
+/* cts_student is the student's registration record: a JSON object with the
+   name inside it, not a bare name. This page used to read and write it as a
+   bare name, so a browser may still hold a name typed here in its place. */
+function savedRecord(){
+  try{ var o=JSON.parse(lsGet('cts_student')||'null'); return o&&typeof o==='object'&&!Array.isArray(o)?o:null; }catch(e){ return null; }
+}
+function savedName(){
+  var o=savedRecord(), raw=lsGet('cts_student')||'';
+  if(o) return String(o.name||'').trim();
+  return /":|^[{\[]|^null$/.test(raw)?'':raw.trim();
+}
+function saveName(n){
+  var o=savedRecord();
+  // a record that is no longer whole is brought back from the student's own
+  // record at the seminary (cts-sync.js), not replaced from here
+  if(!o&&lsGet('cts_student')&&lsGet('cts_student_code')) return;
+  o=o||{}; if(!n||o.name===n) return;
+  o.name=n; lsSet('cts_student',JSON.stringify(o));
+}
+
 document.addEventListener('DOMContentLoaded',function(){
   STATE.blocked=storageBlocked();
-  STATE.name=lsGet('cts_student')||'';
+  STATE.name=savedName();
   STATE.track=lsGet('cts_track')||'cert';
   var pr=readProgress(); STATE.done=pr.count;
 
   $('nameInput').value=STATE.name;
   $('nameInput').addEventListener('input',function(){
     STATE.name=this.value.trim();
-    if(STATE.name) lsSet('cts_student',STATE.name);
     $('c-name').textContent=STATE.name||'\u00a0';
     render();
+  });
+  // saved once the name is finished, not letter by letter
+  $('nameInput').addEventListener('change',function(){ saveName(this.value.trim()); });
+  document.addEventListener('cts-sync-applied',function(){
+    if(document.activeElement===$('nameInput')) return;
+    var n=savedName(); if(n&&n!==STATE.name){ STATE.name=n; $('nameInput').value=n; render(); }
   });
   $('langBtn').onclick=function(){STATE.lang=STATE.lang==='en'?'es':'en';render();};
   $('printBtn').onclick=function(){if(canPrint()) window.print();};
