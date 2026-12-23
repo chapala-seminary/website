@@ -622,3 +622,397 @@ Depois Sankara:
 As liberdades do hindu estão fora do círculo do dharma. Um homem pode permanecer hindu ortodoxo sem crer em deus algum nem em teologia alguma, e sem conhecer nem ler nenhum livro sagrado. Pode ser cristão, maometano, agnóstico ou ateu em suas convicções. Nenhuma questão se levanta, enquanto ele se conforma ao uso.
 
 [1] xvi. 24. [2] S.B.E., xxxviii. 131.
+
+## Capítulo X. Deus conosco (§§ III–IV)
+
+{421}
+
+III. O breve esboço do crescimento da crença indiana em encarnações, dado em nosso último capítulo, põe-nos em contato estreito com uma das forças mais poderosas que operam no hinduísmo. Nesses assuntos não tratamos meramente das ideias de indivíduos, ou de grupos isolados de indivíduos, mas daqueles poderes ocultos que se recusam a submeter-se ao controle do homem, e que realizam, no curso dos séculos, vastos resultados históricos. Que a doutrina da encarnação, que apareceu originalmente na antiga seita vishnuíta, tenha achado caminho para quase todas as divisões do povo hindu, e para todos os cantos da Ásia Oriental, é o mais forte testemunho possível do valor religioso que possui para o espírito hindu e asiático. Nem pode haver dúvida alguma sobre qual é o elemento na doutrina que deu ao movimento o seu poder: é a crença de que Deus realmente apareceu como homem, nasceu, e viveu e morreu entre os homens. Esse fato aparece com toda a clareza na literatura; mas torna-se ainda mais manifesto no trato com o povo.
+
+A. Devemos agora notar, e procurar compreender, certas modificações bastante notáveis por que a doutrina da encarnação vem passando, há algum tempo, na mente dos hindus instruídos. Ela foi tanto estreitada como alargada.
+
+Recordar-se-á que em ambas as grandes seitas
+
+{422}
+
+tem sido usual, durante séculos, chamar de encarnação a todo líder de destaque. Sathakopa, Yamunacharya e Ramanuja, entre os vishnuítas, Sankara, Svetacharya e Nilakantha, entre os sivaítas, e dezenas de santos e eruditos menores dessas e de outras seitas foram reconhecidos como avataras durante vários séculos. Nenhum hindu ponderado insistiria nisso seriamente hoje. É pedir demais a alguém que creia que o colar de Vishnu, ou o seu disco, tomou nascimento humano. É bem verdade que alguns poucos discípulos entusiastas chamaram Ramakrishna Paramahamsa e a Sra. Besant de avataras; mas nenhum homem ponderado toma tal proposta como peça de teologia: é meramente um modo de dar testemunho dos seus grandes serviços ao hinduísmo. A fé nas encarnações animais de Vishnu também desapareceu. É simplesmente impossível ao homem moderno crer que Deus apareceu na terra na forma de um monstro, meio homem, meio leão. Essas coisas são demasiado claramente mitologia para serem hoje cridas.
+
+As únicas encarnações que o hindu moderno tenta sustentar seriamente são Rama e Krishna. Pode dar alguma espécie de reconhecimento às histórias anteriores, mas não responde por elas. Rama e Krishna, porém, ele os defende. De fato, uma das coisas mais significativas na literatura neo-hindu é esta: que se escreveram livros para tentar provar que os relatos dados nas Epopeias a respeito de Rama e Krishna são históricos.[1] Homens que pensam perceberam que, a menos que se possa mostrar que essas coisas são realmente históricas, a antiga fé na encarnação não pode deixar de desaparecer. Esses livros são leitura lastimável; e não é de admirar; pois empreendem uma tarefa impossível. Durante estes últimos anos, os hindus geralmente se contentaram com afirmações ousadas: tanto quanto o autor sabe, nenhum tratado sério sobre o assunto foi publicado recentemente.
+
+Por outro lado, tem havido um alargamento muito significativo da antiga ideia, de modo a abranger Cristo, Maomé, Confúcio
+
+[1] Para um relato de parte dessa literatura, ver o Apêndice da obra do presente autor Gita and Gospel.
+
+{423}
+
+e outros líderes religiosos; e muitos hindus modernos creem que sustentam uma filosofia da religião não só razoável, mas liberal, porque reconhecem que todos os grandes mestres da humanidade foram encarnações. Tal teoria atrai muito profundamente a nossa simpatia. O homem moderno não pode passar sem uma teoria da religião que funcione e abranja todos os fenômenos. Mas que mudança isso registra na crença hindu! Buda foi há muito reconhecido como tendo sido uma encarnação de Vishnu, mas apenas no sentido de que Vishnu se corporificou como Buda para enganar os homens e seduzi-los a uma religião falsa. Aqui temos todas as grandes religiões do mundo reconhecidas como boas, e como tendo sido fundadas por encarnações reais. Percebem os hindus que revolução no pensamento e na prática hindus envolveria a aceitação sincera de tal doutrina?
+
+B. Não podemos admirar-nos desse sério abalo de opinião; pois o nosso estudo da história tornou absolutamente claro que todas as histórias indianas de encarnação são sem fundamento. Rama, Krishna e Gautama, o Buda, tal como aparecem na literatura mais antiga, são homens, e somente homens; na verdade, estão tão longe de ser encarnações quanto quaisquer homens poderiam estar. Rama e Krishna nem sequer são líderes religiosos em sentido algum: são apenas reis e guerreiros; e só uns trezentos anos depois do seu aparecimento na literatura surgiu a crença de que eram encarnações. Foi muito mais tarde ainda que foram chamados encarnações plenas do Supremo. No caso de Gautama, o Buda, a história é um tanto diferente. Ele foi um dos maiores líderes religiosos que o mundo já viu. Uma grande parte da raça humana ainda tira dele a sua inspiração religiosa. Mas o seu sistema era decididamente oposto às ideias que estão por trás da encarnação. Ter pensado em si mesmo como um deus encarnado teria sido repugnante para ele; e passaram-se pelo menos quinhentos anos depois da sua morte antes que os seus seguidores ousassem associar o seu nome com a doutrina do único Deus vivo. Só com base em tal doutrina era possível a ideia da encarnação. Gautama
+
+{424}
+
+estava morto havia quinhentos anos antes de ser chamado avatara. Assim, toda história indiana de encarnação é um mito.
+
+O hinduísmo filosófico é independente da história: não importa quando ou por quem as ideias foram primeiro expressas, elas conservam o seu valor intrínseco. Os hindus estão vivamente conscientes desse fato, e muitas vezes se referem a ele. Mas o princípio não se aplica à crença em encarnações: o próprio cerne da doutrina é o aparecimento de Deus na história humana. Como vimos, o poder que a doutrina exerce sobre o coração hindu brota da crença de que, em certos tempos definidos, Deus nasceu, viveu e morreu como homem na Índia.
+
+Por isso, visto que cada uma das encarnações hindus é inteiramente mítica, a doutrina está morrendo, e inevitavelmente desaparecerá. As mudanças por que passou na mente instruída durante o último meio século são sintomas da sua condição moribunda.
+
+Nem pode o hindu patriota desejar que a doutrina sobreviva. Não pode desejar que os pobres do povo sejam alimentados com mitologia. Uma nação indiana forte jamais poderá ser criada com tal dieta.
+
+C. Foi o espírito do Ocidente que operou essas mudanças na doutrina da encarnação. Duas formas da influência ocidental foram especialmente ativas nesta parte do hinduísmo. Primeiro, o senso da história apoderou-se dos homens mais cultos, e levou-os a estudar franca e abertamente o crescimento do hinduísmo. Daí se acharem alguns que confessam que os contos de encarnação são míticos. Mas a maioria nada diz sobre o assunto, ou, como Bankim Chandra Chatterji, procura persuadir-se a si mesma e aos outros de que o homem-deus Krishna é histórico. Segundo, a apresentação do Jesus histórico produziu resultados muito grandes. O seu lugar seguro na história do mundo, as suas reivindicações pessoais, o seu ilimitado interesse pessoal e a firmeza histórica do Novo Testamento mostraram-se muito potentes para despertar a mente hindu.
+
+D. Por outro lado, a aceitação dessas histórias de encarnação por tão vastas multidões do povo da Índia e da Ásia Oriental é tanto mais significativa quando percebemos quão
+
+{425}
+
+sem fundamento elas são. Quão profundo e quão poderoso deve ser o instinto a que essas histórias míticas são uma resposta! O instinto pelo Deus vivo é sem dúvida a mais profunda e a mais insistente de todas as nossas faculdades religiosas naturais; mas, claramente, entre as que vêm em seguida, nenhuma é mais viva nem mais poderosa do que o anseio por Deus manifestado em carne.
+
+E. Mas agora surge a pergunta: se os avataras são todos míticos, que hão de fazer os hindus? Hão de simplesmente deixar cair a doutrina e passar sem ela? O grande lugar que ela ocupou no hinduísmo por mais de dois mil anos mostra quão altamente o espírito religioso hindu aprecia a ideia de DEUS CONOSCO. Abandoná-la seria confessar não só que a mente hindu tomou o mito por história, mas que se enganou seriamente numa das suas principais intuições religiosas. Se não podemos confiar no espírito hindu num grande assunto como este, em que podemos permitir-nos confiar nele?
+
+F. A posição cristã é muito menos cética. O homem que aceita a Jesus como o Filho de Deus encarnado certamente confessa que a mente hindu tomou por história os mitos de Rama e Krishna; mas sustenta que o espírito hindu tinha razão ao procurar Deus manifestado em carne. Não deve ser essa a atitude do verdadeiro patriota indiano? Por lealdade à verdade, ele não pode deixar de confessar que as histórias de encarnação são míticas; mas, se sente alguma confiança nas capacidades espirituais do seu povo, esperará achar na história humana uma real descida divina à vida humana. Assim, Jesus, cujo ensino tão maravilhosamente coroa as ideias do hinduísmo, é necessário para dar estabilidade e realidade à crença hindu em encarnações. Sem ele, ela tem de desaparecer como a trama sem fundamento de uma visão.
+
+G. Mas têm os cristãos algum fundamento racional para pedir ao hindu que aceite a Jesus como o Filho de Deus encarnado? As seguintes linhas de pensamento podem pôr diante do leitor os fundamentos da convicção cristã.
+
+1. Os que melhor conheceram a Jesus declararam que nele haviam visto Deus revelado. O todo do Novo Testamento é
+
+{426}
+
+evidência do que eles pensavam e de quão forte era a sua fé. Eis aqui o que diz do fato um historiador moderno:
+
+> Onde, na história da humanidade, podemos achar algo semelhante a isto: que homens que haviam comido e bebido com o seu Mestre o glorificassem, não só como o revelador de Deus, mas como o Príncipe da vida, como o Redentor e Juiz do mundo, como o poder vivo da sua existência, e que um coro de judeus e gentios, gregos e bárbaros, sábios e ignorantes, junto com eles confessasse imediatamente que da plenitude desse único homem haviam recebido graça sobre graça? [1]
+
+2. Toda a história da influência cristã no mundo prova conclusivamente que a verdade cristã só produz os seus resultados característicos numa comunidade quando Jesus é reconhecido como o Filho de Deus. O unitarismo é uma bela planta, mas é sempre doentia. Os hindus têm uma lição prática diante dos olhos no vigor da Igreja cristã comparado com a fraqueza do Brahma Samaj.
+
+3. Quando nos voltamos para o ensino de Jesus, tal como nos foi transmitido nos Evangelhos por seus discípulos, achamos não só que Jesus se chama a si mesmo o Filho de Deus, mas que o seu ensino, do princípio ao fim, está impregnado de ideias tais como só poderiam ser sustentadas por uma mente que se concebia como possuidora de autoridade divina.
+
+(a) Jesus chama os seus ouvintes à entrega pessoal a ele mesmo, à obediência completa, à confissão pública da sua lealdade a ele, à prontidão para sofrer, ou até morrer, por amor dele:
+
+> Quem ama o pai ou a mãe mais do que a mim não é digno de mim; e quem ama o filho ou a filha mais do que a mim não é digno de mim. E quem não toma a sua cruz e não segue após mim não é digno de mim. Quem achar a sua vida perdê-la-á; e quem perder a sua vida por amor de mim achá-la-á. [2]
+>
+> E por que me chamais Senhor, Senhor, e não fazeis o que eu digo? [3]
+>
+> Portanto, qualquer que me confessar diante dos homens, eu o confessarei diante de meu Pai, que está nos céus. [4]
+
+[1] Harnack, History of Dogma, i. 76.
+
+[2] Mt 10, 37-39. [3] Lucas 6, 46. [4] Mt 10, 32.
+
+{427}
+
+> Bem-aventurados sois vós quando vos injuriarem, e perseguirem, e, mentindo, disserem todo o mal contra vós, por minha causa. [1]
+
+Ele também se apresentou como o exemplo que devemos copiar:
+
+> Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo, e aprendei de mim, que sou manso e humilde de coração, e encontrareis descanso para a vossa alma. [2]
+
+Ora, o que é estranho é que os homens descobriram que, para viver uma vida tal como Jesus nos chama a viver, é necessário não só atender cuidadosamente ao seu ensino, mas entregar-nos a ele como Senhor, precisamente do modo que os textos acima prescrevem. A exigência de Jesus de que lhe demos obediência absoluta é verificada, na experiência cristã, como coisa religiosamente certa. Eis aqui o que diz Harnack:
+
+> O Evangelho só pode ser apreendido e firmemente retido por uma crente entrega de si mesmo à pessoa de Cristo. [3]
+
+James Drummond, um dos principais escritores unitários dos últimos anos, diz:
+
+> Jesus é, para o coração que o ama, «espírito vivificante», alguém que forma a vida interior e a enche de uma energia abundante. [4]
+
+Que está implicado nessa maravilhosa relação espiritual entre Cristo e a alma?
+
+(b) Essa é precisamente a pergunta que o próprio Jesus faz. Ele não nos impõe a sua pessoa, mas torna-se nosso servo e ajudador, fazendo tanto mais por nós quanto mais completamente nos entregamos a ele. Então pergunta a cada um de nós, na quietude do nosso próprio coração, o que perguntou aos seus discípulos:
+
+> E vós, quem dizeis que eu sou? [5]
+
+(c) Quando pela primeira vez travamos conhecimento com Jesus, uma
+
+[1] Mt 5, 11. [2] Mt 11, 28-29.
+
+[3] Dogmengeschichte, iii. 69. Devo esta citação a Mackintosh, Person of Jesus Christ, 347.
+
+[4] Studies in Christian Doctrine, 291. Ver Mackintosh, 340. [5] Mt 16, 15.
+
+{428}
+
+das coisas que mais nos intrigam é o fato de que ele geralmente se chama a si mesmo o Filho do Homem. Um estudo cuidadoso revela que pensava em si mesmo como a cabeça da raça humana, e que se sentia diretamente relacionado com cada homem, mulher e criança.[1] Cria que todo homem precisava dele:
+
+> E bem-aventurado é aquele que se não escandalizar em mim. [2]
+
+Como o Filho do Homem, cria que tinha autoridade na terra para perdoar pecados.[3] Por fim, estava convencido de que, como o Filho do Homem, tinha de morrer pelos homens:
+
+> Porque o Filho do Homem também não veio para ser servido, mas para servir e dar a sua vida em resgate de muitos. [4]
+
+(d) Sentindo tão vivamente que todos os homens precisavam do seu ensino e da sua ajuda, disse que os seus discípulos, a quem confiou a continuação da sua obra, ocupavam uma posição da máxima responsabilidade para com todos os homens; e exortou-os do modo mais solene a cumpri-la:
+
+> Vós sois o sal da terra. [5]
+>
+> Vós sois a luz do mundo. [6]
+>
+> Portanto, ide, ensinai todas as nações. [7]
+
+(e) Visto que Jesus pensava desse modo sobre a sua vida e a sua obra, não nos espantamos de achar que, em relação ao povo judeu, ele se chamou o Messias, e disse que havia vindo para introduzir o Reino de Deus. Quando foi julgado pelo Conselho judaico, o Presidente fez-lhe definidamente a pergunta. Em resposta, ele se declarou o Messias; e, por fim, deixou-se crucificar antes que abandonar a reivindicação.
+
+(f) Em relação a Deus, o Pai, Jesus chamou-se o Filho, e afirmou que só ele podia revelar o Pai:
+
+> Tudo por meu Pai me foi entregue; e ninguém
+
+[1] Mt 25, 40-45. [2] Mt 11, 6. [3] Marcos 2, 10.
+
+[4] Marcos 10, 45. [5] Mt 5, 13. [6] Mt 5, 14.
+
+[7] Mt 28, 19.
+
+{429}
+
+> conhece quem é o Filho, senão o Pai, nem quem é o Pai, senão o Filho e aquele a quem o Filho o quiser revelar. [1]
+
+Estes, na forma mais breve e mais simples, são os fundamentos da convicção cristã de que Jesus é o Filho de Deus encarnado. Não falamos em provar que ele é o Filho. Como todas as coisas mais profundas da religião, este é um assunto de apreensão moral e espiritual, não de demonstração lógica. Jesus vem hoje a todo hindu instruído e diz: «À luz de toda a história do hinduísmo, da história do mundo, do meu ensino, da minha Cruz, da tua própria experiência religiosa, quem dizes tu que eu sou?».
+
+IV. Os parágrafos seguintes pretendem lançar luz sobre a relação em que o Cristo histórico está para com as encarnações míticas da Índia.
+
+Poetas cantaram os avataras, e santos de muitas escolas meditaram sobre eles, até que um retrato comum tomou forma definida e se tornou um ideal nacional; de modo que os traços principais se encontram no Krishna do Gita, no Buda do Saddharma Pundarika, no Rama de Tulsi Das, e até na concepção que Manikka Vachakar tem das frequentes teofanias de Siva.
+
+A. A concepção central da doutrina é esta: que Deus se tornou um homem, nasceu, viveu e morreu como homem. Aqui, como vimos, está o verdadeiro poder de todo o movimento sobre a mente e o coração da Índia e das outras terras que o aceitaram. Há muitas passagens nos livros que dão expressão ao senso de maravilha que a crença cria, e à humilde adoração que ela desperta. Assim, segundo o Gita, quando Krishna mostrou a Arjuna a sua forma transcendente, este irrompeu num hino de louvor adorador, do qual citamos algumas estrofes:
+
+> Salve, salve a Ti! mil vezes salve!
+> Salve a Ti! outra vez, outra vez salve!
+> De poder sem limites, de força sem medida,
+> Tu sustentas tudo: então Tu mesmo és Tudo.
+
+[1] Lucas 10, 22.
+
+{430}
+
+> Se, pensando que eras só amigo, importuno,
+> ó Krishna! ou ó Yadava! ó amigo!
+> clamei, sem saber da Tua majestade,
+> e descuidado na ternura do meu amor;
+> se, gracejando, Te mostrei irreverência,
+> no jogo, no repouso, sentado ou às refeições,
+> a sós, ó Tu sem pecado, ou com os meus amigos,
+> perdoa o meu erro, ó Tu, o Ilimitado.
+>
+> Por isso caio diante de Ti; com o meu corpo
+> adoro como convém; abençoa-me Tu.
+> Como o pai com o filho, como amigo com amigo,
+> como o amante com a amada, suporta-me. [1]
+
+Vemos a influência das mesmas emoções no amor apaixonado dos hindus pelo menino Krishna, e nos inumeráveis ídolos do menininho que engatinha, que se encontram nos lares indianos em todo o país. Assim, Tulsi Das está cheio de reverência maravilhada pela humildade e condescendência de Rama ao nascer homem; e Manikka Vachakar nunca acaba de derramar os seus louvores a Siva pelo amor e pela humilhação de si mesmo nas suas teofanias.
+
+No entanto, no caso de toda encarnação indiana, a humanidade assumida pelo deus é irreal. O seu corpo humano é apenas um disfarce; a sua fraqueza e emoção humanas são simuladas; as suas limitações são apenas fingimento. A glória do Supremo mal se obscurece pela veste lamacenta de carne humana com que, por um momento, o grande Ator se reveste. Para o hindu, qualquer coisa além disso pareceria indigna do Altíssimo. Nunca há a ideia de que o Deus encarnado estivesse confinado às condições humanas ou limitado aos poderes da natureza humana. No Gita, toda a ênfase é posta na divindade de Krishna: ele tem uma forma semelhante à de homem, mas nunca é concebido como verdadeiro homem. É sempre o deus oculto na forma aparentemente humana.
+
+Encontramos as mesmas concepções a respeito de Gautama no Saddharma Pundarika. Tudo o que ele faz é lila, jogo.
+
+[1] xi. 39-44. Tradução da Sra. Besant.
+
+{431}
+
+A sua vinda à terra e a sua passagem ao Nirvana são meros fingimentos: ele permanece todo o tempo em Gridhrakuta. A sua morte é apenas um artifício, um expediente, um engano, necessário para o bem dos homens.
+
+Frases semelhantes são usadas por Manikka Vachakar a respeito de Siva. Todas as suas operações, seja no universo, seja na alma, são apenas jogo, lila. São tipificadas em sua dança. Todas as suas teofanias são ilusão. É constantemente chamado o grande Enganador. Aparece e trabalha como carregador, como cavalariço entre cavalos, e de vários outros modos; mas em cada ocasião é o deus que se diverte: não há labuta humana, nem verdadeira experiência humana.
+
+Os mesmos termos reaparecem em Tulsi Das. Tudo o que Rama faz é jogo. Ele é um ator; é o grande mestre do irreal; usa constantemente o seu poder enganoso, ilusório. Finge sentir dor, tristeza, espanto ou prazer, mas é tudo mera representação:
+
+> Por amor do seu povo fiel, o próprio Deus, nosso senhor Rama, encarnou-se como rei e, para a nossa suprema santificação, viveu por assim dizer a vida de qualquer homem comum. Assim como um ator, no curso da sua representação, assume uma variedade de trajes e exibe diferentes personagens, mas ele mesmo permanece o mesmo; tal, Garuda, é o divertimento de Rama, perplexidade para os demônios, mas deleite para os fiéis. [1]
+
+No caso de Jesus, porém, a verdade é exatamente o contrário. Ele foi verdadeiramente um homem. Não foi ator, nem brincalhão ilusionista. Tudo foi real do princípio ao fim. Nasceu criancinha desamparada, e cresceu em conhecimento à medida que crescia em corpo.[2] Como bebê, não tinha poderes divinos para exibir a uma mãe aterrorizada, como Rama no poema de Tulsi Das.[3] Aos doze anos, conhecia e amava o seu Pai celestial, mas estava sujeito a seus pais.[4] Foi formado como carpinteiro,[5] e labutou na bancada, ganhando o pão para si, para sua mãe e para os outros com o suor do seu rosto. Não se usou nenhum poder divino
+
+[1] Growse, 533. [2] Lucas 2, 40. [3] Growse, 96-97.
+
+[4] Lucas 2, 41-51. [5] Marcos 6, 3.
+
+{432}
+
+para aliviar o seu trabalho. Não foram uns poucos minutos de labuta fingida, como o trabalho de carregador de Siva. Fez jugos e arados e coisas semelhantes até os trinta anos de idade,[1] enobrecendo e santificando assim para o homem todo trabalho manual.
+
+Durante toda a sua vida pública permaneceu um homem real, nosso irmão, vivendo a nossa vida humana comum sob todas as restrições e limitações que nos estreitam e encerram. Não tinha lar,[2] sofreu sede,[3] fome,[4] cansaço.[5] O seu conhecimento era limitado: frequentemente pedia informações, sem nunca fingir ignorância, e pelo menos uma vez disse que não sabia.[6] Foram-lhe dados poderes miraculosos para a sua obra, mas foram sempre usados para ajudar os outros, nunca uma só vez para si mesmo, nem mesmo na fome que se seguiu a um jejum de quarenta dias,[7] nem mesmo nas agonias da crucificação.[8] O nome favorito que dava a si mesmo era «o Filho do Homem». É a glória do Filho do Homem que ele compartilhou toda a labuta, a tristeza e os sofrimentos dos seus irmãos e irmãs da raça humana.[9]
+
+Chegamos aqui ao ponto em que a divergência entre o ideal hindu do encarnado e Cristo é a maior. «Como pode Jesus ser divino, se foi crucificado? Se fosse divino, poderia facilmente ter vencido os seus assassinos. Deus não pode ser derrotado pelo homem.» Desse modo têm argumentado muitos hindus. Os judeus que estavam em volta da Cruz argumentavam do mesmo modo:
+
+> E era a hora terceira, e o crucificaram. E, por cima dele, estava escrita a sua acusação: O REI DOS JUDEUS. E crucificaram com ele dois salteadores, um à sua direita, e outro à esquerda. E os que passavam blasfemavam dele, meneando a cabeça e dizendo: Ah! Tu que derribas o templo e, em três dias, o edificas! Salva-te a ti mesmo e desce da cruz. E da mesma maneira também os principais dos sacerdotes, com os escribas, diziam uns para os outros, zombando: Salvou os outros e não pode salvar-se a si mesmo. O Cristo, o Rei de Israel, desça agora da cruz, para que o vejamos e acreditemos. [10]
+
+[1] Lucas 3, 23. [2] Mt 8, 20. [3] João 4, 7.
+
+[4] Mt 4, 2. [5] João 4, 6. [6] Mt 24, 36. [7] Mt 4, 4.
+
+[8] Mt 27, 39-44. [9] Hb 2, 14-18. [10] Marcos 15, 25-32.
+
+{433}
+
+Mas não é evidente que, se Jesus veio à terra para ser o Salvador, era seu dever salvar os outros, não a si mesmo? O segredo mais íntimo do método de Cristo é este: que ele se entrega a si mesmo em sacrifício próprio para ganhar o pecador de volta para Deus. A Crucificação é apenas a exibição final, diante do mundo inteiro, do que vinha acontecendo na vida de Jesus desde o princípio:
+
+> o Filho do Homem não veio para ser servido, mas para servir e para dar a sua vida em resgate de muitos. [1]
+
+O hindu devoto provavelmente ficará muito pasmado com a ideia de o Encarnado ser verdadeiramente um homem; pois ela está muito longe das concepções hindus. Mas aqui, no mistério central do Verbo feito carne e do Filho unigênito e bem-amado que se entrega a si mesmo na Cruz, está o próprio coração da fé cristã, o próprio manancial da vida cristã.
+
+O instinto religioso indiano adivinhou que Deus se tornaria homem, mas não percebeu as profundezas da humildade e do sacrifício próprio divinos. A ideia principal está certa, mas o seu desenvolvimento em pormenor é um fracasso. Mesmo no seu melhor, a encarnação hindu não é verdadeira encarnação; Deus apenas parece tornar-se homem. Ainda que, por alguns escritores, o corpo humano seja concebido como uma realidade, Deus não se tornou homem, mas apenas aparece dentro de um invólucro humano. Em Cristo, por outro lado, o Filho de Deus realmente se torna homem, compartilha as nossas dores e tristezas, as nossas tentações e dificuldades morais, e vive sob as mesmas condições que nós. Assim, Jesus cumpre o pensamento indiano. Ele é a realização do ideal indiano; mas, neste caso, como em todos os outros, a realidade enviada por Deus é muito melhor e mais maravilhosa do que a imaginação do homem.
+
+B. O caráter do Encarnado é descrito com bastante pormenor em alguns dos livros, e é considerado pelos hindus modernos assunto de importância considerável. Tem dois aspectos.
+
+[1] Mt 20, 28.
+
+{434}
+
+(a) A ideia de que o Encarnado deva ser um exemplo para os homens quase não ocorre na literatura. No entanto, durante muitos séculos o Ramayana de Valmiki tem sido usado como espelho de caráter, sendo Rama considerado o homem e marido ideal, e Sita, a esposa ideal. Feliz é o povo hindu por ter essa obra de literatura. Rama e a sua fiel esposa são, de fato, belos e sadios exemplos da vida hindu. Homens de todas as raças os admirarão de coração. Contudo, seria insensato pensar que provavelmente exercerão alguma séria influência ética sobre o mundo. São bons hindus; e há muito de nobre e útil em seus caracteres; mas não conduzem a vanguarda da vida humana. É também necessário notar que é a parte original do poema, em que Rama e Sita são ainda personagens puramente humanas, que se mostrou frutífera nesse aspecto.
+
+Desde o tempo em que se pensou em Rama e Krishna como a Divindade encarnada, já não há ideia alguma de que a sua vida terrena possa oferecer exemplos morais aos homens. Essa é a razão por que o Gita não diz uma palavra sobre a vida terrena de Krishna além do que está implicado na situação. Se quiséssemos estudar o caráter e o comportamento que lhe são atribuídos na literatura, teríamos de voltar-nos para o Mahabharata e os Puranas; e ali o material é exatamente o oposto de promissor. Felizmente, é-nos poupado o trabalho de tratar dele; pois o Bhagavata Purana, uma das principais autoridades krishnaítas, adverte-nos do modo mais sério que os homens não devem de maneira alguma imitar as ações dos deuses. Tulsi Das concorda plenamente com esse juízo. Ambas as passagens já foram citadas.[1]
+
+Apesar dessa solene advertência, um hindu moderno, despertado à emulação pela atitude cristã para com Cristo, escreveu uma obra chamada The Imitation of Srikrishna. É um livro de textos diários, que consiste em extratos do Gita, do Mahabharata e do mesmíssimo livro que condena tal imitação, o Bhagavata Purana.
+
+[1] Acima, pp. 394-395.
+
+{435}
+
+Para evitar mal-entendidos, podemos assinalar que no Bhagavadgita a ação sem ação do Krishna-Brahman transcendental é apresentada como exemplo de karma-yoga para os homens seguirem. Essa não é, porém, a ação do Encarnado.
+
+(b) Mas o caráter e a vida do Encarnado são em toda parte considerados uma revelação do Brahman incognoscível, quer seja entendido como pessoal, quer como impessoal. Os contornos desse caráter são descritos nos vários livros com bastante unanimidade.
+
+O seu traço mais proeminente é a índole brincalhona: está cheio de jogos, truques e fingimentos. O seu poder ilusório capacita-o a fazer qualquer coisa e a aparecer sob qualquer disfarce. Nunca se sabe o que fará em seguida. Desse modo, toda a antiga mitologia que corria a respeito de Siva, Vishnu, Rama e Krishna antes que surgisse a doutrina das encarnações e das teofanias em forma humana é conservada, e é usada para dar variedade ao caráter e incidente à vida. Em seguida, em importância, vem a sua indiferença. Tem o mesmo sentimento para com toda criatura nascida. É tão bondoso para com o mau como para com o bom. O Gita diz que ele nem ama nem odeia. Embora esteja sempre ativo, a sua atividade não é ação com propósito, mas mero jogo. Por isso está sempre em paz. Até aqui o caráter é precisamente o mesmo que é atribuído ao Atman nos Upanishads.
+
+Mas, onde Deus é concebido como pessoal, aparecem outros traços no caráter do Encarnado. Ele é compassivo para com todos, e está pronto a dar a sua graça aos que lhe mostram devoção. É refúgio, amigo e consolador deles; e está pronto a libertá-los do pecado. Desde o tempo dos poetas-santos tâmeis, diz-se sempre que o Encarnado é um deus de amor. Por isso a declaração do Gita citada acima não se repete. Manikka Vachakar insiste frequentemente na humildade de Siva, e Tulsi Das pensa de modo semelhante a respeito de Rama. Por fim, Manikka fala de Siva como tendo sofrido pelos homens, e Tulsi Das também enfatiza os sofrimentos de Rama.
+
+É um fato muito notável que os traços característicos
+
+{436}
+
+do mais belo ideal moral jamais criado na Índia, a saber, o ideal para os ascetas, de que já tratamos, nunca foram atribuídos ao Encarnado. A renúncia ao mundo, o apagamento de si, a mansidão, a gentileza, o perdão e a resistência eram as marcas do monge, mas não eram considerados característicos do avatara; e a razão é que ele era sempre o divino em disfarce humano, nunca um homem real.
+
+Voltamo-nos agora dessas maravilhosas criações da imaginação religiosa hindu para o caráter do Jesus histórico.
+
+(1) Como ele era verdadeiramente um homem, o seu caráter é genuinamente humano. Observamos o crescimento da sua natureza moral; e reconhecemos nele toda a tensão e a luta que nós mesmos experimentamos. O seu caráter cresceu gradualmente até a madureza. Teve de abrir caminho para cima lutando contra tentações, assim como nós temos de fazer; só que ele nunca cedeu, mas se conservou livre de todo pecado. Dependia do seu Pai como dependem os homens comuns. Isso se torna completamente visível quando estudamos a sua vida de oração. Ele lutou para aprender e fazer a vontade de seu Pai, dominando o coração humano, que tendia a rebelar-se contra a terrível prova por que tinha de passar. Orava noites inteiras, e clamava a seu Pai com lágrimas e poderosas lutas do espírito. Ao combater a tentação e suportar a perseguição, aprendeu a obediência, e conquistou o seu caminho até a perfeição da plena estatura moral.
+
+(2) O fato mais extraordinário acerca do seu caráter é este: que ele, em quem o ideal moral era tão elevado e tão exigente, que conhecia o pecado tão a fundo que o odiava perfeitamente, que exigia o arrependimento e levou tantos a ele, nunca exprime consciência alguma de pecado, nunca mostra o menor vestígio de arrependimento ou confissão. Claramente ele era o mais supremo dos milagres: uma alma sem pecado. Na infância, na juventude e na idade adulta viveu tão perto do seu Pai que foi conservado totalmente puro. É isso, acima de todas as coisas, que o põe à parte dos maiores dos homens. Só ele era totalmente sem mancha. Nele se realizou o ideal moral. Ele é o mais formoso dos filhos dos homens, sim, totalmente desejável. Homens de todas
+
+{437}
+
+as nações reconheceram que o caráter de Jesus é perfeito, que não há diferença entre o seu ensino e a sua vida.
+
+(3) Visto que Jesus, então, viveu à altura do mais alto ideal moral jamais concebido pelo homem, ele é o mais alto exemplo para nós. Nele vemos o que devemos ser. É nosso exemplo religioso, bem como moral; pois, sendo verdadeiro homem, viveu pela oração, pela dependência de Deus e pela adoração, como nós. Os leitores perceberão quão impossível seria formar uma concepção como essa no caso das encarnações do hinduísmo.
+
+(4) Mas, visto que Jesus exibiu em caráter e vida o ideal moral em sua máxima altura, ele foi também a revelação de Deus. Quando dizemos que Deus é ético, queremos dizer que ele mesmo se conforma ao padrão pelo qual nos manda viver; mas nenhuma religião, exceto o judaísmo e o cristianismo, teve a coragem de dizer isso francamente. É a mensagem do Antigo Testamento. Recebe expressão concreta no caráter de Jesus, que, sendo a revelação do Pai, a expressa imagem do Deus justo, é também o exemplo para os homens.
+
+Nele o ideal indiano do encarnado é mais do que cumprido. O esboço do caráter divino dado por escritores hindus é aqui preenchido com uma glória e uma beleza com que eles jamais sonharam. E o que os livros hindus declaram impossível, a saber, que o Encarnado fosse modelo para os homens, foi realmente realizado por Jesus. Ao revelar o Pai, ele se tornou o nosso Exemplo. Os principais pontos de caráter atribuídos ao avatara são nele elevados à glória. Ele viveu na paz dos braços de seu Pai, e procurou levar os homens à mesma paz. A indiferença para com os homens, que é o ideal indiano, é nele elevada àquele amor pela raça humana que foi a mola principal da sua vida. A sua humildade supera de longe tudo o que se conta de Siva. A compaixão mostrou-se em labuta diária pelos doentes e pelos que sofriam. Tulsi Das e Manikka Vachakar fazem os seus heróis suportar sofrimento por amor dos homens; mas nada há em nenhum dos dois poetas que se compare com a Cruz de Cristo.
+
+(5) Mas, por estranho que pareça, Jesus cumpre também o ideal ascético
+
+{438}
+
+indiano. A principal diferença entre ele e o asceta indiano é que ele não buscou o sofrimento nem infligiu dor a si mesmo. Humilhação, desprezo, calúnia, zombaria, vergonha, abandono, traição, fome, sede, dor, tortura, morte: tudo lhe veio no curso do seu esforço diário para servir à humanidade. «Era desprezado e o mais indigno entre os homens, homem de dores, experimentado nos trabalhos.» «Atendei e vede se há dor como a sua dor.» Contudo, toda a mansidão, a gentileza e o perdão estabelecidos como ideal para o monge aparecem de fato real em sua vida diária, produto do amor que o inspirava.
+
+C. O Deus encarnado do hinduísmo e do budismo é um grande mestre.
+
+Esse aspecto do ideal é muito fraco em toda a literatura referente a Rama. No Ramayana de Valmiki ele não é mestre de modo algum; o mesmo é verdade dos tardios Upanishads de Rama; e em Tulsi Das, embora aqui e ali dê conselho religioso, isso mal chega a ser ensino.
+
+O homem-deus Krishna original, do segundo estágio do Mahabharata, também não é mestre: a sua obra era a destruição de monstros. Mas no Gita a situação é muito diferente. Já não se exige do deus que livre a terra de demônios. Surgiu uma nova necessidade: o leigo vaishnava precisa de uma teologia teísta. Por isso Krishna é transformado num guru da escola do Vedanta, e ensina o antigo saber dos Upanishads, com o acréscimo de que ele mesmo é Brahman encarnado. Por isso é chamado «Mestre do Mundo, digno de culto e reverendíssimo».[1] No Saddharma Pundarika, Gautama, transformado num deus encarnado, ensina como realmente ensinou durante a vida, só que a sua mensagem é nova. Foi provavelmente o exemplo de Krishna que levou à ideia de que Siva aparece frequentemente na terra como guru. Manikka Vachakar atribui a sua própria conversão a uma teofania desse tipo.
+
+O Gita tem tido na Índia uma influência extraordinária por
+
+[1] xi. 43.
+
+{439}
+
+pelo menos dezessete séculos, e o Saddharma Pundarika desempenhou um papel quase igualmente grande na China e no Japão. Mas, embora veneremos obras que tocaram tão profundamente o coração dos homens, não podemos lê-las hoje como o ensino de Krishna e Gautama. São irmãs, filhas do mesmo período fecundo, mas os nomes dos grandes homens que as escreveram são inteiramente desconhecidos.
+
+Nos Evangelhos, por outro lado, temos o ensino indubitável de Jesus de Nazaré. Dele veio o cristianismo. Assim no-lo dizem os antigos romanos, e os judeus, bem como os seus próprios seguidores. Da fonte do cristianismo não há mais dúvida do que há quanto à fonte do maometanismo, do budismo ou do sistema de Ramanuja.
+
+Jesus concebe-se a si mesmo como o Mestre do Mundo. Convida todos a vir e aprender dele. Faz as suas ofertas a todos. Os seus discípulos são o sal da terra e a luz do mundo,[1] e o seu Evangelho será pregado em todo o mundo.[2] Não há limites nacionais em seu ensino. Pensa em todos os homens como filhos de Deus, e no amor de Deus como abençoando todos os homens. Quando ele se assentar como Juiz, todas as nações serão reunidas diante dele.[3]
+
+Nos capítulos precedentes deste livro vimos algo do caráter e do poder do ensino de Jesus, a sua espiritualidade, a sua universalidade e o modo maravilhoso como se ajusta às necessidades da Índia moderna e coroa os mais nobres ideais da antiga religião. Como já vimos, o seu ensino distingue-se do ensino de todos os outros líderes religiosos nisto: que ele não estabelece leis pormenorizadas para a nossa direção, mas apenas enuncia os princípios espirituais universais que estão na base da vida e da conduta humanas.[4] Esse é o segredo do fato de que as suas ideias morais e religiosas são aplicáveis em todo país do mundo e a homens em todos os estágios da civilização. Onde quer que uma religião tenha empreendido estabelecer uma lei religiosa pormenorizada, com isso se localizou
+
+[1] Mt 5, 13-14. [2] Mt 26, 13.
+
+[3] Mt 25, 31-32. [4] Ver acima, pp. 58-59.
+
+{440}
+
+a si mesma. Por mais excelentes que tais leis sejam, não podem ser aplicadas ao mundo inteiro. Imagine-se Manu imposto aos esquimós, ou a lei de Moisés dada a uma tribo canibal da África Central. Nada há no ensino de Cristo que prenda a liberdade humana, nada que ofenda as leis da saúde, nada que impeça o simples trato humano. Ele nos dá os grandes princípios, e cada nação fica livre para desenvolver a sua própria prática em harmonia com as mais recentes descobertas da ciência, e de modo que convenha à sua própria história e ao seu ambiente peculiares. O ensino de Cristo é universalmente aplicável, e em toda parte lança os fundamentos da liberdade.
+
+Todo homem pode ver o resultado desses fatos no mundo de hoje. O ensino de Cristo é realmente pregado em todo o mundo. Na verdade, não há raça de homens de alguma importância na terra que não contenha cristãos. A mensagem de Jesus já se provou universal na experiência real.
+
+Embora Jesus trate de princípios universais, as suas palavras são supremas em sua simplicidade. As suas frases são concisas, epigramáticas, inesquecíveis. São extremamente familiares, ricamente ilustradas, parabólicas. A consequência é que o seu ensino é totalmente diferente de qualquer outra obra de literatura no mundo. Está vazado em tal forma que é universalmente compreensível, até por homens mal saídos da barbárie. Essa é a razão por que os Evangelhos podem ser tão prontamente traduzidos para todas as línguas da terra. Quando traduzidos, esses livros não só são inteligíveis aos homens mais simples: conservam o poder do original; são tão poderosos para tocar os corações humanos, tão potentes em produzir arrependimento e fé e santidade, como o próprio original. Onde há em todo o mundo outro livro que mostre essa adaptabilidade e simplicidade universais? Imaginem-se o Gita e o Chhandogya Upanishad traduzidos e postos nas mãos dos canibais da Nova Guiné, dos selvagens da Terra do Fogo, ou mesmo dos párias da Índia! Mas os Evangelhos são realmente conhecidos e prezados por homens dessas raças, homens que por meio de Cristo escaparam
+
+{441}
+
+da selvageria. Pode-se ir ouvi-los ler os Evangelhos nas orações em família. Assim Cristo diariamente se prova, de fato, o Mestre da raça humana.
+
+D. O Encarnado vem para salvar.
+
+No período mais antigo da doutrina, a obra salvadora de Rama e Krishna consiste em matar monstros. Krishna mata Kamsa, o rei assassino, Putana, a ama demoníaca, e Kaliya, o rei-serpente. Rama mata o rei-demônio Ravana. Eram os deuses que precisavam de ajuda contra Ravana: foi como Salvador deles que Vishnu se encarnou como os quatro filhos de Dasaratha.
+
+No Gita temos uma perspectiva muito mais ampla. Krishna é representado dizendo:
+
+> Para salvar os justos, para destruir os malfeitores, para estabelecer a lei, venho a nascer era após era. [1]
+
+Agora ele salva os justos e estabelece o dharma,[2] além de destruir demônios.
+
+No Saddharma Pundarika dá-se outro passo adiante. A destruição é retirada da tarefa do Encarnado. Gautama é representado dizendo:
+
+> Repetidamente nasço no mundo dos viventes. Eu sou o Tathagata, o Senhor, que não tem superior, que aparece neste mundo para salvar. [3]
+
+Há o mesmo ponto de vista em Asvaghosha. Salvar todos os seres, diz-se, é o alvo dos Budas.[4]
+
+Siva, como vimos, não se encarna, mas manifesta-se em forma humana. Nessas teofanias Siva geralmente brota de um linga, ou então toma a forma de um guru saiva; mas pode vir sob qualquer disfarce. Aparece ou para ensinar ou para ajudar os seus devotos em necessidade. Manikka Vachakar diz:
+
+> Assumindo formas diversas, e hábitos diversos, ...
+> Isa, Senhor do touro, para que o mundo fosse salvo,
+> ele e a Senhora, a sua companheira, vieram em graça. [5]
+
+[1] iv. 8. [2] Ver p. 218. [3] S. B. E., xxi. 308; 124.
+
+[4] Suzuki, 98. [5] Pope, 9.
+
+{442}
+
+Tulsi Das inclui muitas coisas na obra de Rama, mas nunca o representa como guru. Eis aqui a sua declaração das razões da encarnação dele:
+
+> Sempre que a virtude decai, e os espíritos maus, crescendo fortes em orgulho, praticam iniquidade que não se pode contar, para confusão dos brâmanes, das vacas, dos deuses e da própria terra, o Senhor compassivo assume alguma nova forma corporal, alivia a aflição dos fiéis; destrói os espíritos maus; reinstala os deuses; mantém o caminho da salvação; e difunde o brilho da sua glória por todo o mundo. Tais são os motivos das encarnações de Rama. [1]
+
+Ele confessa francamente que Rama não foi Salvador dos homens quando esteve na terra; mas declara que «o seu nome» salvou milhões:
+
+> O próprio Rama redimiu apenas uma mulher, a esposa do asceta;[2] mas o seu nome corrigiu os erros de milhões de pecadores. [3]
+
+Esses dois últimos escritores introduzem também o comovente pensamento do sofrimento vicário. Manikka Vachakar diz:
+
+> Tu me fizeste teu; comeste o veneno ardente, compadecido das pobres almas;
+> para que eu provasse a tua ambrosia, eu, o mais vil! [4]
+
+Tulsi Das:
+
+> Pelo amor que tinha aos seus seguidores, Rama tomou a forma de um homem e, suportando ele mesmo a miséria, assegurou a felicidade deles. [5]
+
+É muito notável como a rude ideia original de uma encarnação, empreendida para livrar os deuses de um demônio quase onipotente, foi gradualmente purificada no curso dos séculos. O avanço no Gita é muito grande, mas o pensamento mais alto de todos é o sofrimento vicário ensinado pelos santos tâmeis e hindus.
+
+Dessas imaginações fascinantes voltamo-nos para a vida real de Jesus. Neste ponto, a coisa mais significativa que devemos notar é que toda a sua vida pública foi uma só peça contínua de atividade salvadora.
+
+Ele foi o primeiro mestre religioso a assumir uma atitude
+
+[1] Growse, 63. [2] A saber, Ahalya. Ver p. 298.
+
+[3] Ib. 16. [4] Pope, 102. [5] Growse, 16.
+
+{443}
+
+sadia para com o corpo humano. Conhecia muito bem o valor da alma:
+
+> Pois que aproveitaria ao homem ganhar todo o mundo e perder a sua alma? [1]
+
+Contudo, reconheceu o lugar do corpo, como faz todo o pensamento moderno, e deixou-nos o seu exemplo de cuidado amoroso por ele. Gastou muito tempo e energia em curar o corpo. Tudo o que a ciência moderna tem a dizer sobre a importância de atender ao nosso bem-estar físico está de acordo com o espírito de Jesus. Tudo o que podemos fazer para levar auxílio médico aos doentes, para introduzir o saneamento nas aldeias indianas, para destruir os germes das doenças e para transformar condições insalubres, e todos os nossos planos de exercício físico sadio, de jogos ao ar livre, de instrução física e ginástica, estão completamente de acordo com o seu ensino e a sua prática. A Índia precisa aprender a cuidar do corpo.
+
+Ele procurou salvar a sociedade humana, tornar o trato social feliz, sadio, puro e livre. Tendo coração de irmão para com todo filho de Adão, foi o mais sociável e o mais hospitaleiro dos homens. Não queria que o povo passasse fome, nem que falhasse uma ocasião festiva. Essa é a razão por que estendeu a sua mesa sobre a rica relva verde de Betsaida para mais de cinco mil convidados. Conhecia bem a profunda influência exercida sobre o caráter por todo aspecto da vida social; e, por isso, desejava enchê-la do seu próprio espírito de amor. Desejava moldar a sociedade, além da religião. Também usava tais ocasiões para ganhar os corações dos que o cercavam, a fim de atraí-los a seu Pai.
+
+Um dos principais alvos que Jesus tinha em vista em sua vida social era a derrubada das barreiras sociais, o estabelecimento real, na prática, da nova ideia social de que um homem pode honrosamente comer e beber com homens de toda raça e de toda condição social. Quão completamente nova, quão explosivamente revolucionária era então essa ideia, sabe-o todo estudioso da antiguidade e da
+
+[1] (O texto desta nota falta na digitalização; cf. Marcos 8, 36.)
+
+{444}
+
+Índia. Jesus estava pronto a sentar-se e comer com qualquer pessoa. Jantava com homens ricos pertencentes à mais estrita seita judaica, os fariseus; jantava com os que eram considerados irremediavelmente fora dos limites da sociedade respeitável ou religiosa.
+
+Mas Jesus vai ainda mais longe. Para ele a sociedade humana é coisa mística, divina, de influência incalculável; o nosso pão de cada dia vem da mão de nosso Pai; o alimento comido em comum, seja numa refeição de família, seja em alguma reunião maior, deve ligar-nos uns aos outros, bem como ao grande Provedor: a sua significação é inesgotável. Por isso escolheu a última refeição que teve com os seus discípulos para ser o Memorial do seu próprio Amor na morte, e para tornar-se o elemento central e mais precioso do culto cristão.
+
+Mas Jesus veio ao mundo para salvar os homens do pecado; e, portanto, a principal labuta da sua vida foi o ensino, e o maior dos seus atos foi a sua morte redentora. Manikka Vachakar e Tulsi Das perceberam que o Encarnado, em sua compaixão e amor, sofreria por amor dos homens: Jesus cumpriu o pensamento deles na Cruz do Calvário. Todo estudioso dos Evangelhos percebe que, em sua morte, Jesus deu a sua vida deliberadamente, voluntariamente, em plena obediência à vontade de seu Pai, percebendo que a Cruz era necessária para assegurar a nossa emancipação das cadeias do pecado. O seu sangue era o único resgate possível. Foi derramado por nós. Ele morreu no madeiro, firmemente atado ao poste do sacrifício, a vítima morta por nossas transgressões. Grande Sumo Sacerdote da raça humana, ofereceu-se a si mesmo, ao mesmo tempo Sumo Sacerdote e Sacrifício, para que nós, redimidos por sua morte, compartilhássemos a sua vida aqui e no além. Enquanto pendia da Cruz, os seus inimigos disseram em zombaria: «Salvou os outros e não pode salvar-se a si mesmo», sem perceber que o seu sarcasmo era o mais alto louvor possível, que, sem o saber nem o pretender, o haviam assinalado, de uma vez para sempre, como o Verdadeiro Salvador.
+
+## Capítulo XI. § V
+
+{457}
+
+V. Já vimos como Cristo oferece o cumprimento de cada uma das mais altas aspirações e alvos do hinduísmo.
+
+{458}
+
+Uma pequena reflexão sobre o material contido neste capítulo mostrará que toda linha de luz que é visível nas partes mais grosseiras da religião reaparece nele, posta em instituições sadias e culto espiritual. Todo motivo verdadeiro que no hinduísmo achou expressão em práticas impuras, aviltantes ou indignas acha nele o mais pleno exercício no trabalho pelos oprimidos, pelos ignorantes, pelos enfermos e pelos pecadores. Nele se concentra todo raio de luz que brilha no hinduísmo. Ele é a Coroa da fé da Índia.
