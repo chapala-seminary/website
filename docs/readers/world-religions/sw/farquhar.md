@@ -151,7 +151,7 @@ hewa iliyo adui sana kwa imani ya zamani. Elimu ya kisasa hutenda kwa nguvu isiy
 
 > India ina mamia ya vijana wanaume na wanawake walio wanyofu kweli na wenye hamu ya juu, walio huru na doa lote la tamaa na mambo ya kidunia, lakini hawana manufaa kabisa kwa kusudi lolote ambalo mtu aweza kulithamini. Wameanzisha nyumba za watawa katika pembe za mbali milimani ili kumtambua Brahman. Badala ya kuustahimili mzigo na joto la mchana pamoja na watu wenzao, wanakusudia kufikia hatua ya juu ya kuangaziwa kwa kufanya kila aina ya mikao ya siri na mbinu nyingine za kuchekesha za ibada ghafi ya siri. [...]
 
-> “Samadhi” au kuzimia huhesabiwa kuwa kilele cha maendeleo ya kiroho! Ni ajabu jinsi gani kwamba uwezo wa kuzirai uhesabiwe kuwa alama ya hekima! Ni rahisi sana kupoteza fahamu ikiwa mtu ana hisia kali na akili dhaifu. Ndiyo maana mabibi huzirai mara nyingi hivyo kwa uchokozi mdogo kabisa. Lakini katika India samadhi ni hatua ya nane ya yoga, ambayo “paramahansa” tu wanaweza kuifikia. Hii ndiyo miungu yako, Ee Israeli! Kuitazama hali isiyo ya kawaida ya kisaikolojia iliyozalishwa kwa njia za bandia kuwa ishara ya kuangaziwa kulikuwa ni upumbavu uliowekwa akiba kwa wanafalsafa wa Kihindi.
+> “Samadhi” au kuzimia huhesabiwa kuwa kilele cha maendeleo ya kiroho! Ni ajabu jinsi gani kwamba uwezo wa kuzirai uhesabiwe kuwa alama ya hekima! Ni rahisi sana kupoteza fahamu ikiwa mtu ana hisia kali na akili dhaifu. Ndiyo maana mabibi huzirai mara nyingi hivyo kwa uchokozi mdogo kabisa. Lakini katika India samadhi ni hatua ya nane ya yoga, ambayo “paramahansa” tu wanaweza kuifikia. Hiyo ndiyo miungu yako, Ee Israeli! Kuitazama hali isiyo ya kawaida ya kisaikolojia iliyozalishwa kwa njia za bandia kuwa ishara ya kuangaziwa kulikuwa ni upumbavu uliowekwa akiba kwa wanafalsafa wa Kihindi.
 
 Aina hii ya maandishi si jambo lisilo la kawaida kamwe leo katika uandishi wa habari wa India. Yafuatayo yalitokea kama makala kuu katika safu za Bengalee, gazeti kuu la Kihindu huko Calcutta, ambalo mhariri wake ni Bw. Surendranath Bannerjea, mzalendo mashuhuri: [1]
 
@@ -239,7 +239,7 @@ Lakini kuhani mkuu akasema,
 
 Kwa hiyo walimtia mikononi mwa Warumi na kumfanya asulubiwe. Paulo na Sila walipohubiri katika koloni la Kirumi la Filipi huko Makedonia, waliletwa mbele ya mahakimu wa mji, na waliyoyasema washitaki wao yalikuwa,
 
-> Watu hawa wanachafua sana mji wetu, nao ni Wayahudi; tena wanatangaza habari ya desturi zisizokuwa halali kwetu kuzipokea wala kuzifuata, kwa kuwa sisi ni Warumi. [2]
+> Watu hawa wanachafua sana mji wetu, nao ni Wayahudi; tena wanatangaza habari ya desturi zisizokuwa halali kwetu kuzipokea wala kuzifuata, kwa kuwa sisi tu Warumi. [2]
 
 Wenye mamlaka wa Milki ya Kirumi waliihesabu dini hiyo kuwa adui sana kwa desturi na sheria zilizoiratibu jamii iliyostaarabika hata wakaufanya ukiri wenyewe wa Ukristo kuwa kosa la jinai; machoni pa sheria ya Kirumi Wakristo walisimama daraja moja na wanyang'anyi; na mara kwa mara katika karne tatu za kwanza mateso makali yalilipuka ambamo maelfu yasiyohesabika ya wanaume na wanawake walipata kifo kwa ajili ya imani yao.
 
@@ -277,7 +277,7 @@ Hata hivyo tarehe 25 Februari, 1912, Serikali ya Japani ilifanya Mkutano huko To
 
 Ni wazi kwamba Serikali ya Japani ilikuwa imejifunza somo katika mwendo wa miaka hii arobaini.
 
-5. Uasi wa Mabondia, ambao ndani yake wamisionari wengi na maelfu mengi ya Wakristo waliuawa kama adui za maisha ya taifa, ulitokea mwaka 1900. Hata hivyo Sun Yat Sen, kiongozi wa Mapinduzi yaliyoifanya China kuwa Jamhuri, ni Mkristo; wengi wa viongozi mashuhuri zaidi wa kizalendo ni Wakristo; Yuan Shi Kai, Rais wa Jamhuri, ni rafiki binafsi wa wamisionari, na alikuwa na binti wa mmisionari kuwaelimisha watoto wake; na tarehe 17 (?) ya Aprili iliyopita Serikali ya China iliomba kwamba sala itolewe kwa ajili ya China katika makanisa yote ya Kikristo katika Milki yote.
+5. Uasi wa Mabondia, ambao ndani yake wamisionari wengi na maelfu mengi ya Wakristo waliuawa kama adui za maisha ya taifa, ulitokea mwaka 1900. Hata hivyo Sun Yat Sen, kiongozi wa Mapinduzi yaliyoifanya China kuwa Jamhuri, ni Mkristo; wengi wa viongozi mashuhuri zaidi wa kizalendo ni Wakristo; Yuan Shi Kai, Rais wa Jamhuri, ni rafiki binafsi wa wamisionari, na alikuwa na binti wa mmisionari kuwaelimisha watoto wake; na tarehe 17 ya Aprili iliyopita Serikali ya China iliomba kwamba sala itolewe kwa ajili ya China katika makanisa yote ya Kikristo katika Milki yote.
 
 6. Hata katika India leo tunaamini tabia halisi ya dini hiyo inazidi kuwa wazi. Ni kweli kabisa kwamba
 
@@ -311,7 +311,7 @@ Yesu huja kwa kila mtu mmoja mmoja, akisema,
 
 Kisha anaeleza kile kilichomo katika mwaliko huu:
 
-> Mtu ye yote akitaka kunifuata, na ajikane mwenyewe, ajitwike msalaba wake, anifuate. [1]
+> Mtu ye yote akitaka kunifuata, na ajikane mwenyewe, ajitwike na msalaba wake, anifuate. [1]
 
 Tendo hili zito kabisa, ambalo ndani yake mtu hujikana mwenyewe na kumkubali Kristo kuwa Bwana wa maisha yake, kwa lazima lahusisha kuyaacha maisha ya kidunia, na pia kuikana dini nyingine yoyote ambayo huenda amekuwa akiishi kwayo. Ikiwa yeye ni mfuasi wa mojawapo ya imani kuu za zamani za kitaifa, dai hili kwa kawaida huonekana kwake kuwa jambo lisilo la busara kabisa. Dini ya kitaifa ina wingi wa mawazo, desturi, na namna za maisha za kitaifa zinazohusiana nayo. Dini na uzalendo vimesukwa pamoja ndani yake. Katika mengi ya mataifa ya kale, mtu ambaye hakuitambua miungu ya taifa alihesabiwa kuwa raia mbaya. Hilo lilikuwa mojawapo ya mashtaka dhidi ya Sokrate. Hivyo kwa watu waliofundishwa katika imani ya namna hiyo Kristo bila kuepukika huonekana kuwa adui si wa dini ya taifa tu bali pia wa maisha ya taifa.
 
@@ -327,11 +327,11 @@ Wazo la Kikristo, kwamba mtu mmoja mmoja aikane dini yake ya zamani ya kitaifa, 
 
 Kristo anadai badiliko zito kwa kila mtu atafutaye kumfuata: “Tubu dhambi zako; yaweke kando maisha yako ya zamani; jikane mwenyewe; jitoe Kwangu; na uzifie shauku na tamaa zako zote za zamani.” Ni kwa njia ya kifo tu Kristo anatuahidi uzima. Tamko lile kuu,
 
-> Mtu ye yote akitaka kunifuata, na ajikane mwenyewe, ajitwike msalaba wake, anifuate, [1]
+> Mtu ye yote akitaka kunifuata, na ajikane mwenyewe, ajitwike na msalaba wake, anifuate, [1]
 
 mara moja linafuatwa na sentensi ya kueleza,
 
-> Kwa kuwa mtu atakaye kuiokoa nafsi yake, ataipoteza, na mtu atakayeipoteza nafsi yake kwa ajili yangu na kwa ajili ya Injili, huyu ataisalimisha. [2]
+> Kwa kuwa mtu atakaye kuiponya nafsi yake, ataiangamiza, na mtu atakayeiangamiza nafsi yake kwa ajili yangu na kwa ajili ya Injili, huyu ataisalimisha. [2]
 
 Huu ndio msimamo wa daima wa Kristo kwa mtu mmoja mmoja: uzima wa milele huchipuka kupitia kifo cha nafsi ya zamani.
 
@@ -707,7 +707,7 @@ ushahidi wa kile walichokifikiri na jinsi imani yao ilivyokuwa na nguvu. Hiki nd
 
 {427}
 
-> Heri ninyi watu watakapowashutumu, na kuwaudhi na kuwanenea kila neno baya kwa uongo, kwa ajili yangu. [1]
+> Heri ninyi watakapowashutumu na kuwaudhi na kuwanenea kila neno baya kwa uongo, kwa ajili yangu. [1]
 
 Pia alijiweka mbele kuwa kielelezo tunachopaswa kukiiga:
 
@@ -767,7 +767,7 @@ Kama Mwana wa Adamu, aliamini kwamba alikuwa na mamlaka duniani ya kusamehe dham
 
 {429}
 
-> amjuaye Mwana ni nani, ila Baba; wala amjuaye Baba ni nani, ila Mwana, na ye yote ambaye Mwana apenda kumfunulia. [1]
+> amjuaye Mwana ila Baba; wala hakuna amjuaye Baba ila Mwana, na ye yote ambaye Mwana apenda kumfunulia. [1]
 
 Hii, kwa namna fupi kabisa na rahisi kabisa, ndiyo misingi ya usadikisho wa Kikristo kwamba Yesu ni Mwana wa Mungu aliyefanyika mwili. Hatuzungumzi juu ya kuthibitisha kwamba Yeye ni Mwana. Kama mambo yote ya kina kabisa ya dini, hili ni jambo la utambuzi wa kimaadili na wa kiroho, si la uthibitisho wa kimantiki. Yesu huja kwa kila Mhindu aliyesoma leo, na kusema, “Katika nuru ya historia yote ya Uhindu, ya historia ya ulimwengu, ya mafundisho yangu, ya Msalaba wangu, ya uzoefu wako mwenyewe wa kidini, wewe waninena mimi kuwa ni nani?”
 
@@ -833,7 +833,7 @@ Katika maisha yake yote ya hadharani alibaki mwanadamu halisi, ndugu yetu, akiis
 
 Hapa tunafika mahali ambapo tofauti kati ya kielelezo cha Kihindu cha umwilisho na Kristo iko katika ukubwa wake wa mwisho. “Yesu awezaje kuwa wa kimungu, kwa kuwa alisulubiwa? Kama angekuwa wa kimungu, angeweza kwa urahisi kuwashinda wauaji wake. Mungu hawezi kushindwa na mwanadamu.” Kwa namna hiyo Wahindu wengi wametoa hoja. Wayahudi waliosimama kuuzunguka Msalaba walitoa hoja vivyo hivyo:
 
-> Basi ilikuwa saa tatu, nao wakamsulibisha. Palikuwa na anwani ya mashitaka yake iliyoandikwa juu, MFALME WA WAYAHUDI. Na pamoja naye walisulibisha wanyang'anyi wawili, mmoja mkono wake wa kuume, na mmoja mkono wake wa kushoto. Nao waliokuwa wakipita njiani wakamtukana, wakitikisa-tikisa vichwa vyao, wakisema, Ahaa! Ewe mwenye kulivunja hekalu na kulijenga katika siku tatu, jiponye nafsi yako, ushuke msalabani. Kadhalika na wakuu wa makuhani wakamdhihaki wao kwa wao, pamoja na waandishi, wakisema, Aliponya wengine; hawezi kujiponya mwenyewe. Kristo, mfalme wa Israeli, na ashuke sasa msalabani tupate kuona na kuamini. [10]
+> Basi ilikuwa saa tatu, nao wakamsulibisha. Palikuwa na anwani ya mashitaka yake iliyoandikwa juu, MFALME WA WAYAHUDI. Na pamoja naye walisulibisha wanyang'anyi wawili, mmoja mkono wake wa kuume, na mmoja mkono wake wa kushoto. Nao waliokuwa wakipita njiani wakamtukana, wakitikisa-tikisa vichwa, wakisema, Ahaa! Wewe mwenye kulivunja hekalu na kulijenga katika siku tatu, jiponye nafsi yako, ushuke msalabani. Kadhalika na wakuu wa makuhani wakamdhihaki wao kwa wao, pamoja na waandishi, wakisema, Aliponya wengine; hawezi kujiponya mwenyewe. Kristo, mfalme wa Israeli, na ashuke sasa msalabani tupate kuona na kuamini. [10]
 
 [1] Luka 3, 23. [2] Mt. 8, 20. [3] Yohana 4, 7.
 
