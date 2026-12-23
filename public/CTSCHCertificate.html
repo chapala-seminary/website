@@ -405,7 +405,12 @@ img.cts-sig{max-height:50px;width:auto;max-width:92%;display:block;margin:2px au
         alert(document.body.dataset.pageLang==='fr'?'Veuillez saisir votre nom.':isEs?'Por favor ingrese su nombre.':'Please enter your name.');
         return;
       }
-      localStorage.setItem('cts_student', JSON.stringify({ name: v }));
+      // add the name to the record as it is now; never put a bare name in its place
+      let rec = {};
+      try { rec = JSON.parse(localStorage.getItem('cts_student') || '{}'); } catch(e) {}
+      if (!rec || typeof rec !== 'object') rec = {};
+      rec.name = v;
+      localStorage.setItem('cts_student', JSON.stringify(rec));
       showCertificate(v);
     }
     document.getElementById('save-name-btn').addEventListener('click', saveName);
