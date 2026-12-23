@@ -1,0 +1,466 @@
+# La couronne de l’hindouisme — Extraits de l’introduction et des chapitres V, X et XI
+
+*Source : J. N. Farquhar, The Crown of Hinduism (Oxford University Press, 1913), introduction, §§ III–IV (p. 26–65) ; chapitre V, §§ I–III (p. 211–218) ; chapitre X, §§ III–IV (p. 421–444) ; chapitre XI, § V (p. 457–458). Texte anglais tiré de la numérisation de l’Internet Archive "thecrownofhindui00farquoft" (reconnaissance optique de caractères corrigée à la main). Traduction du STC, 2026. Les marques {n} indiquent la page imprimée du livre. Les notes de Farquhar se trouvent à la fin de la page où elles apparaissent et gardent leur numérotation par page.*
+
+## Introduction
+
+{26}
+
+III. La position que le chrétien moderne et réfléchi prend à l’égard des autres religions peut s’exprimer sous les quatre chefs suivants.
+
+A. Il y a une certaine unité profonde dans toutes les religions, comme il y en a une dans les manifestations de toute autre fonction humaine. Le cœur et l’esprit de l’homme sont partout les mêmes. Il y a donc quelque chose qui relie la religion la plus basse à la plus haute. Il y a des lueurs, des suggestions de vérité, dans la croyance la plus dégradée. Il y a une identité qui persiste à travers les innombrables formes que prend la religion.
+
+De plus, chaque religion a eu de la valeur pour les hommes qui l’ont professée. Toute religion a donné à ses fidèles au moins l’idée du devoir et de la communauté, et d’ordinaire aussi l’idée de Dieu et du culte. Il n’y a jamais eu de religion qui n’ait élevé les hommes, qui ne les ait rapprochés de Dieu.
+
+Pourtant, même cela n’exprime pas toute la vérité. La religion d’un sauvage est ce qu’il connaît de plus haut, si grossière qu’elle puisse être. Dans ses activités, son âme atteint son exercice le plus élevé. Nous devons donc reconnaître qu’à travers sa religion grossière, le sauvage peut atteindre Dieu :
+
+> Que les mains sauvages et impuissantes,
+> Tâtonnant en aveugles dans les ténèbres,
+> Touchent dans ces ténèbres la main droite de Dieu,
+> Et sont relevées et fortifiées.
+
+Comme l’auteur entendit un jour un homme de bien le dire dans une réunion publique : « La religion doit être une chose très simple aux yeux de Dieu ; autrement les simples gens du monde n’auraient aucune chance ! » Nous devons croire qu’il est possible à tout être humain, quelles que soient ses circonstances, de trouver son chemin vers Dieu, s’il se sert vraiment de toute la lumière qu’il a.
+
+{27}
+
+Autrement, la relation de Père et d’enfant n’existe pas dans son cas. Le fondement même du christianisme exige donc cette reconnaissance. Notre foi en Christ mène à la même vérité ; car nous tenons qu’Il est
+
+> la véritable lumière, qui […] éclaire tout homme ; [1]
+
+et nous croyons que, même dans les esprits sauvages, Dieu
+
+> n’a cessé de rendre témoignage de ce qu’il est ; [2]
+
+et que les hommes les plus bas
+
+> montrent que l’œuvre de la loi est écrite dans leurs cœurs. [3]
+
+Ainsi, à travers la religion la plus grossière, il y a un chemin vers Dieu.
+
+Le christianisme reconnaît franchement qu’un homme peut être agréable à Dieu dans n’importe quelle religion. Pierre l’affirme dans le langage le plus clair possible :
+
+> En vérité, je reconnais que Dieu ne fait point acception de personnes, mais qu’en toute nation celui qui le craint et qui pratique la justice lui est agréable. [4]
+
+L’échelle de la terre au ciel est là pour le sauvage le plus bas aussi bien que pour Jacob et pour l’homme moderne.
+
+B. La condition à laquelle un homme atteint Dieu est la sincérité entière, le mouvement de toute son âme vers la lumière, la franche acceptation de la vérité dans son cœur, l’obéissance droite à ce qu’il connaît de plus haut. C’est cette attitude de l’âme qui l’ouvre aux influences célestes, qui rend possible à notre Père d’entrer en communion personnelle avec Son enfant. Sans cette attitude, il ne peut y avoir nulle part de vraie religion. Au-delà de cela, aucun homme ne peut aller, si étroites ou si vastes que puissent être sa connaissance, son expérience et ses occasions. Cette loi s’applique donc aux hommes de toute religion.
+
+Prenez le cas d’un sauvage qui a vécu une vie fidèle, selon sa lumière, dans une grossière religion cannibale. Il entend prêcher le mahométisme, sent le
+
+[1] Jean 1, 9. [2] Actes 14, 17. [3] Romains 2, 15.
+
+[4] Actes 10, 34, 35. Cf. aussi les paroles de Paul, Rom. 10, 12.
+
+{28}
+
+caractère raisonnable du monothéisme, la pression de la doctrine du jugement sur sa conscience, la haute valeur morale de l’éthique de l’islam. Mais, pour diverses raisons, il continue son ancienne vie et la pratique du cannibalisme. Quel est le résultat inévitable ? La religion par laquelle il recevait autrefois du secours ne lui est plus d’aucune utilité. Il a vu la vérité et a refusé de lui obéir. Il n’est plus un homme religieux.
+
+De même, quand un polythéiste, entrant en contact avec le christianisme, reconnaît la folie de l’idolâtrie, et sent que la croix et l’amour du Christ sont exactement ce dont il a besoin pour la transformation de son âme et de sa vie souillées par le péché ; s’il manque de confesser Christ publiquement ; s’il recule devant l’idée d’agir selon cette révélation de vérité religieuse dans sa vie intérieure ; s’il continue de se prosterner devant des idoles ; son ancienne foi, si précieuse qu’elle ait pu être autrefois pour lui, ne pourra jamais plus lui être une porte vers la communion avec Dieu ; car il a tourné le dos à ce qu’il y a de plus haut, et a fait le grand refus.
+
+C. Les chrétiens reconnaissent pleinement la grande et bonne œuvre qui a été accomplie par chacune des grandes religions. Nous reconnaissons avec joie qu’en elles bien des saints ont été formés, des milliers de foyers ont été purifiés et élevés, et des multitudes d’hommes et de femmes ont trouvé Dieu. Nous nous réjouissons de l’expérience religieuse vraie et féconde de ces hommes de bien. Nous reconnaissons aussi que, dans chacune de ces religions, des hommes et des femmes sont encore formés à la bonté et rapprochés de Dieu. Ce sont là les faits sur lesquels insistent des gens d’Europe et d’Amérique, et des non-chrétiens instruits, quand ils demandent que les missionnaires cessent de faire des convertis au christianisme. Nous les reconnaissons et nous en remercions Dieu.
+
+Nous allons encore plus loin : nous confessons avec joie que ces grands et bons résultats prouvent la présence de la vérité dans chacun de ces systèmes :
+
+> Vous les reconnaîtrez à leurs fruits. Cueille-t-on des raisins sur des épines, ou des figues sur des chardons ? [1]
+
+[1] Matt. 7, 16.
+
+{29}
+
+Quand, cependant, certains de nos amis font un pas de plus et disent : « Ainsi, toutes ces religions sont vraies », nous nous arrêtons, et leur demandons de dire plus précisément ce qu’ils entendent. Veulent-ils dire que chacune est vraie en partie, ou que chacune est entièrement vraie ? que chacune contient une somme considérable de vérité, ou que chacune est la vérité même de Dieu ? Il est clair que ce ne peut être que le premier sens ; car ces grandes religions se contredisent très sérieusement sur bien des points. Nous sommes donc complètement d’accord avec nos amis quand ils disent : « Toutes ces religions sont bonnes et utiles parce que chacune contient beaucoup de vérité. »
+
+D. Il est maintenant nécessaire de jeter un regard sur les points où les grandes religions se contredisent ; et, afin de rendre notre exposé aussi clair que possible, nous nous bornerons au grand groupe de quatre : l’hindouisme, le bouddhisme, le christianisme, le mahométisme. Celles-ci fourniront bien assez de matériaux et d’exemples. L’hindouisme enseigne que toute âme naît et meurt bien des fois ; le christianisme dit :
+
+> Il est réservé aux hommes de mourir une seule fois, après quoi vient le jugement. [1]
+
+Le bouddhisme est d’accord avec l’hindouisme sur ce point, mais condamne la littérature, les prêtres et le sacrifice hindous, et présente le Bouddha comme le maître omniscient et infaillible de tous les hommes. Le christianisme enseigne que Dieu est le Père des hommes, que Son Fils s’est incarné pour révéler le Père et mourir pour les péchés du monde, qu’Il est l’idéal pour tous les hommes, et que Son enseignement moral et spirituel est nécessaire à tous les hommes. Le mahométisme, d’accord avec le christianisme sur le fait que les hommes naissent et meurent une seule fois, nie toutes les affirmations du christianisme, et proclame Mahomet comme le dernier et le plus grand des prophètes, et le Coran comme la parole éternelle de Dieu. Ces oppositions et ces contradictions sont aussi abruptes et aussi nettes qu’elles peuvent l’être, et il y en a bien d’autres, tout aussi tranchées et irréconciliables. Les différences entre les grandes religions ne sont nullement petites.
+
+[1] Héb. 9, 27.
+
+{30}
+
+Plaçons maintenant à côté de ces faits la thèse selon laquelle les grandes religions sont toutes si nobles et si grandes que nous ne devrions pas faire entre elles d’odieuses distinctions, mais devrions les reconnaître comme une troupe de sœurs. Il est clair que cette thèse ne peut se soutenir que si les différences entre les religions sont négligeables. Elles peuvent être regardées comme négligeables de différents points de vue. L’athée et l’agnostique, reconnaissant la valeur de l’enseignement moral des divers systèmes, écartent les différences entre eux comme autant de mythologie. Plus d’un homme humble dit : « Je crois que ma propre religion est vraie ; mais je reconnais qu’un Hindou ou un mahométan sent de la même manière ; et je pense donc qu’il vaut mieux ne pas me mêler de questions que je ne puis trancher, quand il y a tant de bien dans chaque système » ; quelques-uns plaident pour la paix, pour la raison que l’esprit intérieur de toutes les grandes religions est le même ; tandis que plus d’un étudiant moderne est porté à dire : « Je ne peux pas voir dans l’autre monde : je ne connais pas la vérité sur les grands sujets de la nature et du caractère de Dieu, de la venue des hommes à la naissance, et de leur destinée après la mort. Pourquoi dogmatiserions-nous ? Que chaque religion fasse tout le bien qu’elle peut. Nous les étudierons toutes et nous sympathiserons avec toutes. » Le point de vue varie ; mais, quel qu’il soit, la demande que nous reconnaissions ces religions comme égales, et que nous ne cherchions pas à faire des convertis, repose sur l’idée que les différences sont négligeables.
+
+Or il n’y a ici qu’un seul point que le chrétien conteste. Il reconnaît pleinement, comme nous l’avons déjà vu, que les grandes religions sont d’une extrême valeur en comparaison des croyances inférieures, que chacune contient beaucoup de vérité, et que chacune produit des résultats précieux : jusque-là, nous sommes tous d’accord. Le chrétien va simplement un pas plus loin que les autres. Il dit que ces différences, que tant de gens regardent comme négligeables, sont d’une grande importance.
+
+Les choses ne sont plus comme elles étaient il y a cinquante ans. Les nations du monde sont beaucoup plus proches les unes des autres qu’elles ne l’étaient ;
+
+{31}
+
+d’immenses masses de renseignements sur tous les peuples et toutes les religions ont été rassemblées ; et la science de la religion est sortie de la période des essais trébuchants pour entrer dans un royaume assuré. Pendant ce temps, l’Église chrétienne a été en relations plus étroites que jamais avec chacune des grandes religions, a étudié leurs littératures et leur pratique, et, par une fréquentation quotidienne de leurs hommes instruits, est entrée dans leur pensée et leur expérience spirituelle. En cette matière, les chrétiens occupent une position d’avantage suprême. Aucun autre corps d’hommes et de femmes n’a eu les occasions inestimables que leur a apportées l’œuvre missionnaire parmi les bouddhistes, les confucéens, les Hindous, les Jaïns, les mahométans et les zoroastriens instruits. C’est sur la base de ces réserves accumulées de connaissances, et de tout ce commerce religieux pratique avec des nations et des individus non chrétiens, que le chrétien ose dire que les différences qui séparent les grandes religions ne sont nullement négligeables, mais sont d’une extrême importance. Il croit, comme résultat de son étude et de ses expériences, que les points sur lesquels le christianisme diffère des autres croyances sont d’une valeur et d’une signification pratiques suprêmes pour la vie de l’homme. Tout homme qui pense voit clairement la supériorité des grandes religions sur les croyances les plus basses. Le chrétien voit aussi distinctement la supériorité du christianisme sur le reste des grandes religions ; et il croit que les preuves peuvent en être exposées avec une force irrésistible.
+
+Le sauvage se tire d’affaire, d’une manière ou d’une autre, avec sa religion sauvage ; et, comme nous l’avons vu, elle l’aide réellement, elle lui fait du bien. Mais maintenant, que la civilisation mahométane atteigne son village. Lui et les siens acquièrent peu à peu les éléments d’une culture supérieure ; et, à mesure que passent les années, leurs pensées s’élargissent. Son ancienne croyance sauvage suffira-t-elle encore ? Sera-t-elle maintenant capable de lui faire du bien, de le stimuler au meilleur dont il est capable ? Il est clair que non ; car elle appartient au stade inférieur de connaissance et de pensée qu’il a laissé derrière lui. Il doit obtenir une foi plus haute, ou vivre une vie religieuse atrophiée. Ce principe est valable universellement. Une religion n’a de valeur
+
+{32}
+
+pour un peuple qu’aussi longtemps qu’elle est ce que ce peuple connaît de plus haut. Et la raison n’en est pas difficile à voir. La religion est la puissance qui crée, organise, stimule et enflamme dans la vie humaine : comment peut-elle conduire les hommes en avant, si elle n’est pas en avance sur eux ? Quand la plupart des idées directrices d’une religion sont devenues incroyables pour son peuple, il peut continuer d’observer ses anciennes pratiques, mais il est clair qu’elle ne peut plus exercer l’ancienne influence sur leur esprit et sur leur cœur. La moisson que l’on tirait de la foi quand elle était vivante ne lèvera plus d’elle maintenant qu’elle est morte.[1]
+
+Le monde entier est entré dans un nouveau stade d’existence, le stade de l’universalisme. Nous sommes maintenant contraints de penser en termes de la race humaine. Des nations dont l’horizon, jusqu’à une date récente, était borné par leurs frontières se trouvent maintenant à parler de tous les continents. Ce n’est pas seulement que nous nous intéressons à la politique mondiale. Les questions morales sont devenues interraciales et internationales : le traitement des Indiens en Afrique du Sud en est un exemple. Toutes les civilisations se heurtent maintenant ; toutes les religions se sont rencontrées face à face. Les villageois du Bengale, du Shantung, du Tokaido ont été transformés en citoyens du monde. Les proportions et les relations des choses ont donc changé. De nouvelles idées prennent de force possession de populations entières, et changent en un jour la face des choses.
+
+Ces choses sont de la plus extrême importance pour le chrétien. Il croit qu’à la lumière des nouvelles circonstances des nations, les différences pratiques entre le christianisme et les autres grandes religions se détachent maintenant avec une netteté saisissante. L’âge nouveau, avec ses relations et sa pensée étendues au monde entier, soumet toute méthode d’affaires, toute règle morale et toute croyance religieuse à une tension et à une épreuve terribles. Des coutumes et des lois qui, pendant des siècles, ont suffi aux exigences ordinaires de la vie d’un peuple craquent maintenant, se brisent et tombent en
+
+[1] Un Jaïn instruit disait l’autre jour à un ami de l’auteur : « Ma religion n’est qu’un simulacre de religion. »
+
+{33}
+
+pièces, comme les mâts d’un vieux navire pris dans un cyclone. Les besoins du temps nouveau, autant que nous puissions le voir, ne peuvent être satisfaits que par le christianisme. Ce n’est pas par arrogance, ce n’est pas par esprit de parti que nous disons cela, mais les yeux grands ouverts, et avec la pleine conscience du caractère prodigieux de la prétention que nous élevons.
+
+Dans ce volume, on essaie de justifier dans quelque mesure cette prétention immense dans le cas de l’hindouisme. Les phénomènes de la religion sont si variés, et demandent à être énoncés avec tant de précision et de soin, qu’une seule étude a bien plus de chances d’être utile que n’en aurait une course précipitée à travers tout ce vaste champ. Le reste de cette introduction exposera la manière dont les relations entre le christianisme et l’hindouisme se présentent à l’auteur, et la méthode qui sera suivie pour mettre les deux religions en comparaison dans les chapitres du livre.
+
+IV. Nous resterons au plus près des faits, et nous trouverons aussi un excellent point de départ pour le développement de notre position, si nous commençons par une objection que l’on élève fréquemment aujourd’hui contre les missions chrétiennes en Inde. Des Hindous instruits regardent la propagande missionnaire comme une attaque injustifiable contre le génie et l’esprit de la nation. On objecte au christianisme, non d’être faux, mais d’être destructeur et de dénationaliser. La citation suivante, d’un auteur hindou, formule l’accusation avec beaucoup de force :
+
+> Le missionnaire est le représentant d’une société, d’un ordre politique, d’un système social, d’une religion et d’un code de moralité qui sont totalement différents des nôtres. Il vient en belligérant et attaque nos coutumes et nos institutions consacrées par le temps, notre littérature et nos traditions sacrées, nos souvenirs et nos associations historiques… Il souhaite détruire notre société, notre histoire et notre civilisation…
+>
+> Il est l’archi-ennemi qui paraît sous bien des déguisements, le grand adversaire de tout ce qui porte le nom d’hindou, le Destructeur toujours vigilant, toujours actif, irréconciliable, de l’œuvre des Rishis et des Maha Rishis, de cette merveille d’accomplissement moral, intellectuel et civique que l’on connaît comme la civilisation hindoue. N’entretenons aucune illusion sur ce point. Vous pouvez oublier votre propre nom ; vous pouvez oublier votre mère. Mais n’oubliez pas un instant ce grand fait, le plus important de tous, que le missionnaire
+
+{34}
+
+> est l’adversaire le plus redoutable que vous ayez à affronter… le plus grand ennemi du dharma et de la vie nationale hindoue dans l’âge présent.[1]
+
+Il n’y a pas à se méprendre sur le sens de ces phrases. Elles sont claires et vont droit au but. Nous croyons aussi que ces mots éveilleront la sympathie dans tous les cœurs. L’esprit moderne répond profondément à l’esprit national.
+
+Il est tout à fait vrai que la destruction dont parle l’auteur est en cours. De sérieux ravages se font dans l’ancien édifice de l’hindouisme. Il est vrai aussi que le christianisme est l’une des forces qui désagrègent cette religion ; mais il n’en est qu’une parmi plusieurs ; et la destruction continuerait presque aussi rapidement que jamais, même si tous les missionnaires étaient demain déportés de l’Inde.
+
+Le pouvoir de destruction du missionnaire est soumis à un frein automatique très efficace, et sa volonté de détruire est limitée par la nature même du but qu’il a en vue. Bien des gens s’imaginent que les discours du missionnaire sont un tissu de dénonciations et de condamnations. Rien ne pourrait être plus éloigné de la vérité. La destruction ne rend aucun service à la cause chrétienne. La perte totale de la foi ne fait pas d’un Hindou un chrétien. Un chrétien ne se fait que par la soumission personnelle à Christ et l’union spirituelle avec Lui. Les discours chrétiens doivent donc être remplis de sagesse et de puissance spirituelles s’ils doivent faire quelque bien. J’ai écouté des centaines de discours adressés à des Hindous, à des mahométans et à des bouddhistes instruits par des hommes de différentes nationalités et de différentes églises ; et je crois qu’au moins quatre-vingt-cinq pour cent de toute la matière était un pur enseignement chrétien, donné sans référence à aucune autre religion. Environ dix pour cent des discours, je pense, ont été des études comparatives, traitant de quelque aspect du christianisme et de l’hindouisme, ou de quelque autre croyance. Même ce petit nombre de discours mixtes n’aurait pas été prononcé, si les auditoires non chrétiens n’étaient très désireux d’entendre de telles comparaisons. Les missionnaires auraient de plus
+
+[1] Prof. Har Dayal. Le passage est cité par Coomaraswamy, Essays in National Idealism, p. 56.
+
+{35}
+
+grands auditoires s’ils acceptaient de traiter davantage des religions, mais ils préfèrent donner l’enseignement chrétien à un plus petit nombre. Dans toutes les centaines de réunions auxquelles j’ai assisté, je n’ai presque jamais entendu employer une phrase irrespectueuse à l’égard d’aucune croyance non chrétienne. Même si un missionnaire était assez malavisé pour souhaiter attaquer l’hindouisme avec des paroles dures, il n’oserait pas le faire ; car aucun auditoire instruit ne le supporterait. Dans les écoles et les collèges des missions, l’enseignement est presque purement chrétien. On n’y entend qu’à l’occasion une allusion à l’hindouisme.
+
+Le cas est quelque peu différent pour la littérature missionnaire. Une proportion bien plus grande de livres traite de l’hindouisme et des autres religions. Et ici l’auteur confesse volontiers que le dossier missionnaire n’est pas net. Jusqu’à il y a dix ou douze ans environ, un nombre considérable de livres chrétiens publiés en Inde contenaient des jugements durs, un langage de dénonciation et, çà et là, des affirmations gravement inexactes. Mais c’est maintenant presque entièrement chose du passé. Les hommes qui écrivent aujourd’hui ont une connaissance bien plus compétente des religions dont ils traitent, et les sociétés de publication ne veulent rien avoir à faire avec le langage dur et la dénonciation. Mais le point principal à remarquer est celui-ci, qu’une telle faute porte avec elle sa propre peine et son correctif. Les Hindous ne veulent tout simplement pas lire de tels écrits, et ils remarquent l’homme qui en est coupable et ne veulent plus rien avoir à faire avec lui.
+
+Ainsi, le pouvoir destructeur direct du missionnaire est très strictement limité. Mais l’enseignement chrétien, par lui-même, introduit de nouvelles idées dans l’esprit hindou ; et, dans la mesure où celles-ci sont plus larges, plus profondes, plus morales, plus spirituelles que les idées de l’hindouisme, elles affaiblissent sans aucun doute la foi hindoue. Mais ici encore il y a la double sauvegarde : l’Hindou n’est pas obligé d’écouter s’il ne le veut pas ; et le nouvel enseignement ne peut trouver d’entrée que s’il est très nettement supérieur à l’ancien.
+
+Les forces qui sont pour l’essentiel destructrices de l’hindouisme se détachent très clairement. Tout ce qui est occidental apporte avec soi une
+
+{36}
+
+atmosphère qui est des plus hostiles à l’ancienne foi. L’éducation moderne agit avec une force incalculable sur l’esprit de chaque étudiant. La littérature anglaise, la science moderne, les inventions modernes, les méthodes d’affaires européennes et les principes de l’action du gouvernement en Inde sont tous des agents de désagrégation d’une grande efficacité. Mais il y a une autre force qu’il ne faut pas oublier : personne ne porte à l’hindouisme des attaques aussi directes ni aussi mortelles que l’Hindou instruit. Voici des extraits d’un article de l’auteur même dont nous venons de lire la condamnation du missionnaire comme archi-ennemi de l’Inde : [1]
+
+> La métaphysique a été la malédiction de l’Inde. Elle a flétri son histoire et consommé sa ruine. Elle a changé ses grands hommes en misérables ergoteurs, et les a menés dans des voies inutiles de recherche et d’effort. Elle a été le dangereux feu follet de l’intelligence indienne durant bien des siècles. Elle a élevé la sophistique au rang d’un art, et substitué de vaines imaginations à la connaissance. Elle a condamné l’intelligence de l’Inde à courir dans la même vieille ornière pendant des centaines d’années. Elle a aveuglé ses voyants et les a amenés à prendre des fantômes pour des réalités… Arrogante, prétentieuse, verbeuse et à demi aveugle, elle a pris son caquetage pour un oracle, et ses fantastiques tours de mots pour de solides masses de maçonnerie de la pensée…
+>
+> Tandis que l’on débite tant de sottises transcendantales, des famines désolent le pays, la peste et la malaria pèsent comme un drap mortuaire sur la ville et la campagne, et il n’y a pas une seule institution représentative, un seul institut technique, un seul laboratoire ou une seule bibliothèque convenables dans tout le pays. La science, l’économie et la politique sont anathèmes aux hommes éclairés de l’Inde. Ils n’aiment que les vérités éternelles et les profonds secrets de la théosophie ou brahmavidya ! Mes amis, pendant que vous vous extasiez sur l’intolérable verbiage de beaucoup de vos Shastras et que vous citez Schopenhauer et Max Müller à leur louange, le monde prend de l’avance sur vous par la recherche scientifique, les réformes économiques et le progrès politique. Pendant que vous expliquez à votre peuple les joies ineffables de l’extase, ou « samadhi », une autre extase est déjà sur lui : l’extase de la faim et de la peste mortelle. Les Upanishads prétendent exposer « ce par la connaissance de quoi tout est connu ». Cette quête médiévale de « l’absolu » est la base de toute la fausse métaphysique de l’Inde. Les traités sont pleins d’imaginations absurdes, de fantaisies bizarres et de spéculations chaotiques.
+
+[1] Prof. Har Dayal, dans la Modern Review, juillet 1912. Un autre article du même auteur, contenant des affirmations semblables sur d’autres aspects de la religion, parut dans la même revue en novembre 1912.
+
+{37}
+
+> Et nous n’avons pas appris qu’ils ne valent rien. Nous continuons d’avancer dans la vieille ornière ; nous éditons et rééditons les vieux livres au lieu de traduire les classiques de la pensée sociale européenne. Que serait l’Europe si Frederic Harrison, Brieux, Bebel, Anatole France, Hervé, Haeckel, Giddings et Marshall employaient leur temps à composer des traités sur Duns Scot et Thomas d’Aquin, et à discuter les mérites des lois du Pentateuque et de la poésie de Beowulf ? Les pandits et les diplômés indiens semblent souffrir d’une sorte de manie de ce qui est usé et suranné. Ainsi, une institution établie par des hommes de progrès vise à conduire notre jeunesse, par la grammaire sanscrite, aux Védas en passant par les Six Darshanas ! Quelle fausse manœuvre dans la quête de la sagesse ! C’est comme si une caravane traversait le désert jusqu’aux rives de la mer Morte à la recherche d’eau douce ! Jeunes gens de l’Inde, ne cherchez pas la sagesse dans les parchemins moisis de vos traités de métaphysique. Il n’y a là qu’une ronde sans fin de jongleries de mots. Lisez Rousseau et Voltaire, Platon et Aristote, Haeckel et Spencer, Marx et Tolstoï, Ruskin et Comte, et d’autres penseurs européens, si vous voulez comprendre la vie et ses problèmes…
+>
+> L’Inde a des centaines de jeunes hommes et de jeunes femmes vraiment sincères et pleins d’aspirations, qui sont libres de toute tache d’avidité et d’esprit mondain, mais ils sont tout à fait inutiles pour quelque but que l’on puisse apprécier. Ils ont établi des monastères dans des recoins éloignés des montagnes afin de réaliser le Brahman. Au lieu de porter le poids et la chaleur du jour avec leurs semblables, ils visent à atteindre un stade supérieur d’illumination en pratiquant toutes sortes de postures mystérieuses et d’autres drôles de procédés d’un mysticisme grossier…
+>
+> Le « samadhi », ou l’extase, est regardé comme le sommet du progrès spirituel ! Qu’il est étrange qu’une capacité de s’évanouir soit considérée comme la marque de la sagesse ! Il est très facile de perdre conscience si l’on a de fortes émotions et une faible intelligence. C’est pourquoi les dames s’évanouissent si souvent à la moindre provocation. Mais en Inde, le samadhi est le huitième stade du yoga, que seuls les « paramahansas » peuvent atteindre. Voici tes dieux, ô Israël ! Regarder un état psychologique anormal, produit par des moyens artificiels, comme le signe de l’illumination, c’était une folie réservée aux philosophes indiens.
+
+Ce genre d’écrit n’est nullement rare aujourd’hui dans le journalisme indien. Ce qui suit parut comme article de fond dans les colonnes du Bengalee,[1] le principal journal hindou de Calcutta, dont le directeur est M. Surendranath Bannerjea, le nationaliste bien connu :
+
+[1] Reproduit dans le Statesman du 28 septembre 1911.
+
+{38}
+
+> Nous avons fait allusion, dans nos numéros précédents, au fait que l’Inde hindoue est à présent divisée en camps : le camp des orthodoxes, qui tiennent que le salut réside en ce que chaque Hindou se conforme rigidement et scrupuleusement aux règles et aux observances de la vie sociale transmises du passé, et celui des non-orthodoxes, hommes qui, sous l’inspiration de la culture et des idéaux occidentaux, ont rêvé de bâtir une Inde nouvelle en transplantant dans leur pays l’esprit des institutions sociales, industrielles et politiques de l’Europe. Il faut peu de raisonnement pour se convaincre que l’extrême conservatisme de la partie orthodoxe de la communauté hindoue, qui se trouve accompli dans une adhésion inébranlable aux institutions existantes, et qui regarde la moindre modification ou la moindre innovation comme une profanation et un sacrilège, est nécessairement la négation du progrès. Il naît de la conviction que toute pratique et toute coutume à présent en vigueur dans la société hindoue a eu une origine divine, et que par conséquent s’en écarter n’est pas un moindre sacrilège que de nier l’inspiration des Védas.
+>
+> Mais il est clair que la communauté attachée à un tel credo est condamnée à stagner, et doit finalement succomber dans la lutte moderne pour l’existence, dans laquelle toutes les nations du monde ont été jetées par l’anéantissement du temps et de l’espace au moyen de la vapeur et de l’électricité. Il n’est pas un peuple au monde qui ne révise et ne réajuste ses institutions, ses idées et ses idéaux traditionnels aux nouvelles conditions, à cette dure circonstance que la nation qui aspire à occuper une place sur la scène du progrès a maintenant pour concurrents non seulement ses voisins, mais tous les peuples du monde. Quelle chance l’Inde a-t-elle de rester à la hauteur, ou même à une distance mesurable, des nations sœurs dans leur marche en avant, avec son allégeance jurée à un modèle de société qui convenait aux conditions d’il y a mille ans ?
+>
+> Prenons quelques exemples. Nous avons adoré la déesse « Sakti » (c’est-à-dire l’énergie) pendant des siècles ; comment se fait-il que, durant ces siècles mêmes, nous soyons restés si faibles et si impuissants comme nation ? Nous sommes les adorateurs dévots de « Sarasvatî » (la déesse du savoir) ; et en même temps nous avons reçu une maigre part de ses bénédictions. Les prêtres, qui ont le monopole des rites et des ministères religieux, sont pour la plupart aussi innocents de toute connaissance védique, à l’heure actuelle, que l’était le « Sudra » aux jours où les portes du savoir lui étaient fermées par les règles de fer des castes. Nous offrons chaque année nos dévotions à « Lakshmi » (la déesse de la richesse) ; et nous n’en restons pas moins une nation de pauvres.
+>
+> L’Hindou orthodoxe fait un fétiche de certaines règles d’hygiène formulées par ses ancêtres dans un passé obscur ; il regarde comme un péché, par
+
+{39}
+
+> exemple, de prendre ses repas sans s’être baigné, ou de garder des vêtements non lavés plus d’un jour ; mais, avec toute sa dévotion religieuse aux règles traditionnelles de propreté, il montre une étrange indifférence aux principes d’assainissement élaborés par la science moderne, bien que la peste, le choléra et toutes les autres maladies engendrées dans la saleté déciment, année après année, des milliers de ses semblables. Il suffit d’être un jour dans la maison d’un Hindou pour découvrir son ignorance des principes sanitaires élémentaires, en contraste avec sa conformité minutieuse aux quelques règles d’hygiène que la tradition lui impose. On se tromperait gravement si l’on se persuadait que l’Hindou est indifférent aux règles d’hygiène et aux autres prescriptions de la science moderne qui sauvent des vies, parce qu’il aurait dépassé, en vertu d’une rude discipline spirituelle, la soif humaine de la vie. Il n’aime pas moins chèrement la vie que les mondains passionnés de l’Occident matériel, comme il appelle les Européens.
+>
+> Le père hindou bénit la femme de son fils par l’invocation : « Puisse-t-elle être comme Sabitri. » Mais y avait-il place, dans l’ancienne vie hindoue, pour le philistinisme qui pousse le père hindou moderne à marchander et à chicaner sur le prix de son fils avec la malheureuse personne qui cherche un époux pour sa fille ? Il est évident, même pour l’observateur de passage, que l’extrême orthodoxie est sans une âme pour la sauver des influences destructrices qui la menacent de tous côtés.
+>
+> L’Hindou orthodoxe s’attache, au nom de la religion et de la morale, à des formes mortes et à des institutions momifiées d’où l’esprit qui les animait est depuis longtemps parti. La pratique d’adorer Dieu à des intervalles prescrits du jour et de l’année, dans une langue que l’adorateur, dans bien des cas, ne comprend pas, n’est-elle pas aussi mécanique que le fonctionnement automatique d’une machine ? Y a-t-il la moindre trace de vie dans un système de rites qui exige l’accomplissement ponctuel d’un certain nombre de cérémonies, pour la seule raison qu’elles ont été accomplies au cours des siècles précédents ? Demandez à l’Hindou pourquoi il gaspille son bien et s’endette pour célébrer le mariage de sa fille ; son honnête réponse sera toujours : « parce que ses ancêtres l’ont fait ». Demandez à l’époux ce qu’il a compris du sacrement par lequel il est passé, ce qu’il a compris des Mantras (textes védiques) qu’il a prononcés, souvent sous la dictée d’un prêtre ignorant et qui prononce mal ; il vous dira qu’il n’a pas compris grand-chose, ou peut-être rien du tout. Mais, dans son esprit, cela n’a aucune importance, car n’a-t-il pas rempli son devoir en se conformant aux directives posées dans les Shastras (lois hindoues) ? Mais assurément, aux jours où l’hindouisme était vivant, l’Hindou qui disait ses prières à son Dieu le faisait en pleine conscience de ce qu’il disait ; le jeune époux prononçait les Mantras sacrés en pleine connaissance de leur but et de leur portée.
+
+{40}
+
+> Nous ne multiplierons pas les exemples. Mais ceci du moins est clair : quand la religion et les rites d’un peuple sont tombés en formules sans âme, ils ne peuvent exercer sur lui aucune influence de correction ou de contrôle, ils doivent cesser d’être en relation intime avec sa pensée et sa vie quotidiennes. Et il en est ainsi dans notre pays. Le champion de l’orthodoxie, se conformant comme il le fait aux formes fossilisées d’un code religieux et moral qui ont depuis longtemps cessé d’incarner l’esprit vivant, est tout ce qu’il y a de moins hindou dans les affaires de famille de sa vie.
+
+Nous pouvons aussi citer quelques paragraphes d’un article paru dans le Madras Christian College Magazine en avril 1912, de la plume d’un Hindou, M. V. Kunhikannan :
+
+> Il est probable que peu de nations au monde, anciennes ou modernes, ont été plus superstitieuses, plus crédules, plus faciles à duper que les Hindous. C’est un fait des plus significatifs et des plus remarquables que, même à cette distance de temps, même en ce vingtième siècle bourgeonnant, dans un âge de progrès intellectuel et scientifique triomphant, sans parallèle dans l’histoire de la race humaine, bien des choses qui ont été réduites en cendres sous le feu, qui embrasse tout, de la science et de la pensée modernes, soient encore pieusement conservées par la vaste majorité des Hindous.
+>
+> Quiconque a des yeux pour voir et s’en sert ne peut nier qu’un merveilleux réveil religieux a réellement commencé parmi les Hindous dans ces dernières années…
+>
+> Mais, si agréable qu’il puisse être de contempler cet aspect du réveil, personne ne peut fermer les yeux sur la recrudescence trop visible d’anciennes superstitions qui a accompagné le réveil plus vraiment religieux. Il est des plus déplorables qu’avec la croissance luxuriante du blé, beaucoup de mauvaise herbe ait aussi levé pour empêcher la maturation du vrai grain.
+>
+> Il est très pénible, mais néanmoins vrai, que la Société théosophique est en grande partie, sinon principalement, responsable de cet état de choses à l’heure présente. Il n’est pas peu amusant de trouver de savants théosophes défendant et popularisant même les pires superstitions des Hindous, et essayant de trouver un sens occulte à toute tradition, à tout rite et à toute cérémonie que nous avons dépassés par l’évolution de l’intelligence et la connaissance croissante de la Nature et de ses lois. Sans doute la théosophie n’a pas peu contribué au présent réveil religieux des Hindous. Mais si elle a fait beaucoup de choses bonnes et nobles, elle a aussi fait du mal en essayant, en ces jours modernes, de nous faire croire que toutes les histoires des Puranas sont des faits historiques ; que derrière tout phénomène physique un Dieu est à l’œuvre ; que l’idolâtrie et le culte des nombreux dieux sont justes ; que, lorsqu’un homme meurt, les corps de ses plus proches
+
+{41}
+
+> parents sont littéralement souillés ; qu’il y a un usage et un but occultes dans le rituel et les cérémonies vides de sens des Hindous, et ainsi de suite. Il est absolument inutile et vain d’enseigner de telles choses en cet âge où dominent la raison et l’intelligence… Tout observateur critique voit que la pensée moderne a presque complètement miné les idées et les coutumes particulières des Hindous. La charpente de ce puissant système d’organisation religieuse et sociale s’est presque effondrée, et il n’est pas besoin d’un prophète pour dire qu’à une date peu éloignée une complète réorganisation des choses en sera le résultat…
+>
+> Il est tout à fait surprenant de trouver encore aujourd’hui des Hindous qui abhorrent l’idée des voyages à l’étranger, sur la foi des prétendues défenses des Shastras à ce sujet. La pratique d’excommunier ceux qui transgressent cette règle est encore en vigueur parmi les castes supérieures. Sur une superstition si éclatante, tout commentaire est inutile.
+>
+> De plus, j’ai souvent remarqué, avec un intérêt mêlé de pitié, comment même des Hindous instruits se lèvent avec une crainte révérencieuse et s’inclinent, les mains jointes, devant la lampe allumée au crépuscule et montrée sur la véranda dans tout foyer hindou. Ils s’inclinent devant le dieu du feu, paraît-il ! On comprend que, dans des temps d’ignorance primitive, les hommes aient personnifié les forces de la nature et les aient adorées comme des dieux, frappés d’émerveillement devant les mystères de la Nature. Ils voyaient le glorieux soleil, pensaient que c’était un dieu, et se mettaient à l’adorer. Mais que faut-il penser de l’Hindou moderne qui fait de même, en dépit du progrès de la connaissance de la Nature et de ses secrets ?
+>
+> C’est aussi un triste spectacle que de voir des Hindous adorer encore les dieux et les déesses de village de la manière la plus hideuse et la plus superstitieuse. Chez moi, il y a un « kavu » (temple) où des milliers de volailles et de moutons sont chaque année massacrés pour apaiser le dieu et la déesse supposés. Le temple sacré est littéralement transformé en abattoir. Quelqu’un peut-il concevoir une manière plus horrible et plus dégradante d’adorer le Père suprême de l’univers ?
+>
+> Une autre superstition est la croyance que nos péchés seront effacés en nous baignant dans l’eau du Gange et d’autres fleuves sacrés, et en visitant des villes sacrées (?) comme Bénarès. Dans ce but, des millions d’Hindous dépensent tout leur argent durement gagné à visiter de tels lieux et à se baigner dans les eaux de tels fleuves, pensant qu’ainsi leurs péchés seront pardonnés. Une idée pourrait-elle être plus primitive ? Si nous pouvons commettre des péchés et les effacer en nous baignant dans les eaux de certains fleuves, que les choses sont devenues faciles ! De telles idées sont des plus dangereuses pour l’évolution morale de l’homme. Elles encouragent à commettre le péché en offrant l’espoir d’une purification par l’eau sainte du Gange.
+>
+> Une fois de plus, les Hindous gaspillent beaucoup d’argent en accomplissant les sheshakriyas (cérémonies d’après la mort, pour les morts, telles que le pinnam,
+
+{42}
+
+> le shraddha, etc.). Nous n’avons absolument aucune preuve montrant que les morts retirent quelque avantage que ce soit de telles cérémonies, et, si la doctrine du karma est vraie, il est clair que la souffrance d’un homme après la mort sera exactement proportionnée aux mauvaises actions qu’il a lui-même commises dans son existence terrestre, et qu’il devra payer la dette jusqu’au dernier liard. Comment donc le shraddha peut-il lui procurer quelque avantage ? On n’a pas encore expliqué comment certains rites accomplis ici, dans le monde physique, peuvent toucher ceux que l’on suppose être dans d’autres sphères, qui ne sont rien moins que physiques. Tant qu’une explication claire n’aura pas été donnée, aucun homme raisonnable n’a le droit d’accomplir des actes dont l’utilité lui est entièrement inconnue.
+>
+> Une autre superstition étonnante est que la variole et le choléra sont dus à la visite de certaines déesses. La déesse est en colère, pour une raison ou pour une autre, et de là vient l’épidémie. Bien que la science occidentale nous ait ouvert les yeux sur la vraie cause et sur la prévention de ces maladies cruelles, la vaste majorité des Hindous garde pieusement l’ancienne croyance, à leur honte et à leur dégradation éternelles. De plus, si une maladie se déclare dans une maison, on consulte un astrologue avant d’appeler le médecin.
+
+Chacun comprendra quelle puissante influence destructrice un écrit comme celui-ci, dû à des Hindous, doit exercer sur l’esprit des jeunes Hindous. Quel missionnaire oserait jamais, ou souhaiterait, écrire sur un tel ton ?
+
+Peut-être la plupart des lecteurs conviendront-ils maintenant que, que les missionnaires doivent être condamnés ou non comme les archi-ennemis de l’Inde, une question bien plus importante est apparue, à savoir que, quel que soit celui qu’il faille blâmer, l’hindouisme est en train de se désagréger. C’est là le grand fait qu’il faut reconnaître. L’ancienne religion de l’Inde se brise. Les chapitres suivants donneront d’abondantes preuves de ce fait. Chacune de ses grandes et vieilles idées religieuses s’efface de l’esprit de ses hommes instruits. Elles déclinent régulièrement, et il n’y a que peu de signes d’une nouvelle intégration.
+
+Il est clair aussi que la cause de la dissolution de l’ancienne foi est la venue de l’ère nouvelle. La pensée de l’Occident crée un nouveau climat, qui est fatal à l’hindouisme. L’air est trop raréfié. Ses principes fondamentaux se flétrissent dans la nouvelle atmosphère. Ceux qui sont entrés dans le monde de la culture
+
+{43}
+
+occidentale ne peuvent tout simplement plus les tenir. Bien des preuves de cela paraîtront à mesure que nous avancerons. Le troisième article cité plus haut énonce très clairement le fait en deux phrases : [1]
+
+> Tout observateur critique voit que la pensée moderne a presque complètement miné les idées et les coutumes particulières des Hindous. La charpente de ce puissant système d’organisation religieuse et sociale s’est presque effondrée.
+
+Ainsi le christianisme, loin d’être un intrus en ce moment, est très sérieusement requis pour semer les graines d’une religion spirituelle et d’une vie morale saine. Des chefs indiens réfléchis reconnaissent franchement que l’influence morale et religieuse des missions est d’une extrême valeur en ce temps d’épreuve ; et quiconque a été en contact étroit avec les classes instruites se rend compte qu’elles ont très sérieusement besoin d’une aide morale. Mais nous pouvons aller plus loin. Si « la charpente de ce puissant système d’organisation religieuse et sociale s’est presque effondrée », n’est-il pas grand temps d’apporter à l’esprit et au cœur de l’Inde un nouveau système, apte à supporter la tension et l’effort de l’âge, et capable de stimuler le peuple hindou à la plus noble activité spirituelle ? Ce besoin suprême deviendra de plus en plus évident à mesure que se poursuivra le déclin de l’hindouisme.
+
+Il vaudra maintenant bien la peine de revenir à l’accusation que le christianisme est une force qui détruit et dénationalise, et d’essayer de voir ce qui se trouve derrière elle.
+
+A. Le premier point à reconnaître est que c’est là une accusation qui a été portée contre cette religion à bien des moments de son histoire, dès l’origine. Dans une réunion du conseil juif, on discuta le cas du Christ, et l’on dit :
+
+> Que ferons-nous ? Car cet homme fait beaucoup de miracles. Si nous le laissons faire, tous croiront en lui, et les Romains viendront détruire et notre ville et notre nation. [2]
+
+[1] Voir p. 41. [2] Jean 11, 47, 48.
+
+{44}
+
+Mais le souverain sacrificateur dit :
+
+> Vous n’y entendez rien ; vous ne réfléchissez pas qu’il est dans votre intérêt qu’un seul homme meure pour le peuple, et que la nation entière ne périsse pas. [1]
+
+En conséquence, ils Le livrèrent aux Romains et Le firent crucifier. Quand Paul et Silas prêchèrent dans la colonie romaine de Philippes, en Macédoine, ils furent amenés devant les magistrats de la ville, et voici ce que dirent leurs accusateurs :
+
+> Ces hommes troublent notre ville ; ce sont des Juifs, qui annoncent des coutumes qu’il ne nous est permis ni de recevoir ni de suivre, à nous qui sommes Romains. [2]
+
+Les autorités de l’Empire romain considérèrent cette religion comme si contraire aux coutumes et aux lois qui réglaient la société civilisée qu’elles firent de la profession même du christianisme un crime ; aux yeux de la loi romaine, les chrétiens étaient au même rang que les brigands ; et, de temps en temps, durant les trois premiers siècles, éclatèrent de violentes persécutions dans lesquelles d’innombrables milliers d’hommes et de femmes souffrirent la mort pour leur foi.
+
+L’histoire s’est répétée dans les temps modernes. Au seizième siècle, le christianisme fut introduit au Japon, et une partie considérable du peuple devint chrétienne ; mais, au dix-septième siècle, le gouvernement craignit que le mouvement ne se montrât déloyal, et en conséquence il interdit la profession de cette religion, et l’écrasa dans une persécution si violente que l’on en a rarement vu de pareille.[3] Ce fut une idée semblable qui mena à vingt-six ans de persécution à Madagascar. Enfin, le soulèvement des Boxers en Chine, il y a seulement treize ans, dans lequel des milliers de chrétiens chinois donnèrent leur vie pour Christ, naquit de l’idée que c’était une foi étrangère et qui dénationalisait.
+
+Il est donc clair qu’il y a dans cette religion quelque trait qui éveille inévitablement le soupçon de cette manière. Il n’est pas
+
+[1] Jean 11, 49, 50. [2] Actes 16, 20, 21.
+
+[3] Voir plus loin, p. 291.
+
+{45}
+
+du tout étrange que des Hindous pensent et parlent comme ils le font.
+
+B. Mais regardons l’histoire qui suivit.
+
+1. Y a-t-il aujourd’hui un homme qui pense et qui croie que les Juifs agirent sagement en faisant crucifier Christ ? Non ; tous les hommes reconnaissent maintenant que l’enseignement et la vie de Jésus furent les influences les plus saines et les plus saintes de l’époque ; et que, loin d’être un danger pour la nationalité, Il fut le seul ami sage qu’eût la nation. Si les Juifs L’avaient accepté, ils auraient gardé la nationalité que, moins de quarante ans après, ils perdirent dans la guerre contre Rome. Loin de détruire la religion juive, Jésus a fait du Dieu d’Abraham, des Écritures d’Israël et de l’histoire d’Israël l’héritage de toute la famille humaine.
+
+2. Tournez-vous vers l’Empire romain. Qu’a montré le cours de l’histoire ? Il est maintenant clair que, dans les premiers siècles chrétiens, les anciennes religions mouraient, passaient inévitablement. Les empereurs romains, conscients du danger, cherchèrent à les étayer et à les ranimer ; et ils crurent que, dans le culte de César, on avait trouvé un nouveau centre vivant pour les vieilles croyances ; mais tout fut en vain. Le christianisme, loin d’être un ennemi dangereux, était précisément l’ami dont le grand Empire avait besoin. Constantin reconnut la vérité et agit en conséquence. Non seulement la sécurité du vieil Empire, mais la vie et la santé de l’Europe, que dis-je, la promesse et la possibilité de tout le monde moderne, étaient à bord de cette frêle barque que les empereurs cherchaient si assidûment à faire naufrager.
+
+3. Il est aussi très significatif que ce soit en Europe et en Amérique, où la civilisation a senti le plus profondément l’influence du Christ, que soient apparus les peuples modernes qui se gouvernent eux-mêmes. La nationalité autonome, idéal vers lequel tendent maintenant les puissances mahométanes et les anciens peuples de l’Asie, est le produit d’une atmosphère chrétienne.
+
+4. Le commodore Perry parut dans la baie de Yedo en 1853 ; en 1854, le gouvernement japonais signa le traité qui ouvrit le Japon au monde ; et en 1858, des missionnaires entrèrent
+
+{46}
+
+dans le pays. Mais la profession du christianisme était encore interdite. En 1868, un nouvel édit fut placé sur les panneaux publics, et il disait :
+
+> La secte mauvaise appelée chrétienne est strictement interdite. Les personnes suspectes doivent être signalées aux officiers compétents, et des récompenses seront données. [1]
+
+Les représentants des puissances étrangères protestèrent contre l’édit, mais le gouvernement persista jusqu’en 1872, où les édits furent retirés, où les chrétiens emprisonnés furent libérés, et où ceux qui étaient en exil eurent la permission de rentrer chez eux. Il n’y a donc que quarante et un ans que le Japon a renoncé à persécuter les chrétiens.
+
+Pourtant, le 25 février 1912, le gouvernement japonais tint à Tokyo une conférence, dans le but exprès de fortifier les forces morales à l’œuvre dans le pays ; et à cette conférence furent invités non seulement des bouddhistes et des shintoïstes, mais aussi des chrétiens. Étaient présents, sur l’invitation du gouvernement, treize shintoïstes, cinquante et un bouddhistes et sept chrétiens.[2]
+
+Il est clair que le gouvernement japonais avait appris une leçon au cours de ces quarante années.
+
+5. Le soulèvement des Boxers, dans lequel bien des missionnaires et bien des milliers de chrétiens furent assassinés comme ennemis de la vie nationale, eut lieu en 1900. Pourtant Sun Yat Sen, le chef de la Révolution qui fit de la Chine une République, est chrétien ; beaucoup des chefs nationalistes les plus en vue sont chrétiens ; Yuan Shi Kai, le président de la République, est un ami personnel des missionnaires, et a eu la fille d’un missionnaire pour instruire ses enfants ; et, le 17 (?) avril dernier, le gouvernement chinois demanda que l’on priât pour la Chine dans toutes les églises chrétiennes de l’Empire.
+
+6. Même en Inde, aujourd’hui, nous croyons que le vrai caractère de cette religion devient de plus en plus clair. Il est tout à fait vrai que
+
+[1] Murray, Japan (Story of the Nations Series), 379.
+
+[2] J.R.M., juillet 1912, 552.
+
+{47}
+
+les infimes communautés chrétiennes, simples têtes d’épingle au milieu des vastes masses de la population hindoue et mahométane, ont jugé nécessaire, dans le passé, de vivre beaucoup entre elles, afin de garder dans sa pureté la précieuse vérité qui leur était confiée ; mais la nécessité de fer de cette heure est maintenant en train de passer ; et les hommes et les femmes chrétiens prendront désormais une part rapidement croissante à la vie nationale.
+
+Même maintenant, les signes en sont clairement visibles pour quiconque a des yeux. L’œuvre chrétienne parmi les hors-castes dénationalise-t-elle ? Que répondent le Brahma, l’Arya et l’Hindou, qui imitent le missionnaire jusqu’à la limite de leur pouvoir. Les chrétiens sont-ils dénationalisés quand ils siègent au tribunal comme magistrats, ou servent comme membres des conseils de district ou des municipalités ? Comment les hôpitaux pour femmes, en Inde, auraient-ils leur personnel sans les jeunes filles chrétiennes indiennes ? Combien d’écoles hindoues de filles emploient des femmes chrétiennes comme institutrices ? Les Hindous instruits se dénationalisent-ils quand ils deviennent chrétiens ? Y eut-il en Inde, du Cachemire au cap Comorin, un nationaliste plus vrai que Kali Charan Banurji ? Il fut un membre éminent du Congrès national indien, depuis sa fondation jusqu’à sa propre mort ; il fut élu par les diplômés pour représenter l’université de Calcutta au conseil du lieutenant-gouverneur du Bengale ; et il était l’ami personnel de tous les Indiens éminents, de quelque croyance qu’ils fussent.[1] Ou bien l’éducation chrétienne dénationalise-t-elle ? Nous osons penser que la vignette suivante, de la plume d’un Hindou,[2] deviendra classique :
+
+> Bien que séparée de la communauté mère par la religion, par le préjugé et par l’intolérance, la femme chrétienne indienne a été l’évangéliste de l’éducation pour des centaines et des milliers de foyers hindous. Simple, soignée et bienveillante, elle a gagné son chemin jusque dans les recoins de l’orthodoxie, surmontant une force et une amertume de préjugé dont peu de gens du dehors peuvent avoir une idée suffisante. Tandis que ces phrases
+
+[1] Voir sa vie par B. R. Barber, publiée par la C. L. S. I.
+
+[2] Tiré de I. S. R. Le passage fut cité dans le Christian Patriot du 28 mars 1903.
+
+{48}
+
+> s’écrivent, se lève devant l’œil de l’esprit l’image de dizaines de jeunes filles soignées et douces, cheminant pieds nus par des rues chaudes et poussiéreuses, sous un soleil brûlant, pour porter la lumière du savoir à des foyers où elles ne seront pas admises au-delà de l’antichambre, et où elles ne peuvent obtenir un verre d’eau sans humiliation, et pourtant ne se plaignant jamais, toujours patientes. À ces femmes courageuses et dévouées, où qu’elles soient, les amis de l’éducation des femmes, dans tout le pays, souhaiteront de tout cœur que Dieu les accompagne.
+
+Il semble donc clair que le soupçon que le christianisme soit une force qui détruit et dénationalise, malgré sa force et sa persistance, est, au moins dans une large mesure, une erreur.
+
+C. Pouvons-nous alors préciser quel élément du christianisme amène les hommes de tous les pays à penser qu’il détruit et dénationalise ?
+
+Jésus vient à chaque individu et lui dit : « Suis-moi. » Il explique ensuite ce qu’implique cette invitation :
+
+> Si quelqu’un veut venir après moi, qu’il renonce à lui-même, qu’il se charge de sa croix, et qu’il me suive. [1]
+
+Cet acte très sérieux, dans lequel un homme renonce à lui-même et accepte Christ comme le Seigneur de sa vie, implique nécessairement l’abandon de la vie mondaine, et aussi le renoncement à toute autre religion par laquelle il a pu vivre. S’il est un fidèle de l’une des grandes et vieilles croyances nationales, cette exigence lui semble d’ordinaire une chose tout à fait déraisonnable. Une religion nationale a, associée à elle, une masse d’idées, de coutumes et de formes de vie nationales. La religion et le patriotisme y sont entrelacés. Dans la plupart des nations anciennes, l’homme qui ne reconnaissait pas les dieux nationaux était regardé comme un mauvais citoyen. C’était l’un des chefs de l’accusation portée contre Socrate. Ainsi, aux hommes formés dans une telle croyance, Christ apparaît inévitablement comme un ennemi, non seulement de la religion nationale, mais aussi de la vie nationale.
+
+Le christianisme paraît donc assez mauvais dans son rapport à
+
+[1] Marc 8, 34.
+
+{49}
+
+l’individu, dès le tout début. Mais les choses prennent un aspect bien pire quand un certain nombre d’hommes quittent la religion nationale et deviennent chrétiens. Il semble alors que l’existence même de la religion nationale soit menacée. Le christianisme est une sorte de monstre nouveau, inouï, dans lequel la nationalité semble être engloutie. Un autre présage apparaît d’ordinaire en même temps. À mesure que la pensée et l’enseignement chrétiens se répandent, beaucoup des doctrines et des pratiques de l’ancienne foi commencent à paraître irréelles et mesquines. De là s’élève le cri populaire : « Débarrassons-nous de cet intrus. Nous n’en avons pas besoin. Nous nous en passions fort bien. »
+
+L’idée chrétienne que l’individu doit renoncer à son ancienne religion nationale n’est pas une excroissance, mais appartient au cœur même du système du Christ. La vérité qu’Il enseigne est pour tous les hommes ; et nous ne pouvons en obtenir le bienfait que par une complète soumission à Lui et une fidèle obéissance à Ses lois. Que Son appel, « Suis-moi », mène à l’abandon de l’ancienne religion de la part de l’individu, et à la fin à la mort de l’ancienne religion, cela est en plein accord avec les principes directeurs de Son enseignement.
+
+Christ exige un changement sérieux de quiconque cherche à Le suivre : « Repens-toi de tes péchés ; dépouille ton ancienne vie ; renonce à toi-même ; livre-toi à Moi ; et meurs à toutes tes anciennes passions et à tous tes anciens désirs. » Ce n’est que par la mort que Christ nous promet la vie. La grande déclaration :
+
+> Si quelqu’un veut venir après moi, qu’il renonce à lui-même, qu’il se charge de sa croix, et qu’il me suive, [1]
+
+est immédiatement suivie de la phrase qui l’explique :
+
+> Car celui qui voudra sauver sa vie la perdra, mais celui qui perdra sa vie à cause de moi et de la bonne nouvelle la sauvera. [2]
+
+Telle est l’attitude constante du Christ envers l’individu : la vie éternelle jaillit par la mort de l’ancien moi.
+
+Le même principe s’applique aussi à chacune des religions nationales. Chacune est empêchée par son caractère national et son
+
+[1] Marc 8, 34. [2] Marc 8, 35.
+
+{50}
+
+organisation nationale de développer dans la pratique ses propres pensées les plus nobles et de les rendre accessibles aux autres nations. Chacune doit donc mourir avant de pouvoir porter du fruit dans le monde entier et trouver ses plus hautes aspirations vraiment accomplies. Juste avant la mort du Christ, un groupe de Grecs vint Lui parler à Jérusalem. C’est une chose du plus grand intérêt et de la plus grande signification que, lorsque les représentants de la religion, de la philosophie et de l’art grecs se tinrent devant Lui, ce fut cette grande leçon de la vie par la mort qu’Il chercha à leur enseigner. Ses paroles furent :
+
+> L’heure est venue où le Fils de l’homme doit être glorifié. En vérité, en vérité, je vous le dis, si le grain de blé qui est tombé en terre ne meurt, il reste seul ; mais, s’il meurt, il porte beaucoup de fruit. Celui qui aime sa vie la perdra, et celui qui hait sa vie dans ce monde la conservera pour la vie éternelle. [1]
+
+Cette loi, qui allait s’accomplir en Lui-même, Il la présenta avec insistance aux Grecs comme nécessaire pour eux aussi ; et nous n’avons pas à douter qu’Il ait vu clairement que le système sous lequel vivait le peuple grec devrait mourir avant de pouvoir rendre au monde entier le plus haut service.
+
+Ce principe reçut sa plus haute illustration en Christ Lui-même. Il remporta Sa victoire par la mort. Sa propre résurrection et la naissance de l’Église chrétienne furent toutes deux des fruits de Sa mort sur la croix. C’est le Calvaire qui créa le christianisme. Le principe vivant de la foi fut exprimé une fois pour toutes dans le don de soi et dans la mort de notre Seigneur. Comme le grain de blé, Il tomba en terre et mourut, afin de porter beaucoup de fruit.
+
+Ainsi, quand Jésus dit : « Suis-moi », Il veut dire : « Suis-moi dans l’abandon de toute chose ; suis-moi, s’il le faut, même jusqu’à la croix. » Cette mort à tout ce qui entrave l’œuvre de Dieu dans l’âme comprend, pour l’Hindou, une mort à l’hindouisme, ce qui n’est pas un devoir facile ni agréable.
+
+Dans la philosophie et la théologie théiste de l’hindouisme
+
+[1] Jean 12, 23-25.
+
+{51}
+
+sont renfermées bien des vérités précieuses ; mais, comme nous le verrons, l’ancien système hindou, au sein duquel elles apparurent, les empêche effectivement de pénétrer le peuple comme un levain. Ce système dur, inflexible, doit tomber en terre et mourir, avant que les aspirations et les rêves des penseurs et des ascètes hindous puissent être libérés pour croître en santé et en force, de manière à porter du fruit dans la vie des villageois hindous. L’hindouisme doit mourir afin de vivre. Il doit mourir dans le christianisme.
+
+D. Comment donc la mort aboutit-elle à la vie ?
+
+Par Sa vie, Sa mort et Son enseignement, Jésus fonda une nouvelle religion. Il prend ainsi Sa place, en un sens, à côté d’autres fondateurs de religions. Pourtant, la manière dont Il le fit Le sépare de tous les autres. Nous le comprendrons mieux si nous Le comparons avec le grand chef bouddhiste. Gautama rompit complètement avec l’hindouisme et dénonça les sacrifices védiques, les Védas et toutes les œuvres des Brahmanes. Il fit table rase et commença à nouveau. Jésus, d’un autre côté, reconnut que la foi d’Israël venait de Dieu, et déclara pourtant qu’Il avait été envoyé pour la transformer en une nouvelle religion. Cela était possible, parce qu’Il savait que la méthode de révélation de Dieu n’est pas la présentation, une fois pour toutes, d’un système complet de vérité exprimé dans un livre de toute éternité, mais un processus graduel et historique. Les simples commencements de la foi d’Israël sont placés devant nous dans le livre de la Genèse ; ils croissent sous nos yeux dans les récits des autres livres de Moïse ; et ils trouvent un développement plus riche encore dans les Prophètes et les Psaumes. Mais, même en eux, la volonté de Dieu n’est pas complètement révélée. Pour Jésus, donc, la religion d’Israël fut donnée par Dieu, mais ne fut pas donnée à titre permanent. Elle était l’instrument de Dieu pour l’éducation d’Israël. Il vint la couronner en la transformant en la religion de tous les hommes, et couronner sa connaissance de Dieu en Le révélant comme le Père des hommes.
+
+Le contraste entre Christ et Bouddha à cet égard ressort le plus clairement quand nous comparons les livres bouddhiques à la Bible. Il n’y a aucun hymne du Rigveda, aucune
+
+{52}
+
+méditation des Aranyakas, aucun passage ardent des Upanishads dans le Tripitaka pali ; tandis que l’ensemble des Écritures juives reparaît dans la Bible comme l’Ancien Testament. Ainsi le principe de la croissance vivante, du progrès et du développement, est placé devant nous sous une forme visible dans les Écritures chrétiennes. L’Ancien Testament est le bouton ; le Nouveau Testament est la fleur.
+
+Mais, bien que l’ensemble des Écritures juives soit contenu dans la Bible chrétienne, le chrétien ne s’en sert pas comme s’en servait le Juif. L’Ancien Testament tout entier est conservé, mais il est lu à travers Christ. Pour le Juif, le tout est obligatoire ; pour le chrétien, il n’est obligatoire que dans la mesure où il est en accord avec l’Esprit du Christ. Le chrétien n’obéit pas aux Lois de Moïse, bien qu’elles soient toutes contenues dans son livre sacré. Il n’offre pas de sacrifice animal, ne s’abstient pas des aliments impurs de la loi, ne circoncit pas ses enfants mâles. Les institutions de l’ancienne loi étaient nécessaires à l’enfance du monde. Elles sont des images, des symboles, des prophéties, mais la réalité est Christ. Pour l’homme qui connaît Christ, ces rites extérieurs ne sont pas nécessaires. Pourtant, l’Ancien Testament tout entier est d’une très grande valeur pour la vie religieuse ; et une très grande partie en est remplie de la plus haute vérité morale et spirituelle, et est acceptée comme telle par le chrétien, comme elle l’était par Christ.
+
+Christ regardait l’Ancien Testament comme annonçant Sa propre venue. Voici une scène très instructive, Son premier sermon dans la synagogue de Sa propre ville, Nazareth :
+
+> Il se rendit à Nazareth, où il avait été élevé, et, selon sa coutume, il entra dans la synagogue le jour du sabbat. Il se leva pour faire la lecture, et on lui remit le livre du prophète Ésaïe. L’ayant déroulé, il trouva l’endroit où il était écrit :
+>
+> L’Esprit du Seigneur est sur moi,
+> Parce qu’il m’a oint pour annoncer une bonne nouvelle aux pauvres ;
+> Il m’a envoyé […] pour proclamer aux captifs la délivrance,
+
+{53}
+
+> Et aux aveugles le recouvrement de la vue,
+> Pour renvoyer libres les opprimés,
+> Pour publier une année de grâce du Seigneur.
+>
+> Ensuite, il roula le livre, le remit au serviteur, et s’assit. Tous ceux qui se trouvaient dans la synagogue avaient les regards fixés sur lui. Alors il commença à leur dire : Aujourd’hui cette parole de l’Écriture, que vous venez d’entendre, est accomplie. [1]
+
+Dans Sa venue, Son enseignement, Sa vie, Sa mort, Sa résurrection, Sa personne, l’ancienne religion tout entière est résumée, et prend un nouveau départ, non plus seulement pour Israël, mais pour le monde. Il est le Messie des prophètes ; Il amène le Royaume des cieux qu’ils avaient promis ; et Son enseignement résume la Loi et les Prophètes. En Lui toutes les anciennes lignes se rencontrent, et de nouveau s’étendent vers le monde entier. Il résume tout Son rapport à Israël dans ces mots : Je suis venu non pour abolir, mais pour accomplir.[2]
+
+Les religions de la Grèce et de Rome ne pouvaient être le point de départ de la religion du monde, comme la religion d’Israël. Pourtant, en elles aussi, bien des rayons brisés de lumière spirituelle étaient visibles ; et tout type, tout symbole et toute ombre se trouva reproduit en réalité spirituelle en Christ. Il ne détruisit pas l’ancienne civilisation, l’ancienne philosophie, l’ancienne littérature et l’ancien art. Tout ce que le vieux monde contenait de valeur a été conservé et a fleuri une fois de plus dans le christianisme. Notre éducation, notre pensée, notre science et notre art modernes reposent sur les fondements anciens. Il est très significatif que les philosophes grecs aient d’abord regardé le Juif crucifié avec un dédain indicible, mais aient compris plus tard que la philosophie grecque n’était qu’une préparation à son enseignement. Clément d’Alexandrie écrit :
+
+> La philosophie fut le pédagogue des Grecs pour les conduire à Christ, comme la Loi le fut pour les Hébreux. [3]
+
+Il en sera ainsi de l’Inde. Les missionnaires ne « souhaitent » pas « détruire » « la société, l’histoire et la civilisation » hindoues, comme l’imagine le professeur Har Dayal.[4] Le musulman vint, brisant
+
+[1] Luc 4, 16-21. [2] Matt. 5, 17.
+
+[3] Stromates, I, 28. [4] Voir p. 33, ci-dessus.
+
+{54}
+
+temples et images, tuant prêtres et savants, confisquant les terres des temples et des monastères. Christ vient, non pour dérober, égorger et détruire, mais pour donner la vie et la donner en abondance.[1] Sous le charme de Son influence, l’Inde moderne s’est déjà éveillée à une vie nouvelle et merveilleuse. Voici le témoignage d’un homme qui n’est pas chrétien, sir Narayan Chandavarkar, vice-chancelier de l’université de Bombay et juge à la Haute Cour de Bombay :
+
+> Les idées qui se trouvent au cœur de l’Évangile du Christ pénètrent lentement mais sûrement toutes les parties de la société hindoue et modifient toutes les phases de la pensée hindoue. [2]
+
+Christ insuffle déjà la vie au peuple hindou. Il ne vient pas détruire. À Lui est cher tout ce qui est grand et bon : le noble art de l’Inde, la puissance et la spiritualité de sa meilleure littérature, la beauté et la simplicité de la vie de village hindoue, l’amour et la tendresse du foyer hindou, la dévotion et l’endurance des écoles ascétiques. Paul a donné une expression parfaite à l’esprit chrétien à cet égard :
+
+> Au reste, frères, que tout ce qui est vrai, tout ce qui est honorable, tout ce qui est juste, tout ce qui est pur, tout ce qui est aimable, tout ce qui mérite l’approbation, ce qui est vertueux et digne de louange, soit l’objet de vos pensées. [3]
+
+Il est vrai que Christ fait passer toutes choses par Son feu de fondeur, afin que les scories, que les Hindous connaissent si bien, disparaissent ; mais l’or n’en brillera que davantage. Ce qu’Il ne peut supporter, c’est que les beaux-arts, la haute littérature et la noble philosophie soient employés à asservir les pauvres du peuple à la superstition. Tout doit être purifié pour l’amour d’eux. Les Hindous, comme Son propre peuple, s’imaginent qu’Il est un destructeur ; mais, quand la période de douleur et de lutte sera passée, eux aussi verront qu’Il n’est pas le Destructeur, mais le Restaurateur de l’héritage national, et que toutes les lueurs qui rendent la foi et le culte hindous
+
+[1] Jean 10, 10.
+
+[2] Tiré d’un discours prononcé à la Y. M. C. A. de Bombay, le 14 juin 1910.
+
+[3] Phil. 4, 8.
+
+{55}
+
+si fascinants pour celui qui les étudie trouvent en Lui leur explication et leur accomplissement. C’est l’un des principaux buts de ce volume que de montrer que le christianisme est la Couronne de l’hindouisme.
+
+E. Les Églises de l’Occident et les missionnaires qu’elles envoient doivent obéir à cette loi spirituelle qui consiste à chercher la vie par la mort.
+
+1. Par rapport à ceux qu’ils cherchent à gagner à Christ. La vie du missionnaire doit être une mort quotidienne au moi, dans tous les aspects de sa conduite, s’il doit exercer toute son influence pour Christ. Aucune parole ne suffit à dire combien celui qui gagne des âmes doit être doux et humble de cœur, quelle humilité de langage, quelle tranquillité de manières, quel effacement suprême de soi sont nécessaires, afin que la lumière du Christ brille à travers lui aux yeux des Hindous. Les circonstances particulières de l’Inde donnent à trois aspects de ce devoir un relief spécial.
+
+Il y a, premièrement, le sentiment de race. Le fait que l’Inde est sous la domination de la Grande-Bretagne complique assez sérieusement les choses pour le chrétien. Le missionnaire est, on peut le présumer, tout à fait incapable de l’extrême insolence que certains Européens montrent assez souvent aux Indiens, quand le simple soldat britannique fanfaron, le commis de magasin, le mécanicien d’usine, l’officier de l’armée et, à l’occasion, même le fonctionnaire civil de l’Inde étalent leur commun manque d’éducation et de sens impérial. Pourtant, le danger est extrême même pour le missionnaire. Il vient à l’Indien parce qu’il croit que celui-ci est son frère ; mais les gloires de sa race et de la position impériale de celle-ci vivent encore dans sa pensée ; et le simple fait que, pour le moment, on trouve un bien plus grand pourcentage d’hommes efficaces parmi les Européens que parmi les Indiens est susceptible de prendre une importance exagérée quand on en vient au travail pratique ; de sorte que la fraternité que Christ nous enseigne tend à être limitée par d’autres considérations. Le danger est que ces idées colorent sa conduite, et que l’Indien n’ait que trop conscience d’être regardé comme une créature inférieure. Nous devons donc avoir le plus grand soin de traiter tout homme avec la courtoisie suprême que Christ lui montrerait, de peur de faire trébucher l’un de
+
+{56}
+
+ces petits. Il est aussi juste et sage de rechercher les relations sociales les plus étroites possible. L’exemple du Christ est ici décisif. Les extrêmes difficultés que présente la société indienne ne devraient qu’exciter le chrétien à plus de sagesse et d’invention. En cela comme en d’autres choses, l’amour peut voir des chemins d’abord invisibles. Le missionnaire doit aussi réprimer la tendance, si visible chez certains Indiens, à devenir serviles envers l’Européen. Notre noble Roi-Empereur a montré le bon esprit : un Pendjabi allait se prosterner à ses pieds, mais le roi le retint avant qu’il ne tombât. Le chrétien doit refuser de permettre à l’Oriental de se conduire autrement qu’en homme.
+
+L’esprit sensible de l’Indien est souvent rebuté par notre culture trop consciente d’elle-même, par nos manières mondaines ou notre ton universitaire. Pour la culture elle-même, l’Indien a un respect illimité ; mais l’homme qui fait un schibboleth des bagatelles de la conduite, et la dame au reniflement mondain, l’irritent jusqu’au fond de l’âme, et le font se retirer dans sa réserve la plus intime. Il n’y a assurément aucune excuse pour l’homme qui suit Christ et étudie saint Paul, s’il manque en cette matière.
+
+La règle de conduite du moine, bouddhiste aussi bien qu’hindou, dont on traite plus loin,[1] a donné à l’Hindou un idéal élevé de la manière dont le maître religieux doit vivre et agir envers les autres. Il saisit aisément que Christ n’ordonne pas à Ses disciples de vivre en moines ; mais il attend d’eux qu’ils montrent le caractère doux, patient, détaché du monde que l’on exige du moine : aucune colère, aucune agitation, aucune parole impérieuse. Notre tempérament occidental, ardent à agir, impatient de la paresse, de la malhonnêteté, du travail bâclé et de l’incapacité, est sujet à s’indigner dans les relations pratiques avec les Indiens. L’Hindou ne se conduit peut-être pas mieux lui-même, mais il tient que le missionnaire ne s’est pas conduit comme il faut ; et Christ est d’accord avec lui.
+
+2. La même loi doit gouverner notre conduite à l’égard de l’hindouisme. Il y a tant de choses immorales et cruelles dans les lois et les pratiques de cette religion que la première impulsion
+
+[1] P. 256 et suiv.
+
+{57}
+
+du chrétien sain est de dénoncer ces choses dans les termes les plus francs possible, comme elles sont dénoncées par des Hindous dans les articles cités plus haut ;[1] et il faut avouer qu’à première vue une telle dénonciation semble pleinement justifiée du point de vue pratique du bien-être du peuple de l’Inde. Mais il y a un autre fait, que le missionnaire pratique manque d’ordinaire tout à fait de remarquer. Si grossière, si superstitieuse, si cruelle ou si immorale que puisse être une loi ou une pratique, il y a toujours sur elle un reflet d’une lumière supérieure. Cela est montré longuement dans notre dernier chapitre. Même si c’est un joyau au groin d’un pourceau, il est là, et il est le secret de la révérence dans laquelle l’Hindou tient le rite ou la coutume. Il n’est donc ni juste ni sage de dénoncer la pratique sans se référer à ce qui touche l’esprit sensible de l’Hindou. En vérité, on ne dit pas toute la vérité scientifique si l’on ne reconnaît pas les deux éléments, et si l’on n’expose pas la manière dont la lueur spirituelle vient à tomber sur l’acte vicieux. Ainsi, en traitant de chaque détail de l’hindouisme, il faut la plus grande maîtrise de soi. Il doit y avoir une mort au moi en cette matière aussi. L’auteur souhaite ici confesser publiquement que, durant les premières années de sa vie en Inde, il lui échappa, dans l’enseignement, dans des discours publics et dans des écrits, des expressions imprudentes dont il a maintenant sincèrement honte.
+
+Plus d’un Hindou qui est dans l’ensemble bien disposé envers l’œuvre pratique des missions, et aussi envers la diffusion de l’enseignement du Christ en Inde, se plaint que la littérature missionnaire juge très souvent l’hindouisme d’après les pires parties de la pratique hindoue, et lui oppose les idéaux les plus élevés du christianisme. Il faut avouer qu’il y a quelque vérité dans cette grave accusation ; et l’auteur de ce volume souhaite se désolidariser entièrement de tels écrits. La critique chrétienne n’est pas chrétienne si elle n’est inattaquablement juste et si son ton n’est vraiment semblable à celui du Christ. Il faut exercer à cet égard une vigilance qui ne dort pas. De grands efforts ont été faits
+
+[1] Voir p. 36-42.
+
+{58}
+
+dans les chapitres suivants pour être scrupuleusement équitable, et pour interpréter l’enseignement hindou avec autant de sympathie imaginative qu’un chrétien souhaiterait qu’un Hindou en accordât à la religion du Christ. On a pris un soin particulier de ne pas violer la grande règle selon laquelle une religion ne doit pas être jugée d’après la conduite de ceux qui refusent de lui obéir. Les crimes et les immoralités d’un pays ne peuvent être attribués à sa religion que dans la mesure où elle les commande ou les excuse. De même que le vice sexuel de l’Europe existe au mépris du Christ, de même bien des choses déplorables dans la vie hindoue naissent d’une désobéissance flagrante aux préceptes de l’hindouisme. La seule règle sensée est donc de juger une religion d’après ses principes, ses lois et ses institutions, et non d’après les excès de certains groupes de la population.
+
+3. Il doit y avoir la même disposition à mourir à soi-même par rapport à certains aspects de notre propre christianisme. Quand nous disons que le christianisme est la Couronne de l’hindouisme, nous n’entendons pas le christianisme tel qu’il est vécu dans quelque nation que ce soit, ni le christianisme tel qu’il est défini et élaboré en détail dans le credo, la prédication, le rituel, la liturgie et la discipline d’une seule église, mais le christianisme tel qu’il jaillit, vivant et créateur, du Christ Lui-même. Christ est la tête de l’Église tout entière, non d’une seule dénomination. Christ est humain, non occidental. Il est bien moins encore anglais, écossais, américain ou allemand.
+
+Ce n’est qu’ainsi que nous pouvons être fidèles à Christ. Car Il n’a établi aucune loi détaillée pour l’Église, pour la vie morale, ni pour l’État. Tandis que l’hindouisme, le mahométisme et d’autres religions ont posé des règles détaillées pour la conduite humaine en ce qui concerne la famille et d’autres institutions, Christ a délibérément refusé de le faire. En toutes ces choses, Il a enseigné seulement les principes spirituels qui sont nécessaires à notre vie humaine, et nous a laissé le soin de les appliquer nous-mêmes en détail. Le contraste entre l’Ancien et le Nouveau Testament à cet égard est si frappant qu’il ne laisse place à aucun doute. La Loi de Moïse diffère très sérieusement, à bien des égards, de la Loi de Manou ; et pourtant toutes deux placent tous les aspects de la vie humaine sous la loi religieuse ; toutes deux mêlent des règlements religieux, politiques, moraux et
+
+{59}
+
+sanitaires d’une manière très déconcertante pour un esprit moderne ; et toutes deux contiennent de nombreuses règles pour guider l’homme dans les affaires sociales. Ainsi, dans leur forme générale, la Loi hindoue et la Loi juive sont sur le même pied. Mais il n’y a pas de loi dans le Nouveau Testament. Jésus n’a laissé à Ses disciples aucun règlement social ou religieux détaillé. Au lieu d’une multitude de commandements et de défenses, Il leur a laissé Ses propres principes et la liberté divine des enfants de Dieu. De cette manière, Il a atteint deux fins des plus précieuses.
+
+Premièrement, Son système est vraiment universel, applicable à toutes les races d’hommes, à tous les pays et à tous les temps ; tandis que tout système détaillé de lois, si sagement rédigé soit-il, devient nécessairement désuet à mesure que la civilisation avance. Les Hindous commencent maintenant à découvrir que cela est vrai de toutes les institutions sociales de leur religion, et ils cherchent de sages moyens de réforme. C’est le même défaut qui affecte les institutions musulmanes ; mais très peu de musulmans ont jusqu’ici reconnu ce fait. Ils ne voient pas encore qu’il est impossible d’assurer une société et une nation saines en appliquant à la vie moderne les institutions de l’Arabie du septième siècle. De telles difficultés ne peuvent surgir là où le christianisme est compris ; car Christ nous a donné des principes qui peuvent être appliqués sous d’innombrables formes aux besoins détaillés des hommes en toutes circonstances.
+
+Deuxièmement, la méthode du Christ donne à chaque peuple la liberté, et lui permet de bâtir l’édifice de sa vie sociale selon son génie national. Les systèmes demeurent chrétiens, aussi longtemps qu’ils sont guidés dans chaque détail par les principes spirituels de Jésus. Mais ce n’est pas tout. Le complément de la liberté de l’Église est la présence et l’activité constantes du Saint-Esprit :
+
+> Il vous conduira dans toute la vérité. [1]
+
+L’Église, dans la liberté, cherchant et suivant fidèlement la conduite de l’Esprit du Christ en appliquant les vérités
+
+[1] Jean 16, 13.
