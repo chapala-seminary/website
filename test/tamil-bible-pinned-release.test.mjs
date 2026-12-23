@@ -23,8 +23,8 @@ const releases=[
 ];
 const sha=b=>createHash('sha256').update(b).digest('hex'),built=process.argv.includes('--built');
 const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
-// Creole room pages may be listed too (paragraphs corrected 22 Dec 2026); this test proves the Tamil ones.
-const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!file.startsWith('ht/')));
+// Creole and French room pages may be listed too (paragraphs corrected or restored 22 Dec 2026); this test proves the Tamil ones.
+const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!/^(ht|fr)\//.test(file)));
 let stage='setup';
 try{
  const keys=resolveKeysRoot('.'),rows=readingKeyRows({root:'.',keysRoot:keys,catalog:JSON.parse(fs.readFileSync('worker/catalog.json'))});
@@ -33,7 +33,7 @@ try{
  const bap5=JSON.parse(fs.readFileSync('src/content/readings/elecbapfivereadings.json')).keyRevision;
  assert.ok(bap5==='pt-bap-20261206'||previousReadingBanks(keys,bap5,'elecbapfivereadings').some(p=>p.reading.keyRevision==='pt-bap-20261206'));
  stage='anchor aliases';
- for(const[file,map]of Object.entries(allAliases)){if(!file.startsWith('ht/'))continue;assert.match(file,/^ht\/CTS\w+Readings\.html$/);for(const pair of Object.entries(map))for(const id of pair)assert.match(id,/^cts-review-[a-f0-9]{16}$/);}
+ for(const[file,map]of Object.entries(allAliases)){if(!/^(ht|fr)\//.test(file))continue;assert.match(file,/^(ht|fr)\/CTS\w+\.html$/);for(const pair of Object.entries(map))for(const id of pair)assert.match(id,/^cts-review-[a-f0-9]{16}$/);}
  // Only Tamil room pages, old and new fingerprints only.
  for(const[file,map]of Object.entries(aliases)){assert.match(file,/^ta\/CTSElec(Bap[2-4]|PC[2-5])Readings\.html$/);for(const[a,b]of Object.entries(map)){assert.match(a,/^cts-review-[a-f0-9]{16}$/);assert.match(b,/^cts-review-[a-f0-9]{16}$/);assert.notEqual(a,b);}}
  const usedAliases=new Set();
