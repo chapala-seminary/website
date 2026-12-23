@@ -60,7 +60,7 @@ function render(md) {
     const b = block.trim();
     if (!b) continue;
     if (/^# /.test(b)) { title = b.slice(2).trim(); continue; }
-    if (title && !source && /^\*\p{L}+\s?:/u.test(b)) { source = b.replace(/^\*|\*$/g, ''); continue; }
+    if (title && !source && /^\*[\p{L}\p{M}]+\s?:/u.test(b)) { source = b.replace(/^\*|\*$/g, ''); continue; }
     if (/^## /.test(b)) { out.push(`<h3>${inline(b.slice(3).trim())}</h3>`); continue; }
     if (/^>/.test(b)) { out.push(`<blockquote>${b.split('\n').map((l) => inline(l.replace(/^>\s?/, ''))).join('<br>')}</blockquote>`); continue; }
     out.push(`<p>${b.split('\n').map(inline).join('<br>')}</p>`);
