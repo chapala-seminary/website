@@ -333,7 +333,7 @@ function main() {
       ...readings.map((r, i) => shelfEntry(i + 2, `Full text · Reading ${r.n}`, `<em>${r.work}</em>`, r.author, `The whole work behind Reading ${r.n}.`, r.links))] };
   });
   // the order of the schedule is by name; the paper is dated only while src/data/paper-pilot.json lists it
-  change('src/data/paper-pilot.json', (o) => { if (!o.papers.includes(PAPER)) o.papers = [...o.papers, PAPER].sort(); });
+  change('src/data/paper-pilot.json', (o) => { if (!o.papers.includes(PAPER)) o.papers = [...o.papers, PAPER].sort((a, b) => (a < b ? -1 : 1)); });
   change('src/data/required-from.json', (o) => {
     for (const slug of [`oral-${PREFIX.toLowerCase()}`, BOOK, READINGS, PAPER]) o[slug] ??= FROM;
     const sorted = Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1));
