@@ -5,8 +5,8 @@
  *   node test/regrade.test.mjs
  */
 import fs from 'node:fs';
-import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, decideOlder, isFillUpgrade, upgradeRecord, parseRequest, distinctRounds,
-  REASONS, SEND_STUDENT_EMAIL, LIMITS } from '../worker/grading/regrade-rules.js';
+import { isUpgrade, isPassUpgrade, recheckable, recordOf, essentialsAt, decideBug, decideRubric, decideOlder, isFillUpgrade, upgradeRecord, parseRequest, aiCalls, goesOn,
+  REASONS, SEND_STUDENT_EMAIL, LIMITS, AI_BATCH, MAX_IDLE, REGRADE_BUDGET_MS } from '../worker/grading/regrade-rules.js';
 import { aiRecord } from '../worker/grading/review.js';
 
 let checks = 0;
@@ -28,11 +28,30 @@ for (const a of [{ status: 'passed', scope: 'u:X/1' }, { status: 'pending', scop
   ok(!recheckable(a), `not checked again: ${JSON.stringify(a)}`);
 eq(SEND_STUDENT_EMAIL, false, 'a re-grade sends no student email');
 ok(LIMITS.upgrades * 2 + LIMITS.passes * 40 < 5000, 'one Apply leaves room in a Worker request\'s 10,000 database calls');
+ok(REGRADE_BUDGET_MS > 40000 && REGRADE_BUDGET_MS <= 80000, 'the AI has more time than a student\'s test, and ends before a proxy\'s 100 s');
 {
   const it = (id, qid, lang = 'en') => ({ row: { id, qid, lang } });
-  const rounds = distinctRounds([it(1, 'q1'), it(2, 'q1'), it(3, 'q2'), it(4, 'q1', 'es'), it(5, 'q1')]);
-  ok(rounds.every((r) => new Set(r.items.map((x) => x.row.qid)).size === r.items.length && r.items.every((x) => x.row.lang === r.lang)), 'one AI call never holds two students\' answers to one question');
-  eq(rounds.flatMap((r) => r.items.map((x) => x.row.id)).sort(), [1, 2, 3, 4, 5], '...and every answer is in one of them');
+  const last = new Map();
+  const triesOf = (x) => ({ tries: last.has(x.row.id) ? 1 : 0, last: last.get(x.row.id) || 0 });
+  const ids = (calls) => calls.map((c) => c.items.map((x) => x.row.id));
+  const few = [it(1, 'q1'), it(2, 'q1'), it(3, 'q2'), it(4, 'q1', 'es'), it(5, 'q1')];
+  const calls = aiCalls(few, triesOf);
+  ok(calls.every((c) => new Set(c.items.map((x) => x.row.qid)).size === c.items.length && c.items.every((x) => x.row.lang === c.lang)), 'one AI call never holds two students\' answers to one question, nor two languages');
+  eq(ids(calls).flat().sort(), [1, 2, 3, 4, 5], '...and every answer is in one of them');
+  const many = Array.from({ length: 40 }, (_, i) => it(i + 1, `q${i + 1}`));
+  eq(ids(aiCalls(many, triesOf)), [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12]], 'answers never asked: two to a call, six calls');
+  many.forEach((x, i) => last.set(x.row.id, 100 - i));                    // all asked before; the last one longest ago
+  eq(ids(aiCalls(many, triesOf)), [[40], [39], [38], [37], [36], [35]], 'answers asked before: one to a call, the least recently asked first');
+  last.delete(1); last.delete(2); last.delete(3);
+  eq(ids(aiCalls(many, triesOf)), [[1, 2], [3], [40], [39], [38], [37]], 'never asked before asked, and an answer asked before never shares a call');
+  eq(AI_BATCH.calls, 6, 'no more calls at once than a Worker may have waiting');
+}
+{
+  const rep = (o = {}) => ({ upgraded: [], aiKept: 0, attempts: [], left: { 'answers for the AI': 5 }, ...o });
+  eq(goesOn(rep({ aiKept: 1 }), 2), { idle: 0, auto: true }, 'a batch that got something done goes on, and the count starts again');
+  eq(goesOn(rep(), 0), { idle: 1, auto: true }, 'one batch with nothing done: goes on');
+  eq(goesOn(rep(), MAX_IDLE - 1), { idle: MAX_IDLE, auto: false }, 'the third in a row: stops');
+  eq(goesOn(rep({ aiKept: 1, left: {} }), 0).auto, false, 'nothing left: stops');
 }
 
 /* ---- (a) the 16 Dec grader bug --------------------------------------------------- */
