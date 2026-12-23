@@ -15,7 +15,9 @@ const cardOf = new Map(courses.map((c) => [c.code, c]));
 // The Master's textbooks (src/content/textbooks). Each must belong to a course
 // in the catalog, or its card has nowhere to point.
 // Resource availability is independent of activation; test pages explain the current rule.
-const textbooks = (await getCollection('textbooks')).map((e) => e.data)
+// (A course offered on one track only is not listed here: its own pages link its book and readings.)
+const listed = (x: { course: string }) => !cardOf.get(x.course)?.track;
+const textbooks = (await getCollection('textbooks')).map((e) => e.data).filter(listed)
   .sort((a, b) => a.number - b.number);
 for (const t of textbooks)
   if (!cardOf.has(t.course))
@@ -23,7 +25,7 @@ for (const t of textbooks)
 // The required readings (src/content/readings), listed with the textbooks:
 // the same rule on the master's tracks, open to every student.
 // Include staged tests too: students need the assigned readings before activation.
-const readings = (await getCollection('readings')).map((e) => e.data)
+const readings = (await getCollection('readings')).map((e) => e.data).filter(listed)
   .sort((a, b) => a.title.en.localeCompare(b.title.en));
 for (const r of readings)
   if (!cardOf.has(r.course))

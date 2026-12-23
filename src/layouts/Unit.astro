@@ -76,7 +76,7 @@ const shownUnit = position(unit.unit);
 // count, and every unit it takes. From worker/catalog.json, which is generated
 // from the same unit files and certificate pages, so the Worker and the page
 // cannot disagree about what a course is.
-const cat = (catalog.courses as Record<string, { code: string; units: number[]; tests?: string[] }>)[unit.course];
+const cat = (catalog.courses as Record<string, { code: string; units: number[]; tests?: string[]; track?: string }>)[unit.course];
 const done = cat && (catalog.completions as Record<string, { name: string; page: string }>)[cat.code];
 if (!cat || !done) throw new Error(`worker/catalog.json has no course "${unit.course}": run node tools/gen-worker-catalog.mjs`);
 const tbMap = catalog.textbooks as Record<string, { page: string; kind: string; requiredFrom?: string | null; accepts?: string[] }>;
@@ -268,6 +268,7 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
             <strong><span class="lang-en">Required readings for this course</span><span class="lang-es">Lecturas requeridas de este curso</span><span class="lang-fr">Lectures obligatoires pour ce cours</span></strong>
             {t.requiredFrom === null
               ? <Fragment><span class="lang-en"> — a separate test on all five readings, not required yet; open to every student: </span><span class="lang-es"> — un examen separado sobre las cinco lecturas, todavía no obligatorio; abierto a todos los estudiantes: </span><span class="lang-fr"> — un examen distinct sur les cinq lectures, pas encore obligatoire ; ouvert à tous les étudiants : </span></Fragment>
+              : cat.track ? <span class="lang-en"> — required, with a separate test on all five: </span>
               : <Fragment><span class="lang-en"> — required on the M.Div. and Th.M. tracks, open to every student: </span><span class="lang-es"> — obligatorias en los trayectos M.Div. y Th.M., abiertas a todos los estudiantes: </span><span class="lang-fr"> — obligatoires pour les parcours M.Div. et Th.M., ouvertes à tous les étudiants : </span></Fragment>}
             <a href={`/${t.page}.html`}><span class="lang-en">{t.title.en}</span><span class="lang-es">{t.title.es}</span><span class="lang-fr">{t.title.fr}</span></a>
             &nbsp;·&nbsp;
@@ -281,7 +282,7 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
             <strong><span class="lang-en">Textbook for this course</span><span class="lang-es">Libro de texto de este curso</span><span class="lang-fr">Manuel pour ce cours</span></strong>
             {t.requiredFrom === null ? (
               <><span class="lang-en"> — Master’s test, not required yet: </span><span class="lang-es"> — examen de maestría, todavía no obligatorio: </span><span class="lang-fr"> — examen de master, pas encore obligatoire : </span></>
-            ) : (
+            ) : cat.track ? <span class="lang-en"> — required reading, with a test of its own: </span> : (
               <><span class="lang-en"> — required reading on the M.Div. and Th.M. tracks: </span><span class="lang-es"> — lectura obligatoria en los trayectos M.Div. y Th.M.: </span><span class="lang-fr"> — lecture obligatoire pour les parcours M.Div. et Th.M. : </span></>
             )}
             <a href={`/${t.page}.html`}><span class="lang-en">{t.title.en}</span><span class="lang-es">{t.title.es}</span><span class="lang-fr">{t.title.fr}</span></a>

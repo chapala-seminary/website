@@ -30,13 +30,15 @@ const { book, course, accent } = Astro.props;
 const toc = (html: string) =>
   [...html.matchAll(/<(h2|h3) id="([^"]+)">([\s\S]*?)<\/\1>/g)]
     .map((m) => ({ level: m[1], id: m[2], text: m[3].replace(/<[^>]+>/g, '') }));
-const contents = { en: toc(book.body.en), es: toc(book.body.es), fr: book.body.fr ? toc(book.body.fr) : null };
+const contents = { en: toc(book.body.en), es: book.body.es ? toc(book.body.es) : null, fr: book.body.fr ? toc(book.body.fr) : null };
 // a later language's book (Swahili first): its own article and contents, shown only on its pages
 const later = DICTIONARY_LANGUAGES.filter((l) => book.body[l]).map((l) => ({ lang: l, body: book.body[l], contents: toc(book.body[l]) }));
 const web = ('html' in book.files ? book.files.html : undefined);
 const pdf = ('pdf' in book.files ? book.files.pdf : undefined);
 // assigned readings (excerpts or whole chapters): the body of this page, in both languages
 const excerpts = ('excerpts' in book.files);
+// a book of a course written in English only: no Spanish body, and none promised
+const englishOnly = !book.body.es;
 ---
 <Textbook kind="book" book={{ ...book, title: { ...book.title, fr: frTextbookTitle(book) } }} course={course} accent={accent}>
   {book.slug === 'joshua' && <EditorialNotice kind="blaikie" />}
@@ -47,7 +49,8 @@ const excerpts = ('excerpts' in book.files);
       <span class="lang-es">Este es el libro de texto del curso <a href={`/${course.entry}`}>{course.title.es}</a>. Es lectura obligatoria para los estudiantes de los trayectos M.Div. y Th.M., y está abierto a todos. Léalo aquí en inglés o en español, o descárguelo en PDF. Cuando lo haya leído, presente el examen del libro: veinte preguntas para completar, tomadas de cuarenta, en una página aparte.</span>
       <span class="lang-fr">Voici le manuel du cours <a href={`/${course.entry}`}>{course.title.fr}</a>. Sa lecture est obligatoire pour les étudiants des parcours M.Div. et Th.M., et il est ouvert à tous. Lisez-le ici en anglais{book.body.fr ? ', en espagnol ou en français' : ' ou en espagnol'}, ou téléchargez-le au format PDF. Après l’avoir lu, passez l’examen du manuel : vingt questions à compléter, tirées parmi quarante, sur une page à part.</span>
     </p>
-    {(web || excerpts) && <p>
+    {englishOnly && <p><span class="lang-en">The assigned readings from this book are on this page. Read them, then pass the textbook test: twenty fill-in-the-blank questions, drawn from forty. Both are required to complete the course.</span></p>}
+    {!englishOnly && (web || excerpts) && <p>
       {web
         ? <><span class="lang-en">Read the original English book or the CTS Spanish translation of the assigned chapters on the seminary website.</span><span class="lang-es">Lea el libro original completo en inglés o la traducción del STC de los capítulos asignados en español dentro del sitio del seminario.</span><span class="lang-fr">{web.fr ? 'Lisez sur le site du séminaire le livre original complet en anglais, ou les chapitres assignés traduits par le STC en espagnol et en français.' : 'Lisez sur le site du séminaire le livre original complet en anglais, ou la traduction espagnole des chapitres assignés réalisée par le STC.'}</span></>
         : <><span class="lang-en">The assigned readings from this book are on this page, in English and in a CTS Spanish translation.</span><span class="lang-es">Las lecturas asignadas de este libro están en esta página, en inglés y en una traducción al español del STC.</span><span class="lang-fr">{book.body.fr ? 'Les lectures assignées de ce livre se trouvent sur cette page, en anglais et dans des traductions espagnole et française réalisées par le STC.' : 'Les lectures assignées de ce livre se trouvent sur cette page, en anglais et dans une traduction espagnole réalisée par le STC.'}</span></>}
@@ -85,9 +88,9 @@ const excerpts = ('excerpts' in book.files);
     <ol class="lang-en">
       {contents.en.map((c) => <li class={c.level === 'h3' ? 'l3' : 'l2'}><a href={`#${c.id}`}>{c.text}</a></li>)}
     </ol>
-    <ol class="lang-es">
+    {contents.es && <ol class="lang-es">
       {contents.es.map((c) => <li class={c.level === 'h3' ? 'l3' : 'l2'}><a href={`#${c.id}`}>{c.text}</a></li>)}
-    </ol>{contents.fr && <ol class="lang-fr">
+    </ol>}{contents.fr && <ol class="lang-fr">
       {contents.fr.map((c) => <li class={c.level === 'h3' ? 'l3' : 'l2'}><a href={`#${c.id}`}>{c.text}</a></li>)}
     </ol>}{later.map((x) => <ol class={`lang-${x.lang}`}>
       {x.contents.map((c) => <li class={c.level === 'h3' ? 'l3' : 'l2'}><a href={`#${c.id}`}>{c.text}</a></li>)}
@@ -95,9 +98,9 @@ const excerpts = ('excerpts' in book.files);
   </nav>
 
   <article class="card tb-book lang-en" lang="en" set:html={book.body.en} />
-  <article class="card tb-book lang-es" lang="es" set:html={book.body.es} />{book.body.fr && <article class="card tb-book lang-fr" lang="fr" set:html={book.body.fr} />}{later.map((x) => <article class={`card tb-book lang-${x.lang}`} lang={x.lang} set:html={x.body} />)}
+  {book.body.es && <article class="card tb-book lang-es" lang="es" set:html={book.body.es} />}{book.body.fr && <article class="card tb-book lang-fr" lang="fr" set:html={book.body.fr} />}{later.map((x) => <article class={`card tb-book lang-${x.lang}`} lang={x.lang} set:html={x.body} />)}
 
   <p class="small muted tb-edition" data-cts-chrome>
-      {excerpts ? <><span class="lang-en">Assigned readings from a historical public-domain edition ({book.edition}); the Spanish is a CTS translation.</span><span class="lang-es">Lecturas asignadas de una edición histórica de dominio público ({book.edition}); el español es una traducción del STC.</span><span class="lang-fr">Lectures assignées tirées d’une édition historique du domaine public ({book.edition}) ; {book.body.fr ? 'l’espagnol et le français sont des traductions du STC.' : 'l’espagnol est une traduction du STC.'}</span></> : web ? <><span class="lang-en">Historical public-domain edition; the CTS Spanish assigned chapters are linked above.</span><span class="lang-es">Edición histórica de dominio público; arriba se enlazan los capítulos asignados traducidos por el STC.</span><span class="lang-fr">{web.fr ? 'Édition historique du domaine public ; les chapitres assignés traduits par le STC en espagnol et en français sont indiqués ci-dessus.' : 'Édition historique du domaine public ; les chapitres assignés traduits en espagnol par le STC sont indiqués ci-dessus.'}</span></> : <><span class="lang-en">CTS Textbook Edition {book.edition}. The Word file is the master; this page was made from it.</span><span class="lang-es">Edición de libro de texto CTS {book.edition}. El archivo de Word es el original; esta página se hizo a partir de él.</span><span class="lang-fr">Édition STC du manuel {book.edition}. Le fichier Word fait foi ; cette page a été produite à partir de lui.</span></>}
+      {englishOnly ? <span class="lang-en">Assigned readings from a historical public-domain edition ({book.edition}).</span> : excerpts ? <><span class="lang-en">Assigned readings from a historical public-domain edition ({book.edition}); the Spanish is a CTS translation.</span><span class="lang-es">Lecturas asignadas de una edición histórica de dominio público ({book.edition}); el español es una traducción del STC.</span><span class="lang-fr">Lectures assignées tirées d’une édition historique du domaine public ({book.edition}) ; {book.body.fr ? 'l’espagnol et le français sont des traductions du STC.' : 'l’espagnol est une traduction du STC.'}</span></> : web ? <><span class="lang-en">Historical public-domain edition; the CTS Spanish assigned chapters are linked above.</span><span class="lang-es">Edición histórica de dominio público; arriba se enlazan los capítulos asignados traducidos por el STC.</span><span class="lang-fr">{web.fr ? 'Édition historique du domaine public ; les chapitres assignés traduits par le STC en espagnol et en français sont indiqués ci-dessus.' : 'Édition historique du domaine public ; les chapitres assignés traduits en espagnol par le STC sont indiqués ci-dessus.'}</span></> : <><span class="lang-en">CTS Textbook Edition {book.edition}. The Word file is the master; this page was made from it.</span><span class="lang-es">Edición de libro de texto CTS {book.edition}. El archivo de Word es el original; esta página se hizo a partir de él.</span><span class="lang-fr">Édition STC du manuel {book.edition}. Le fichier Word fait foi ; cette page a été produite à partir de lui.</span></>}
   </p>
 </Textbook>

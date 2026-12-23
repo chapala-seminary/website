@@ -108,6 +108,10 @@ export function courseStatus(code: string): 'foundation' | 'mdiv-core' | 'electi
 }
 
 export function tracksFor(code: string) {
+  // A course offered on one track only counts toward that one award (worker/awards.js onlyTrack).
+  // Its pages are never served where the track is closed (worker/jts-gate.js).
+  if ((catalog.completions as Record<string, { track?: string }>)[code]?.track === 'jts')
+    return [{ id: 'jts', en: 'JTS Transfer Associate', es: 'Asociado de Transferencia JTS', fr: 'Associé de transfert JTS' }];
   const out: { id: string; en: string; es: string; fr: string }[] = [
     { id: 'certificate', en: 'Certificate of Ministry', es: 'Certificado de Ministerio', fr: 'Certificat de ministère' },
     { id: 'associate', en: 'Associate of Divinity', es: 'Asociado en Divinidad', fr: 'Diplôme associé en théologie' },
