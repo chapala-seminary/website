@@ -101,7 +101,8 @@ async function clickSubmit(p, selector) {
   // A unit page whose answers are all in and passing records the pass itself
   // (cts-engine.js autoRecord); Submit is then busy or done.
   const btn = p.locator(selector);
-  if (selector === '#submitExamBtn' && !(await btn.isEnabled())) return;
+  // (and so do the single-page courses, cts-single-live.js, since Dec 2026)
+  if (!(await btn.isEnabled())) return;
   await btn.click();
 }
 /* Show or hide the fixed "Change track" control (cts-track.js). */
