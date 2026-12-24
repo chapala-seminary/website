@@ -315,6 +315,43 @@
       ta: "சமர்ப்பிக்கும் முன், ஒவ்வொரு பதிலும் அதற்குரிய கேள்வியின் கீழ் இருக்கிறதா என்று சரிபாருங்கள், குறிப்பாக நீங்கள் அதை ஒட்டியிருந்தால்.",
       ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li."
     },
+    /* A written answer kept from the last try, unchanged, after it was not
+       accepted (Dec 2026): it used to be sent again without a word. en, es and
+       fr are written for this; pt, sw, ta, ht are machine translations, not yet
+       reviewed by a speaker. staleNote is beside the answer, staleAsk beside Submit. */
+    staleNote: {
+      en: "This is your answer from the last try, and it was not accepted. Check that it answers this question, and rewrite it before you submit.",
+      es: "Esta es su respuesta del intento anterior y no fue aceptada. Compruebe que responde a esta pregunta y vuelva a escribirla antes de enviar.",
+      fr: "Ceci est votre réponse de l’essai précédent ; elle n’a pas été acceptée. Vérifiez qu’elle répond à cette question et réécrivez-la avant d’envoyer.",
+      pt: "Esta é a sua resposta da tentativa anterior e ela não foi aceita. Verifique se ela responde a esta pergunta e reescreva-a antes de enviar.",
+      sw: "Hili ni jibu lako la jaribio lililopita, na halikukubaliwa. Hakikisha linajibu swali hili, kisha uliandike upya kabla ya kuwasilisha.",
+      ta: "இது உங்கள் முந்தைய முயற்சியின் பதில்; அது ஏற்கப்படவில்லை. இது இந்தக் கேள்விக்குப் பதிலளிக்கிறதா என்று சரிபார்த்து, சமர்ப்பிக்கும் முன் மீண்டும் எழுதுங்கள்.",
+      ht: "Sa a se repons ou te bay nan dènye esè a, epi yo pa t aksepte li. Verifye ke li reponn kesyon sa a, epi reekri li anvan ou voye."
+    },
+    staleAsk: {
+      en: "Nothing has been sent yet. One or more written answers are the same as in your last try, when they were not accepted. They are marked above. Rewrite them, or press Submit again to send them as they are.",
+      es: "Todavía no se ha enviado nada. Una o más respuestas escritas son iguales a las del intento anterior, cuando no fueron aceptadas. Están señaladas arriba. Vuelva a escribirlas, o pulse Enviar otra vez para enviarlas como están.",
+      fr: "Rien n’a encore été envoyé. Une ou plusieurs réponses écrites sont identiques à celles de l’essai précédent, qui n’avaient pas été acceptées. Elles sont signalées ci-dessus. Réécrivez-les, ou appuyez de nouveau sur Envoyer pour les envoyer telles quelles.",
+      pt: "Nada foi enviado ainda. Uma ou mais respostas escritas são iguais às da tentativa anterior, quando não foram aceitas. Elas estão assinaladas acima. Reescreva-as ou pressione Enviar novamente para enviá-las como estão.",
+      sw: "Bado hakuna kilichotumwa. Jibu moja au zaidi ni sawa na la jaribio lililopita, ambalo halikukubaliwa. Yamewekwa alama hapo juu. Yaandike upya, au bonyeza Wasilisha tena kuyatuma jinsi yalivyo.",
+      ta: "இன்னும் எதுவும் அனுப்பப்படவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்கள் ஏற்கப்படாத முந்தைய முயற்சியின் பதில்களாகவே உள்ளன. அவை மேலே குறிக்கப்பட்டுள்ளன. அவற்றை மீண்டும் எழுதுங்கள், அல்லது அப்படியே அனுப்ப மீண்டும் சமர்ப்பி என்பதை அழுத்துங்கள்.",
+      ht: "Anyen poko voye. Youn oswa plizyè repons ekri menm jan ak dènye esè a, lè yo pa t aksepte yo. Yo make anwo a. Reekri yo, oswa peze Soumèt ankò pou voye yo jan yo ye a."
+    },
+    // under the "too soon" notice when the answers already pass
+    autoWait: {
+      en: "Your answers are enough to pass. Keep this page open and your result will be recorded by itself at that time. If you close it, open this test again later to record it.",
+      es: "Sus respuestas son suficientes para aprobar. Deje esta página abierta y su resultado se registrará solo a esa hora. Si la cierra, abra de nuevo este examen más tarde para registrarlo.",
+      fr: "Vos réponses suffisent pour réussir. Laissez cette page ouverte et votre résultat sera enregistré automatiquement à cette heure-là. Si vous la fermez, rouvrez cet examen plus tard pour l’enregistrer.",
+      pt: "Suas respostas são suficientes para passar. Deixe esta página aberta e o resultado será registrado automaticamente nesse horário. Se a fechar, abra este teste novamente mais tarde para registrá-lo.",
+      sw: "Majibu yako yanatosha kufaulu. Acha ukurasa huu wazi na matokeo yako yatarekodiwa yenyewe wakati huo. Ukiufunga, fungua mtihani huu tena baadaye ili kuyarekodi.",
+      ta: "தேர்ச்சி பெற உங்கள் பதில்கள் போதும். இந்தப் பக்கத்தைத் திறந்தே வைத்திருங்கள்; அந்த நேரத்தில் உங்கள் முடிவு தானாகப் பதிவாகும். மூடினால், பதிவு செய்ய இந்தத் தேர்வைப் பின்னர் மீண்டும் திறங்கள்.",
+      ht: "Repons ou yo ase pou pase. Kite paj sa a louvri epi rezilta ou ap anrejistre poukont li lè sa a. Si ou fèmen li, louvri egzamen sa a ankò pita pou anrejistre li."
+    },
+    recording: {
+      en: "Every required answer is in and passing. Recording your result now…",
+      es: "Todas las respuestas requeridas están completas y aprobadas. Registrando su resultado…",
+      fr: "Toutes les réponses requises sont complètes et réussies. Enregistrement de votre résultat…"
+    },
     notGraded: {
       en: "For your own reflection: written answers do not count on your track and are not graded.",
       es: "Para su propia reflexión: las respuestas escritas no cuentan en su trayecto y no se califican.",
@@ -399,6 +436,19 @@
         .replace("{rule}", '<span style="font-weight:400">' + S.tooSoonRule[lang] + "</span>");
     });
     return out;
+  }
+
+  /* Milliseconds until a "too soon" reply's test may be submitted, or null.
+     At least 20 seconds, so a device whose clock runs ahead does not keep asking. */
+  function tooSoonDelay(r, now) {
+    if (troubleKey(r) !== "tooSoon") return null;
+    return Math.max(20000, Date.parse(r.data.earliest) - (now || Date.now()) + 1500);
+  }
+  /* Written answers a failed try did not accept, by box, so the next try can
+     say when one is about to be sent again unchanged. */
+  function sameAnswer(a, b) {
+    var f = function (t) { return String(t || "").trim().replace(/\s+/g, " "); };
+    return !!f(a) && f(a) === f(b);
   }
 
   function troubleHtml(r, bi, attrs) {
@@ -525,7 +575,7 @@
     poll: poll,
     S: S, plain: plain, esc: esc,
     showExpansion: showExpansion, clearExpansion: clearExpansion,
-    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonWhen: tooSoonWhen, tooSoonMap: tooSoonMap, attemptGone: attemptGone, registerHtml: registerHtml,
+    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonDelay: tooSoonDelay, sameAnswer: sameAnswer, tooSoonWhen: tooSoonWhen, tooSoonMap: tooSoonMap, attemptGone: attemptGone, registerHtml: registerHtml,
     appeal: { html: appealHtml, remember: appealRemember, onChange: function (fn) { redraw = fn; } }
   };
 })();

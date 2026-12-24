@@ -105,6 +105,7 @@ node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
+node test/finished-test-records.test.mjs
 node --test test/paste-check-note.test.mjs
 # Where new students stop: after registering, after the last multiple choice, and on coming back.
 node --test test/retention-small-fixes.test.mjs
