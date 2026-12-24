@@ -49,6 +49,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { COURSES, singleSections } from './single-pages-lib.mjs';
+import { publicLeaks } from './private-singles.mjs';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { PRIVATE_READINGS } from './import-readings.mjs';
 import { privateReadingLeaks, finalLeaks, finalQuestions, resolveKeysRoot, singleModelLeaks } from './grading-keys-lib.mjs';
@@ -233,6 +234,9 @@ let singlePages = 0;
 
 /* the model answers that are only in the private checkout (singles/): in no build, shadow included */
 for (const m of singleModelLeaks(dir, resolveKeysRoot(ROOT), { root: ROOT })) note(`${m}: a private model answer is in a public file`);
+
+/* the single-page courses' public files hold questions only (tools/private-singles.mjs) */
+for (const m of publicLeaks(ROOT)) note(`${m} belongs in assessment-keys/singles; run node tools/private-singles.mjs --split`);
 
 /* ---- the public source of the private reading banks ---- */
 let privateReadings = 0, privateBooks = 0;

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chromium} from 'playwright';
+import {wiseSpeakFrench} from './private-singles.mjs';
 // Complete French words of four letters or fewer allowed as whole-word keywords.
 const WORDS=new Set(['but','idée','lien','coût','coup','mort','huit','égal','exil','yeux','fait','vite','peur','feu','œil','dieu','grec','sain','juif','loi','laïc','luc','sens','plan','gens','ton','lieu','même','lent','âme','voix','erre','mot','mots','cède','zèle']);
 const base=process.argv[2]||'http://127.0.0.1:8910';
@@ -25,10 +26,10 @@ try{
  assert.equal(await page.locator(`input[name="u1q0"][value="${q.correct}"]`).isChecked(),true);
  // Runtime interface is French: progress, steps, essay check, submit result, certificate track.
  const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
- const vocab=JSON.parse(fs.readFileSync('tools/data/french-wisespeak-keywords.json','utf8'));
+ const {vocabulary:vocab,labels:names}=wiseSpeakFrench();
  const dead=Object.entries(vocab).flatMap(([k,v])=>[].concat(v).filter(x=>fold(x).length<=4&&!WORDS.has(x)).map(x=>k+':'+x));
  assert.deepEqual(dead,[],'French keyword forms of 4 letters or fewer must be complete words');
- const labels=new Set(Object.values(JSON.parse(fs.readFileSync('tools/data/french-wisespeak-labels.json','utf8'))));
+ const labels=new Set(Object.values(names));
  await page.locator('#essay_1 textarea').first().fill('Je pense que cette personne devrait réfléchir encore longuement avant de répondre à la question posée par le diacre de son église locale.');
  await page.locator('#essay_1 .essay-check-btn').first().click();
  const rub=await page.locator('#rub_1_0 .cts-reading').first().innerText();

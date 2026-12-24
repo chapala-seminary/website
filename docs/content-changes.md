@@ -622,8 +622,9 @@ Students also receive their certificate by email once it is registered
   script, `public/assets/js/cts-fill.js`, whose grader is the engine's word for
   word, and each page's own submit decides the pass.
 * **The questions** live in `public/assets/js/fill/<course>.js`, written by
-  `tools/add-fill-ins-page.mjs` from `_review/fill-ins/drafts/<course>/`
-  (review sheets `_review/fill-ins/{counseling,narrative,wisespeak,ethics}.md`).
+  `tools/add-fill-ins-page.mjs` from the drafts in
+  `assessment-keys/review/fill-ins/`, which also holds the review sheets; their
+  grading data is in `assessment-keys/singles/<course>/`.
   They include accepted synonyms from the start.
 * **Saved progress:** no new storage keys. The answers go inside each page's
   existing saved state (`fillAnswers`, `fillChecked`); a state saved before

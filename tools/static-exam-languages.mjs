@@ -15,7 +15,9 @@
  *   node tools/static-exam-languages.mjs extract --lang sw [--course counseling] --out <dir>
  *       writes <dir>/<course>-<unit>.src.json: the English (and Spanish
  *       reference) of every question still to translate, each with its `src`.
- *       Fill in the same shape and save as src/data/static-exams/<lang>/<course>/<unit>.json.
+ *       Fill in the same shape and give it to `apply`, which writes the wording to
+ *       src/data/static-exams/<lang>/<course>/<unit>.json and its answers to the
+ *       private checkout. The packets hold answers: keep them out of this repository.
  *   node tools/static-exam-languages.mjs check [--lang sw] [--strict]
  *       what is translated, what is missing and what is stale (English changed);
  *       --strict fails on a malformed file (a fill-in without ____, options count).
@@ -24,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { COURSES, singleSections } from './single-pages-lib.mjs';
 import { EXAM_LANGUAGES, EXAM_DIR, srcOf, unitTranslation, examFile } from './static-exams-lib.mjs';
+import { writeLanguage } from './private-singles.mjs';
 
 const SCENARIO = { sw: 'Hali', pt: 'Cenário', ta: 'சூழ்நிலை', ht: 'Senaryo' };
 
@@ -148,9 +151,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       }),
       sa: t.sa.map((q, i) => ({ src: packet.sa[i].src, prompt: typeof q === 'string' ? q : q.prompt })),
     };
-    const file = examFile('.', packet.lang, packet.course, packet.unit);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(out, null, 1) + '\n');
+    // the wording goes here, its answers to assessment-keys/singles
+    const file = writeLanguage('.', packet.lang, packet.course, packet.unit, out);
     console.log(`wrote ${file}`);
   } else if (cmd === 'check') {
     let bad = 0;
