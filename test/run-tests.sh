@@ -91,6 +91,8 @@ node test/single-completion.test.mjs
 node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
+# the two getting-started letters, the Swahili and Tamil notes, the comparison query (23 Dec 2026)
+node --test test/start-letter.test.mjs
 # Emails are limited, registrations are not; the student code travels in a header.
 node --test test/email-limits.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
