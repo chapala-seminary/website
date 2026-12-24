@@ -161,8 +161,12 @@ try {
     const fallback = await page.locator('main').innerText();
     ok(fallback.includes(NOTE), `an untranslated page says so in Swahili (${untranslated.join(' ')})`);
     ok(fallback.length > 2000 && /[A-Za-z]{4,} [A-Za-z]{4,}/.test(fallback), 'and shows the English lesson');
-    await page.waitForSelector('#questionsContainer .option, #questionsContainer button', { state: 'attached', timeout: 15000 });
-    ok(await page.locator('#questionsContainer .option, #questionsContainer button').count() > 0, 'and its exam works');
+    // A course of one track gives its exam to that track's students only; this student is on another.
+    const card = JSON.parse(fs.readFileSync(`src/content/courses/${untranslated[0]}.json`, 'utf8'));
+    if (!card.track) {
+      await page.waitForSelector('#questionsContainer .option, #questionsContainer button', { state: 'attached', timeout: 15000 });
+      ok(await page.locator('#questionsContainer .option, #questionsContainer button').count() > 0, 'and its exam works');
+    }
   } else console.log('# every lesson has Swahili: no untranslated lesson to open');
   // a main page translated from static/sw/MainPages.json (About): Swahili, no pending note
   await page.goto(`${BASE}/sw/CTSAbout.html`);
