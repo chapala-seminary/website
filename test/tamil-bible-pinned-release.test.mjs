@@ -15,13 +15,24 @@
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {readingKeyRows,resolveKeysRoot} from '../tools/grading-keys-lib.mjs';
 import {previousReadingBanks,readingReviewLanguages} from '../tools/legacy-reading-bank.mjs';
+import {withoutAddedDisplayText} from './lib/pinned-display-text.mjs';
 const releases=[
  {revision:'ta2-bap-20261207',previous:['pt-bap-20261206','ht-bap-20261203','ta-bap-20261203','wayne-20261130'],languages:['en','es','fr','ta','ht','pt'],slugs:['elecbaptworeadings','elecbapthreereadings','elecbapfourreadings'],page:i=>`CTSElecBap${i+2}Readings`,changed:{elecbaptworeadings:5,elecbapthreereadings:0,elecbapfourreadings:6}},
  {revision:'ta2-pc-20261207',previous:['pt-pc-20261206','ht-pc-20261203','ta-pc-20261203','sw-pc-20261201','wayne-20261130'],languages:['en','es','fr','sw','ta','ht','pt'],slugs:['elecpcthreereadings','elecpcfourreadings','elecpcfivereadings'],page:i=>`CTSElecPC${i+3}Readings`,changed:{elecpcthreereadings:0,elecpcfourreadings:2,elecpcfivereadings:1}},
  {revision:'ta2-pc2-20261207',previous:['pt-pc2-20261206','ta-pc-20261203','sw-pc-20261201','wayne-20261130'],languages:['en','es','fr','sw','ta','pt'],slugs:['elecpctworeadings'],page:()=>'CTSElecPC2Readings',changed:{elecpctworeadings:3}},
 ];
+// 21 Dec 2026: the Baptist rooms' introductions, until then English inside the
+// Tamil and Creole pages, were translated. These four reviews quoted an English
+// introduction; they now quote a passage in the student's language. The old
+// anchor is an alias of the translated introduction, so frozen reviews resolve.
+const translated=new Set(['elecbaptworeadings/ta/29','elecbaptworeadings/ta/30','elecbaptworeadings/ht/13','elecbapthreereadings/ta/31']);
 const sha=b=>createHash('sha256').update(b).digest('hex'),built=process.argv.includes('--built');
-const aliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
+const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
+// Creole and French room pages may be listed too (paragraphs corrected or restored 22 Dec 2026), and textbook
+// pages (printing errors corrected 23 Dec 2026), and the Language Appreciation rooms, whose laboratory text was
+// English in sw/ta/ht/pt until 23 Dec 2026; this test proves the Tamil denominational rooms.
+const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
+const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!elsewhere(file)));
 let stage='setup';
 try{
  const keys=resolveKeysRoot('.'),rows=readingKeyRows({root:'.',keysRoot:keys,catalog:JSON.parse(fs.readFileSync('worker/catalog.json'))});
@@ -30,9 +41,10 @@ try{
  const bap5=JSON.parse(fs.readFileSync('src/content/readings/elecbapfivereadings.json')).keyRevision;
  assert.ok(bap5==='pt-bap-20261206'||previousReadingBanks(keys,bap5,'elecbapfivereadings').some(p=>p.reading.keyRevision==='pt-bap-20261206'));
  stage='anchor aliases';
+ for(const[file,map]of Object.entries(allAliases)){if(!elsewhere(file))continue;assert.match(file,/^([a-z]{2}\/)?CTS\w+\.html$/);for(const pair of Object.entries(map))for(const id of pair)assert.match(id,/^cts-review-[a-f0-9]{16}$/);}
  // Only Tamil room pages, old and new fingerprints only.
  for(const[file,map]of Object.entries(aliases)){assert.match(file,/^ta\/CTSElec(Bap[2-4]|PC[2-5])Readings\.html$/);for(const[a,b]of Object.entries(map)){assert.match(a,/^cts-review-[a-f0-9]{16}$/);assert.match(b,/^cts-review-[a-f0-9]{16}$/);assert.notEqual(a,b);}}
- const usedAliases=new Set();
+ const usedAliases=new Set(),usedTranslated=new Set();
  for(const r of releases){
   const prior=r.previous[0];
   stage=r.revision+' manifest';
@@ -56,7 +68,8 @@ try{
    const prev=olds[0];
    stage=`${slug} bank re-pinned unchanged`;
    // Public and private banks are the previous ones with only the revision pointers changed.
-   const expectPub=structuredClone(pub);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
+   // (A title or room name added in a further language is display text, not part of the bank.)
+   const expectPub=withoutAddedDisplayText(pub,prev.reading);expectPub.keyRevision=prior;expectPub.test.revision=prior;expectPub.source.file=`assessment-keys/reading-releases/${prior}/readings/${slug}.json`;
    assert.deepEqual(expectPub,prev.reading);
    const expectPriv={...priv,keyRevision:prior};
    assert.deepEqual(expectPriv,JSON.parse(fs.readFileSync(path.join(snapshot,'keys','readings',`${slug}.json`))));
@@ -79,7 +92,34 @@ try{
      assert.ok(d.slug===slug&&d.keyRevision===r.revision&&d.questions.length===40);
      if(later)assert.ok(bytes.equals(later.reviews[lang].bytes));
      const before=prev.reviews[lang].data;
-     if(lang!=='ta'){assert.deepEqual({...d,keyRevision:prior},before);reviews++;continue;}
+     // A translated introduction: English before, the page's own language now, on the same page.
+     for(const[i,q]of d.questions.entries()){
+      const name=`${slug}/${lang}/${i+1}`;if(!translated.has(name))continue;
+      stage=`${name} translated introduction`;
+      const b=before.questions[i],[oldPath,oldId]=b.href.split('#'),[newPath,newId]=q.href.split('#');
+      const file=`${lang}/${r.page(ci)}.html`,page=fs.readFileSync(`dist/${file}`,'utf8');
+      assert.ok(b.lang==='en'&&q.lang===lang&&q.kind===b.kind&&q.paragraphs.length===b.paragraphs.length);
+      assert.ok(oldPath===`/${file}`&&newPath===oldPath&&allAliases[file]?.[oldId]);
+      assert.ok(page.includes(`id="${oldId}"`)&&page.includes(`id="${newId}"`));
+      if(aliases[file])usedAliases.add(file+'#'+oldId);usedTranslated.add(name);d.questions[i]=b;
+     }
+     stage=`${slug} built reviews`;
+     if(lang!=='ta'){
+      // Other languages: unchanged, except a paragraph the alias list names as corrected (Creole) or
+      // restored from English (French). Only the shown passage may differ, never the question or room.
+      const otherRoom=`${lang}/${r.page(ci)}.html`,named=allAliases[otherRoom]||{};
+      assert.deepEqual({...d,keyRevision:prior,questions:0},{...before,questions:0});
+      for(const[i,q]of d.questions.entries()){
+       stage=`${slug} ${lang} review ${i+1}`;
+       const b=before.questions[i];
+       if(JSON.stringify(q)===JSON.stringify(b))continue;
+       const[oldPath,oldId]=b.href.split('#'),[newPath,newId]=q.href.split('#');
+       assert.ok((lang==='ht'||lang==='fr')&&oldPath===`/${otherRoom}`&&newPath===oldPath&&Object.keys(named).length>0);
+       assert.ok(newId===oldId||named[oldId]===newId);
+       assert.deepEqual({...q,href:b.href,paragraphs:b.paragraphs,heading:b.heading,lang:b.lang},b);
+       assert.ok(q.paragraphs.length===b.paragraphs.length&&(q.lang===b.lang||q.lang===lang));
+      }
+      reviews++;continue;}
      // Tamil: a question's teaching passage changes only to the corrected paragraph named by an alias
      // (its heading may be a corrected quotation too; its shown excerpt may be the same when a long
      // paragraph is focused away from the corrected verse).
@@ -109,6 +149,6 @@ try{
  }
  stage='totals';
  assert.ok(banks===7&&added===287);
- if(built){stage='every alias used';assert.equal(usedAliases.size,Object.values(aliases).reduce((n,m)=>n+Object.keys(m).length,0));}
- console.log(`PASS: Tamil Bible pinned release: ${banks} banks on ta2-bap-20261207/ta2-pc-20261207/ta2-pc2-20261207; banks, keys and question rows unchanged; ${pinned} retained rows match pins; ${added} new rows${built?`; ${reviews} current reviews (only ${tamilMoved} Tamil passages moved to the corrected paragraph), ${priorReviews} byte-exact prior reviews, ${anchors} frozen anchors resolve`:''}.`);
+ if(built){stage='every translated introduction used';assert.equal(usedTranslated.size,translated.size);stage='every alias used';assert.equal(usedAliases.size,Object.values(aliases).reduce((n,m)=>n+Object.keys(m).length,0));}
+ console.log(`PASS: Tamil Bible pinned release: ${banks} banks on ta2-bap-20261207/ta2-pc-20261207/ta2-pc2-20261207; banks, keys and question rows unchanged; ${pinned} retained rows match pins; ${added} new rows${built?`; ${reviews} current reviews (only ${tamilMoved} Tamil passages moved to the corrected paragraph, ${usedTranslated.size} translated introductions), ${priorReviews} byte-exact prior reviews, ${anchors} frozen anchors resolve`:''}.`);
 }catch{console.error('FAIL: Tamil Bible pinned release at '+stage);process.exitCode=1;}

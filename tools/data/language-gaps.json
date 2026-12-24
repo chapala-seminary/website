@@ -1,0 +1,41 @@
+{
+ "about": "Known gaps for tools/language-coverage.mjs, one per line. gap: <part>/<item>/<language>; n: texts missing; why: a key of reasons; pending: the PR or work that fills it (then a filled gap only warns); arrives: the PR that will bring the gap; exception: true for an absence we chose. When a gap is filled, delete its line.",
+ "reasons": {
+  "st2-final": "Systematic Theology II has no optional review exam.",
+  "st2-room": "The text around the Systematic Theology II digests is in English, Spanish and French only.",
+  "anglican-books": "The body of this Anglican textbook is being translated.",
+  "anglican-exams": "A few Anglican unit-exam questions still have no Tamil or Creole; they are being translated with their keys.",
+  "la-readings": "Reading-test questions 17-32 (index 16-31), on the Hebrew and Greek laboratories, are being translated with their keys.",
+  "curriculum-20": "Curriculum Development (Jones) test, question 20 has no Creole; it is being translated with its key.",
+  "pdf": "The printable PDF exists in English, Spanish, French and Swahili; Portuguese, Tamil and Creole PDFs are being made. The same text is on the textbook page.",
+  "spanish-order": "The Spanish is on the page, but after a run of English paragraphs, and the build pairs only neighbours: the Spanish page shows the English paragraph as well.",
+  "anglican-masters": "Every translation in src/data/interface/static/<lang>/CTSElecAng<n>Masters.json is an empty string; the master's page and its five Part II readings are in English, with no notice.",
+  "islam-part2": "The five Part II readings of the Islam course were never translated into the later languages.",
+  "islam-room": "The text around the Islam digests has no Tamil or Creole, and PR #810 does not bring it.",
+  "islam-title": "\"@course\" in src/data/interface/<lang>.json lacks CTSIslam, so the unit pages keep an English browser title.",
+  "neutral-818": "A few lines of these rooms were reworded in English (neutral wording); the translation of the old wording no longer applies, so the page shows the English.",
+  "room-cards": "Some work descriptions in this room have English wording that has no translation.",
+  "wr-required": "The instructions of the World Religions required-readings page were never translated.",
+  "ce-masters": "Two textbook paragraphs (Jones, and Trumbull as optional reading) were rewritten and not translated again.",
+  "la-masters": "The instructions of the required translation exercise (Genesis 1:1-5, John 1:1-5) were never translated.",
+  "wisespeak": "Passages added or changed after the page was translated.",
+  "st2c": "Systematic Theology II: Contextual (CTSST2C) has no optional review exam and no master's page with Part II readings; it is in English only.",
+  "ch-11": "Church History unit 11, short answer 1 has no Creole; its key is needed too."
+ },
+ "entries": [
+  {"gap": "final/CTSST2/all", "n": 1, "why": "st2-final"},
+  {"gap": "room_text/CTSDPReadings/ht", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"},
+  {"gap": "room_text/CTSElecAng2Readings/sw", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"},
+  {"gap": "room_text/CTSPTReadings/ht", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"},
+  {"gap": "room_text/CTSWorshipReadings/ta", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"},
+  {"gap": "room_text/CTSWorshipReadings/ht", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"},
+  {"gap": "room_text/CTSST2Readings/sw", "n": 22, "why": "st2-room"},
+  {"gap": "room_text/CTSST2Readings/pt", "n": 22, "why": "st2-room"},
+  {"gap": "room_text/CTSST2Readings/ta", "n": 22, "why": "st2-room"},
+  {"gap": "room_text/CTSST2Readings/ht", "n": 22, "why": "st2-room"},
+  {"gap": "final/CTSST2C/all", "n": 1, "why": "st2c"},
+  {"gap": "masters_page/CTSST2C/all", "n": 1, "why": "st2c"},
+  {"gap": "part2_digests/CTSST2C/all", "n": 1, "why": "st2c"},
+  {"gap": "room_text/CTSWorshipReadings/sw", "n": 1, "why": "neutral-818", "pending": "a translation of the new wording"}
+ ]
+}

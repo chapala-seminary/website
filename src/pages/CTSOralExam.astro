@@ -11,12 +11,16 @@
 import { version } from '../lib/version';
 import catalog from '../../worker/catalog.json';
 
-const courses = Object.fromEntries(Object.entries((catalog as any).courses)
-  .filter(([, c]: [string, any]) => Array.isArray(c.units) && c.units.length)
+const listOf = (track: boolean) => Object.fromEntries(Object.entries((catalog as any).courses)
+  .filter(([, c]: [string, any]) => Array.isArray(c.units) && c.units.length && !!c.track === track)
   .map(([slug, c]: [string, any]) => [slug, { pages: c.pages, code: c.code, title: c.title, entry: `${c.pages}Unit1.html`,
     // the course's certificate (progress) page: where a Certificate or Associate student goes back to
     cert: (catalog as any).completions?.[c.code]?.page ?? null }]));
-const data = JSON.stringify({ courses }).replace(/</g, '\\u003c');
+const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+const data = json({ courses: listOf(false) });
+// A course only JTS students take, apart: the Worker takes this script out where the track is closed (worker/jts-gate.js).
+const onTrack = listOf(true);
+const trackData = Object.keys(onTrack).length ? json(onTrack) : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -60,6 +64,8 @@ const data = JSON.stringify({ courses }).replace(/</g, '\\u003c');
       </div>
     </footer>
     <script is:inline set:html={`window.CTS_ORAL = ${data};`} />
+    {trackData && <script is:inline src={version('/assets/js/cts-jts-gate.js')} />}
+    {trackData && <script is:inline data-jts set:html={`Object.assign(window.CTS_ORAL.courses, ${trackData});`} />}
     <script is:inline src={version('/assets/js/cts-grading.js')}></script>
     <script is:inline src={version('/assets/js/cts-oral.js')}></script>
     <script is:inline src={version('/assets/js/cts-sync.js')} defer></script>

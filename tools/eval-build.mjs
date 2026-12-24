@@ -76,7 +76,8 @@ function buildCopied() {
   const others = sample(sa.filter(x => !FIXTURE_COURSES.includes(x.course)), 200, rng(SEED + ':copied'));
   others.sort((a, b) => a.qid.localeCompare(b.qid, 'en', { numeric: true }));
   others.forEach((q, idx) => {
-    const lang = LANGS[idx % 3];   // 67 en, 67 es, 66 fr
+    // 67 en, 67 es, 66 fr; a course written in English only has no other prompt to paste back
+    const lang = q.prompt[LANGS[idx % 3]] ? LANGS[idx % 3] : 'en';
     items.push(mk(`copy.${q.course}.${q.unit}.${q.i}.${lang}`, q.qid, 'sa', lang, q.prompt[lang], 'not_met', 'copied', 'derived'));
   });
   return items;

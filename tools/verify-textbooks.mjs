@@ -23,6 +23,7 @@
  *     of the book is absent from it, so the browser's Find cannot search the
  *     book for an answer -- the reason the test is a separate page.
  */
+import { writtenIn } from './written-in.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { textbookQuestions, readingQuestions } from './grading-keys-lib.mjs';
@@ -63,14 +64,14 @@ for (const b of books) {
   const keyed = textbookQuestions('.', b.slug, (m) => fails.push(m)).questions;
   ok(keyed.length === questions.length && keyed.every((q) => q?.answer?.en), `${b.slug}: assessment-keys must supply answers for every public prompt`);
   keyed.forEach((q, i) => {
-    for (const lang of ['en', 'es']) {
+    for (const lang of ['en', 'es'].filter((l) => writtenIn(b.course, l))) {
       ok((questions[i].prompt[lang].match(/____/g) || []).length === 1, `${b.slug} #${i + 1}: not one blank in ${lang}`);
       ok(fillRight(q, q.answer[lang]), `${b.slug} #${i + 1}: the ${lang} answer "${q.answer[lang]}" is not marked right`);
       for (const a of (q.accept && q.accept[lang]) || []) ok(fillRight(q, a), `${b.slug} #${i + 1}: accepted ${lang} answer "${a}" is not marked right`);
     }
     ok(!fillRight(q, ''), `${b.slug} #${i + 1}: an empty answer is marked right`);
   });
-  for (const lang of ['en', 'es']) {
+  for (const lang of ['en', 'es'].filter((l) => writtenIn(b.course, l))) {
     if (b.files.excerpts) {
       ok(b.body[lang].length > 2000, `${b.slug}: the ${lang} excerpts are missing from the page`);
     } else if (b.files.html) {
@@ -80,6 +81,15 @@ for (const b of books) {
       ok(fs.existsSync(b.files.docx[lang]), `${b.slug}: Word master ${b.files.docx[lang]} missing`);
     }
     ok(/<h2 /.test(b.body[lang]), `${b.slug}: ${lang} book has no headings`);
+  }
+  /* A later language of a book with PDFs (tools/textbook-pdfs.mjs): each language the
+     book is read in has its PDF, the file is there, and no PDF is listed without its text. */
+  if (b.files.pdf) {
+    for (const lang of new Set([...Object.keys(b.body), ...Object.keys(b.files.pdf)])) {
+      const file = b.files.pdf[lang];
+      ok(!!b.body[lang] && !!file, `${b.slug}: ${lang} has ${file ? 'a PDF but no text' : 'no PDF; run tools/textbook-pdfs.mjs --lang ' + lang + ' --write'}`);
+      if (file) ok(fs.existsSync(path.join('public', file)) && fs.readFileSync(path.join('public', file)).subarray(0, 5).toString() === '%PDF-', `${b.slug}: ${file} is missing from public/ or is not a PDF`);
+    }
   }
 }
 
@@ -105,13 +115,14 @@ for (const b of books) {
   const book = page(`${b.page}.html`), test = page(`${b.page}Test.html`);
   ok(!!book, `${b.page}.html was not built`);
   ok(!!test, `${b.page}Test.html was not built`);
-  ok(linksTo(index, `${b.page}.html`), `the Study Library does not list available textbook ${b.page}`);
+  // (a course offered on one track only is not in the Study Library)
+  ok(linksTo(index, `${b.page}.html`) === !courses[b.course]?.track, `the Study Library ${courses[b.course]?.track ? 'lists the one-track' : 'does not list available'} textbook ${b.page}`);
   if (book) ok(book.includes(`${b.page}Test.html`), `${b.page}.html does not lead to its test`);
   if (test) {
     ok(test.includes(`${b.page}.html`), `${b.page}Test.html does not lead back to the book`);
     // the book's paragraphs must not be on the test page (a question may
     // quote one of its sentences; a whole paragraph is the book itself)
-    for (const lang of ['en', 'es']) {
+    for (const lang of ['en', 'es'].filter((l) => writtenIn(b.course, l))) {
       ok(!test.includes(`<h2 id="${lang}-1">`), `${b.page}Test.html carries the ${lang} book's chapter headings`);
       const paras = [...b.body[lang].matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')).filter((t) => t.length > 220);
       const sample = paras.filter((_, i) => i % 5 === 0).map((t) => t.slice(0, 160));
@@ -161,7 +172,7 @@ for (const r of readings) {
   ok(!('requiredFrom' in r) || r.requiredFrom === null || !Number.isNaN(Date.parse(r.requiredFrom)), `${r.slug}: requiredFrom is not a date: ${r.requiredFrom}`);
   ok(JSON.stringify(catalogJson.textbooks[r.slug]?.requiredFrom) === JSON.stringify(r.requiredFrom), `${r.slug}: worker/catalog.json does not carry its activation as the content does`);
   questions.forEach((q, i) => {
-    for (const lang of ['en', 'es']) {
+    for (const lang of ['en', 'es'].filter((l) => writtenIn(r.course, l))) {
       ok((q.prompt[lang].match(/____/g) || []).length === 1, `${r.slug} #${i + 1}: not one blank in ${lang}`);
       ok(fillRight(q, q.answer[lang]), `${r.slug} #${i + 1}: the ${lang} answer "${q.answer[lang]}" is not marked right`);
       const acc = (q.accept && q.accept[lang]) || [];
@@ -183,7 +194,7 @@ for (const r of readings) {
   ok(!!room, `${r.page}.html was not built`);
   ok(!!test, `${r.page}Test.html was not built`);
   // Available readings remain discoverable independently of activation.
-  ok(linksTo(index, `${r.page}.html`), `the Study Library does not list available readings ${r.page}`);
+  ok(linksTo(index, `${r.page}.html`) === !courses[r.course]?.track, `the Study Library ${courses[r.course]?.track ? 'lists the one-track' : 'does not list available'} readings ${r.page}`);
   if (test && pending) ok(/not yet required/.test(test), `${r.page}Test.html does not say the test is not yet required`);
   if (room) ok(room.includes(`${r.page}Test.html`), `${r.page}.html does not lead to its test`);
   if (test) {

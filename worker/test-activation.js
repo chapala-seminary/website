@@ -31,9 +31,10 @@ export const PENDING_FACULTY_REVIEW = new Set(['otsreadings', 'ntreadings', 'str
    required is a decision for Wayne, by an explicit requiredFrom date
    (tools/activate-required.mjs), not by this default. test/eight-optional.test.mjs
    checks the rule. */
-/* The Islam course's reading and textbook tests (8 Nov 2026) arrive optional
-   in the same way, until Wayne sets a requiredFrom date for them. */
-export const NEW_COURSE_TESTS_PENDING = new Set(['islamreadings', 'islamtext']);
+/* The Islam course's reading and textbook tests (8 Nov 2026), and Systematic
+   Theology II's (Dec 2026), arrive optional in the same way, until Wayne sets
+   a requiredFrom date for them. */
+export const NEW_COURSE_TESTS_PENDING = new Set(['islamreadings', 'islamtext', 'sttworeadings', 'sttwotext']);
 export const ELECTIVE_TEST_PREFIX = 'elec';
 export const ELECTIVE_TESTS_PENDING = Object.freeze({
   has: (slug) => typeof slug === 'string' && slug.startsWith(ELECTIVE_TEST_PREFIX),

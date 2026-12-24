@@ -14,12 +14,13 @@
  * English as its source, and the English and Spanish pages carry none of it.
  * Stale French (its English changed) is reported, not failed: lessons work
  * the same way, and `node tools/french-readings.mjs check` lists it. */
+import { writtenIn } from '../tools/written-in.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { parse } from 'node-html-parser';
-import { bodyLeaves, translatable, tagProblem, loadStore, DIGEST, roomKey, chromeRoomKeys } from '../tools/french-readings-lib.mjs';
+import { bodyLeaves, translatable, tagProblem, loadStore, DIGEST, roomKey, chromeRoomKeys, markupSegments, frenchCopy, leafKey, leaves } from '../tools/french-readings-lib.mjs';
 import { status } from '../tools/french-readings.mjs';
 import { textbookQuestions, readingQuestions } from '../tools/grading-keys-lib.mjs';
 
@@ -75,6 +76,25 @@ if (!BASE) {
     ok(['human', 'machine', 'machine-edited'].includes(e.tr?.fr?.status) && e.tr.fr.from === key, `${file} ${key}: no provenance`);
     ok(!tagProblem(e.en, e.fr), `${file} ${key}: the French does not keep the English tags`);
   }
+  /* One passage without French turns its whole digest English on the French page
+     (frenchCopy is null), so every digest passage of every room needs French. */
+  const { memory } = loadStore();
+  let digests = 0, sampleDigest = null;
+  for (const [page, r] of Object.entries(json('src/data/rooms.json').rooms)) {
+    if (r.kind === 'honors' || !writtenIn(r.course, 'fr')) continue;   // (a course in English only)
+    const html = fs.readFileSync(`src/body/rooms/${page}.html`, 'utf8');
+    for (const el of parse(html, { comment: true, parseNoneClosedTags: true }).querySelectorAll('.lang-en.dg-block')) {
+      const without = markupSegments(el.toString()).filter((s) => !memory.has(s.key));
+      ok(!without.length, `${page}: a whole digest falls back to English on the French page; no French for: ${without.slice(0, 3).map((s) => `${s.key} "${parse(s.en).text.trim().slice(0, 80)}"`).join('; ')}`);
+      ok(frenchCopy(el, memory), `${page}: a digest's French cannot be fitted to its markup`);
+      digests++; sampleDigest ??= el;
+    }
+  }
+  ok(digests > 300, `only ${digests} reading-room digests were found: has their markup changed?`);
+  // the check itself: one passage taken away loses the digest
+  const less = new Map(memory);
+  less.delete(leafKey(leaves(sampleDigest).find(translatable).innerHTML));
+  ok(!frenchCopy(sampleDigest, less), 'a digest with a passage missing must not count as French');
   const { rows, orphans } = status();
   const stale = rows.filter((r) => r.stale);
   if (stale.length || orphans.length) console.log(`  note: ${stale.length} item(s) with stale French, ${orphans.length} unused stored passage(s): node tools/french-readings.mjs check`);

@@ -10,6 +10,7 @@ import vm from 'node:vm';
 import { test } from 'node:test';
 import { parse } from 'node-html-parser';
 import { PAPER_LANGS, allPassages, paperSources, plain } from '../tools/language-paper-pages.mjs';
+import { writtenIn } from '../tools/written-in.mjs';
 import { tagProblem } from '../tools/french-readings-lib.mjs';
 
 const SITE_LANGS = ['en', 'es', 'fr', ...PAPER_LANGS];
@@ -46,6 +47,7 @@ test('the template gives the form its topics and rubric rows to read', () => {
 test('every paper carries its title, topics and rubric in French, and the template shows them', () => {
   for (const f of fs.readdirSync('src/content/papers')) {
     const p = JSON.parse(fs.readFileSync(`src/content/papers/${f}`, 'utf8'));
+    if (!writtenIn(p.course, 'fr')) continue;   // a course in English only
     assert.ok(p.title.fr?.trim() && p.title.fr !== p.title.en, `${f}: title.fr`);
     for (const t of p.topics) assert.ok(t.fr?.trim() && t.fr !== t.en, `${f}: topic ${t.id}`);
     for (const c of p.criteria) for (const k of ['name', 'look']) assert.ok(c[k].fr?.trim() && c[k].fr !== c[k].en, `${f}: ${c.id}.${k}`);

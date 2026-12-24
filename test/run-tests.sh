@@ -29,6 +29,8 @@ node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
 node test/portuguese-pinned-release.test.mjs --built
 node test/tamil-bible-pinned-release.test.mjs --built
+node test/lalabs-languages-release.test.mjs
+node --test test/private-language-coverage.test.mjs
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
@@ -36,6 +38,8 @@ node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
 # Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
 node test/paper-languages.test.mjs --built
+# Who must pass the paper and from when: the page's words against the catalog date and the server's rule.
+node test/paper-required.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
 node test/portuguese-email-confirm.test.mjs
@@ -62,6 +66,10 @@ node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
 # Portuguese inventory counts and redaction of private audit diagnostics.
 node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs test/course-language-fields.test.mjs
+# What every course has in all seven languages: a new gap fails, a listed one needs a reason.
+node --test test/language-coverage.test.mjs
+# English paragraphs in a row, then the Spanish ones: paired in order; unit names on the landing pages.
+node --test test/spanish-runs.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
 node --test test/finals-keys.test.mjs
 node test/countries.test.mjs
@@ -87,6 +95,7 @@ node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
+node test/finished-test-records.test.mjs
 node --test test/paste-check-note.test.mjs
 # Where new students stop: after registering, after the last multiple choice, and on coming back.
 node --test test/retention-small-fixes.test.mjs
@@ -113,6 +122,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# The course only JTS students take: hidden, English only, counted once; Systematic Theology II unchanged.
+node --test test/jts-only-course.test.mjs
 # Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
 node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary

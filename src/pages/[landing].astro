@@ -9,6 +9,7 @@ import {
   localeUrl, SITE, SITE_NAME, statusLabel,
 } from '../lib/seo';
 import { frTextbookTitle, frReadingsTitle } from '../lib/french-titles';
+import { plainTitle, ethicsUnits } from '../lib/unit-names';
 import unitOrder from '../data/unit-order.json';
 import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../lib/languages.mjs';
 
@@ -44,6 +45,8 @@ export async function getStaticPaths() {
       if (me?.[1] || ms?.[1]) return { ...others(i, true), en: clean(me?.[1]), es: clean(ms?.[1]) };
       // "Course — Unit 1" with the title on the next heading line
       const next = head.slice(i + 1).find((x) => ['title', 'masthead', 'heading'].includes(x.type) && x.es && x.es.length < 140);
+      // Hermeneutics: that line is the old language button; its title is on a later "Unit N: Title" line
+      if (next?.es === 'English') continue;
       if (next) return { ...others(head.indexOf(next), false), en: clean(next.en), es: clean(next.es) };
       return {};
     }
@@ -51,8 +54,6 @@ export async function getStaticPaths() {
     const first = head.find((x) => ['title', 'heading'].includes(x.type) && x.es && x.es.length < 140);
     return first ? { ...others(head.indexOf(first), false), en: clean(first.en), es: clean(first.es) } : {};
   }
-  // Unit titles are shown as text: markup such as <em> in a title must not appear literally.
-  const plain = (t: string) => t.replace(/<[^>]+>/g, '').trim();
   const courses = (await getCollection('courses')).map((e) => e.data);
   const units = await getCollection('units');
   const textbooks = await getCollection('textbooks');
@@ -77,20 +78,16 @@ export async function getStaticPaths() {
       return {
         n: (unitOrder as Record<string, number[]>)[prefix]?.includes(u.data.unit) ? (unitOrder as Record<string, number[]>)[prefix].indexOf(u.data.unit) + 1 : u.data.unit,
         href: `${u.data.pagePrefix}Unit${u.data.unit}.html`,
-        en: plain(titles?.en?.[i] || fromLesson.en || fallback),
-        es: plain(titles?.es?.[i] && titles.es[i] !== titles.en?.[i] ? titles.es[i] : (fromLesson.es || fallback)),
+        en: plainTitle(titles?.en?.[i] || fromLesson.en || fallback),
+        es: plainTitle(titles?.es?.[i] && titles.es[i] !== titles.en?.[i] ? titles.es[i] : (fromLesson.es || fallback)),
         // left out where neither the unit list nor the lesson has it: the page then shows the English
-        ...Object.fromEntries(OTHER.map((l) => [l, plain((titles as any)?.[l]?.[i] || fromLesson[l] || '')]).filter(([, t]) => t)),
+        ...Object.fromEntries(OTHER.map((l) => [l, plainTitle((titles as any)?.[l]?.[i] || fromLesson[l] || '')]).filter(([, t]) => t)),
       };
     });
     // a course with a reading order (src/data/unit-order.json) lists its units by position
     if ((unitOrder as Record<string, number[]>)[prefix]) unitList.sort((a, b) => a.n - b.n);
     if (!unitList.length && /^ethics_unit/i.test(course.entry)) {
-      unitList = fs.readdirSync('public').filter((f) => /^ethics_unit\d+\.html$/i.test(f)).sort()
-        .map((f) => {
-          const n = Number(/(\d+)/.exec(f)?.[1] || 0);
-          return { n, href: f, en: `Unit ${n}`, es: `Unidad ${n}` };
-        });
+      unitList = ethicsUnits();
     }
     if (!unitList.length) unitList = [{ n: 1, href: course.entry, en: course.title.en, es: course.title.es, ...Object.fromEntries(OTHER.map((l) => [l, (course.title as any)[l]]).filter(([, t]) => t)) }];
     const code = completionCode(course);
@@ -111,7 +108,8 @@ const open = OPEN_BEFORE_FOUNDATION.includes(code);
 const start = course.entry;
 const file = landingFile(course.entry);
 const meta = courseLandingMeta(course.title, course.description, 'en');
-const languages = ['en', 'es', 'fr'] as string[];
+const englishOnly = course.languages?.join() === 'en';
+const languages = course.languages ?? ['en', 'es', 'fr'] as string[];
 const jsonLd = [
   courseJsonLd({
     lang: 'en',
@@ -191,9 +189,9 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
         </span>
       </nav>
       <p class="kicker">
-        <span class="lang-en">{statusLabel(status, 'en')}{open ? ' · Open before the foundation' : ''}</span>
-        <span class="lang-es">{statusLabel(status, 'es')}{open ? ' · Abierto antes del fundamento' : ''}</span>
-        <span class="lang-fr">{statusLabel(status, 'fr')}{open ? ' · Ouvert avant les fondements' : ''}</span>
+        <span class="lang-en">{course.track ? tracks[0].en : statusLabel(status, 'en')}{open ? ' · Open before the foundation' : ''}</span>
+        <span class="lang-es">{course.track ? tracks[0].es : statusLabel(status, 'es')}{open ? ' · Abierto antes del fundamento' : ''}</span>
+        <span class="lang-fr">{course.track ? tracks[0].fr : statusLabel(status, 'fr')}{open ? ' · Ouvert avant les fondements' : ''}</span>
       </p>
       <h1>
         <span class="lang-en">{course.title.en}</span>
@@ -226,9 +224,15 @@ const readingTitle = reading ? { en: reading.title.en, es: reading.title.es, fr:
           <span class="lang-fr">Auteur : {author.fr}</span>
         </li>
         <li>
+          {englishOnly ? <Fragment>
+          <span class="lang-en">Language: English.</span>
+          <span class="lang-es">Idioma: inglés.</span>
+          <span class="lang-fr">Langue : anglais.</span>
+          </Fragment> : <Fragment>
           <span class="lang-en">Languages: English, Spanish, French, Swahili, Portuguese, Tamil and Haitian Creole.</span>
           <span class="lang-es">Idiomas: español, inglés, francés, suajili, portugués, tamil y criollo haitiano.</span>
           <span class="lang-fr">Langues : français, anglais, espagnol, swahili, portugais, tamoul et créole haïtien.</span>
+          </Fragment>}
         </li>
         <li>
           <span class="lang-en">Units: {unitList.length}</span>

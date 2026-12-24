@@ -24,7 +24,7 @@ import path from 'node:path';
 import { COURSES, fillBank } from './single-pages-lib.mjs';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 
-const LIVE_JS = '/assets/js/cts-single-live.js?v=20261207a';
+const LIVE_JS = '/assets/js/cts-single-live.js?v=20261223a';
 const GRADING_JS = '/assets/js/cts-grading.js';
 const LEVEL_JS = '/assets/js/cts-level-gate.js';
 

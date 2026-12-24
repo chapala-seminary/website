@@ -43,16 +43,29 @@ export const MDIV_CORE = [
    Thompson marked for transfer on 8 Dec 2026, four electives CTS chose (How We
    Got the Bible, Romans, The Gospel of John, The Holy Spirit), and three that
    CTS adds as bridging toward JTS's Bible and theology courses (Systematic
-   Theology II, Language Appreciation, Genesis Intensive). JTS credits 20; the
+   Theology II: Contextual, Language Appreciation, Genesis Intensive). JTS credits 20; the
    CTS award needs all 23 (Dr. Cook, 9 Dec 2026). No student-chosen
    electives, so the pool is empty and JTS_ELECTIVES is 0.
    public/assets/js/cts-degrees.js holds the same lists for the award page;
    tools/verify-degrees.mjs holds them equal. */
-export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2', 'CTSLA', 'CTSGENESIS'];
+export const JTS_REQUIRED = ['CTSOTS', 'CTSNT', 'CTSST', 'CTSHERMENEUTICS', 'CTSCH', 'CTSAL', 'CTSCS', 'CTSAPOL', 'WISESPEAK', 'CTSCE', 'CTSMISSIONS', 'CTSEVANGELISM', 'CTSWORSHIP', 'CTSPM', 'COUNSELING', 'ETHICS', 'CTSBIBLE', 'CTSROMANS', 'CTSJOHN', 'CTSHS', 'CTSST2C', 'CTSLA', 'CTSGENESIS'];
 /* The three CTS bridging courses (9 Dec 2026): required on the JTS track but
    not among the 20 that JTS credits. The progress page labels each course
    "Transfers to JTS" or "CTS bridging course" from this list. */
-export const JTS_BRIDGING = ['CTSST2', 'CTSLA', 'CTSGENESIS'];
+export const JTS_BRIDGING = ['CTSST2C', 'CTSLA', 'CTSGENESIS'];
+/* A place on the list that either of two courses fills: the course listed, or
+   one a student took before it was. "Systematic Theology II: Contextual" took the place of
+   Systematic Theology II on 23 Dec 2026 (Dr. Cook); a JTS student who has
+   passed Systematic Theology II at level jts keeps it, and one who is part
+   way through may finish either. withEither(codes) is the Set of courses held, with
+   the listed course added where the other is held; cts-degrees.js holds the
+   same table and rule. */
+export const JTS_EITHER = { CTSST2C: ['CTSST2'] };
+export function withEither(codes) {
+  const have = new Set(codes);
+  for (const [listed, others] of Object.entries(JTS_EITHER)) if (others.some((c) => have.has(c))) have.add(listed);
+  return have;
+}
 export const JTS_ELECTIVE_POOL = [];  // none: all 23 are fixed (9 Dec 2026)
 export const JTS_ELECTIVES = 0;
 
@@ -73,6 +86,12 @@ export const DEGREES = {
   // JTS Transfer Associate: the 23 required (+ JTS_ELECTIVES from the pool, now 0), all at level jts
   jts:         { courses: JTS_REQUIRED.length + JTS_ELECTIVES, core: JTS_REQUIRED, pool: JTS_ELECTIVE_POOL, poolNeeded: JTS_ELECTIVES, levels: ['jts'] },
 };
+
+/** The one track a course is offered on (worker/catalog.json `track`, from its
+ *  catalog card), or null for every ordinary course. Its exams open to students
+ *  of that track only (worker/grading/routes.js), and a completion of it counts
+ *  toward that track's award and no other. */
+export const onlyTrack = (code) => catalog.completions[String(code || '').toUpperCase()]?.track ?? null;
 
 /** The level a student's work is done at now: their track, with the
  *  Associate goal (a Certificate-track student aiming at the Associate)
@@ -319,12 +338,13 @@ export function degreeShortfall(level, completions, track, substitutions) {
   for (const c of completions) {
     const code = canonicalCode(typeof c === 'string' ? c : c.code);
     if (!code) continue;                       // not a course: counts toward nothing
+    if (onlyTrack(code) && onlyTrack(code) !== level) continue;   // a JTS-only course: the JTS award alone
     const recorded = typeof c === 'string' ? null : c.track;
     if (level === 'jts' && recorded !== 'jts') continue;
     const earned = studentLevel(recorded || own);
     if (d.levels.includes(earned)) have.add(code);
   }
-  if (level === 'jts') return jtsShortfall(d, have);
+  if (level === 'jts') return jtsShortfall(d, withEither(have));
   const level_ = level === 'thm' || level === 'mdiv' ? "master's-level " : level === 'associate' ? 'Associate-level ' : '';
   const problems = [];
   if (have.size < d.courses) problems.push(`${have.size} of ${d.courses} ${level_}courses recorded`);
@@ -360,7 +380,7 @@ export function validThmSubstitutions(value) {
   const replaceable = FOUNDATION.filter(c => c !== 'CTSST' && c !== 'WISESPEAK');
   return keys.length === 5 && replaceable.every(c => keys.includes(c))
     && new Set(Object.values(value)).size === 5
-    && Object.values(value).every(c => typeof c === 'string' && Object.prototype.hasOwnProperty.call(catalog.completions, c) && !FOUNDATION.includes(c));
+    && Object.values(value).every(c => typeof c === 'string' && Object.prototype.hasOwnProperty.call(catalog.completions, c) && !FOUNDATION.includes(c) && !onlyTrack(c));
 }
 
 export function thmFoundation(substitutions) {
