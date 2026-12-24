@@ -1,9 +1,9 @@
 /* The model answers of the single-page courses in Swahili, Portuguese, Tamil and
- * Creole live only in the private checkout (singles/<course>/<unit>.json;
- * tools/grading-keys-lib.mjs privateSingleModels). A fixture, no real answer:
+ * Creole are in the private checkout with the rest of the grading data
+ * (singles/<course>/<unit>.json; tools/grading-keys-lib.mjs privateSingleModels).
+ * The private file with fixtures for those languages, no real answer of theirs:
  *   - the grading row carries the reader's language beside en/es/fr, unchanged;
- *   - a missing file, a file that does not fit, an unknown stamp or an empty
- *     text falls back to English;
+ *   - an unknown stamp or an empty text falls back to English;
  *   - the built pages, the fill-in data and the translated exams carry none.
  *   node --test test/single-private-models.test.mjs
  */
@@ -15,6 +15,7 @@ import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { singleKeyRows, singleModelStamp, singleModelLeaks, SINGLE_MODEL_LANGS } from '../tools/grading-keys-lib.mjs';
 import { singleSections, COURSES } from '../tools/single-pages-lib.mjs';
+import { singlesKeysRoot } from '../tools/private-singles.mjs';
 import { examLanguagePage } from '../tools/static-exam-languages.mjs';
 import { livePage, liveFillFile } from '../tools/single-pages.mjs';
 import { pickText } from '../worker/grading/prompt.js';
@@ -24,20 +25,18 @@ const text = (sec, i, l) => {
   const id = `${l} ${sec.course} ${sec.unit} ${i + 1}`;   // in every part of the text, so each fixture is its own
   return `FIXTURE ${id}: invented words, not an answer. Middle of ${id}, more invented words. End of ${id}, invented too.`;
 };
-/** A private checkout with a fixture for every section; `change(file, sec)` may edit or drop (return null) one. */
-function checkout(change = (f) => f) {
+const KEYS = singlesKeysRoot('.');
+/** A private checkout with a fixture for every section; `change(file, sec)` may edit one. `langs` = the later languages it has. */
+function checkout(change = (f) => f, langs = SINGLE_MODEL_LANGS) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-singles-'));
+  fs.cpSync(path.join(KEYS, 'singles'), path.join(dir, 'singles'), { recursive: true });
   for (const sec of sections) {
-    const file = change({
-      course: sec.course, unit: sec.unit,
-      sa: sec.sa.map((q, i) => ({
-        model: Object.fromEntries(SINGLE_MODEL_LANGS.map((l) => [l, text(sec, i, l)])),
-        tr: Object.fromEntries(SINGLE_MODEL_LANGS.map((l) => [l, { status: 'machine', from: singleModelStamp(q.model.en) }])),
-      })),
-    }, sec);
-    if (!file) continue;
-    fs.mkdirSync(path.join(dir, 'singles', sec.course), { recursive: true });
-    fs.writeFileSync(path.join(dir, 'singles', sec.course, `${sec.unit}.json`), typeof file === 'string' ? file : JSON.stringify(file));
+    const f = path.join(dir, 'singles', sec.course, `${sec.unit}.json`), own = JSON.parse(fs.readFileSync(f, 'utf8'));
+    own.sa = own.sa.map((q, i) => ({
+      ...q, model: { en: q.model.en, es: q.model.es, ...Object.fromEntries(langs.map((l) => [l, text(sec, i, l)])) },
+      tr: Object.fromEntries(langs.map((l) => [l, { status: 'machine', from: singleModelStamp(q.model.en) }])),
+    }));
+    fs.writeFileSync(f, JSON.stringify(change(own, sec)));
   }
   return dir;
 }
@@ -49,9 +48,9 @@ const seen = (sec, rows, i, lang) => pickText(model(rows, sec, i), lang);
 test('each language gets its own model answer; English, Spanish and French are the page\'s', () => {
   assert.deepEqual([...SINGLE_MODEL_LANGS].sort(), ['ht', 'pt', 'sw', 'ta']);
   assert.equal(sections.reduce((n, s) => n + s.sa.length, 0), 390);
-  const dir = checkout();
+  const dir = checkout(), bare = checkout(undefined, []);
   try {
-    const notes = [], rows = singleKeyRows({ keysRoot: dir, warn: (m) => notes.push(m) }), plain = singleKeyRows();
+    const notes = [], rows = singleKeyRows({ keysRoot: dir, warn: (m) => notes.push(m) }), plain = singleKeyRows({ keysRoot: bare });
     assert.deepEqual(notes, []);
     for (const sec of sections) sec.sa.forEach((q, i) => {
       for (const l of SINGLE_MODEL_LANGS) assert.deepEqual(seen(sec, rows, i, l), { text: text(sec, i, l), lang: l });
@@ -65,27 +64,21 @@ test('each language gets its own model answer; English, Spanish and French are t
       delete a.model; delete b.model;
       assert.deepEqual([a, r.rubricVersion], [b, plain.get(qid).rubricVersion], qid);
     }
-  } finally { gone(dir); }
+  } finally { gone(dir); gone(bare); }
 });
 
 test('without a usable private text the reader gets the English one', () => {
-  const [missing, broken, short, one] = sections;
+  const [one] = sections;
   const dir = checkout((f, sec) => {
-    if (sec === missing) return null;
-    if (sec === broken) return '{ not json';
-    if (sec === short) f.sa.pop();
-    if (sec === one) { delete f.sa[0].model.ta; f.sa[1].model.pt = '  '; f.sa[2].tr.sw.from = '000000000000'; delete f.sa[3].tr; f.sa[4].model.en = 'FIXTURE en'; }
+    if (sec === one) { delete f.sa[0].model.ta; f.sa[1].model.pt = '  '; f.sa[2].tr.sw.from = '000000000000'; delete f.sa[3].tr; }
     return f;
   });
   try {
     const notes = [], rows = singleKeyRows({ keysRoot: dir, warn: (m) => notes.push(m) });
-    for (const r of [rows, singleKeyRows()]) for (const sec of [missing, broken, short]) {
-      for (const l of SINGLE_MODEL_LANGS) assert.deepEqual(seen(sec, r, 0, l), { text: sec.sa[0].model.en.trim(), lang: 'en' });
-    }
     const lang = (i, l) => seen(one, rows, i, l).lang;
     assert.deepEqual([lang(0, 'ta'), lang(0, 'pt'), lang(1, 'pt'), lang(2, 'sw'), lang(2, 'ht'), lang(3, 'ht')], ['en', 'pt', 'en', 'en', 'ht', 'en']);
-    assert.equal(model(rows, one, 4).en, one.sa[4].model.en, 'a private file cannot replace the English');
-    assert.ok(notes.length === 7 && notes.every((m) => !m.includes('FIXTURE')), 'a warning never holds an answer');
+    assert.equal(seen(one, rows, 0, 'ta').text, one.sa[0].model.en.trim());
+    assert.ok(notes.length === 5 && notes.every((m) => !m.includes('FIXTURE')), 'a warning never holds an answer');
   } finally { gone(dir); }
 });
 

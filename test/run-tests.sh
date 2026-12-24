@@ -18,6 +18,7 @@ STATE=.wrangler-local
 CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
+node tools/private-singles.mjs
 node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
@@ -54,6 +55,8 @@ node --test test/ethics-unit-links.test.mjs
 node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
 node --test test/single-private-models.test.mjs
+# The four single-page courses: questions here, grading data in assessment-keys/singles.
+node --test test/private-singles.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs
