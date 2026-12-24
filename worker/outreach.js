@@ -18,6 +18,10 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                summary lists anyone still quiet six weeks after a note, for
  *                Wayne to write to himself if he wants to.
  *   not_started  registered 2 days ago or more, not one unit passed. Once.
+ *                Half of these students get the letter Dr. Cook approved on
+ *                23 Dec 2026 ("One page to start with") and half the earlier
+ *                one, by student id (letterGroup), so the two can be compared
+ *                (the query is in docs/student-tracker.md).
  *
  * and, right after registration rather than in the daily run, a welcome
  * note (sendWelcome, below; WELCOME_MODE).
@@ -54,6 +58,7 @@ import { MAX_FAILED_SENDS, mailName, sendable } from './email-address.js';
 import { LEGACY_REMINDER, legacyNote, legacyReminderCandidates } from './legacy-reminder.js';
 import { degreeShortfall, studentLevel } from './awards.js';
 import catalog from './catalog.json';
+import laterTitles from './course-titles-sw-ta.json';   // Swahili and Tamil course names, from src/data/interface
 
 export const QUIET_DAYS = 21;
 export const NOT_STARTED_DAYS = 2;          // was 7; most starters begin within 3 days of registering (Dr. Cook, 14 Dec 2026)
@@ -87,34 +92,104 @@ export function whereTheyWere(lastUnit, lang) {
   const c = m && catalog.courses[m[1]];
   if (!c) return null;
   const n = +m[2];
-  const name = c.title?.[['es', 'fr', 'pt'].includes(lang) ? lang : 'en'] || catalog.completions[c.code]?.name?.replace(/\s*\|\s*$/, '') || m[1];
+  const name = laterTitles[lang]?.[m[1]] || c.title?.[['es', 'fr', 'pt'].includes(lang) ? lang : 'en'] || catalog.completions[c.code]?.name?.replace(/\s*\|\s*$/, '') || m[1];
   const next = c.units.find((u) => u > n);
   return { course: name, unit: n, page: `${c.pages}Unit${next ?? c.units[0]}.html`, finished: next === undefined };
 }
 
 // a name that cannot be printed (mailName) is greeted as "student"
-const STUDENT = { en: 'student', es: 'estudiante', fr: 'cher étudiant', pt: 'estudante', ht: 'etidyan' };
+const STUDENT = { en: 'student', es: 'estudiante', fr: 'cher étudiant', pt: 'estudante', ht: 'etidyan', sw: 'mwanafunzi', ta: 'மாணவரே' };
 const firstName = (name, lang) => mailName(name).split(/\s+/)[0] || STUDENT[lang] || STUDENT.en;
 
 /* A link into the site in the student's language: the language route, and
  * the explicit choice (?cts_lang=) so a device that remembers another
  * language still opens it in this one (public/cts-lang.js). */
 function siteLink(site, page, lang) {
-  if (lang !== 'es' && lang !== 'fr' && lang !== 'pt' && lang !== 'ht') return `${site}/${page}`;
+  if (!['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(lang)) return `${site}/${page}`;
   const [path, hash] = page.split('#');
   return `${site}/${lang}/${path}?cts_lang=${lang}${hash ? '#' + hash : ''}`;
 }
 
-/* The notes themselves. Plain text, short, in the student's language; both
- * languages, English first, when the language is not known. */
-export function note(kind, st, { stopUrl, site }) {
-  const lang = ['es', 'fr', 'pt', 'ht'].includes(st.lang) ? st.lang : 'en';
+/* Which getting-started letter a student is in line for: 'new' or 'earlier'.
+ * Fixed by the last character of the student id (32 possible, 16 each way), so
+ * nothing extra is stored. The comparison query in docs/student-tracker.md does the
+ * same sum in SQL; change both together or not at all. Swahili and Tamil have
+ * only the new letter (note, below) and are left out of the comparison. */
+export function letterGroup(studentId) {
+  const last = String(studentId || '').slice(-1);
+  return last && ('0123456789ABCDEFGHJKMNPQRSTVWXYZ'.indexOf(last) + 1) % 2 === 1 ? 'new' : 'earlier';
+}
+
+/* The letter Dr. Cook approved on 23 Dec 2026, for a student who has not
+ * started. The English is his; the other languages are machine drafts that use
+ * the lesson's own opening words (src/content/lessons/CTSNT/1.json). */
+function newLetter(lang, n, first) {
+  return {
+    en: { subject: 'One page to start with', close: 'Grace and peace,', body: [
+      `Dear ${n},`, '',
+      'Open your Bible to the page between Malachi and Matthew. It is the thinnest page in your Bible, and it covers about four hundred years. What was God doing all that time?', '',
+      'That is where our first lesson begins. It takes about 20 minutes to read:', '', `  ${first}`, '',
+      'Just read it today. The test can wait until you are ready, and you can take it as many times as you need.', '',
+      'If something kept you from starting, press Reply and tell me in one line. It may be something we can fix.',
+    ] },
+    es: { subject: 'Una página para comenzar', close: 'Gracia y paz,', body: [
+      `Estimado/a ${n}:`, '',
+      'Abra su Biblia en la página que separa Malaquías de Mateo. Es la página más delgada de su Biblia, y abarca unos cuatrocientos años. ¿Qué estaba haciendo Dios durante todo ese tiempo?', '',
+      'Ahí comienza nuestra primera lección. Leerla toma unos 20 minutos:', '', `  ${first}`, '',
+      'Hoy solo léala. El examen puede esperar hasta que esté listo/a, y puede tomarlo tantas veces como necesite.', '',
+      'Si algo le impidió comenzar, pulse Responder y cuéntemelo en una línea. Quizá sea algo que podamos arreglar.',
+    ] },
+    fr: { subject: 'Une page pour commencer', close: 'Grâce et paix,', body: [
+      `Bonjour ${n},`, '',
+      'Ouvrez votre Bible à la page qui sépare Malachie de Matthieu. C’est la page la plus mince de votre Bible, et elle couvre environ quatre cents ans. Que faisait Dieu pendant tout ce temps ?', '',
+      'C’est là que commence notre première leçon. Il faut environ 20 minutes pour la lire :', '', `  ${first}`, '',
+      'Aujourd’hui, contentez-vous de la lire. L’examen peut attendre le moment qui vous conviendra, et vous pouvez le passer autant de fois que nécessaire.', '',
+      'Si quelque chose vous a gêné pour commencer, appuyez sur Répondre et dites-le-moi en une ligne. Nous pourrons peut-être y remédier.',
+    ] },
+    pt: { subject: 'Uma página para começar', close: 'Graça e paz,', body: [
+      `Olá, ${n},`, '',
+      'Abra a sua Bíblia na página que separa Malaquias de Mateus. É a página mais fina da sua Bíblia, e abrange cerca de quatrocentos anos. O que Deus estava fazendo durante todo esse tempo?', '',
+      'É aí que começa a nossa primeira lição. A leitura leva cerca de 20 minutos:', '', `  ${first}`, '',
+      'Hoje, apenas leia. O exame pode esperar até que você esteja pronto, e você pode fazê-lo quantas vezes precisar.', '',
+      'Se algo impediu você de começar, toque em Responder e conte-me em uma linha. Talvez seja algo que possamos resolver.',
+    ] },
+    ht: { subject: 'Yon paj pou kòmanse', close: 'Lagras ak lapè,', body: [
+      `Bonjou ${n},`, '',
+      'Louvri Bib ou nan paj ki separe Malachi ak Matye. Se paj ki pi mens nan Bib ou a, epi li kouvri anviwon katsan ane. Kisa Bondye t ap fè pandan tout tan sa a?', '',
+      'Se la premye leson nou an kòmanse. Li pran anviwon 20 minit pou li l:', '', `  ${first}`, '',
+      'Jodi a, annik li l. Egzamen an ka tann jiskaske ou pare, epi ou ka fè l otan fwa ou bezwen.', '',
+      'Si yon bagay te anpeche w kòmanse, peze Reponn epi di m sa nan yon sèl liy. Petèt se yon bagay nou ka ranje.',
+    ] },
+    sw: { subject: 'Ukurasa mmoja wa kuanzia', close: 'Neema na amani,', body: [
+      `Mpendwa ${n},`, '',
+      'Fungua Biblia yako kwenye ukurasa unaotenganisha Malaki na Mathayo. Ndio ukurasa mwembamba kuliko yote katika Biblia yako, nao unachukua takriban miaka mia nne. Mungu alikuwa akifanya nini wakati huo wote?', '',
+      'Hapo ndipo somo letu la kwanza linapoanzia. Kulisoma huchukua takriban dakika 20:', '', `  ${first}`, '',
+      'Leo lisome tu. Mtihani unaweza kusubiri hadi utakapokuwa tayari, na unaweza kuufanya mara nyingi kadiri unavyohitaji.', '',
+      'Ikiwa kuna jambo lililokuzuia kuanza, bonyeza Jibu uniambie kwa mstari mmoja. Huenda ni jambo tunaloweza kulirekebisha.',
+    ] },
+    ta: { subject: 'தொடங்குவதற்கு ஒரு பக்கம்', close: 'கிருபையும் சமாதானமும் உண்டாவதாக,', body: [
+      `அன்புள்ள ${n},`, '',
+      'உங்கள் வேதாகமத்தைத் திறந்து, மல்கியாவையும் மத்தேயுவையும் பிரிக்கும் பக்கத்தைப் பாருங்கள். அதுதான் உங்கள் வேதாகமத்தின் மிக மெல்லிய பக்கம்; அது ஏறக்குறைய நானூறு ஆண்டுகளை உள்ளடக்கியது. அந்தக் காலம் முழுவதும் தேவன் என்ன செய்துகொண்டிருந்தார்?', '',
+      'அங்கேதான் எங்கள் முதல் பாடம் தொடங்குகிறது. அதை வாசிக்க ஏறக்குறைய 20 நிமிடங்கள் ஆகும்:', '', `  ${first}`, '',
+      'இன்று அதை வாசித்தால் மட்டும் போதும். நீங்கள் ஆயத்தமாகும்வரை தேர்வு காத்திருக்கலாம்; தேவையான அளவு எத்தனை முறை வேண்டுமானாலும் அதை எழுதலாம்.', '',
+      'நீங்கள் தொடங்குவதற்கு ஏதாவது தடையாக இருந்திருந்தால், “பதிலளி” (Reply) என்பதை அழுத்தி, ஒரே வரியில் எனக்குத் தெரிவியுங்கள். அது நாங்கள் சரிசெய்யக்கூடியதாக இருக்கலாம்.',
+    ] },
+  }[lang];
+}
+
+/* The notes themselves. Plain text, short, in the student's language; English
+ * when the language is not known. `letter` picks a getting-started letter for
+ * the staff preview; otherwise the student's id does. The Swahili and Tamil
+ * are machine drafts. */
+export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_id) }) {
+  const lang = ['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
   const where = whereTheyWere(st.last_unit, lang);
   const goPage = where && !where.finished ? where.page : 'index.html#catalog';
   const go = siteLink(site, goPage, lang);
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
   const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const n = firstName(st.name, st.lang);
+  const fresh = kind === 'not_started' && (letter === 'new' || lang === 'sw' || lang === 'ta') ? newLetter(lang, n, first) : null;
   const en = kind === 'quiet' ? [
     `Dear ${n},`,
     '',
@@ -196,8 +271,12 @@ export function note(kind, st, { stopUrl, site }) {
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
                  ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
+                 sw: ['', 'Kwa salamu za upendo,', 'Wayne Cook', 'Seminari ya Kitheolojia ya Chapala'],
+                 ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
+    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijisajili katika ${host}. Ili kuacha kupokea ujumbe kuhusu maendeleo yako: ${stopUrl}`],
+    ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
@@ -205,7 +284,7 @@ export function note(kind, st, { stopUrl, site }) {
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
   const subject = kind === 'quiet'
-    ? { ht: 'Kijan etid ou yo ap mache?', pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
+    ? { sw: 'Masomo yako yanaendeleaje?', ta: 'உங்கள் படிப்பு எப்படிப் போகிறது?', ht: 'Kijan etid ou yo ap mache?', pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
     : { ht: 'Kòmanse nan Seminè Teyolojik Chapala', pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
   const ht = kind === 'quiet' ? [
     `Bonjou ${n},`, '',
@@ -219,7 +298,23 @@ export function note(kind, st, { stopUrl, site }) {
     'Pifò etidyan kòmanse ak Apèsi sou Nouvo Testaman an, youn nan sèt kou fondasyon yo:', '', `  ${first}`, '', 'Si ou renmen doktrin, ou ka prefere kòmanse ak Teyoloji Sistematik:', '', `  ${stLink}`, '',
     'Si yon bagay te anpeche w kòmanse — sit la pa t chaje, yon kou te fèmen, ou pa t konnen ki kote pou kòmanse — tanpri reponn imèl sa a epi di nou sa. Nou li chak repons.',
   ];
-  const body = { en, es, fr, pt, ht }[lang];
+  // Quiet notes only: a Swahili or Tamil student who has not started gets the new letter.
+  const sw = [
+    `Mpendwa ${n},`, '',
+    where ? `Muda kidogo umepita tangu sehemu yako ya mwisho (${where.course}, Sehemu ya ${where.unit}), kwa hiyo nilitaka kujua unaendeleaje.`
+      : 'Muda kidogo umepita tangu ulipopiga hatua mara ya mwisho katika kozi zako, kwa hiyo nilitaka kujua unaendeleaje.',
+    'Hakuna tarehe ya mwisho wala shinikizo. Wakati wowote utakapokuwa tayari, unaweza kuendelea pale pale ulipoishia:', '', `  ${go}`, '',
+    'Ikiwa kitu fulani kwenye tovuti kilikuzuia — ukurasa ambao haukufunguka, mtihani ambao haukusahihishwa, kozi iliyobaki imefungwa — tafadhali jibu barua pepe hii uniambie. Tunasoma kila jibu, na hutusaidia kuboresha tovuti kwa ajili ya wote.',
+  ];
+  const ta = [
+    `அன்புள்ள ${n},`, '',
+    where ? `நீங்கள் கடைசியாக முடித்த அலகுக்குப் பிறகு (${where.course}, அலகு ${where.unit}) சிறிது காலம் ஆகிவிட்டது; எனவே நீங்கள் எப்படி இருக்கிறீர்கள் என்று விசாரிக்க விரும்பினேன்.`
+      : 'உங்கள் பாடநெறிகளில் நீங்கள் கடைசியாக முன்னேறி சிறிது காலம் ஆகிவிட்டது; எனவே நீங்கள் எப்படி இருக்கிறீர்கள் என்று விசாரிக்க விரும்பினேன்.',
+    'காலக்கெடு எதுவும் இல்லை, அவசரமும் இல்லை. நீங்கள் ஆயத்தமாகும்போது, நிறுத்திய இடத்திலிருந்தே தொடரலாம்:', '', `  ${go}`, '',
+    'தளத்தில் ஏதாவது உங்களுக்குத் தடையாக இருந்திருந்தால் — திறக்காத ஒரு பக்கம், மதிப்பிடப்படாத ஒரு தேர்வு, பூட்டியே இருந்த ஒரு பாடநெறி — தயவுசெய்து இந்த மின்னஞ்சலுக்குப் பதில் அனுப்பி எனக்குத் தெரிவியுங்கள். ஒவ்வொரு பதிலையும் நாங்கள் வாசிக்கிறோம்; எல்லோருக்காகவும் தளத்தை மேம்படுத்த அது எங்களுக்கு உதவுகிறது.',
+  ];
+  if (fresh) return { subject: fresh.subject, text: [...fresh.body, '', fresh.close, ...sign[lang].slice(2), ...stop[lang]].join('\n') };
+  const body = { en, es, fr, pt, ht, sw, ta }[lang];
   return { subject: subject[lang], text: [...body, ...sign[lang], ...stop[lang]].join('\n') };
 }
 
@@ -290,12 +385,28 @@ async function contactToken(env, studentId) {
  * Config: WELCOME_MODE "send" sends it; anything else (or unset) sends nothing.
  */
 export function welcomeNote(st, { stopUrl, site }) {
-  const lang = ['es', 'fr', 'pt', 'ht'].includes(st.lang) ? st.lang : 'en';
+  const lang = ['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
   const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const catalogLink = siteLink(site, 'index.html#catalog', lang);
   const n = firstName(st.name, st.lang);
   const body = {
+    sw: [
+      `Mpendwa ${n},`, '',
+      'Karibu katika Seminari ya Kitheolojia ya Chapala, na asante kwa kujisajili. Tunafurahi kuwa nawe.', '',
+      'Kozi zote ni za bure na unasoma kwa kasi yako mwenyewe: hakuna tarehe za mwisho wala ada. Wanafunzi wengi huanza na Utangulizi wa Agano Jipya, mojawapo ya kozi saba za msingi:', '',
+      `  ${first}`, '', 'Ikiwa unapenda mafundisho ya imani, huenda ukapendelea kuanza na Teolojia ya Kimfumo:', '', `  ${stLink}`, '', `Kozi zote zimeorodheshwa hapa: ${catalogLink}`, '',
+      'Ulipojisajili, tovuti ilikuonyesha msimbo wa mwanafunzi. Tafadhali uandike na uuweke kwa siri, kama nenosiri: kwa msimbo huo unarejesha maendeleo yako kwenye kifaa au kivinjari kingine. Ukiupoteza, unaweza kuiomba tovuti iutume kwa anwani hii ya barua pepe.', '',
+      'Ikiwa una swali, au kitu fulani kwenye tovuti kinakuzuia kuendelea, jibu tu barua pepe hii. Tunasoma kila jibu.',
+    ],
+    ta: [
+      `அன்புள்ள ${n},`, '',
+      'சப்பாலா இறையியல் கல்லூரிக்கு உங்களை வரவேற்கிறோம்; பதிவு செய்ததற்கு நன்றி. நீங்கள் எங்களுடன் இணைந்ததில் மகிழ்ச்சியடைகிறோம்.', '',
+      'எல்லாப் பாடநெறிகளும் இலவசம்; உங்கள் சொந்த வேகத்தில் படிக்கலாம்: காலக்கெடுவும் இல்லை, கட்டணமும் இல்லை. பெரும்பாலான மாணவர்கள் ஏழு அடிப்படைப் பாடநெறிகளில் ஒன்றான “புதிய ஏற்பாட்டு கண்ணோட்டம்” என்ற பாடநெறியுடன் தொடங்குகிறார்கள்:', '',
+      `  ${first}`, '', 'வேத உபதேசங்களைப் படிப்பதில் உங்களுக்கு விருப்பம் இருந்தால், “முறைசார் இறையியல்” என்ற பாடநெறியுடன் தொடங்க நீங்கள் விரும்பலாம்:', '', `  ${stLink}`, '', `எல்லாப் பாடநெறிகளும் இங்கே உள்ளன: ${catalogLink}`, '',
+      'நீங்கள் பதிவு செய்தபோது, தளம் உங்களுக்கு ஒரு மாணவர் குறியீட்டைக் காட்டியது. அதை எழுதி வைத்து, கடவுச்சொல்லைப் போல இரகசியமாக வைத்திருங்கள்: வேறொரு சாதனத்திலோ உலாவியிலோ உங்கள் முன்னேற்றத்தை மீட்டெடுக்க அது உதவும். அதைத் தொலைத்துவிட்டால், இந்த மின்னஞ்சல் முகவரிக்கு அதை அனுப்பும்படி தளத்தில் கேட்கலாம்.', '',
+      'உங்களுக்கு ஏதேனும் கேள்வி இருந்தால், அல்லது தளத்தில் ஏதாவது உங்களுக்குத் தடையாக இருந்தால், இந்த மின்னஞ்சலுக்குப் பதில் அனுப்புங்கள். ஒவ்வொரு பதிலையும் நாங்கள் வாசிக்கிறோம்.',
+    ],
     ht: [
       `Bonjou ${n},`, '',
       'Byenveni nan Seminè Teyolojik Chapala, epi mèsi paske ou enskri. Nou kontan wè w la.', '',
@@ -364,15 +475,19 @@ export function welcomeNote(st, { stopUrl, site }) {
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
                  ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
+                 sw: ['', 'Kwa salamu za upendo,', 'Wayne Cook', 'Seminari ya Kitheolojia ya Chapala'],
+                 ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
+    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijisajili katika ${host}. Ili kuacha kupokea ujumbe kuhusu maendeleo yako: ${stopUrl}`],
+    ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
     es: ['', '--', `Recibe este mensaje porque se inscribió en ${host}. Para no recibir más mensajes sobre su progreso: ${stopUrl}`],
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
-  const subject = { ht: 'Byenveni nan Seminè Teyolojik Chapala', pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
+  const subject = { sw: 'Karibu katika Seminari ya Kitheolojia ya Chapala', ta: 'சப்பாலா இறையியல் கல்லூரிக்கு வரவேற்கிறோம்', ht: 'Byenveni nan Seminè Teyolojik Chapala', pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
   return { subject: subject[lang], text: [...body[lang], ...sign[lang], ...stop[lang]].join('\n') };
 }
 
