@@ -1583,7 +1583,8 @@
     }
     if (live.status !== "ready" || live.working || unitPassed) return;
     live.trouble = null;
-    if (askStale()) return;
+    // an attempt that cannot pass is only being recorded: nothing to rewrite first
+    if (!cannotPass() && askStale()) return;
     var fillItems = [], saItems = [];
     fill.forEach(function (q, i) {
       if (!fillChecked[i] && !live.fillRes[q.qid] && String(fillAnswers[i] || "").trim()) fillItems.push({ qid: q.qid, answer: fillAnswers[i] });
