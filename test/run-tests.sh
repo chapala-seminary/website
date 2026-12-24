@@ -267,6 +267,8 @@ node test/french-readings.test.mjs
 # completions the record held before a reading test was activated: the rule
 # itself, case by case, without a server.
 node test/required-tests.test.mjs
+# Every course: ministry paper, textbook test and readings test, each with its bank and date (#631 item 3).
+node --test test/masters-set-all-courses.test.mjs
 # A replaced textbook (Christian Education: Trumbull -> Jones): a pass on
 # either test counts, in the Worker and in the browser.
 node test/either-textbook.test.mjs
