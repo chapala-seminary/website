@@ -30,7 +30,7 @@ const oneTrack = (x) => !!cards.get(x.course)?.track;
 
 const tbNotice = (b, reading = true) => {
   if (oneTrack(b)) return `<!-- CTS-TEXTBOOK-TEST (tools/room-test-notices.mjs) -->
-<div class="notice" id="cts-textbook"><span class="lang-en block"><strong>The textbook test:</strong> read <a href="/${b.page}.html">${b.title.en}</a>, then take <a href="/${b.page}Test.html">its test</a>: twenty fill-in-the-blank questions, drawn from forty; eighteen right passes. It is separate from the reading test on the five digests below, and both are required.</span></div>
+<div class="notice" id="cts-textbook"><span class="lang-en block"><strong>The textbook test:</strong> read <a href="/${b.page}.html">${b.title.en}</a>, then take <a href="/${b.page}Test.html">its test</a>: twenty fill-in-the-blank questions, drawn from forty; eighteen right passes. Each answer is marked right or wrong at once. Correct answers and explanations are available after the attempt passes. It is separate from the reading test on the five digests below, and both are required.</span></div>
 <!-- /CTS-TEXTBOOK-TEST -->
 `;
   const mc = b.test.questions.every((q) => q.options);
