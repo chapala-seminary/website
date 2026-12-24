@@ -105,7 +105,9 @@
     saLock:   "cts_" + U.course + "_u" + U.unit + "_sa_lock",
     fullLock: "cts_" + U.course + "_u" + U.unit + "_full_lock",
     // LIVE: the attempt submitted and still waiting to be graded (new key; the others are the contract)
-    pending:  "cts_" + U.course + "_u" + U.unit + "_pending"
+    pending:  "cts_" + U.course + "_u" + U.unit + "_pending",
+    // LIVE: the written answers the last try did not accept, { box: text }
+    notMet:   "cts_" + U.course + "_u" + U.unit + "_notmet"
   };
 
   // ---- student and track -------------------------------------------------
@@ -1326,7 +1328,10 @@
 
   function trouble(r, retry) {
     if (G && G.attemptGone && G.attemptGone(r)) retry = liveStart;   // #289: never resend to a closed attempt
-    live.working = ""; live.trouble = { r: r, retry: retry }; renderQuestions();
+    live.working = ""; live.trouble = { r: r, retry: retry };
+    live.trouble.auto = recordWhenOpen(r);
+    if (G && G.troubleKey(r) === "tooSoon") say("", "#000");
+    renderQuestions();
     if (G) G.showExpansion(r, sa.map(function (q, i) { return { qid: q.qid, field: document.querySelector('textarea[data-sa="' + i + '"]') }; }));
   }
 
@@ -1487,12 +1492,56 @@
       // let them finish it and press Submit to see the model answers beside it
       for (var r = 0; r < sa.length; r++) if (String(saAnswers[r] || "").trim()) return false;
     } else {
+      var met = 0;
       for (var k = 0; k < sa.length; k++) {
         var y = live.saRes[sa[k].qid];
-        if (!y || y.verdict !== "met") return false;
+        if (!y || y.verdict === "pending") return false;
+        if (y.verdict === "met") met++;
       }
+      if (met < needSA()) return false;      // every answer graded, 8 of 10 accepted (Dr. Cook, 21 Dec 2026)
     }
     return true;
+  }
+  /* A master's test finished before its 15 minutes is refused (425). When its
+     answers already pass, it is sent again once the time is over. */
+  var autoTimer = null;
+  function recordWhenOpen(r) {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    var ms = G && G.tooSoonDelay ? G.tooSoonDelay(r) : null, id = live.attemptId;
+    if (ms == null) return false;
+    autoTried = null;
+    var ready = readyToRecord();
+    autoTried = id;
+    if (!ready) return false;
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      if (live.attemptId !== id) return;
+      autoTried = null; autoRecord();
+    }, ms);
+    return true;
+  }
+  /* A written answer kept unchanged from a try that did not accept it. */
+  function stale(i) {
+    return !!(LIVE && G && G.sameAnswer && saCounts() && live.status === "ready" && !unitPassed && !lockedMinutes() &&
+      !live.saRes[sa[i].qid] && G.sameAnswer(saAnswers[i], jget(KEY.notMet, {})[i]));
+  }
+  function keepNotMet() {
+    var out = {};
+    sa.forEach(function (q, i) {
+      var v = live.saRes[q.qid];
+      if (v && (v.verdict === "not_met" || v.verdict === "partly")) out[i] = String(saAnswers[i] || "");
+    });
+    lsSet(KEY.notMet, JSON.stringify(out));
+  }
+  var staleAsked = null;
+  function askStale() {
+    if (staleAsked === live.attemptId) return false;
+    for (var i = 0; i < sa.length; i++) if (stale(i)) {
+      staleAsked = live.attemptId;
+      renderQuestions(); say(bi(G.S.staleAsk), C_BAD);
+      return true;
+    }
+    return false;
   }
   function autoRecord() {
     if (!readyToRecord()) return;
@@ -1534,6 +1583,7 @@
     }
     if (live.status !== "ready" || live.working || unitPassed) return;
     live.trouble = null;
+    if (askStale()) return;
     var fillItems = [], saItems = [];
     fill.forEach(function (q, i) {
       if (!fillChecked[i] && !live.fillRes[q.qid] && String(fillAnswers[i] || "").trim()) fillItems.push({ qid: q.qid, answer: fillAnswers[i] });
@@ -1621,7 +1671,7 @@
     lsSet(KEY.progress, JSON.stringify(progress));
     writeLegacy(U.unit);
     lsSet(KEY.mcPassed, "1");
-    lsDel(KEY.saLock); lsDel(KEY.fullLock); lsDel(KEY.pending);
+    lsDel(KEY.saLock); lsDel(KEY.fullLock); lsDel(KEY.pending); lsDel(KEY.notMet);
     if (live.stopPoll) { live.stopPoll(); live.stopPoll = null; }
     if (R && R.courseDone) recordCourse();       // cts-record.js writes cts_done_codes
     saveState();
@@ -1646,6 +1696,7 @@
 
   function liveFail(R, quiet) {
     graded = true; live.status = "failed"; live.working = "";
+    keepNotMet();
     lsDel(KEY.pending);
     if (live.stopPoll) { live.stopPoll(); live.stopPoll = null; }
     var sc = R.scores, mcS = G.scoreOf(sc, "mc"), fiS = G.scoreOf(sc, "fill"), saS = G.scoreOf(sc, "sa");
@@ -1732,7 +1783,7 @@
     if (st === "unregistered") h += G ? G.registerHtml(bi, false) : "";
     else if (st === "connecting" || st === "loading") h += '<p class="small" role="status">' + (G ? bi(G.S.connecting) : "") + "</p>";
     if (live.working) h += '<p class="small" role="status" style="font-weight:600">' + bi(live.working === "reviewing" ? G.S.reviewing : G.S.submitting) + "</p>";
-    if (live.trouble && G) h += G.troubleHtml(live.trouble.r, bi);
+    if (live.trouble && G) h += G.troubleHtml(live.trouble.r, bi) + (live.trouble.auto ? '<p class="small cts-auto-wait" role="status" style="font-weight:600">' + bi(G.S.autoWait) + "</p>" : "");
     if (st === "pending") h += '<p class="small" role="status" style="color:' + C_WARN + ';font-weight:600">' + bi(G.S.submittedPending) + "</p>";
     return h;
   }
@@ -1899,6 +1950,7 @@
         if (banked && !txt.trim()) block += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
         else block += '<textarea data-sa="' + i + '" rows="4" style="width:100%;"' + (closed ? " readonly" : "") + (banked ? " aria-readonly=\"true\"" : "") + ">" +
                  txt.replace(/</g, "&lt;") + "</textarea>";
+        if (stale(i)) block += '<p class="small cts-stale-answer" data-cts-stale="' + i + '" style="color:' + C_BAD + ';font-weight:600">' + bi(G.S.staleNote) + "</p>";
         if (res) block += verdictLine("sa", res, q);
         if (live.models && live.models[q.qid] && attempted(txt)) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
         block += "</div>";
@@ -1914,7 +1966,11 @@
         b.addEventListener("click", function () { liveMC(+b.dataset.mc, +b.dataset.opt); });
       });
       node.querySelectorAll("textarea[data-sa]").forEach(function (t) {
-        t.addEventListener("input", function () { saAnswers[+t.dataset.sa] = t.value; saveState(); });
+        t.addEventListener("input", function () {
+          saAnswers[+t.dataset.sa] = t.value; saveState();
+          var note = t.parentNode && t.parentNode.querySelector("[data-cts-stale]");
+          if (note && !stale(+t.dataset.sa)) note.remove();
+        });
       });
       node.querySelectorAll("input[data-fill]").forEach(function (t) {
         t.addEventListener("input", function () {
