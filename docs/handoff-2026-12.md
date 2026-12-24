@@ -62,8 +62,24 @@ left cannot be done by another prose pass:
 | **"Amillennial" in Matthew 11** is rendered as "the view that there is no millennial reign" — not neutral, fix early. | Same as above (it appears in exam text too) |
 | **Tamil exam-question wording** (the questions live with the keys). | ChatGPT reviews; Robert applies |
 | **Bible quotations** checked against the Tamil Bible Society Old Version, using the flagged lists in each Tamil pull request. | ChatGPT, then a native reader |
-| **NT Survey Unit 12** Tamil, reworked by #806, not yet re-read. | ChatGPT |
 | **NT Survey Unit 10, block b051:** Philippians 1:1 renders "deacons" as உபதேசிகள் ("teachers"). | Native reader |
+
+**Where the terms occur** (counted on beta, 23 Dec, Tamil text of lessons and
+public question files; keys not counted). Raw counts: some uses are correct
+(வேதவசனம் is right for a single verse, அபிஷேகம் is right for "anointing"), so
+each hit needs reading in context.
+
+| Term (current Tamil) | Hits | Most in |
+|---|---|---|
+| Apologetics (மன்னிப்பியல்) | 25 | Islam, Apologetics (lessons and questions) |
+| Incarnation (அவதார-) | 36 | ST II, Life of Christ, Church History |
+| canon (நியதி) | 117 | How We Got the Bible (22 + 17 in questions), Apologetics, Anglican 2, Hermeneutics |
+| ordination / anointing (அபிஷேக-) | 437 | Wesleyan 4, Pentecostal 4, Anglican 4, Bible Characters |
+| evangelicals (சுவிசேஷகர்) | 201 | Evangelism, Anglican 4, Pentecostal 1 and 5, John |
+| Scripture as "verse" (வேதவசன-) | 592 | Hermeneutics (38 + 37), Pentecostalism, Joshua, Cults questions |
+| "no millennial reign" for amillennial | 5 places | Matthew 11 (lesson and a question) is the one to fix; check ST II 12, Revelation 14 and the Pentecostal 2 unit 3 question against their English (some only gloss the word). NT Survey 12 already has the even wording "அ-ஆயிரவருடக் கொள்கை", glossed "no literal future millennium"; use it as the model. |
+
+NT Survey Unit 12 was re-read on 23 Dec: one fix, in #876.
 
 ## 4. Open pull requests into beta
 
