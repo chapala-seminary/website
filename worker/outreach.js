@@ -275,7 +275,7 @@ export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_
                  ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
-    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijisajili katika ${host}. Ili kuacha kupokea ujumbe kuhusu maendeleo yako: ${stopUrl}`],
+    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijiandikisha kwenye ${host}. Ili kuacha kupokea jumbe kuhusu maendeleo yako: ${stopUrl}`],
     ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
@@ -479,7 +479,7 @@ export function welcomeNote(st, { stopUrl, site }) {
                  ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
   const stop = {
-    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijisajili katika ${host}. Ili kuacha kupokea ujumbe kuhusu maendeleo yako: ${stopUrl}`],
+    sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijiandikisha kwenye ${host}. Ili kuacha kupokea jumbe kuhusu maendeleo yako: ${stopUrl}`],
     ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
