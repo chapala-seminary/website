@@ -548,6 +548,61 @@ async function hydrate(env, rawCode) {
   return state ? json(state) : fail(404, 'no record for that student code');
 }
 
+/* Whether the record supports a certificate for this course, and at what level
+ * it was earned: { course, awardLevel }, { why } when it does not, or
+ * { unknown }. The one rule for every course certificate -- a student's own
+ * claim (issueCertificate) and a study group's (worker/coord.js). */
+export async function courseAward(env, student, name) {
+  const c = resolveCourse(name);
+  if (!c) return { unknown: true };
+  const id = student.id;
+  const own = studentLevel(student.track, student.goal);
+  let awardLevel = own;
+  // One stored name per course, so "ots" and "CTSOTS" are the same award.
+  const course = c.slug || c.code;
+  const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
+  const done = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
+  const completion = done.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
+  if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
+  if (c.units) {
+    const rows = await env.DB.prepare(
+      'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
+    const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
+    if (why) return { why };
+  } else {
+    // A single-page course keeps no units; its completion code is the record.
+    if (!completion) return { why: 'course completion not recorded: ' + c.code };
+    const why = textbookShortfall(c.code, awardLevel, tb, testContext(env, done));
+    if (why) return { why };
+  }
+  return { course, awardLevel, completedAt: completion?.completed_at || null };
+}
+
+/* Put an award on the register: { verifyCode, reissued, notice }. The caller has
+ * already checked that the record supports it.
+ * Re-issuing the same award returns the same code rather than a second one,
+ * so a student who prints their certificate twice does not end up with two
+ * verification codes for one achievement. */
+export async function registerAward(env, student, { level, course, title }) {
+  const existing = await env.DB.prepare(
+    `SELECT verify_code FROM certificates
+     WHERE student_id = ? AND level = ? AND COALESCE(course, '') = COALESCE(?, '') AND revoked_at IS NULL`)
+    .bind(student.id, level, course).first();
+  if (existing) return { verifyCode: existing.verify_code, reissued: true };
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const vc = verifyCode();
+    const res = await env.DB.prepare(
+      `INSERT INTO certificates (verify_code, student_id, student_name, level, course, title, issued_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(verify_code) DO NOTHING`)
+      .bind(vc, student.id, student.name, level, course, title, now()).run();
+    if (!res.meta?.changes) continue;
+    // The seminary hears of every award it issues, once (worker/notify.js).
+    const notice = await notify(env, student, { kind: 'certificate', code: vc, level, course, title });
+    return { verifyCode: vc, reissued: false, notice };
+  }
+  throw new HttpError(503, 'could not allocate a verification code, please try again');
+}
+
 async function issueCertificate(request, env) {
   const b = await body(request);
   const id = await resolveCode(env, b.code);
@@ -590,25 +645,10 @@ async function issueCertificate(request, env) {
   const own = studentLevel(student.track, student.goal);
   let awardLevel = own;
   if (level === 'course') {
-    const c = resolveCourse(course);
-    if (!c) throw new HttpError(400, 'unknown course: ' + course);
-    // One stored name per course, so "ots" and "CTSOTS" are the same award.
-    course = c.slug || c.code;
-    const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
-    const done = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
-    const completion = done.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
-    if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
-    if (c.units) {
-      const rows = await env.DB.prepare(
-        'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
-      const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
-      if (why) return fail(409, why);
-    } else {
-      // A single-page course keeps no units; its completion code is the record.
-      if (!completion) return fail(409, 'course completion not recorded: ' + c.code);
-      const why = textbookShortfall(c.code, awardLevel, tb, testContext(env, done));
-      if (why) return fail(409, why);
-    }
+    const r = await courseAward(env, student, course);
+    if (r.unknown) throw new HttpError(400, 'unknown course: ' + course);
+    if (r.why) return fail(409, r.why);
+    ({ course, awardLevel } = r);
   } else {
     const rows = await env.DB.prepare(
       'SELECT code, track FROM course_completions WHERE student_id = ?').bind(id).all();
@@ -631,40 +671,21 @@ async function issueCertificate(request, env) {
   const title = officialTitle(level, course, awardLevel);
   if (!title) throw new HttpError(400, 'cannot name this award');
 
-  // Re-issuing the same award returns the same code rather than a second one,
-  // so a student who prints their certificate twice does not end up with two
-  // verification codes for one achievement.
-  const existing = await env.DB.prepare(
-    `SELECT verify_code FROM certificates
-     WHERE student_id = ? AND level = ? AND COALESCE(course, '') = COALESCE(?, '') AND revoked_at IS NULL`)
-    .bind(id, level, course).first();
-  if (existing) return json({ verifyCode: existing.verify_code, reissued: true });
-
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const vc = verifyCode();
-    const res = await env.DB.prepare(
-      `INSERT INTO certificates (verify_code, student_id, student_name, level, course, title, issued_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(verify_code) DO NOTHING`)
-      .bind(vc, id, student.name, level, course, title, now()).run();
-    if (res.meta?.changes) {
-      // The seminary hears of every award it issues, once (worker/notify.js).
-      const n = await notify(env, student, { kind: 'certificate', code: vc, level, course, title });
-      // And the student gets their own copy: the award, the code, where to
-      // print it. Their address is verified (checked above). A failed send
-      // does not undo the award -- the certificate exists and the page shows
-      // the code either way -- so the answer says only whether it went.
-      let emailed = false;
-      try {
-        await sendEmail(env, { to: student.email, ...certificateEmail({
-          name: student.name, award: awardTitle({ level, course, title }, lang(b.lang) || student.lang), code: vc, page,
-          origin: new URL(request.url).origin, lang: lang(b.lang) || student.lang }) });
-        emailed = true;
-      } catch (e) { console.error('certificate email failed', e && e.message); }
-      return json({ verifyCode: vc, reissued: false, emailed,
-        ...(emailLogOnly(env) && n ? { notification: n } : {}) }, 201);
-    }
-  }
-  throw new HttpError(503, 'could not allocate a verification code, please try again');
+  const { verifyCode: vc, reissued, notice: n } = await registerAward(env, student, { level, course, title });
+  if (reissued) return json({ verifyCode: vc, reissued: true });
+  // And the student gets their own copy: the award, the code, where to
+  // print it. Their address is verified (checked above). A failed send
+  // does not undo the award -- the certificate exists and the page shows
+  // the code either way -- so the answer says only whether it went.
+  let emailed = false;
+  try {
+    await sendEmail(env, { to: student.email, ...certificateEmail({
+      name: student.name, award: awardTitle({ level, course, title }, lang(b.lang) || student.lang), code: vc, page,
+      origin: new URL(request.url).origin, lang: lang(b.lang) || student.lang }) });
+    emailed = true;
+  } catch (e) { console.error('certificate email failed', e && e.message); }
+  return json({ verifyCode: vc, reissued: false, emailed,
+    ...(emailLogOnly(env) && n ? { notification: n } : {}) }, 201);
 }
 
 /* ---- email verification (needed to claim a certificate) ------------------

@@ -119,15 +119,26 @@ paper wait.
 
 ## Certificates
 
-Not in this version. A pass on the record is. A certificate is still refused
-until the learner has a verified email of their own, and the coordinator
-cannot issue one.
+_25 Dec 2026, for testing on beta before Dr. Cook approves it for the live site.
+The code is `worker/group-certificates.js`._
 
-The next change is a staff action: the same completion rule as today, allowed
-for a group member with no verified email, one PDF sent to the coordinator's
-own address for that learner, for the coordinator to print and hand over.
-The public verification page already shows the name, the award, and the date,
-and does not show the student code.
+A learner who has finished the course and has no confirmed email appears at
+`/staff/groups` under "Finished the course". A staff member presses **Issue the
+certificate**. Then:
+
+- The record is checked by the same rule as every course certificate
+  (`courseAward` in `worker/api.js`). Nothing is waived except the learner's
+  own confirmed email, and no address is made up for them.
+- It goes on the register in the learner's own name, with its own verification
+  code, and the public verification page shows it like any other.
+- The coordinator of that learner's group, and no one else, is emailed. They
+  print it at `/coord` in the learner's language and hand it over. Another
+  group's coordinator cannot open it.
+
+Pressing the button again keeps the same certificate and sends the notice
+again. A coordinator cannot issue one. A learner with a confirmed email claims
+their own on the website, and so does anyone above the Certificate track. This
+covers course certificates, not the Certificate of Ministry (12 courses).
 
 ## Where it runs
 
