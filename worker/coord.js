@@ -47,16 +47,10 @@ import { accessUser } from './staff.js';
 import { loadScope, loadKeys, loadStudent, trackOf, nowIso, settle } from './grading/attempts.js';
 import { isLive } from './grading/mode.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
+import { OWN_WORK, LETTERS, LANGS, EXAM_WORDS, ALPHABET, esc, title, examVersion, examBody } from './exam-paper.js';
 
-/* Printed on the exam and stored with the sheet. The coordinator signs it on
-   the paper; the person who types the sheet confirms it. Credit is refused
-   until that confirmation is present. */
-export const OWN_WORK = 'I confirm that this learner completed this exam as their own work.';
+export { OWN_WORK };
 
-const LETTERS = 'ABCDEFGHIJ';
-const LANGS = { en: 'English', es: 'Español', fr: 'Français' };
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const NOSTORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' };
 const STYLE = `body{font-family:system-ui,sans-serif;margin:0;padding:16px;max-width:900px;background:#faf8f9;color:#2b1d27;line-height:1.45}
 h1{font-size:1.4rem;margin:.2rem 0 1rem}h2{font-size:1.1rem;margin:1.6rem 0 .5rem}
@@ -70,35 +64,15 @@ const page = (title, body, status = 200) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
 const back = '<p class="noprint"><a href="/coord">Back to the group</a></p>';
 
-/* Crockford base32 without I, L, O, U -- the same alphabet as worker/api.js. */
-const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const part = () => [...crypto.getRandomValues(new Uint8Array(4))].map((b) => ALPHABET[b % 32]).join('');
 const studentCode = () => `CTS-${part()}-${part()}-${part()}`;
 
-/* The exam version printed on a paper exam: a short code from each question's
-   position, its right option and how many options it has -- what grading a sheet
-   depends on. It tells nothing about the answers. When a key changes after a
-   paper was printed, the version changes, and that paper's sheet is refused
-   before any attempt is made (ChatGPT's review of #148, 20 Oct 2026): it is
-   never graded against keys it was not printed from. */
-async function examVersion(scope, keys) {
-  const parts = scope.qids.mc.map((qid) => {
-    const k = keys.get(qid)?.key || {};
-    // Every language's question and choices, not just the answer: a reworded
-    // choice can change what a printed letter means (ChatGPT review, 20 Oct).
-    return JSON.stringify({ qid, prompt: k.prompt ?? null, options: k.options ?? null, answer: k.answer ?? null });
-  });
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('\n'))));
-  return [...digest.slice(0, 6)].map((b) => ALPHABET[b % 32]).join('');
-}
 const cleanVersion = (v) => String(v || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
 
 function courseOf(group) {
   const c = catalog.courses[group.course];
   return c ? { slug: group.course, ...c } : null;
 }
-const title = (course, lang = 'en') => course?.title?.[lang] || course?.title?.en || course?.slug || '';
-
 /* ---- the coordinator's pages ---------------------------------------------------- */
 
 export async function handleCoord(request, env) {
@@ -255,27 +229,10 @@ async function exam(env, course, unit, langRaw) {
   const scope = await loadScope(env, `u:${course.pages}/${unit}`);
   if (!scope || !scope.qids.mc.length) return page('Not ready', '<p>This unit\'s exam is not on the server yet.</p>' + back, 409);
   const keys = await loadKeys(env, scope.qids.mc);
-  const pick = (o) => (o && (o[lang] ?? o.en)) ?? '';
-  const items = scope.qids.mc.map((qid, i) => {
-    const k = keys.get(qid)?.key || {};
-    const opts = (pick(k.options) || []).map((o, j) => `<li><b>${LETTERS[j]}.</b> ${esc(plain(o))}</li>`).join('');
-    return `<li style="margin-bottom:12px"><p style="margin:0 0 4px">${esc(plain(pick(k.prompt)))}</p><ul style="list-style:none;padding-left:8px;margin:0">${opts}</ul></li>`;
-  }).join('');
   const langLinks = Object.entries(LANGS).map(([k, v]) => k === lang ? `<b>${v}</b>` : `<a href="?lang=${k}">${v}</a>`).join(' · ');
-  const n = scope.qids.mc.length;
-  const version = await examVersion(scope, keys);
-  const grid = Array.from({ length: n }, (_, i) => `<td style="border:1px solid #999;padding:6px 8px">${i + 1}. ____</td>${(i + 1) % 5 === 0 ? '</tr><tr>' : ''}`).join('');
-  return page(`${title(course, lang)} — Unit ${unit}`, `<p class="noprint">${langLinks} · <a href="javascript:print()">Print</a></p>${back}
-<h1>${esc(title(course, lang))} — Unit ${unit}</h1>
-<p>Exam version: <b class="exam-version">${version}</b></p>
-<p>Name: ______________________________ &nbsp; Student code: ______________________</p>
-<p>Write the letter of the one best answer for each question on the answer sheet below.</p>
-<ol>${items}</ol>
-<h2>Answer sheet — Unit ${unit} — exam version ${version}</h2>
-<p>Name: ______________________________ &nbsp; Student code: ______________________</p>
-<table style="width:auto"><tr>${grid}</tr></table>
-<p style="margin-top:16px">${esc(OWN_WORK)}</p>
-<p>Coordinator signature: ______________________________ &nbsp; Date: ______________</p>`);
+  const w = EXAM_WORDS[lang] || EXAM_WORDS.en;
+  return page(`${title(course, lang)} — ${w.unit} ${unit}`, `<p class="noprint">${langLinks} · <a href="javascript:print()">Print</a></p>${back}
+${await examBody(course, unit, lang, scope, keys)}`);
 }
 
 async function sheetForm(env, group, course, id, unitRaw, message = '') {
@@ -336,7 +293,7 @@ export async function enterSheet(env, { group, course, member, unit, letters, ve
   const clean = String(letters || '').toUpperCase().replace(/[^A-Z]/g, '');
   const n = scope.qids.mc.length;
   if (clean.length !== n) return { error: `The sheet has ${clean.length} letters; this unit has ${n} questions.`, status: 400 };
-  const lang = ['en', 'es', 'fr'].includes(student.lang) ? student.lang : 'en';
+  const lang = LANGS[student.lang] ? student.lang : 'en';
   const choices = [];
   for (let i = 0; i < n; i++) {
     const k = keys.get(scope.qids.mc[i]);

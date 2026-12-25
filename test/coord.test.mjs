@@ -112,6 +112,10 @@ ok(exText.indexOf(strip(unit1.mc[0].options.en[0]).slice(0, 30)) > -1 && exText.
 ok(!unit1.mc.some((q) => q.why && q.why.en && exText.includes(strip(q.why.en).slice(0, 40))), 'with no explanation (they name the answer)');
 const exFr = unesc(await (await go('/coord/exam/1?lang=fr', {}, asCoord())).text());
 ok(exFr.includes(strip(unit1.mc[0].stem.fr).slice(0, 25)), 'and in French when asked');
+const exPt = unesc(await (await go('/coord/exam/1?lang=pt', {}, asCoord())).text());
+ok(exPt.includes(strip(unit1.mc[0].stem.pt).slice(0, 25)) && exPt.includes(strip(unit1.mc[0].options.pt[0]).slice(0, 25)) && exPt.includes('Folha de respostas') && !exPt.includes('Answer sheet'),
+  'and in Portuguese, with the words around it in Portuguese');
+ok((/exam-version">([0-9A-Z]+)</.exec(exPt) || [])[1] === (/exam-version">([0-9A-Z]+)</.exec(exText) || [])[1], 'every language prints the same exam version');
 ok(exText.includes('completed this exam as their own work'), 'the printout carries the statement the coordinator signs');
 
 /* ---- answer sheets ------------------------------------------------------------------------ */
