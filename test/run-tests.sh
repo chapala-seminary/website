@@ -18,6 +18,7 @@ STATE=.wrangler-local
 CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
+node tools/private-singles.mjs
 node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
@@ -53,6 +54,13 @@ node --test test/ethics-unit-links.test.mjs
 # No "[CHECK ...]", TBD or other note to the writer on any published page.
 node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
+# Course certificates in Portuguese, Swahili, Tamil and Creole: no English unit names, citation or verse.
+node --test test/certificate-languages.test.mjs
+# The name on a certificate is read from the student record and never replaces it.
+node --test test/certificate-name.test.mjs
+node --test test/single-private-models.test.mjs
+# The four single-page courses: questions here, grading data in assessment-keys/singles.
+node --test test/private-singles.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs
@@ -83,6 +91,8 @@ node test/single-completion.test.mjs
 node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
+# the two getting-started letters, the Swahili and Tamil notes, the comparison query (23 Dec 2026)
+node --test test/start-letter.test.mjs
 # Emails are limited, registrations are not; the student code travels in a header.
 node --test test/email-limits.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
@@ -267,6 +277,8 @@ node test/french-readings.test.mjs
 # completions the record held before a reading test was activated: the rule
 # itself, case by case, without a server.
 node test/required-tests.test.mjs
+# Every course: ministry paper, textbook test and readings test, each with its bank and date (#631 item 3).
+node --test test/masters-set-all-courses.test.mjs
 # A replaced textbook (Christian Education: Trumbull -> Jones): a pass on
 # either test counts, in the Worker and in the browser.
 node test/either-textbook.test.mjs

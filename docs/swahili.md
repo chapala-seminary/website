@@ -96,12 +96,12 @@ Their lesson text comes from `src/data/interface/static/<lang>/` (above
 in this file's import tools); their unit exams, which the page scripts write
 in English and Spanish only, come from one file per unit and language,
 `src/data/static-exams/<lang>/<course>/<unit>.json` (sw, pt, ta, ht; rules in
-`tools/static-exams-lib.mjs`). Each item carries `src`, a hash of the English
+`tools/static-exams-lib.mjs`). Each item has a `src`, a hash of the English
 it translates: an item whose English changed since stays English and its
-translated answers are not accepted until it is redone. These courses keep
-their keys in the page (and the French drafts in `_review/french`); the live
-build strips them from every language's page and the server grades the
-fill-ins in the student's language or English.
+translated answers are not accepted until it is redone. The file here holds
+the wording; `apply` puts the answers and stamps in
+`assessment-keys/singles/<course>/<unit>.json` (`tools/private-singles.mjs`), and
+the server grades the fill-ins in the student's language or English.
 
 ```sh
 node tools/static-exam-languages.mjs extract --lang pt --course ethics --out <dir>   # packets: English + src

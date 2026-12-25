@@ -163,6 +163,47 @@ so a plain `curl` is refused:
 - `POST /staff/digest`: the weekly summary as JSON; with `?send=1` it is also
   emailed.
 
+## Comparing the two getting-started letters
+
+From the release of 23 Dec 2026, half of the students who have not started get
+the new letter ("One page to start with") and half the earlier one. The last
+character of the student id decides (`letterGroup()` in `worker/outreach.js`),
+so nothing extra is stored. Swahili and Tamil students all get the new letter
+and are left out, as are records that another record was merged into: their
+note may have been sent under the other id.
+
+The query below only reads, and returns counts only. Put the UTC time the
+letter went live on production in place of `2026-12-24T00:00:00Z`; notes sent
+before it were all the earlier letter. The days run from the note, not from
+registering, and a student counts only once 7 (or 30) full days have passed.
+
+<!-- letter-comparison: test/start-letter.test.mjs runs this query -->
+```sql
+WITH noted AS (
+  SELECT s.id, julianday(MIN(o.sent_at)) AS sent,
+         CASE WHEN instr('0123456789ABCDEFGHJKMNPQRSTVWXYZ', substr(s.id, -1)) % 2 = 1
+              THEN 'new' ELSE 'earlier' END AS letter
+  FROM outreach o JOIN students s ON s.id = o.student_id
+  WHERE o.kind = 'not_started' AND o.status = 'sent' AND s.merged_into IS NULL
+    AND COALESCE(s.lang, 'en') NOT IN ('sw', 'ta')
+    AND NOT EXISTS (SELECT 1 FROM students m WHERE m.merged_into = s.id)
+  GROUP BY s.id
+  HAVING MIN(o.sent_at) >= '2026-12-24T00:00:00Z'
+), timed AS (
+  SELECT letter, julianday('now') - sent AS age,
+         (SELECT MIN(julianday(u.completed_at)) - n.sent FROM unit_progress u
+           WHERE u.student_id = n.id AND julianday(u.completed_at) >= n.sent) AS days
+  FROM noted n
+)
+SELECT letter, COUNT(*) AS letters_sent,
+       SUM(age >= 7) AS sent_7_days_ago, SUM(age >= 7 AND COALESCE(days <= 7, 0)) AS passed_within_7,
+       SUM(age >= 30) AS sent_30_days_ago, SUM(age >= 30 AND COALESCE(days <= 30, 0)) AS passed_within_30
+FROM timed GROUP BY letter ORDER BY letter;
+```
+
+Divide `passed_within_7` by `sent_7_days_ago`, and the same for 30. With a few
+dozen students in each group, only a large difference means anything.
+
 ## Where it lives
 
 | file | what |
@@ -187,6 +228,9 @@ so a plain `curl` is refused:
   not sound like him. The text is in `worker/outreach.js`, `note()`.
 
 ## What is tested
+
+`test/start-letter.test.mjs` checks the two getting-started letters, the
+Swahili and Tamil notes, and the comparison query above.
 
 `test/staff.test.mjs`, in the suite, runs against a real Worker and database
 with the suite's own signing key standing in for Access's. That key's private

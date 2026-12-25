@@ -9,9 +9,12 @@
  *
  *   src/data/static-exams/<lang>/<course>/<unit>.json
  *   { course, unit, lang, tr: { status, by, date },
- *     mc:   [{ src, stem, options: [..], whySrc?, why? }],     20, in page order
- *     fill: [{ src, prompt, answer, accept: [..] }],            10
- *     sa:   [{ src, prompt }] }                                 10
+ *     mc:   [{ stem, options: [..] }],     20, in page order
+ *     fill: [{ prompt }],                  10
+ *     sa:   [{ src, prompt }] }            10
+ * and, in the private checkout, assessment-keys/singles/<course>/<unit>.json,
+ *   languages.<lang>: { mc: [{ src, whySrc?, why? }], fill: [{ src, answer, accept: [..] }] }
+ * (tools/private-singles.mjs joins the two).
  *
  * `src` is a short hash of the English item it translates (srcOf below). An
  * item whose English has changed since it was translated is not used: that
@@ -20,16 +23,14 @@
  * (`node tools/static-exam-languages.mjs check`). So a change to the English
  * questions never breaks the build and never shows a stale translation.
  *
- * The files hold fill-in answers and explanations, like the French drafts in
- * _review/french and the English keys in the pages themselves; the live build
- * (tools/single-pages.mjs) takes them out of every page it publishes, and the
- * server grades against them (tools/single-pages-lib.mjs adds them to the keys).
- * Model answers of the short answers are not translated: the server gives the
- * English one (worker/grading/prompt.js pickText).
+ * The live build (tools/single-pages.mjs) publishes the wording only; the
+ * server grades against the private part (tools/single-pages-lib.mjs adds it to
+ * the keys). The model answers of the short answers are in the same private
+ * file, sa[i].model.<lang>.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { languageExam } from './private-singles.mjs';
 
 export const EXAM_LANGUAGES = ['sw', 'pt', 'ta', 'ht'];
 export const EXAM_DIR = 'src/data/static-exams';
@@ -47,9 +48,9 @@ export const srcOf = {
 export const examFile = (root, lang, course, unit) => path.join(root, EXAM_DIR, lang, course, `${unit}.json`);
 
 const cache = new Map();
-function readUnit(root, lang, course, unit) {
-  const f = examFile(root, lang, course, unit);
-  if (!cache.has(f)) cache.set(f, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+function readUnit(root, lang, course, unit, keysRoot) {
+  const f = `${examFile(root, lang, course, unit)} ${keysRoot ?? process.env.ASSESSMENT_KEYS ?? ''}`;
+  if (!cache.has(f)) cache.set(f, languageExam(root, lang, course, unit, { keysRoot }));
   return cache.get(f);
 }
 const text = (s) => typeof s === 'string' && s.trim() !== '';
@@ -58,8 +59,8 @@ const text = (s) => typeof s === 'string' && s.trim() !== '';
  *  (tools/single-pages-lib.mjs singleSections, English and Spanish):
  *  { mc: [{stem, options, why?} | null], fill: [{prompt, answer, accept} | null], sa: [{prompt} | null], stale: [..] }
  *  or null when the unit has no file. A null entry stays English. */
-export function unitTranslation(section, lang, root = '.') {
-  const t = readUnit(root, lang, section.course, section.unit);
+export function unitTranslation(section, lang, root = '.', { keysRoot } = {}) {
+  const t = readUnit(root, lang, section.course, section.unit, keysRoot);
   if (!t) return null;
   const stale = [];
   const mc = section.mc.map((q, i) => {
@@ -92,9 +93,9 @@ export function unitTranslation(section, lang, root = '.') {
 /** Adds the translated wording and answers to a section's keys, in place:
  *  stem/options/why, fill prompt/answer/accept and short-answer prompt gain
  *  sw, pt, ta, ht wherever a current translation exists. */
-export function addExamLanguages(section, root = '.') {
+export function addExamLanguages(section, root = '.', opts = {}) {
   for (const lang of EXAM_LANGUAGES) {
-    const t = unitTranslation(section, lang, root);
+    const t = unitTranslation(section, lang, root, opts);
     if (!t) continue;
     section.mc.forEach((q, i) => {
       const x = t.mc[i]; if (!x) return;

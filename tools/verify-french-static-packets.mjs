@@ -6,6 +6,7 @@
  *   node tools/verify-french-static-packets.mjs [course] [--part <part>]   */
 import fs from 'node:fs';
 import { COURSES, extractCourse, sourceText, sha } from './french-static-courses.mjs';
+import { frenchPacket } from './private-singles.mjs';
 
 const args = process.argv.slice(2);
 const only = args.find(a => !a.startsWith('--') && COURSES[a]);
@@ -45,7 +46,7 @@ for (const key of Object.keys(COURSES)) {
     if (partArg && part !== partArg) continue;
     const file = `_review/french/${c.folder}/${c.folder}-${part === 'page' ? 'page' : 'unit' + part}-fr.json`;
     if (!fs.existsSync(file)) { fail(file, 'missing'); continue; }
-    let f; try { f = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { fail(file, 'not JSON: ' + e.message); continue; }
+    let f; try { f = frenchPacket('.', c.folder, part); } catch (e) { fail(file, 'cannot be read: ' + e.message); continue; }
     if (!noHash && (f.tr?.status !== 'machine' || f.tr?.from !== sha(sourceText(packet)))) fail(file, `tr must be {status:"machine", from:"${sha(sourceText(packet))}"}`);
     const byId = new Map((f.blocks || []).map(b => [b.id, b.fr]));
     for (const b of packet.blocks) {

@@ -1050,9 +1050,12 @@ question.
 Every section has 20 multiple-choice questions, 10 fill-ins and 10 short answers
 (essays), ids `sp:<page>/mc|fill|sa/<i>` in page order, plus a meta row
 `sp:<page>/meta/0` = `{code, course, unit, units, page, file, lockMinutes?}`.
-The keys are read from the pages as they are (`tools/single-pages-lib.mjs`), the
-French from the drafts in `_review/french`, so the data was not moved and shadow
-pages are unchanged. The course table (`code`, the name its units are recorded
+The questions are read from the pages, the French from the packets in
+`_review/french` and the later languages from `src/data/static-exams`. The grading
+data lives with the other courses' in the private repo,
+`assessment-keys/singles/<course>/<unit>.json` (23 Dec 2026);
+`tools/private-singles.mjs` joins the two in memory, checks them before every
+build and names a missing or ill-fitting file. The course table (`code`, the name its units are recorded
 under, the unit numbers, any lock rule) is one file, `worker/grading/singles.js`:
 
 | Code | Recorded as (`unit_progress.course`) | Units | Browser state key |
@@ -1065,12 +1068,12 @@ under, the unit numbers, any lock rule) is one file, `worker/grading/singles.js`
 `cts-sync.js` now sends the first three's passed units too (its `LEGACY` table),
 so progress made before the switch is on the server when it comes.
 
-**Rubrics.** `src/data/single-rubrics/<course>/<unit>.json`, an array of ten
-rubrics in section order (counts: Counseling 110, Narrative 80, WiseSpeak 100,
+**Rubrics.** `sa[i].rubric` in `assessment-keys/singles/<course>/<unit>.json`, ten a
+section in page order (counts: Counseling 110, Narrative 80, WiseSpeak 100,
 Ethics 100), written by `tools/rubric-guidelines.md` from each lesson.
 `tools/verify-rubrics.mjs` checks them with the unit courses'. `tools/single-rubric-dump.mjs <course> <unit>`
 prints a unit's lesson, questions and model answers for whoever revises them.
-For Narrative and WiseSpeak the page's `rubricEn` text (what a strong answer
+For Narrative and WiseSpeak the shadow page's `rubricEn` text (what a strong answer
 holds) is the model answer.
 
 **Thresholds** are the engines' own, and are the server's: multiple choice
@@ -1104,7 +1107,8 @@ language pages, on `X.html` and every language's copy (`es/`, `fr/`, `sw/`, `pt/
   the page's own; the live script mirrors the server's outcome into them. The
   attempt starts on first use of a section, not at page load. Ethics units 2-10
   gain `cts-sync.js`, which only unit 1 loaded.
-- *shadow*: the page is untouched; `cts-shadow.js` and `cts-shadow-single.js`
+- *shadow*: the grading data is joined to the page, as it was before server
+  grading; `cts-shadow.js` and `cts-shadow-single.js`
   post each submitted unit (`sp:` ids) to `/api/shadow`.
 
 `tools/verify-no-keys.mjs` fails a live build if any of the 91 pages (13 in each of the seven languages) (or the fill

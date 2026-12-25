@@ -1,18 +1,20 @@
 /* The single-page courses in the built site (docs/ai-grading.md sections 1 and 12).
  *
  * Counseling, Narrative and WiseSpeak Preaching and Ethics are static pages in
- * public/, with their questions, keys and grading inline, so Astro copies them
- * as they are. This runs when the build finishes -- after the language pages
+ * public/, with their questions and page scripts inline, so Astro copies them
+ * as they are; their grading data is in assessment-keys (tools/private-singles.mjs).
+ * This runs when the build finishes -- after the language pages
  * have been made from them -- and, for every variant of every page
  * (dist/X.html and dist/<lang>/X.html for every site language):
  *
- *   CTS_GRADING_MODE=live    takes the answer keys out of the page and out of
+ *   CTS_GRADING_MODE=live    keeps only the questions, on the page and in
  *                            assets/js/fill/<course>.js, and puts
  *                            cts-single-live.js in the place of the page's own
  *                            grading. The lesson, the registration, the language
  *                            buttons, the progress bar and every localStorage key
  *                            are the page's own, unchanged.
- *   CTS_GRADING_MODE=shadow  leaves the page as it is and adds the hook that
+ *   CTS_GRADING_MODE=shadow  (tests only) joins the grading data to the page, as
+ *                            it was before the server graded, and adds the hook that
  *                            tells the seminary each unit that is submitted
  *                            (cts-shadow.js + cts-shadow-single.js).
  *
@@ -21,7 +23,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { COURSES, fillBank } from './single-pages-lib.mjs';
+import { COURSES, fillPrompts, joinPage, joinedFillFile } from './private-singles.mjs';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 
 const LIVE_JS = '/assets/js/cts-single-live.js?v=20261223a';
@@ -105,7 +107,7 @@ export function stripFrench(code) {
 /* The fill-in data a live page loads: the sentences, with their question ids, and no answer. */
 export function liveFillFile(root, courseKey) {
   const c = COURSES[courseKey];
-  const bank = fillBank(root, c.fill), out = {};
+  const bank = fillPrompts(root, c.key), out = {};
   for (const [n, list] of Object.entries(bank)) {
     const scope = `sp:${c.page(Number(n))}`;
     out[n] = list.map((q, i) => ({ qid: `${scope}/fill/${i}`, prompt: q.prompt }));
@@ -181,14 +183,31 @@ export function transformDist(dir, { live, root = '.' }) {
   return pages;
 }
 
+/* The shadow build is the pages as they were before the server graded: their own
+   grading data is joined to them first of all, so the language pages made from
+   them have it too. The live build never joins it. */
+export function joinDist(dir, { root = '.' } = {}) {
+  for (const c of Object.values(COURSES)) {
+    for (const file of c.files || [c.file]) {
+      const f = path.join(dir, file);
+      fs.writeFileSync(f, joinPage(fs.readFileSync(f, 'utf8'), file, { root }));
+    }
+    fs.writeFileSync(path.join(dir, `assets/js/fill/${c.fill}.js`), joinedFillFile(root, c.key));
+  }
+}
+const shadow = () => (process.env.CTS_GRADING_MODE ?? 'live').trim().toLowerCase() === 'shadow';
+/** Runs before the language pages (astro.config.mjs). */
+export function singlePagesDataIntegration() {
+  return { name: 'cts-single-pages-data', hooks: { 'astro:build:done': ({ dir }) => { if (shadow()) joinDist(dir instanceof URL ? dir.pathname : String(dir)); } } };
+}
+
 export default function singlePagesIntegration() {
   return {
     name: 'cts-single-pages',
     hooks: {
       'astro:build:done': async ({ dir, logger }) => {
-        const mode = (process.env.CTS_GRADING_MODE ?? 'live').trim().toLowerCase();
-        const n = transformDist(dir instanceof URL ? dir.pathname : String(dir), { live: mode !== 'shadow' });
-        logger.info(`${n} single-page course pages made ${mode}`);
+        const n = transformDist(dir instanceof URL ? dir.pathname : String(dir), { live: !shadow() });
+        logger.info(`${n} single-page course pages made ${shadow() ? 'shadow' : 'live'}`);
       },
     },
   };

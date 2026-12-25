@@ -29,7 +29,7 @@ likely words. So it counts as the answer.
 | Review pins, 10,800 | Public | In `assessment-keys/exam-review-references.json` |
 | Content baseline | Every MC answer index and fill-in answer hash public | Answer-free fingerprints only |
 | Staged banks, corrections, faculty ledgers | Public | In `assessment-keys` |
-| Single-page courses (Counseling, Narrative, WiseSpeak, Ethics) | Keys in `public/` page sources | **Unchanged**; needs a design change |
+| Single-page courses (Counseling, Narrative, WiseSpeak, Ethics) | In the page sources | In `assessment-keys/singles` (23 Dec 2026) |
 | Review packets (`_review/fill-ins`, `_review/french/CTS*`) | Keys public | In `assessment-keys/review` |
 | Grader eval set (`test/eval`) | Keys quoted | **Unchanged**; see "Not moved" |
 | Git history | | **Still holds everything above.** See "History". |
@@ -145,22 +145,28 @@ it is needed in a browser. All of it is build or review data.
 - any unit folder lacks its keyless public twin;
 - a review pin is kept in this repository.
 
+### The four single-page courses (23 Dec 2026)
+
+Counseling, Narrative Preaching, WiseSpeak Preaching and Pastoral & Christian
+Ethics have no unit files; their questions stay in their pages. Grading data for
+the four courses now lives with the others, in
+`assessment-keys/singles/<course>/<unit>.json`, one entry per public question in
+page order: multiple-choice answers and explanations, fill-in answers, model
+answers, keywords and rubrics, in all seven languages.
+
+- `tools/private-singles.mjs` joins the two in memory for the grading-key sync,
+  the language pages, the tests and the shadow build. No joined file is written
+  into this repository. It runs before every build and deploy and stops with the
+  file's name when one is missing or does not fit.
+- The live build starts from pages that hold questions only.
+- After an edit that puts grading data into one of the public files, or a merge
+  from an older branch, run `node tools/private-singles.mjs --split`: it moves the
+  data to the private checkout. `tools/verify-no-keys.mjs` fails until then.
+- Order: merge the `assessment-keys` side first. It only adds fields, so the
+  website works with it before and after this change.
+
 ### Not moved, and why
 
-- **The single-page courses** (Counseling, Narrative Preaching, WiseSpeak
-  Preaching, Pastoral & Christian Ethics). Their exams, with every key, are in
-  the page sources in `public/` (`CTSCounseling.html`,
-  `CTS_Narrative_Preaching.html`, `CTS_WiseSpeak_Preaching.html`,
-  `ethics_unit01.html` to `ethics_unit10.html`), in
-  `public/assets/js/fill/*.js`, in `src/data/single-rubrics/`, and in their
-  French packets in `_review/french/{Counseling,Ethics,NarrativePreaching,WiseSpeak}`.
-
-  The live build strips the keys before the pages are published, so students
-  do not get them from the site. But anyone can read them on GitHub. Fixing
-  this is a design change: these pages are served exactly as written in
-  shadow mode (`tools/single-pages-lib.mjs`). The fix is to move their
-  questions into unit files, as the other courses have. Then the private-units
-  mechanism covers them too.
 - **The grader eval set** (`test/eval/*.json`). It quotes unit keys to measure
   the AI grader. `tools/eval-lib.mjs` already leaves private courses out when
   it builds a new set. The committed set should move to assessment-keys
@@ -202,9 +208,8 @@ also protect the existing keys:
 3. **Decide about history.** Option 1 or option 2 above, or neither. For a
    free seminary whose credit is not sold, rotating the master's-track
    questions over time may be enough.
-4. **Single-page courses.** Converting the four single-page courses to unit
-   files is the one design change needed to take their keys out of this
-   repository.
+4. **Single-page courses.** Done (23 Dec 2026). Grading data for the four courses
+   now lives with the others; see below.
 5. **Tools that write unit keys.** Done (25 Oct 2026). `src/content/units` is
    rebuilt from `assessment-keys` before every build, so nothing may write
    only there. `tools/apply-accepts.mjs` writes accepted answers to

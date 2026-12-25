@@ -111,7 +111,10 @@
   };
 
   // ---- student and track -------------------------------------------------
-  function student() { return jget("cts_student", null); }
+  function student() {
+    var s = jget("cts_student", null);
+    return s && typeof s === "object" && !Array.isArray(s) ? s : null;   // anything else is not a record
+  }
   function track() {
     // LIVE: the track on the student's record at the seminary, not this browser's
     if (LIVE && live && live.S && live.S.track) return live.S.track;
