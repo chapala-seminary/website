@@ -455,7 +455,70 @@
     ? 'body[data-page-lang="fr"] :is(.lang-en,.en-only):has(~ :is(.lang-fr,.fr-only)){display:none!important}'
     : 'body[data-page-lang="' + lang + '"] :is(.lang-fr,.fr-only){display:none!important}';
   document.head.appendChild(st);
+  /* Portuguese, Swahili, Tamil and Haitian Creole: the same two steps, from
+     the words the build left on the page (tools/certificate-languages.mjs).
+     The scripts' Spanish twin is hidden, and their English is translated. */
+  if (window.CTS_CERT_WORDS) {
+    st.textContent += 'body[data-page-lang="' + lang + '"] :is(.lang-en,.en-only) ~ :is(.lang-es,.es-only){display:none!important}#cts-honors-prompt .es{display:none!important}' +
+      // One printed page: the catalog link took a line of it, and these texts run longer than the English.
+      '@media print{a[href$="index.html#catalog"]{display:none!important}body::before{content:"";display:table}' +
+      '#certWrap{zoom:.85!important}body > .cert-frame{zoom:.74!important;transform:none!important;height:auto!important}}';
+    otherLanguage(window.CTS_CERT_WORDS);
+    return;
+  }
   if (lang !== 'fr') return;
+
+  function otherLanguage(W) {
+    var EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var DAY = new RegExp('\\b(' + EN.join('|') + ') (\\d{1,2}), (\\d{4})\\b|\\b(\\d{1,2})(?:st|nd|rd|th) day of (' + EN.join('|') + '),? (\\d{4})\\b', 'g');
+    // Never the student's name, a code or its link.
+    var KEEP = '.cts-source, script, style, input, #cts-cert-verify, #cert-id, #certId, #certName, #cert-name, #c-name, #studentGreeting';
+    function say(text) {
+      var bare = text.replace(DAY, function (_m, month, d, y, d2, month2, y2) {
+        return W.date.format.replace('{d}', d || d2).replace('{m}', W.date.months[EN.indexOf(month || month2)]).replace('{y}', y || y2);
+      });
+      var key = bare.trim();
+      if (!/[A-Za-z]{2}/.test(key)) return bare;
+      var u = /^(Unit \d+)(\s*[-—:·.]\s+)(.+)$/.exec(key), v = u ? W.t(u[1]) + u[2] + (W.t(u[3]) || u[3]) : W.t(key);
+      if (v == null && window.CTSUI) v = window.CTSUI.t(key, lang);
+      return v == null ? bare : bare.replace(key, function () { return v; });
+    }
+    function student() { try { return JSON.parse(localStorage.getItem('cts_student') || 'null') || {}; } catch (e) { return {}; } }
+    function put(node) {
+      if (node.nodeType === 3) {
+        var el = node.parentNode;
+        // The printed line "Verification: code · link": its first word only.
+        if (el && el.id === 'cts-cert-verify') {
+          var label = /^Verification(?=:)/.exec(node.nodeValue);
+          if (label) node.nodeValue = W.t(label[0]) + node.nodeValue.slice(label[0].length);
+          return;
+        }
+        if (!el || !el.closest || el.closest(KEEP) || el.closest('.cts-reading[lang="' + lang + '"]') && !/[A-Za-z]{2}/.test(node.nodeValue)) return;
+        var name = student().name;
+        if (name && node.nodeValue.trim() === String(name).trim()) return;
+        var v = say(node.nodeValue);
+        if (v !== node.nodeValue) node.nodeValue = v;
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), n, found = [];
+      while ((n = w.nextNode())) found.push(n);
+      found.forEach(put);
+      [node].concat([].slice.call(node.querySelectorAll('[title], [placeholder]'))).forEach(function (el) {
+        ['title', 'placeholder'].forEach(function (a) {
+          var v = el.getAttribute && el.getAttribute(a), to = v && say(v);
+          if (to && to !== v) el.setAttribute(a, to);
+        });
+      });
+    }
+    put(body);
+    new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        if (r.type === 'characterData') put(r.target);
+        else for (var i = 0; i < r.addedNodes.length; i++) put(r.addedNodes[i]);
+      });
+    }).observe(body, { childList: true, subtree: true, characterData: true });
+  }
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];

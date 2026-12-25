@@ -2,7 +2,8 @@
  * files: Narrative Preaching, Biblical Counseling and Pastoral & Christian
  * Ethics (WiseSpeak has its own module, tools/french-wisespeak.mjs).
  *
- * Reviewable packets live in _review/french/<Folder>/:
+ * Reviewable packets live in _review/french/<Folder>/, wording only; the answers
+ * of both are in assessment-keys/singles (tools/private-singles.mjs):
  *   <Folder>-<part>-source.json  English (and Spanish reference) taken from the page
  *   <Folder>-<part>-fr.json      the French draft, marked tr.status "machine"
  *                                with the sha256 of its source packet
@@ -21,6 +22,7 @@ import { parse } from 'node-html-parser';
 import { markedLanguage } from '../src/lib/language-content.ts';
 import { frenchRuntimeSpans, replaceLiterals, replaceOnce, BI_HELPER, pageChrome } from './french-static-runtime.mjs';
 import { chromeBlocks } from './french-wisespeak.mjs';
+import { joinedPage, fillBank, frenchPacket, publicSource, writeLanguage } from './private-singles.mjs';
 
 export const COURSES = {
   narrative: { folder: 'NarrativePreaching', pages: ['CTS_Narrative_Preaching.html'], fill: 'narrative', kind: 'units', prefix: 'np' },
@@ -81,19 +83,14 @@ function scriptData(root, kind) {
   const units = new Function(script.innerHTML.split('const UNITS = {}')[1].split('// ============= STATE =============')[0].replace(/^/, 'const UNITS = {};') + 'return UNITS;')();
   return { script, units };
 }
-function fillData(key) {
-  const window = {};
-  new Function('window', fs.readFileSync(`public/assets/js/fill/${key}.js`, 'utf8'))(window);
-  return window.CTS_FILL_DATA[key];
-}
 /* English source packets for one course, keyed by part (unit number or "page"). */
 export function extractCourse(key) {
   const c = COURSES[key];
   const parts = {};
   const part = p => parts[p] ??= { course: c.folder, part: p, pages: [], blocks: [], mc: [], fill: [], sa: [] };
-  const fills = fillData(c.fill);
+  const fills = fillBank('.', key);
   c.pages.forEach((file, pageIndex) => {
-    const root = parse(fs.readFileSync('public/' + file, 'utf8'), { comment: true, parseNoneClosedTags: true });
+    const root = parse(joinedPage('.', file), { comment: true, parseNoneClosedTags: true });
     const pageUnit = pageIndex + 1;
     const counters = {};
     for (const b of pageBlocks(root, c.kind, pageUnit)) {
@@ -126,6 +123,8 @@ export function extractCourse(key) {
 }
 const base = (c, part) => `_review/french/${c.folder}/${c.folder}-${part === 'page' ? 'page' : 'unit' + part}`;
 export function sourceText(packet) { return JSON.stringify(packet, null, 1) + '\n'; }
+/* What is kept here of a source packet: the lesson and the question wording. */
+const keptText = packet => sourceText(publicSource(packet));
 
 /* ---------- build: French for the /fr/ page ---------- */
 const UI = () => json('tools/data/french-static-ui.json');
@@ -136,7 +135,7 @@ function loadFrench(key) {
   for (const [p, packet] of Object.entries(parts)) {
     const file = base(c, p) + '-fr.json';
     if (!fs.existsSync(file)) throw new Error(`${c.folder}: no French packet ${file}`);
-    const f = json(file);
+    const f = frenchPacket('.', c.folder, p);
     const source = sourceText(packet);
     if (f.tr?.from !== sha(source)) throw new Error(`${file}: English source changed since the French draft (tr.from ${f.tr?.from} ≠ ${sha(source)}); update the draft, then its hash`);
     fr[p] = { packet, f };
@@ -295,21 +294,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     fs.mkdirSync(`_review/french/${c.folder}`, { recursive: true });
     for (const [p, packet] of Object.entries(parts)) {
       const file = base(c, p) + '-source.json', text = sourceText(packet);
-      if (cmd === '--extract') fs.writeFileSync(file, text);
+      if (cmd === '--extract') fs.writeFileSync(file, keptText(packet));
       else if (cmd === '--finalize') {
         const frFile = base(c, p) + '-fr.json';
         if (!fs.existsSync(frFile)) { console.log(`missing ${frFile}`); bad++; continue; }
-        const f = json(frFile);
+        const f = frenchPacket('.', c.folder, p);
         f.blocks = (f.blocks || []).map(b => ({ ...b, fr: typo(b.fr) }));
         f.mc = (f.mc || []).map(q => ({ ...q, stem: typo(q.stem), options: q.options.map(typo), why: typo(q.why) }));
         f.fill = (f.fill || []).map(q => ({ ...q, prompt: typo(q.prompt) }));
         f.sa = (f.sa || []).map(q => ({ ...q, prompt: typo(q.prompt), model: typo(q.model) }));
         const { course, part: pp, tr, ...rest } = f;
         const out = { course: course || c.folder, part: pp ?? p, tr: { status: 'machine', from: sha(text), by: 'Claude Opus 5.5 machine draft, not yet reviewed', date: tr?.date || new Date().toISOString().slice(0, 10) }, ...rest };
-        fs.writeFileSync(frFile, JSON.stringify(out, null, 1) + '\n');
+        if (p === 'page') fs.writeFileSync(frFile, JSON.stringify(out, null, 1) + '\n'); else writeLanguage('.', 'fr', k, p, out);
       }
       else if (cmd === '--check') {
-        if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { console.log(`STALE ${file}`); bad++; }
+        if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== keptText(packet)) { console.log(`STALE ${file}`); bad++; }
         const frFile = base(c, p) + '-fr.json';
         if (fs.existsSync(frFile) && json(frFile).tr?.from !== sha(text)) { console.log(`HASH ${frFile}`); bad++; }
       }

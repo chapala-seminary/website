@@ -39,6 +39,13 @@
   function keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
   function parse(s, fallback) { try { var v = JSON.parse(s); return v == null ? fallback : v; } catch (e) { return fallback; } }
 
+  /* The student's registration record, or null when what is saved is not one.
+     Two certificate pages used to save a typed name in its place. */
+  function record() {
+    var v = parse(get('cts_student'), null);
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : null;
+  }
+
   function available() {
     try { localStorage.setItem('cts_sync_probe', '1'); localStorage.removeItem('cts_sync_probe'); return true; }
     catch (e) { return false; }
@@ -121,7 +128,7 @@
   }
 
   function snapshot() {
-    var student = parse(get('cts_student'), null);
+    var student = record();
     var track = get('cts_track');
     var done = parse(get('cts_done_codes'), []);
     var seen = {};
@@ -267,7 +274,16 @@
     var credit = [];
     // Server-owned approval cache: replace or clear it; never send it in snapshot().
     set('cts_thm_study_plan', JSON.stringify({ studentId: state.student.id, plan: state.thmStudyPlan || null }));
-    var local = parse(get('cts_student'), {}) || {};
+    // A record that is no longer whole starts from the track still saved beside
+    // it, so a track change on its way is kept, and takes the rest from the server.
+    var local = record();
+    if (!local) {
+      local = {};
+      if (get('cts_student') && get('cts_track')) {
+        local.track = get('cts_track');
+        if (get('cts_goal') != null) local.goal = get('cts_goal');
+      }
+    }
     // The server's copy fills gaps; it does not overwrite what this browser
     // has, because this browser is where the student is typing right now.
     ['name', 'email', 'country', 'track', 'goal', 'heard', 'bachelor'].forEach(function (f) {
@@ -424,17 +440,47 @@
   var lastDigest = null;
   var inFlight = null;
 
+  /* Something is saved where the record belongs, but no name can be read from
+     it. With a student code, the seminary's copy is fetched and put back; if
+     it cannot be reached, nothing is changed and the next sync tries again.
+     With no code there is no copy: what can still be read is kept, and
+     otherwise the course asks the student to register again. The units passed
+     are saved under other keys and are not touched. */
+  var mending = null;
+  function damaged() {
+    if (!get('cts_student')) return false;
+    var r = record();
+    return !r || (!r.name && !!get(CODE_KEY));
+  }
+  function mend(force) {
+    if (mending) return mending;
+    if (get(CODE_KEY)) {
+      mending = apiPresent().then(function (up) { return up ? restore(get(CODE_KEY)) : null; })
+        .then(function (r) { mending = null; return r && r.ok && !damaged() ? syncOnce(force) : null; });
+      return mending;
+    }
+    var raw = get('cts_student'), kept = {};
+    ['name', 'email', 'country', 'track', 'goal', 'heard', 'bachelor'].forEach(function (f) {
+      var m = new RegExp('"' + f + '":("(?:[^"\\\\]|\\\\.)*")').exec(raw);
+      if (m) kept[f] = parse(m[1], '');
+    });
+    if (!kept.name) return Promise.resolve(null);
+    set('cts_student', JSON.stringify(kept));
+    return syncOnce(force);
+  }
+
   function syncOnce(force) {
     // A track change must wait for an older snapshot, then send the new one.
     if (inFlight) return inFlight.then(function () { return syncOnce(force); });
     if (!available() || optedOut()) return Promise.resolve(null);
+    if (damaged()) return mend(force);
     var snap = snapshot();
     // Nothing to sync until the student has registered in this browser.
     if (!snap.student || !snap.student.name) return Promise.resolve(null);
     // Nor for the placeholder "Course Tester" that tester mode creates: it is
     // not a person, and the seminary's roster (and its notes to students who
     // have gone quiet) must not count it as one.
-    if ((parse(get('cts_student'), {}) || {})._tester) return Promise.resolve(null);
+    if ((record() || {})._tester) return Promise.resolve(null);
     var d = digest(snap);
     if (!force && d === lastDigest) return Promise.resolve(null);
 
@@ -535,7 +581,7 @@
       if (input) {
         var value = input.value.trim();
         if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { input.reportValidity(); return; }
-        var st = parse(get('cts_student'), {}); st.email = value;
+        var st = record() || {}; st.email = value;
         set('cts_student', JSON.stringify(st));
       }
       note.remove(); syncOnce(true);
@@ -625,7 +671,7 @@
     if (!code || typeof document === 'undefined' || !document.body) return;
     var email = (snap.student && snap.student.email) || '';
     if (!validEmail(email)) { if (!email) encourageEmail(code); return; }
-    var verified = (state && state.student && state.student.email_verified_at) || (parse(get('cts_student'), {}) || {}).email_verified_at;
+    var verified = (state && state.student && state.student.email_verified_at) || (record() || {}).email_verified_at;
     var existing = document.getElementById('cts-email-confirm');
     if (verified) { if (existing) existing.remove(); return; }
     if (sessionGet('cts_email_dismiss') === code) return;
@@ -677,7 +723,7 @@
         });
         return;
       }
-      var local = parse(get('cts_student'), {}) || {};
+      var local = record() || {};
       local.email = value;
       set('cts_student', JSON.stringify(local));
       note.remove();
@@ -728,7 +774,7 @@
     link.style.color = '#6d2233';
     link.textContent = words({ en: 'Open the confirmation page', es: 'Abrir la página de confirmación', fr: 'Ouvrir la page de confirmation', sw: 'Fungua ukurasa wa uthibitisho' });
     sendBtn.addEventListener('click', function () {
-      var local = parse(get('cts_student'), {}) || {};
+      var local = record() || {};
       sendConfirmation(code, local.email || '', note);
     });
     confirmBtn.addEventListener('click', function () {
@@ -743,7 +789,7 @@
       }
       postJson('/email/confirm', { code: code, verification: typed }).then(function (r) {
         if (r.ok && r.body && r.body.verified) {
-          var local = parse(get('cts_student'), {}) || {};
+          var local = record() || {};
           local.email_verified_at = new Date().toISOString();
           if (r.body.email) local.email = r.body.email;
           set('cts_student', JSON.stringify(local));

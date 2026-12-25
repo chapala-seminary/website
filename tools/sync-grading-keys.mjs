@@ -30,7 +30,7 @@ import {planKeySync, keyDataHash} from './grading-key-plan.mjs';
  * The single-page courses (Counseling, Narrative Preaching, WiseSpeak
  * Preaching, Ethics) are `sp:<page>/<kind>/<i>` and a meta row
  * `sp:<page>/meta/0`; tools/grading-keys-lib.mjs reads them from the pages
- * (tools/single-pages-lib.mjs) and the rubrics from src/data/single-rubrics.
+ * (tools/single-pages-lib.mjs) and their grading data from assessment-keys/singles.
  */
 import fs from 'node:fs';
 import path from 'node:path';

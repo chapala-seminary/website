@@ -35,6 +35,12 @@ test('translations inserted beside each English paragraph still pair', () => {
   assert.deepEqual(read(runs, 'fr').pairs, [['Un', 'One'], ['Deux', 'Two']]);
 });
 
+test('another language beside each English paragraph does not hide the Spanish run', () => {
+  const html = [p('en', 'One'), p('fr', 'Un'), p('en', 'Two'), p('fr', 'Deux'), p('es', 'Uno'), p('es', 'Dos')].join('');
+  assert.deepEqual(read(html, 'es').pairs, [['Uno', 'One'], ['Dos', 'Two']]);
+  assert.deepEqual(read(html, 'es').fallback, []);
+});
+
 test('no certain partner: the English stays visible', () => {
   const long = 'A long English paragraph that says a good deal more than a few words ever could, and goes on.';
   for (const [name, html] of Object.entries({

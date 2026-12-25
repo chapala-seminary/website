@@ -9,7 +9,9 @@ import {legacyReadingBank,previousReadingBanks} from './legacy-reading-bank.mjs'
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { singleSections, singleRubrics } from './single-pages-lib.mjs';
+import { unitKeys } from './private-singles.mjs';
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 /* Legacy or newly imported units may carry one generic sentence as the model
@@ -58,8 +60,15 @@ export function buildKeyRows({ root = '.', warn = () => {}, keysRoot } = {}) {
   const catalog = readJson(path.join(root, 'worker/catalog.json'));
   addTestRows(root, catalog, 'src/content/textbooks', 'tb', 'textbook', add, warn, keys);
   addTestRows(root, catalog, 'src/content/readings', 'rd', 'reading', add, warn, keys);
-  addSingleRows(root, add);
+  addSingleRows(root, add, keys, warn);
   addFinalRows(root, catalog, add, warn, keys);
+  return rows;
+}
+
+/** Only the single-page courses' rows (sp:<page>/...). For the tests. */
+export function singleKeyRows({ root = '.', keysRoot, warn = () => {} } = {}) {
+  const rows = new Map();
+  addSingleRows(root, (qid, kind, source, data, rubricVersion = null) => rows.set(qid, { qid, kind, source, data: JSON.stringify(data), rubricVersion }), keysRoot === undefined ? resolveKeysRoot(root) : keysRoot, warn);
   return rows;
 }
 
@@ -228,14 +237,72 @@ function addTestRows(root, catalog, rel, tag, source, add, warn, keysRoot) {
     }else emit(`${tag}:${b.slug}`,b,t,qs);
   }
 }
+/* The model answers of the single-page courses in the languages whose exams are
+ * translated apart from the page (sw, pt, ta, ht), from the same private file as
+ * the rest of their grading data (tools/private-singles.mjs),
+ * singles/<course>/<unit>.json: sa[i].model.<lang>, with sa[i].tr.<lang>.from the
+ * stamp of the English model it was translated from (singleModelStamp). */
+export const SINGLE_MODEL_LANGS = SITE_LANGUAGES.filter((l) => !['en', 'es', 'fr'].includes(l));
+export const singleModelStamp = (en) => createHash('sha256').update(JSON.stringify([en])).digest('hex').slice(0, 12);
+/** One { lang: text } per short answer of section `sec`. An entry is empty, so
+ *  the student is given the English model, when the text of that language is
+ *  missing or its English has changed since. A warning names the file and
+ *  question, never the text. A missing or ill-fitting file has already stopped
+ *  singleSections. */
+export function privateSingleModels(keysRoot, sec, warn = () => {}) {
+  const rel = `singles/${sec.course}/${sec.unit}.json`, k = unitKeys(sec.course, sec.unit, { keysRoot });
+  return sec.sa.map((q, i) => {
+    const stamp = singleModelStamp(q.model.en), out = {};
+    for (const l of SINGLE_MODEL_LANGS) {
+      const text = k.sa[i]?.model?.[l];
+      if (typeof text !== 'string' || !text.trim()) continue;
+      if (k.sa[i].tr?.[l]?.from !== stamp) { warn(`  ${rel}: short answer ${i + 1} (${l}) was translated from another English text; the English model answer is used`); continue; }
+      out[l] = text;
+    }
+    return out;
+  });
+}
+
+/** Where a private model answer (singles/) shows in a script of a built single-
+ *  page course or in a file of assets/js: "<file>: <course> unit <n> short answer
+ *  <i> (<lang>)", never the text. Its start, middle and end must all be there:
+ *  one or two are phrases or verses the answer shares with a question or option.
+ *  The lesson prose is not searched: an answer may quote it. */
+export function singleModelLeaks(dir, keysRoot, { root = '.' } = {}) {
+  // the same text whether or not a script escaped it
+  const plain = (s) => s.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/[\\"']/g, '');
+  const probes = [];
+  const sections = singleSections({ root, keysRoot });
+  for (const sec of sections) privateSingleModels(keysRoot, sec).forEach((m, i) => {
+    for (const [l, text] of Object.entries(m)) {
+      const t = plain(text), n = 40;
+      if (t.length >= n) probes.push([[0, (t.length - n) >> 1, t.length - n].map((at) => t.slice(at, at + n)), `${sec.course} unit ${sec.unit} short answer ${i + 1} (${l})`]);
+    }
+  });
+  if (!probes.length) return [];
+  const out = [];
+  const look = (rel, text) => {
+    const hay = plain(text);
+    for (const [runs, where] of probes) if (runs.every((r) => hay.includes(r))) out.push(`${rel}: ${where}`);
+  };
+  const files = [...new Set(sections.map((s) => s.file))];
+  for (const l of SITE_LANGUAGES) for (const f of files) {
+    const rel = path.join(l === 'en' ? '' : l, f), p = path.join(dir, rel);
+    if (fs.existsSync(p)) look(rel, [...fs.readFileSync(p, 'utf8').matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n'));
+  }
+  const js = path.join(dir, 'assets/js');
+  if (fs.existsSync(js)) for (const f of fs.readdirSync(js, { recursive: true })) if (/\.(js|json)$/.test(f)) look(path.join('assets/js', f), fs.readFileSync(path.join(js, f), 'utf8'));
+  return out;
+}
+
 /* The single-page courses (Counseling, Narrative and WiseSpeak Preaching,
  * Ethics): `sp:<page>/<kind>/<i>`, one scope per graded section, and a meta row
  * `sp:<page>/meta/0` with what a pass records. The questions are read from the
- * pages as they are (tools/single-pages-lib.mjs); the rubrics from
- * src/data/single-rubrics. The key shapes are the unit rows' own. */
-function addSingleRows(root, add) {
-  const rubrics = singleRubrics(root);
-  for (const sec of singleSections({ root })) {
+ * pages, and everything else from the private checkout, assessment-keys/singles
+ * (tools/single-pages-lib.mjs, tools/private-singles.mjs). The key shapes are the unit rows' own. */
+function addSingleRows(root, add, keysRoot = null, warn = () => {}) {
+  const rubrics = singleRubrics(root, { keysRoot });
+  for (const sec of singleSections({ root, keysRoot })) {
     const base = sec.scope;
     add(`${base}/meta/0`, 'meta', 'single', {
       code: sec.code, course: sec.courseSlug, unit: sec.unit, units: sec.units, page: sec.page, file: sec.file,
@@ -243,8 +310,10 @@ function addSingleRows(root, add) {
     });
     sec.mc.forEach((q, i) => add(`${base}/mc/${i}`, 'mc', 'single', { prompt: q.stem, options: q.options, answer: q.answer, why: q.why ?? null }));
     sec.fill.forEach((q, i) => add(`${base}/fill/${i}`, 'fill', 'single', keepOnly(q, ['prompt', 'answer', 'accept'])));
-    const generic = placeholderModels(sec.sa);
-    sec.sa.forEach((q, i) => {
+    const more = privateSingleModels(keysRoot, sec, warn);
+    const sa = sec.sa.map((q, i) => ({ ...q, model: { ...q.model, ...more[i] } }));
+    const generic = placeholderModels(sa);
+    sa.forEach((q, i) => {
       const rubric = rubrics[base]?.[i] ?? null;
       add(`${base}/sa/${i}`, 'sa', 'single',
         { ...keepOnly({ ...q, model: dropLangs(q.model, generic) }, ['prompt', 'model', 'keywords']), rubric }, rubric?.v ?? null);

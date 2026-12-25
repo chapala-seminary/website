@@ -16,12 +16,13 @@ import { frenchWiseSpeak } from './french-wisespeak.mjs';
 import { frenchStaticCourse } from './french-static-courses.mjs';
 import { examLanguagePage } from './static-exam-languages.mjs';
 import { testPageLanguage } from './test-page-language.mjs';
+import { certificateText } from './certificate-languages.mjs';
 import { frenchInterface } from '../src/lib/french-interface.ts';
 import { frenchPage, frenchPageDictionary, frenchRoom, checkRoomDictionary, fallbackNotice, frenchTypography } from '../src/lib/french-pages.ts';
 import { frenchTitle, frCompletionNames, frBookTitle } from '../src/lib/french-titles.ts';
 import roomsData from '../src/data/rooms.json' with { type: 'json' };
 import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
-import { applyDictionary, writeBrowserScript, notice as dictNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
+import { applyDictionary, writeBrowserScript, notice as dictNotice, hasNotice as dictHasNotice, showSourceLabel, languageGroupLabel, reportMisses } from './language-dictionary.mjs';
 
 /* Swahili and any later language: interface words from a dictionary
    (tools/language-dictionary.mjs), not from the layouts. */
@@ -74,6 +75,16 @@ function addLanguageBlocks(root, file, lang) {
       const translated = markup ? cards[i][key] : esc(cards[i][key]);
       english.insertAdjacentHTML('afterend', `<${tag} class="lang-${lang}">${translated}</${tag}>`);
     }));
+    // A card may name this language's own reader of the text (tools/wr-readers.mjs): the
+    // card's link to the Spanish reader then opens that one.
+    articles.forEach((article, i) => {
+      if (!cards[i].reader) return;
+      const { href, label } = cards[i].reader, link = article.querySelector('a[href^="CTSWRLectura"]');
+      if (!link || !label || !fs.existsSync(path.join('public', href))) throw new Error(`${data}: no reader ${href} for reading ${i + 1}`);
+      link.setAttribute('href', href);
+      link.querySelector('.lang-en').set_content('CTS translation'); // the shown English, no longer "Spanish"
+      link.querySelector('.lang-en').insertAdjacentHTML('afterend', `<span class="lang-${lang}">${esc(label)}</span>`);
+    });
   }
 }
 /* The single-page courses: src/data/interface/static/<lang>/<Course>.json pairs
@@ -120,6 +131,14 @@ function control(file, lang, sourceLang, translated) {
   const choices = LANGUAGES.map(l => `<a class="cts-language-choice${l === lang ? ' active' : ''}" translate="no" lang="${l}" data-cts-lang="${l}" aria-current="${l === lang ? 'page' : 'false'}" href="${localeHref(file, l)}?cts_lang=${l}">${NAMES[l]}</a>`).join('');
   const label = fromDictionary(lang) ? showSourceLabel(lang) : lang === 'es' ? `Mostrar ${NAMES[sourceLang] || sourceLang}` : lang === 'fr' ? `Afficher ${sourceLang === 'en' ? 'l’anglais' : NAMES[sourceLang] || sourceLang}` : `Show ${NAMES[sourceLang] || sourceLang}`;
   return `<div class="cts-language-controls"><div class="cts-language-choices" role="group" aria-label="${fromDictionary(lang) ? languageGroupLabel(lang) : lang === 'fr' ? 'Langue' : lang === 'es' ? 'Idioma' : 'Language'}">${choices}</div>${lang !== sourceLang ? `<label class="cts-source-control"><input type="checkbox" id="cts-show-source"${translated ? '' : ' disabled'}> ${label}</label>` : ''}</div>`;
+}
+/* CTSWRLectura<n><Name>.html is the Spanish reader; -fr.html is the French one. */
+const frenchReader = (page) => page.replace(/^(CTSWRLectura\d[A-Za-z]+)\.html$/, '$1-fr.html');
+function frenchReaderLinks(root, files) {
+  for (const a of root.querySelectorAll('a[href^="CTSWRLectura"]')) {
+    const own = frenchReader(a.getAttribute('href'));
+    if (files.has(own)) a.setAttribute('href', own);
+  }
 }
 export function buildLanguagePages(dir) {
   const files = fs.readdirSync(dir).filter(f => f.endsWith('.html') && !f.startsWith('_') && f !== '404.html');
@@ -173,6 +192,8 @@ export function buildLanguagePages(dir) {
       const frenchStatic = lang === 'fr' && !lesson && frenchPage(root, file);
       const room = roomsData.rooms[file.replace(/\.html$/, '')];
       if (lang === 'fr' && room && room.kind !== 'honors') frenchRoom(root, frBookTitle);
+      // The World Religions required readings: French students open CTS's French readers (tools/wr-readers.mjs).
+      if (lang === 'fr' && file === 'CTSWRRequired.html') frenchReaderLinks(root, fileSet);
       // A later language's reading-room digests, kept beside the page (tools/import-language-books.mjs).
       // a single-page course's exam is translated question by question (tools/static-exam-languages.mjs)
       const staticPage = fromDictionary(lang) && (addLanguageBlocks(root, file, lang), addStaticPairs(root, file, lang));
@@ -217,12 +238,13 @@ export function buildLanguagePages(dir) {
         }
       }
       // Before the links are rewritten, so the dictionary's own links go to this language too.
+      const certificatePage = fromDictionary(lang) && certificateText(root, file, lang);
       if (fromDictionary(lang)) applyDictionary(root, lang, file);
       rewriteLinks(root, file, lang, fileSet);
       if (lang === 'fr') { frenchInterface(root, file); frenchTitle(root, file, lesson, translated); }
       for (const node of h.querySelectorAll('link[rel="alternate"][hreflang], link[rel="canonical"]')) node.remove();
       h.insertAdjacentHTML('beforeend', LANGUAGES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${localeHref(file, l)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${localeHref(file, 'en')}">` + `<link rel="canonical" href="${SITE}${localeHref(file, lang)}"><link rel="stylesheet" href="/assets/css/cts-languages.css">`);
-      if (lang === 'fr' && (!translated || !complete)) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
+      if (lang === 'fr' && (!translated || !complete || /^CTSWRLectura\d[A-Za-z]+-fr\.html$/.test(file))) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
       // A dictionary language (Swahili) is indexed so search engines can find it (Wayne, 3 Nov 2026): readers
       // find translation problems and tell us; the draft notice on each page invites them to.
       // Said in the reader's language. Where the page asks questions, a French
@@ -236,10 +258,12 @@ export function buildLanguagePages(dir) {
       const englishLeft = root.querySelectorAll('[data-cts-fallback]').some(el => content(el) && el.textContent.trim());
       const dictPending = (key) => `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, key)}</aside>`;
       const notice = lang === sourceLang ? ''
-        : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : 'untranslated')
+        : certificatePage ? dictPending(englishLeft ? 'partlyTranslated' : 'draftPage')
+        : fromDictionary(lang) ? (!translated ? dictPending(asks ? 'untranslatedAnswers' : sourceLang === 'es' && dictHasNotice(lang, 'untranslatedSpanish') ? 'untranslatedSpanish' : 'untranslated')
           : paperTranslated || testTranslated ? dictPending(testCover === 'some' || root.querySelectorAll('[data-cts-fallback]').some((el) => el.textContent.trim() && !el.closest('[data-cts-legacy-control]')) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : staticPage ? dictPending(englishLeft || (asks && !staticExam?.complete) ? 'partlyTranslated' : asks ? 'draftAnswers' : 'draftPage')
           : !complete ? dictPending('partlyTranslated') : '')
+        : lang === 'fr' && frenchReader(file) !== file && fileSet.has(frenchReader(file)) ? `<aside class="cts-translation-pending" lang="fr">Cette page est en espagnol. Ce texte existe en français : <a href="/fr/${frenchReader(file)}">lire la traduction du STC</a>.</aside>`
         : !translated ? fallbackNotice(lang, sourceLang, asks) : '';
       const controls = control(file, lang, sourceLang, translated);
       const brandRow = root.querySelector('.topbar .wrap');

@@ -15,8 +15,8 @@ fetched beta, including the pilot length policy and Wayne's exam-feedback work).
   and last question of each affected unit (82 items), including their existing
   rubrics. This is a spot-check, not faculty approval of all 410.
 - Compared and rechecked **86 changed single-page short answers**: Counseling
-  37, Narrative 7, WiseSpeak 34 and Ethics 8. Rubrics remain in
-  `src/data/single-rubrics/<course>/<unit>.json`; Narrative and Ethics needed
+  37, Narrative 7, WiseSpeak 34 and Ethics 8. Rubrics are in
+  `assessment-keys/singles/<course>/<unit>.json`; Narrative and Ethics needed
   no rubric changes in this pass.
 - Refreshed **46 rubrics**: 29 unit-course and 17 single-page items. No question,
   model answer, keyword list, lesson or question order was changed.
