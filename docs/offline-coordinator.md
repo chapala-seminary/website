@@ -62,10 +62,16 @@ the exam they are sitting.
 
 The seven foundation courses already have printable lessons. Nothing new is
 built for those packets. The exam the learner sits is printed from
-`/coord/exam`, in English, Spanish, or French, because that printout is the
+`/coord/exam`, in English, Spanish, French, or Portuguese, because that printout is the
 order the sheet is graded in, and it carries an exam version. A sheet from an
 older printout is refused before anything is written. The printout has no
 answer key. Haitian Creole is not on the site.
+
+The Portuguese lesson book and exam packet are made from the site's own
+content by `tools/offline-book.mjs` (25 Dec 2026, for the group in Mozambique).
+The lesson book holds no exam questions. The packet is for the coordinator, and
+carries the same exam versions as `/coord/exam`. Neither file is published.
+Reprint the packet when a unit's questions change.
 
 ## Paper, or the coordinator's device
 
