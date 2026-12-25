@@ -603,6 +603,7 @@ export async function registerAward(env, student, { level, course, title }) {
   throw new HttpError(503, 'could not allocate a verification code, please try again');
 }
 
+const NO_EMAIL_LEVELS = new Set(['course', 'certificate']);
 async function issueCertificate(request, env) {
   const b = await body(request);
   const id = await resolveCode(env, b.code);
@@ -612,10 +613,15 @@ async function issueCertificate(request, env) {
   if (!student) return fail(404, 'no record for that student code');
   // Students start with only a code; a certificate needs a confirmed email,
   // so the seminary can reach the person it certified and send them a copy.
-  if (!student.email_verified_at)
-    return json({ error: 'a verified email is required for a certificate', needs: 'email' }, 403);
-
+  // A student for whom an email is unsafe, or who has none, may register a
+  // course certificate or the Certificate of Ministry without one (Wayne Cook,
+  // 25 Dec 2026), but only by asking for it: the page first says that anyone
+  // with the code can look up their name. Degrees still need the address.
   const level = (str(b.level, 24, { required: true, field: 'level' }) || '').toLowerCase();
+  const withoutEmail = !student.email_verified_at && b.withoutEmail === true && NO_EMAIL_LEVELS.has(level);
+  if (!student.email_verified_at && !withoutEmail)
+    return json({ error: 'a verified email is required for a certificate', needs: 'email', withoutEmail: NO_EMAIL_LEVELS.has(level) }, 403);
+
   if (!LEVELS.has(level)) throw new HttpError(400, 'level must be one of: ' + [...LEVELS].join(', '));
   let course = str(b.course, MAX.course, { required: level === 'course', field: 'course' });
   // The page may still send a title (older pages do); it is checked for size
@@ -677,8 +683,10 @@ async function issueCertificate(request, env) {
   // print it. Their address is verified (checked above). A failed send
   // does not undo the award -- the certificate exists and the page shows
   // the code either way -- so the answer says only whether it went.
+  // With no confirmed address, nothing is sent: an unconfirmed one may be
+  // somebody else's, or one the student does not want used.
   let emailed = false;
-  try {
+  if (!withoutEmail) try {
     await sendEmail(env, { to: student.email, ...certificateEmail({
       name: student.name, award: awardTitle({ level, course, title }, lang(b.lang) || student.lang), code: vc, page,
       origin: new URL(request.url).origin, lang: lang(b.lang) || student.lang }) });

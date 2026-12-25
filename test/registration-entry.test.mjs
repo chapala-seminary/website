@@ -23,6 +23,8 @@ try {
    const page=await ctx.newPage();page.on('dialog',d=>d.dismiss());
    await page.goto(`${base}/${lang==='en'?'':lang+'/'}${file}?cts_lang=${lang}`);
    const email=`entry-${crypto.randomUUID()}@example.test`;
+   await page.waitForSelector('#cts-risk-note',{state:'visible'});checks++;
+   assert.match(await page.locator('#cts-risk-note').innerText(),{en:/could put you in danger/,es:/ponerle en peligro/,fr:/vous mettre en danger/}[lang]);checks++;
    await page.locator(nameField).fill('Synthetic Registration '+crypto.randomUUID());
    if(file==='CTSUnit1.html'){
     await page.locator(save).click();assert.equal(await page.evaluate(()=>localStorage.getItem('cts_student')),null);checks++;
