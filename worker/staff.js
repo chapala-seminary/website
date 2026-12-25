@@ -305,7 +305,7 @@ export async function handleStaff(request, env) {
     const from = request.headers.get('origin');
     if (from && from !== url.origin) return html('<p>Refused: the request did not come from this site.</p>', 403);
   }
-  if (path === '/staff/groups' || path === '/staff/groups/sheet') {
+  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/certificate') {
     const r = await handleStaffGroups(request, env, user, url, path, { esc, html, STYLE });
     if (r) return r;
   }
