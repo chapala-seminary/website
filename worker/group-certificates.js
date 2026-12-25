@@ -12,7 +12,7 @@
  */
 import { courseAward, registerAward } from './api.js';
 import { loadStudent } from './grading/attempts.js';
-import { officialTitle, courseTitle, PROGRAM_NAMES } from './award-names.js';
+import { officialTitle, courseTitle } from './award-names.js';
 import { sendEmail } from './email.js';
 import { mailName } from './email-address.js';
 import { LANGS, esc } from './exam-paper.js';
@@ -70,13 +70,13 @@ function coordinatorEmail({ student, course, group, code, origin, member }) {
 /* ---- the certificate the coordinator prints -------------------------------------- */
 
 const WORDS = {
-  en: { school: 'Chapala Theological Seminary', head: 'Certificate of Completion', to: 'This certificate is awarded to', for: 'for the successful completion of the course',
+  en: { school: 'Chapala Theological Seminary', band: 'Certificate Track', head: 'Certificate of Completion', to: 'This certificate is awarded to', for: 'for the successful completion of the course',
     units: 'units', date: 'Date of completion', check: 'Verification', professor: 'Professor', director: 'Director, Chapala Theological Seminary', print: 'Print', back: 'Back to the group' },
-  es: { school: 'Seminario Teológico de Chapala', head: 'Certificado de Terminación', to: 'Este certificado se otorga a', for: 'por haber completado con éxito el curso',
+  es: { school: 'Seminario Teológico de Chapala', band: 'Vía Certificado', head: 'Certificado de Terminación', to: 'Este certificado se otorga a', for: 'por haber completado con éxito el curso',
     units: 'unidades', date: 'Fecha de terminación', check: 'Verificación', professor: 'Profesor', director: 'Director, Seminario Teológico de Chapala', print: 'Imprimir', back: 'Volver al grupo' },
-  fr: { school: 'Séminaire théologique de Chapala', head: 'Certificat de réussite', to: 'Ce certificat est décerné à', for: 'pour avoir terminé avec succès le cours',
+  fr: { school: 'Séminaire théologique de Chapala', band: 'Parcours Certificat', head: 'Certificat de réussite', to: 'Ce certificat est décerné à', for: 'pour avoir terminé avec succès le cours',
     units: 'unités', date: 'Date d’achèvement', check: 'Vérification', professor: 'Professeur', director: 'Directeur, Séminaire théologique de Chapala', print: 'Imprimer', back: 'Retour au groupe' },
-  pt: { school: 'Seminário Teológico de Chapala', head: 'Certificado de Conclusão', to: 'Este certificado é concedido a', for: 'pela conclusão com êxito do curso',
+  pt: { school: 'Seminário Teológico de Chapala', band: 'Percurso do Certificado', head: 'Certificado de Conclusão', to: 'Este certificado é concedido a', for: 'pela conclusão com êxito do curso',
     units: 'unidades', date: 'Data de conclusão', check: 'Verificação', professor: 'Professor', director: 'Diretor, Seminário Teológico de Chapala', print: 'Imprimir', back: 'Voltar ao grupo' },
 };
 const dateIn = (iso, lang) => new Intl.DateTimeFormat({ en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR' }[lang],
@@ -113,7 +113,7 @@ h1{font-size:2.5rem;margin:14px 0 10px;color:#2c3e6b;font-weight:400}.band{displ
 </style></head><body>
 <div class="bar"><a href="/coord">${w.back}</a><a href="javascript:print()">${w.print}</a></div>
 <main class="cert"><div class="school">${w.school}</div><h1>${w.head}</h1>
-<div class="band">${esc(PROGRAM_NAMES.certificate[lang])}</div>
+<div class="band">${w.band}</div>
 <p class="small">${w.to}</p><div class="name">${esc(cert.student_name)}</div>
 <p class="small" style="margin-top:12px">${w.for}</p><div class="course">${esc(courseTitle(course.slug, lang))}</div>
 <div>${(course.units || []).length} ${w.units}</div>
