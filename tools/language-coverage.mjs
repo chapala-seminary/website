@@ -7,7 +7,9 @@
  *   node tools/language-coverage.mjs --list          every gap as a line for tools/data/language-gaps.json
  *   node tools/language-coverage.mjs --verbose       every warning, not only the first few of each kind
  *
- * Reads public files only (src/, public/, _review/french): no answer keys, no
+ * Reads public files (src/, public/, _review/french); of the single-page courses
+ * it also needs the private checkout, to tell a stale translation, and reports
+ * question wording only (tools/private-singles.mjs): no answer keys, no
  * student records, no build. It looks at the sources the language pages are
  * made from and applies their rules (tools/language-pages.mjs), so "missing"
  * means: a student reading in that language meets English there.

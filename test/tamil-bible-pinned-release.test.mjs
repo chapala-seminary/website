@@ -30,8 +30,9 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),built=process.argv.inc
 const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases.json','utf8'));
 // Creole and French room pages may be listed too (paragraphs corrected or restored 22 Dec 2026), and textbook
 // pages (printing errors corrected 23 Dec 2026), and the Language Appreciation rooms, whose laboratory text was
-// English in sw/ta/ht/pt until 23 Dec 2026; this test proves the Tamil denominational rooms.
-const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
+// English in sw/ta/ht/pt until 23 Dec 2026, and the Doctrinal Preaching room (one sentence reworded 23 Dec 2026,
+// English and Spanish); this test proves the Tamil denominational rooms.
+const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^(es\/)?CTSDPReadings\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
 const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!elsewhere(file)));
 let stage='setup';
 try{
@@ -42,6 +43,8 @@ try{
  assert.ok(bap5==='pt-bap-20261206'||previousReadingBanks(keys,bap5,'elecbapfivereadings').some(p=>p.reading.keyRevision==='pt-bap-20261206'));
  stage='anchor aliases';
  for(const[file,map]of Object.entries(allAliases)){if(!elsewhere(file))continue;assert.match(file,/^([a-z]{2}\/)?CTS\w+\.html$/);for(const pair of Object.entries(map))for(const id of pair)assert.match(id,/^cts-review-[a-f0-9]{16}$/);}
+ // The Doctrinal Preaching room: exactly the one reworded sentence, in English and in Spanish, and no other link.
+ assert.deepEqual(Object.fromEntries(Object.entries(allAliases).filter(([file])=>/^(es\/)?CTSDPReadings\.html$/.test(file))),{'CTSDPReadings.html':{'cts-review-3a2f7d3ca5358e22':'cts-review-c012ce5fe07b00f3'},'es/CTSDPReadings.html':{'cts-review-e69cc637eadc970c':'cts-review-f8bb8290ab8eeb8e'}});
  // Only Tamil room pages, old and new fingerprints only.
  for(const[file,map]of Object.entries(aliases)){assert.match(file,/^ta\/CTSElec(Bap[2-4]|PC[2-5])Readings\.html$/);for(const[a,b]of Object.entries(map)){assert.match(a,/^cts-review-[a-f0-9]{16}$/);assert.match(b,/^cts-review-[a-f0-9]{16}$/);assert.notEqual(a,b);}}
  const usedAliases=new Set(),usedTranslated=new Set();

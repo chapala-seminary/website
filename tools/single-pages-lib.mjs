@@ -3,14 +3,15 @@
 //
 // These courses grade on engines of their own, and their questions live in
 // the page's inline script (public/CTSCounseling.html ...) and in
-// public/assets/js/fill/<course>.js, not in src/content/units. This module
-// reads that data, as it stands, into one normal form that three things share:
+// public/assets/js/fill/<course>.js, not in src/content/units. Their grading
+// data is in assessment-keys/singles, as the other courses' is in units
+// (tools/private-singles.mjs joins the two in memory). This module reads the
+// joined data into one normal form that three things share:
 //
 //   tools/grading-keys-lib.mjs   the `sp:` rows the server grades against
 //   tools/single-pages.mjs       the live and shadow builds of the pages
-//   tools/verify-rubrics.mjs     the rubric files in src/data/single-rubrics
+//   tools/verify-rubrics.mjs     the rubrics in assessment-keys/singles
 //
-// The pages are not edited: shadow mode serves them exactly as they were.
 // Nothing here touches the network or the database.
 //
 // The scope of a graded section (docs/ai-grading.md, section 2) is
@@ -25,32 +26,10 @@
 // it is its own scope (an attempt, a lock and a pass belong to it).
 import fs from 'node:fs';
 import path from 'node:path';
-import { SINGLES } from '../worker/grading/singles.js';
+import { COURSES, joinPage, fillBank, frenchPacket, singleRubrics } from './private-singles.mjs';
 import { addExamLanguages } from './static-exams-lib.mjs';
 
-/* code, course slug, units and lock minutes come from the Worker's own table */
-const S = (code) => ({ code, course: SINGLES[code].course, units: SINGLES[code].units,
-  ...(SINGLES[code].lockMinutes ? { lockMinutes: SINGLES[code].lockMinutes } : {}) });
-
-export const COURSES = {
-  counseling: {
-    key: 'counseling', file: 'CTSCounseling.html', folder: 'Counseling', fill: 'counseling', family: 'units',
-    ...S('COUNSELING'), page: (n) => `CTSCounseling-u${n}`,
-  },
-  narrative: {
-    key: 'narrative', file: 'CTS_Narrative_Preaching.html', folder: 'NarrativePreaching', fill: 'narrative', family: 'units',
-    ...S('STORYTEL'), page: (n) => `CTS_Narrative_Preaching-u${n}`,
-  },
-  wisespeak: {
-    key: 'wisespeak', file: 'CTS_WiseSpeak_Preaching.html', folder: 'WiseSpeak', fill: 'wisespeak', family: 'units',
-    ...S('WISESPEAK'), page: (n) => `CTS_WiseSpeak_Preaching-u${n}`,
-  },
-  ethics: {
-    key: 'ethics', files: Array.from({ length: 10 }, (_, i) => `ethics_unit${String(i + 1).padStart(2, '0')}.html`),
-    folder: 'Ethics', fill: 'ethics', family: 'ethics',
-    ...S('ETHICS'), page: (n) => `ethics_unit${String(n).padStart(2, '0')}`,
-  },
-};
+export { COURSES, fillBank, singleRubrics };
 
 /** The page files of every course, as { course, file, unit? }. */
 export function pageFiles() {
@@ -63,7 +42,6 @@ export function pageFiles() {
 }
 
 const read = (f) => fs.readFileSync(f, 'utf8');
-const readJson = (f) => JSON.parse(read(f));
 const NIX = (s) => String(s ?? '');
 
 /* The inline script that holds a page's questions. */
@@ -86,18 +64,6 @@ function ethicsOf(code) {
   const kw = new Function(code.slice(kwStart, code.indexOf('\n];', kwStart) + 3) + ';return kwQuestions;')();
   return { mc, kw };
 }
-export function fillBank(root, key) {
-  const window = {};
-  new Function('window', read(path.join(root, `public/assets/js/fill/${key}.js`)))(window);
-  return window.CTS_FILL_DATA[key];
-}
-
-/* French drafts (tools/french-static-courses.mjs, french-wisespeak.mjs): kept
-   only when they line up with the English, question for question. */
-function frenchPacket(root, folder, unit) {
-  const f = path.join(root, `_review/french/${folder}/${folder}-unit${unit}-fr.json`);
-  return fs.existsSync(f) ? readJson(f) : null;
-}
 const lineUp = (fr, n) => Array.isArray(fr) && fr.length === n;
 
 function withFr(map, fr) { return fr == null || fr === '' ? map : { ...map, fr }; }
@@ -107,19 +73,21 @@ function withFr(map, fr) { return fr == null || fr === '' ? map : { ...map, fr }
  *    mc:   [{ stem:{en,es,fr?,sw?,pt?,ta?,ht?}, options:{en:[],es:[],fr?:[],...}, answer, why:{en,es,fr?,...} }],
  *    fill: [{ prompt:{...}, answer:{...}, accept?:{...} }],
  *    sa:   [{ prompt:{...}, model:{...}, keywords:{en:[],es:[]} }] }
- *  in page order. `only` limits it to one course key. */
-export function singleSections({ root = '.', only = null } = {}) {
-  const out = [];
+ *  in page order. `only` limits it to one course key; `keysRoot` names the private
+ *  checkout (ASSESSMENT_KEYS or ../assessment-keys when left out). */
+export function singleSections({ root = '.', only = null, keysRoot } = {}) {
+  const out = [], opts = { root, keysRoot };
+  const page = (file) => joinPage(read(path.join(root, 'public', file)), file, opts);
   for (const c of Object.values(COURSES)) {
     if (only && c.key !== only) continue;
-    const fills = fillBank(root, c.fill);
+    const fills = fillBank(root, c.key, { keysRoot });
     const common = (n) => ({ course: c.key, page: c.page(n), unit: n, scope: `sp:${c.page(n)}`, code: c.code, courseSlug: c.course, units: c.units,
       ...(c.lockMinutes ? { lockMinutes: c.lockMinutes } : {}), file: c.family === 'ethics' ? c.files[n - 1] : c.file });
     if (c.family === 'ethics') {
       c.files.forEach((file, i) => {
         const n = i + 1;
-        const { mc, kw } = ethicsOf(questionScript(read(path.join(root, 'public', file)), 'ethics').code);
-        const fr = frenchPacket(root, c.folder, n);
+        const { mc, kw } = ethicsOf(questionScript(page(file), 'ethics').code);
+        const fr = frenchPacket(root, c.folder, n, { keysRoot });
         out.push({
           ...common(n),
           mc: mc.map((q, j) => {
@@ -138,11 +106,11 @@ export function singleSections({ root = '.', only = null } = {}) {
       });
       continue;
     }
-    const units = unitsOf(questionScript(read(path.join(root, 'public', c.file)), 'units').code);
+    const units = unitsOf(questionScript(page(c.file), 'units').code);
     for (const n of c.units) {
       const u = units[n];
       if (!u) throw new Error(`${c.file} has no unit ${n}`);
-      const fr = frenchPacket(root, c.folder, n);
+      const fr = frenchPacket(root, c.folder, n, { keysRoot });
       const written = u.shortAnswer || u.essays || [];
       out.push({
         ...common(n),
@@ -165,7 +133,7 @@ export function singleSections({ root = '.', only = null } = {}) {
     }
   }
   // Swahili, Portuguese, Tamil and Creole wording and answers (tools/static-exams-lib.mjs).
-  for (const sec of out) addExamLanguages(sec, root);
+  for (const sec of out) addExamLanguages(sec, root, { keysRoot });
   return out;
 }
 
@@ -176,25 +144,6 @@ function frFill(list, fr) {
     if (q.accept || (ok && fr.fill[j].accept?.length)) o.accept = { ...(q.accept || {}), ...(ok && fr.fill[j].accept?.length ? { fr: fr.fill[j].accept } : {}) };
     return o;
   });
-}
-
-/* ---- rubrics ---------------------------------------------------------------- */
-
-export const RUBRIC_DIR = 'src/data/single-rubrics';
-
-/** The rubric of every short answer: { scope: [rubric per short answer, in page order] }.
- *  One file per section, src/data/single-rubrics/<course>/<unit>.json, an array
- *  of rubrics (docs/ai-grading.md section 3) in the order of the section's
- *  short answers. A section with no file has none yet. */
-export function singleRubrics(root = '.') {
-  const out = {};
-  for (const c of Object.values(COURSES)) {
-    for (const n of c.units) {
-      const f = path.join(root, RUBRIC_DIR, c.key, `${n}.json`);
-      if (fs.existsSync(f)) out[`sp:${c.page(n)}`] = readJson(f);
-    }
-  }
-  return out;
 }
 
 /* ---- the live copy of the data a page carries ------------------------------------ */
