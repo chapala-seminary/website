@@ -7,8 +7,8 @@
  * with v an integer >= 1, 2-4 points, ids a-d unique and in order, at least
  * one essential, and each en a non-empty string of at most 200 characters.
  * The single-page courses (Counseling, Narrative and WiseSpeak Preaching,
- * Ethics) keep theirs in src/data/single-rubrics/<course>/<unit>.json, an array
- * with one rubric per short answer of that section, in page order. They are
+ * Ethics) keep theirs in assessment-keys/singles/<course>/<unit>.json, sa[i].rubric,
+ * one per short answer of that section, in page order. They are
  * checked here too, under the course names counseling, narrative, wisespeak and
  * ethics, and `--course <name>` limits a run to one course (or one `ethics:3` unit).
  */

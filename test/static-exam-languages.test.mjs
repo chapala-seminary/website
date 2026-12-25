@@ -13,6 +13,7 @@ import { singleSections } from '../tools/single-pages-lib.mjs';
 import { unitTranslation, srcOf, EXAM_LANGUAGES } from '../tools/static-exams-lib.mjs';
 import { examLanguagePage } from '../tools/static-exam-languages.mjs';
 import { livePage, stripFrench } from '../tools/single-pages.mjs';
+import { languageExam } from '../tools/private-singles.mjs';
 import { exactFill } from '../worker/grading/text.js';
 
 const english = (s) => JSON.parse(JSON.stringify(s, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v ? { en: v.en, es: v.es } : v)));
@@ -30,7 +31,7 @@ test('a translation is used only while its English is unchanged', () => {
   assert.equal(u.fill[0], null, 'a changed fill-in stays English');
   assert.ok(u.mc[1], 'the others are kept');
   assert.ok(u.stale.some((s) => /mc 1: English changed/.test(s)));
-  assert.equal(srcOf.mc(sec.mc[0]), JSON.parse(fs.readFileSync('src/data/static-exams/pt/narrative/1.json', 'utf8')).mc[0].src);
+  assert.equal(srcOf.mc(sec.mc[0]), languageExam('.', 'pt', 'narrative', 1).mc[0].src);
 });
 
 test('the server keys accept the translated fill-in answers, and English', () => {

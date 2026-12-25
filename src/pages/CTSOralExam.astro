@@ -10,12 +10,16 @@
  * (worker/awards.js, catalog assessments of kind "oral"). */
 import { version } from '../lib/version';
 import catalog from '../../worker/catalog.json';
+import fs from 'node:fs';
 
 const listOf = (track: boolean) => Object.fromEntries(Object.entries((catalog as any).courses)
   .filter(([, c]: [string, any]) => Array.isArray(c.units) && c.units.length && !!c.track === track)
   .map(([slug, c]: [string, any]) => [slug, { pages: c.pages, code: c.code, title: c.title, entry: `${c.pages}Unit1.html`,
     // the course's certificate (progress) page: where a Certificate or Associate student goes back to
-    cert: (catalog as any).completions?.[c.code]?.page ?? null }]));
+    cert: (catalog as any).completions?.[c.code]?.page ?? null,
+    // a course with no master's page (Systematic Theology II: Contextual) gets no link to one
+    // Old Testament Survey's page is named CTSOTSMasters.html
+    ...(c.pages === 'CTS' ? { masters: 'CTSOTSMasters.html' } : fs.existsSync(`public/${c.pages}Masters.html`) ? {} : { noMasters: true }) }]));
 const json = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
 const data = json({ courses: listOf(false) });
 // A course only JTS students take, apart: the Worker takes this script out where the track is closed (worker/jts-gate.js).

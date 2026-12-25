@@ -10,7 +10,7 @@ const {awardTitle,PROGRAM_NAMES}=pure('worker/award-names.js','export const PROG
 const outreach=fs.readFileSync('worker/outreach.js','utf8');
 const noteStart=outreach.indexOf('export function whereTheyWere');
 const noteEnd=outreach.indexOf('/* Who would be written to today');
-const {note,whereTheyWere}=new Function('catalog','mailName',outreach.slice(noteStart,noteEnd).replaceAll('export function','function')+'return {note,whereTheyWere};')(catalog,mailName);
+const {note,whereTheyWere}=new Function('catalog','mailName','laterTitles',outreach.slice(noteStart,noteEnd).replaceAll('export function','function')+'return {note,whereTheyWere};')(catalog,mailName,JSON.parse(fs.readFileSync('worker/course-titles-sw-ta.json','utf8')));
 const site='https://beta.chapalaseminary.org';
 let checks=0;
 // Every course a note can name has a title in each language.
