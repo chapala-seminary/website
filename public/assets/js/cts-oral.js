@@ -156,7 +156,7 @@
     if (el) el.textContent = mmss(left);
     if (left <= 0 && !S.done) { stopRec(true); timeUp(); }
   }
-  function timeUp() { S.done = true; say(qEl, "<p class=\"tb-bad\">" + t(W.timeUp) + "</p>"); submit(); }
+  function timeUp() { S.done = true; letSleep(); say(qEl, "<p class=\"tb-bad\">" + t(W.timeUp) + "</p>"); submit(); }
 
   function adopt(view) {
     S.attemptId = view.attemptId;
@@ -196,8 +196,27 @@
   }
 
   /* a question (or follow-up) has just appeared: start the clocks that watch it */
-  function fresh() { S.shownAt = Date.now(); S.away = 0; }
-  document.addEventListener("visibilitychange", function () { if (document.hidden && S.shownAt && !S.done) S.away++; });
+  function fresh() { S.shownAt = Date.now(); S.away = 0; keepAwake(); }
+
+  /* A phone that turns its screen off in the middle of an answer stops the
+     recording (reported by a student, 23 Dec 2026), so ask it to stay on until
+     the exam is over. The browser drops the request whenever the page is
+     hidden; it is asked again on return. Older phones ignore it. */
+  var awake = null;
+  function keepAwake() {
+    if (awake || S.done || document.hidden || !navigator.wakeLock) return;
+    awake = "asked";
+    navigator.wakeLock.request("screen").then(function (lock) {
+      awake = lock;
+      lock.addEventListener("release", function () { if (awake === lock) awake = null; });
+      if (S.done) letSleep();
+    }, function () { awake = null; });
+  }
+  function letSleep() {
+    var lock = awake;
+    if (lock && lock.release) { awake = null; lock.release().catch(function () {}); }
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden && S.shownAt && !S.done) S.away++; else if (!document.hidden && S.shownAt) keepAwake(); });
 
   function askFollowup(qid) {
     S.busy = true;
@@ -384,7 +403,7 @@
     say(resultEl, '<p class="tb-bad"><strong>' + t(W.failed) + (l ? esc(new Date(l.until).toLocaleString()) : "") + ".</strong></p>");
   }
   function showResult(r) {
-    S.done = true; clearInterval(S.clock);
+    S.done = true; letSleep(); clearInterval(S.clock);
     var s = r.scores && r.scores.sa, line = s ? "<p>" + t(n(W.score, s.right + " / " + s.total)) + "</p>" : "";
     say(qEl, "");
     if (r.status === "passed") keepPass();
