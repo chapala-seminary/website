@@ -136,6 +136,15 @@
                 es: 'El correo aún no está configurado en el seminario. Su certificado sigue siendo suyo para imprimir; vuelva más tarde para registrarlo.',
                 fr: 'L’e-mail n’est pas encore configuré du côté du séminaire. Votre certificat reste à vous et vous pouvez l’imprimer ; revenez plus tard pour l’enregistrer.' },
     offline:  { en: 'Could not reach the seminary. Check your connection and try again.', es: 'No se pudo contactar al seminario. Revise su conexión e inténtelo de nuevo.', fr: 'Impossible de joindre le séminaire. Vérifiez votre connexion et réessayez.' },
+    noEmail:  { en: 'Continue without an email', es: 'Continuar sin correo', fr: 'Continuer sans adresse e-mail' },
+    privHead: { en: 'Register without an email?', es: '¿Registrar sin correo?', fr: 'Enregistrer sans adresse e-mail ?' },
+    privWhy:  { en: 'You can already print this certificate without registering it. If you register it, it gets a verification code, and anyone who has that code can see your name, this award and the date on our website.',
+                es: 'Ya puede imprimir este certificado sin registrarlo. Si lo registra, recibe un código de verificación, y cualquiera que tenga ese código puede ver en nuestro sitio su nombre, este título y la fecha.',
+                fr: 'Vous pouvez déjà imprimer ce certificat sans l’enregistrer. Si vous l’enregistrez, il reçoit un code de vérification, et toute personne qui possède ce code peut voir sur notre site votre nom, ce titre et la date.' },
+    privRisk: { en: 'If that could put you or your family in danger, do not register it.', es: 'Si eso pudiera ponerle en peligro a usted o a su familia, no lo registre.', fr: 'Si cela peut vous mettre en danger, vous ou votre famille, ne l’enregistrez pas.' },
+    privGo:   { en: 'Register without email', es: 'Registrar sin correo', fr: 'Enregistrer sans e-mail' },
+    back:     { en: 'Go back', es: 'Volver', fr: 'Retour' },
+    issuing:  { en: 'Registering your certificate…', es: 'Registrando su certificado…', fr: 'Enregistrement de votre certificat…' },
     verifyLine: { en: 'Verification', es: 'Verificación', fr: 'Vérification' }
   };
 
@@ -164,6 +173,13 @@
     "wait": "Aguarde um momento antes de solicitar outro código.",
     "noMail": "O e-mail ainda não está configurado no seminário. Você pode imprimir seu certificado; volte mais tarde para registrá-lo.",
     "offline": "Não foi possível contatar o seminário. Verifique sua conexão e tente novamente.",
+    "noEmail": "Continuar sem e-mail",
+    "privHead": "Registrar sem e-mail?",
+    "privWhy": "Você já pode imprimir este certificado sem registrá-lo. Se o registrar, ele recebe um código de verificação, e qualquer pessoa que tenha esse código pode ver em nosso site o seu nome, este título e a data.",
+    "privRisk": "Se isso puder colocar você ou sua família em perigo, não o registre.",
+    "privGo": "Registrar sem e-mail",
+    "back": "Voltar",
+    "issuing": "Registrando seu certificado…",
     "verifyLine": "Verificação"
 };
   Object.keys(PT).forEach(function (key) { S[key].pt = PT[key]; });
@@ -193,7 +209,12 @@
       h += '<div class="cc-head">' + t(S.head) + '</div><div class="cc-sub">' + t(S.notYet) + '</div>' +
            '<div><button type="button" data-act="retry">' + t(S.retry) + '</button></div>';
     } else if (state.step === 'issuing') {
-      h += '<div class="cc-sub">' + t(S.verified) + '</div>';
+      h += '<div class="cc-sub">' + t(state.withoutEmail ? S.issuing : S.verified) + '</div>';
+    } else if (state.step === 'private') {
+      h += '<div class="cc-head">' + t(S.privHead) + '</div><div class="cc-sub">' + t(S.privWhy) + '</div>' +
+           '<div class="cc-sub"><b>' + t(S.privRisk) + '</b></div>' +
+           '<div><button type="button" data-act="private-go">' + t(S.privGo) + '</button>' +
+           '<button type="button" class="link" data-act="change">' + t(S.back) + '</button></div>';
     } else if (state.step === 'code') {
       h += '<div class="cc-head">' + t(S.head) + '</div>' +
            '<div class="cc-sub">' + t(S.sent) + ' <b>' + esc(state.email) + '</b>.</div>' +
@@ -205,7 +226,8 @@
       h += '<div class="cc-head">' + t(S.head) + '</div><div class="cc-sub">' + t(S.why) + '</div>' +
            '<div><input id="cts-cert-email" type="email" autocomplete="email" placeholder="' + t(S.email) + '" value="' + esc(state.email) + '">' +
            '<button type="button" data-act="send">' + t(S.send) + '</button></div>' +
-           '<div class="cc-sub"><a href="' + (lang() === 'en' ? '/' : '/' + lang() + '/') + 'cts-confirm-email.html">' + t(S.general) + '</a></div>';
+           '<div class="cc-sub"><a href="' + (lang() === 'en' ? '/' : '/' + lang() + '/') + 'cts-confirm-email.html">' + t(S.general) + '</a></div>' +
+           (a.level === 'course' || a.level === 'certificate' ? '<div><button type="button" class="link" data-act="private">' + t(S.noEmail) + '</button></div>' : '');
     }
     if (state.msg) h += '<div class="cc-msg' + (state.msg.err ? ' err' : '') + '">' + t(state.msg) + '</div>';
     root.innerHTML = h;
@@ -242,6 +264,7 @@
     state.step = 'issuing'; state.msg = null; render();
     var payload = { code: code, level: a.level, title: title(a), page: location.pathname.split('/').pop() || '' };
     if (a.level === 'course') payload.course = a.course;
+    if (state.withoutEmail) payload.withoutEmail = true;
     // Push anything this browser holds first: the record the Worker checks is
     // the one sync keeps, and the student may have arrived straight from the
     // last unit.
@@ -288,7 +311,11 @@
           } else say(errorFor(r), true);
         }).catch(function () { state.busy = false; say(S.offline, true); });
       } else if (act === 'change') {
-        state.step = 'email'; state.msg = null; render();
+        state.step = 'email'; state.msg = null; state.withoutEmail = false; render();
+      } else if (act === 'private') {
+        state.step = 'private'; state.msg = null; render();
+      } else if (act === 'private-go') {
+        state.withoutEmail = true; issue(dip);
       } else if (act === 'retry') {
         issue(dip);
       }
@@ -329,6 +356,7 @@
     try { new MutationObserver(function () { render(); }).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-lang'] }); } catch (e) {}
   }
 
+  function same(c) { return String(c || '').toLowerCase().replace(/^cts/, ''); }
   function begin(dip) {
     build(dip);
     state.email = String(student().email || '');
@@ -338,7 +366,12 @@
       // back the same code for an award it has already registered, so a
       // second visit (or another device) shows the code, no questions asked.
       if (rec.student && rec.student.email_verified_at) { state.email = rec.student.email || state.email; issue(dip); }
-      else { state.step = 'email'; render(); }
+      else {
+        // Registered earlier without an email: show its code, ask nothing.
+        var had = (rec.certificates || []).filter(function (c) { return !c.revoked_at && c.level === a.level && (a.level !== 'course' || same(c.course) === same(a.course)); })[0];
+        if (had) { state.verifyCode = had.verify_code; state.step = 'done'; render(); stamp(dip, had.verify_code); }
+        else { state.step = 'email'; render(); }
+      }
     });
   }
 

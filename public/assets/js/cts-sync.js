@@ -657,6 +657,31 @@
     strip.appendChild(open); strip.appendChild(close);
     note.insertBefore(strip, note.firstChild);
   }
+  /* A student whose faith is dangerous where they live (Wayne Cook, 25 Dec
+     2026). Said on every registration form, under the country, before anything
+     is saved. Swahili, Tamil and Creole are machine drafts. */
+  function riskNote() {
+    var country = document.getElementById('reg-country') || document.getElementById('regCountry') || document.getElementById('studentCountry')
+      || document.getElementById('regEmail'); // the Ethics form asks no country
+    if (!country || document.getElementById('cts-risk-note')) return;
+    var p = document.createElement('p');
+    p.id = 'cts-risk-note';
+    p.style.cssText = 'margin:0;font:14px/1.45 Georgia,serif;color:inherit;grid-column:1/-1';
+    p.textContent = words({
+      en: 'If studying with a Christian school could put you in danger, leave the email blank and choose “Other / Prefer not to say” for country. You may also register under another name; your course certificates will show that name, but a degree needs your real one. Keep your student code somewhere safe: without an email we cannot send it to you again. We cannot hide your internet use from other people.',
+      es: 'Si estudiar con una escuela cristiana pudiera ponerle en peligro, deje el correo en blanco y elija “Otro / Prefiero no decir” en el país. También puede inscribirse con otro nombre; sus certificados de curso llevarán ese nombre, pero un título requiere su nombre verdadero. Guarde su código de estudiante en un lugar seguro: sin correo no podemos volver a enviárselo. No podemos ocultar a otros su uso de internet.',
+      fr: 'Si étudier dans une école chrétienne peut vous mettre en danger, laissez l’adresse e-mail vide et choisissez « Autre / Je préfère ne pas répondre » pour le pays. Vous pouvez aussi vous inscrire sous un autre nom ; vos certificats de cours porteront ce nom, mais un diplôme exige votre vrai nom. Gardez votre code étudiant en lieu sûr : sans adresse e-mail, nous ne pouvons pas vous le renvoyer. Nous ne pouvons pas cacher aux autres votre utilisation d’Internet.',
+      pt: 'Se estudar em uma escola cristã puder colocar você em perigo, deixe o e-mail em branco e escolha a opção “Outro / Prefiro não dizer” no país. Você também pode se inscrever com outro nome; seus certificados de curso mostrarão esse nome, mas um diploma exige seu nome verdadeiro. Guarde seu código de estudante em lugar seguro: sem e-mail não podemos enviá-lo novamente. Não podemos esconder de outras pessoas o seu uso da internet.',
+      sw: 'Ikiwa kusoma katika shule ya Kikristo kunaweza kukuhatarisha, acha barua pepe wazi na uchague “Nyingine / Sipendi kusema” kwenye nchi. Unaweza pia kujisajili kwa jina lingine; vyeti vyako vya kozi vitaonyesha jina hilo, lakini shahada inahitaji jina lako halisi. Hifadhi msimbo wako wa mwanafunzi mahali salama: bila barua pepe hatuwezi kukutumia tena. Hatuwezi kuficha matumizi yako ya intaneti kwa watu wengine.',
+      ta: 'கிறிஸ்தவப் பள்ளியில் படிப்பது உங்களுக்கு ஆபத்தை ஏற்படுத்தக்கூடும் என்றால், மின்னஞ்சலைக் காலியாக விடுங்கள்; நாட்டிற்கு “மற்றவை / சொல்ல விரும்பவில்லை” என்பதைத் தேர்ந்தெடுங்கள். வேறொரு பெயரிலும் நீங்கள் பதிவு செய்யலாம்; உங்கள் பாடநெறிச் சான்றிதழ்களில் அந்தப் பெயரே இருக்கும், ஆனால் பட்டத்திற்கு உங்கள் உண்மையான பெயர் தேவை. உங்கள் மாணவர் குறியீட்டைப் பாதுகாப்பான இடத்தில் வைத்திருங்கள்: மின்னஞ்சல் இல்லாமல் அதை மீண்டும் அனுப்ப முடியாது. உங்கள் இணையப் பயன்பாட்டை மற்றவர்களிடமிருந்து எங்களால் மறைக்க முடியாது.',
+      ht: 'Si etidye nan yon lekòl kretyen ka mete ou an danje, kite imèl la vid epi chwazi “Lòt / Mwen pito pa di” pou peyi a. Ou ka enskri tou ak yon lòt non; sètifika kou ou yo ap pote non sa a, men yon diplòm mande vrè non ou. Kenbe kòd etidyan ou yon kote ki an sekirite: san imèl, nou pa ka voye l ba ou ankò. Nou pa ka kache pou lòt moun jan ou sèvi ak entènèt la.'
+    });
+    country.insertAdjacentElement('afterend', p);
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', riskNote);
+    else riskNote();
+  }
   function postJson(path, payload) {
     return fetch(API + path, {
       method: 'POST',
