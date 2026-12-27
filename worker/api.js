@@ -561,8 +561,19 @@ export async function courseAward(env, student, name) {
   // One stored name per course, so "ots" and "CTSOTS" are the same award.
   const course = c.slug || c.code;
   const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
-  const done = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
-  const completion = done.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
+  const readDone = async () => (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
+  const held = (list) => list.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
+  let done = await readDone(), completion = held(done);
+  /* Units graded on paper but no completion: recording the course was cut short
+     (worker/offline-papers.js). Record it now, at the level the work was done at,
+     never at the student's present track: paper exams are Certificate work
+     (Dr. Cook, 26 Dec 2026). */
+  if (!completion && c.units && await env.DB.prepare(
+    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first()) {
+    const r = await completeCourseIfDone(env, student, c.slug, own);
+    if (!r.done) await completeCourseIfDone(env, student, c.slug, 'cert');
+    done = await readDone(); completion = held(done);
+  }
   if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
   if (c.units) {
     const rows = await env.DB.prepare(
