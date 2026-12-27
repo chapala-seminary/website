@@ -28,6 +28,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  *   POST /staff/fair-grading/send   send it to the next batch (FAIR_GRADING_NOTICE_MODE=send only)
  *   GET/POST /staff/groups          coordinator-led study groups (worker/coord.js)
  *   POST /staff/groups/sheet        enter one paper sheet, the same rules as /coord
+ *   POST /staff/groups/score        enter a paper version A-K score (worker/offline-papers.js)
  *   /staff/grading/...              the faculty's grading pages (worker/staff-grading.js):
  *                                   appeals, pending answers, calibration, fill-in rulings,
  *                                   possible copying, AI usage
@@ -305,7 +306,7 @@ export async function handleStaff(request, env) {
     const from = request.headers.get('origin');
     if (from && from !== url.origin) return html('<p>Refused: the request did not come from this site.</p>', 403);
   }
-  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/certificate') {
+  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/score' || path === '/staff/groups/certificate') {
     const r = await handleStaffGroups(request, env, user, url, path, { esc, html, STYLE });
     if (r) return r;
   }

@@ -406,6 +406,9 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/welc
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/confirm-invite.test.mjs
 # Coordinator-led paper study: groups, enrollment without email, paper sheets (worker/coord.js).
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/coord.test.mjs
+# Paper versions A-K graded by the coordinator: Certificate credit only, never evidence for
+# a master's degree or JTS (worker/offline-papers.js; Dr. Cook, 26 Dec 2026).
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/offline-papers.test.mjs
 # The final synthesis exam (fn:) and the ministry paper (/api/assignment), Dr. Cook, 2 Nov 2026:
 # graded by the server alone, credited once, and required of no one. After the grading and
 # calibration suites, so its AI-graded essays are not in their samples.

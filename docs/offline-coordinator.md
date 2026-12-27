@@ -117,6 +117,35 @@ student on that track. This pathway does not waive them, and it does not
 transcribe written answers. Associate fill-in and master's short answers on
 paper wait.
 
+## Paper versions A to K, graded by the coordinator
+
+_Dr. Cook, 26 Dec 2026. The code is `worker/offline-papers.js`._
+
+There are two kinds of paper exam. Do not mix them up.
+
+| | Printed from `/coord` | Versions A to K |
+|---|---|---|
+| Questions | the website's own | separate, used only on paper |
+| Graded by | the website, from the letters | the coordinator, with the paper key |
+| Key | never leaves CTS | sent to the approved coordinator |
+| Credit | the same as an online exam | "offline": Certificate only |
+
+For versions A to K the coordinator (at `/coord`) or staff (at `/staff/groups`)
+enters the unit, the version, the number right and the day, and confirms having
+supervised and graded it. 18 of 20 passes. After a paper that did not pass, the
+learner needs a different version. No one can enter their own score.
+
+Offline credit counts fully toward the Certificate and its course certificate.
+It never counts toward a master's degree or JTS. A learner who moves to one of
+those takes that course's exams on the website, all of them.
+
+Only courses listed in `PAPERS` accept scores, and a course is added there only
+when its papers and keys have been written and checked. New Testament Survey is
+the first. Associate learners also need fill-ins on paper; until those exist,
+their scores are refused.
+
+Never put an A to K paper or key in this repository.
+
 ## Certificates
 
 _25 Dec 2026, for testing on beta before Dr. Cook approves it for the live site.
