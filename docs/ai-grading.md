@@ -1204,6 +1204,11 @@ grader is given the English topic and rubric whatever the page language
 (`tools/gen-worker-catalog.mjs` copies only `en` into the catalog's topics and
 criteria), so adding or changing the French changes nothing in grading.
 
+_26 Dec 2026 (prompt `2026-12-26.paper.2`)._ Under "sources" the grader counts, equally: the
+assigned textbooks; the course's units, lessons, readings and suggested further reading;
+reliable outside works; and published translations of any of them. A page, chapter, section or
+unit is a good enough locator. The number asked for (four) and the 20 points do not change.
+
 ## 17. The oral exam (Dr. Cook, 5 Dec 2026)
 
 Required of the M.Div., Th.M. and JTS tracks from 1 January 2027 (below);

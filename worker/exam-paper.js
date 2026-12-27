@@ -19,7 +19,11 @@ export const EXAM_WORDS = {
     own: 'Confirmo que este aluno fez este exame sozinho, como trabalho próprio.', sign: 'Assinatura do coordenador', date: 'Data' },
 };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+/* The named characters some questions are written with; on paper they must be the letters themselves. */
+const NAMED = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', mdash: '—', ndash: '–', hellip: '…', rarr: '→', iquest: '¿', iexcl: '¡', laquo: '«', raquo: '»',
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', ecirc: 'ê', ocirc: 'ô',
+  Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ' };
+export const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/&(\w+);/g, (m, n) => NAMED[n] ?? m);
 
 /* Crockford base32 without I, L, O, U -- the same alphabet as worker/api.js. */
 export const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';

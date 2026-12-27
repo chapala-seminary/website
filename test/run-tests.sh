@@ -43,6 +43,7 @@ node test/paper-languages.test.mjs --built
 node test/paper-required.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
+node test/certificate-hold-message.test.mjs
 node test/portuguese-email-confirm.test.mjs
 node --test test/release-governance.test.mjs
 # The correspondence console (correspondence/, issue #163): its own Worker

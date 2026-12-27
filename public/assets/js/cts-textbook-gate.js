@@ -150,6 +150,15 @@
       note.innerHTML += oralLink;
       return;
     }
+    /* A test is still to pass: name the paper (and a dated final) here too. It
+       used to appear only once the tests were passed, so a student who had
+       finished everything else met it as a surprise (26 Dec 2026). */
+    var alsoLinks = finalPaper.map(function (t) {
+      var label = t.kind === "paper"
+        ? (isEs() ? "La tarea ministerial (también obligatoria)" : "The ministry paper (also required)")
+        : (isEs() ? "El examen final de síntesis (también obligatorio)" : "The final synthesis exam (also required)");
+      return ' &nbsp;·&nbsp; <a href="' + t.page + '.html">' + label + "</a>";
+    }).join("") + oralLink;
     if (left.length > 1) {
       var tb = left.filter(function (t) { return t.kind !== "reading"; })[0] || left[0];
       var rd = left.filter(function (t) { return t.kind === "reading"; })[0] || left[1];
@@ -158,7 +167,7 @@
           '<a href="' + tb.page + 'Test.html">Examen del libro</a> &nbsp;·&nbsp; <a href="' + rd.page + 'Test.html">Examen de lecturas requeridas</a>'
         : "<strong>Two tests are still to pass.</strong> On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when the textbook test and the required-reading test are both passed as well; each is passed on its own. " +
           '<a href="' + tb.page + 'Test.html">The textbook test</a> &nbsp;·&nbsp; <a href="' + rd.page + 'Test.html">The required-reading test</a>';
-      note.innerHTML += oralLink;
+      note.innerHTML += alsoLinks;
       return;
     }
     reading = left[0].kind === "reading";
@@ -174,7 +183,7 @@
         '<a href="' + page + 'Test.html">Presentar el examen del libro</a> &nbsp;·&nbsp; <a href="' + page + '.html">Leer el libro</a>'
       : "<strong>The textbook test is still to pass.</strong> On the M.Div. and Th.M. tracks this course is complete, and its certificate issued, when the textbook test is passed as well. " +
         '<a href="' + page + 'Test.html">Take the textbook test</a> &nbsp;·&nbsp; <a href="' + page + '.html">Read the textbook</a>';
-    note.innerHTML += oralLink;
+    note.innerHTML += alsoLinks;
   }
   function start() {
     gate();

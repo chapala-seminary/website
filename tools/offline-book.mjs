@@ -45,6 +45,21 @@ const WORDS = {
       'Se o site disser que a versão mudou, peça ao seminário o exame atual: info@chapalaseminary.org'],
   },
 };
+WORDS.en = {
+  school: 'Chapala Theological Seminary', packet: 'Paper exams — for the coordinator only', units: 'units', unit: 'Unit',
+  ruleTitle: 'Instructions for the coordinator',
+  rule: ['Keep these exams in a safe place. Do not give them out before the day of the exam.',
+    'To save paper, print one answer sheet for each student. The question pages can be used again if no one writes on them.',
+    'Each student works alone, with no Bible, notes, telephone or help from anyone.',
+    'The student writes his or her name, student code and one letter for each question on the answer sheet.',
+    'Each exam has 20 multiple-choice questions. On the Certificate track, 18 correct answers are needed to pass. A student who does not pass may study again and repeat the exam.',
+    'If you are also a student in this course, ask another responsible person to supervise your exam.',
+    'Sign the answer sheet only if the student did the exam alone.',
+    'On the coordinator page (chapalaseminary.org/coord), enter the exam version and the 20 letters, in order. For a blank answer, enter X. The website grades the exam.',
+    'Keep all the answer sheets. Do not grade the exams by hand; this packet does not contain the answers.',
+    'These paper exams count only for the Certificate track.',
+    'If the website says the version has changed, ask the seminary for the current exam: info@chapalaseminary.org'],
+};
 const w = WORDS[lang];
 if (!w) { console.error(`FAIL: no words for "${lang}" yet; add them to WORDS`); process.exit(1); }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -75,7 +90,7 @@ blockquote{margin:3mm 7mm;font-style:italic}table{border-collapse:collapse;font-
 figure{margin:5mm 0;break-inside:avoid}svg,img{max-width:100%;height:auto}.talk{border-top:1px solid #999;margin-top:8mm}.talk li{margin-bottom:3mm;break-inside:avoid}
 .exam{font-size:10.5pt;line-height:1.35}.exam>ol>li{break-inside:avoid;margin-bottom:8px!important}.exam>ol{columns:2;column-gap:8mm}.exam h1{font-size:16pt}.answer-sheet{break-before:page}`;
 const wrap = (title, body) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${CSS}</style></head><body>${body}</body></html>`;
-const cover = (sub, note) => `<section class="cover"><div class="kicker">${w.school}<br>Chapala Theological Seminary</div><h1>${esc(name)}</h1><p class="sub">${sub}</p><p>${course.units.length} ${w.units}</p><p class="note">${note}</p></section>`;
+const cover = (sub, note) => `<section class="cover"><div class="kicker">${w.school}${lang === 'en' ? '' : '<br>Chapala Theological Seminary'}</div><h1>${esc(name)}</h1><p class="sub">${sub}</p><p>${course.units.length} ${w.units}</p><p class="note">${note}</p></section>`;
 const list = (t, items) => `<h2>${t}</h2><ol>${items.map((x) => `<li>${x}</li>`).join('')}</ol>`;
 
 const rows = buildUnitKeyRows({ root: '.' });
@@ -100,7 +115,7 @@ const print = async (file, title, html, tidy) => {
   await tab.close();
   console.log(`wrote ${path.join(out, file)}`);
 };
-const body = course.units.map(lesson).join('');
+if (w.book) { const body = course.units.map(lesson).join('');
 await print(`CTS_${lang.toUpperCase()}_${slug}_book.pdf`, `${name} · ${w.school}`,
   wrap(name, `${cover(w.book, w.note)}<section class="front">${list(w.useTitle, w.use)}<h2>${w.contents}</h2><ul class="toc"></ul></section>${body}`), () => {
     // What only works on the web page, the other languages' halves, and the exam card.
@@ -113,6 +128,7 @@ await print(`CTS_${lang.toUpperCase()}_${slug}_book.pdf`, `${name} · ${w.school
     const toc = document.querySelector('.toc');
     document.querySelectorAll('.unit h1').forEach((h) => { const li = document.createElement('li'); li.textContent = h.textContent.replace(/^.*?—\s*/, ''); toc.append(li); });
   });
+}
 await print(`CTS_${lang.toUpperCase()}_${slug}_exams.pdf`, `${name} · ${w.packet}`,
   wrap(name, `${cover(w.packet, '')}<section class="front">${list(w.ruleTitle, w.rule)}</section>${exams.join('')}`));
 await browser.close();
