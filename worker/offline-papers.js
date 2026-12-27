@@ -46,21 +46,42 @@ export async function enterScore(env, { group, course, member, unit, version, sc
     return no('No one may enter their own score. Ask CTS to enter it.', 403);
   if (trackOf(student) !== 'cert')
     return no(`${student.name} is not on the Certificate track. Paper versions A to K count only on the Certificate track for now; this learner takes the exams on the website.`, 409);
-  if (await env.DB.prepare('SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?').bind(student.id, course.slug, unit).first())
+  const credited = () => env.DB.prepare('SELECT source FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?')
+    .bind(student.id, course.slug, unit).first();
+  /* The unit already counts. If it counts from a paper, look at the course once
+     more: a first request that stopped after its credit was saved may have left
+     the finished course unrecorded, and entering the score again repairs it. */
+  const alreadyPassed = async (credit) => {
+    if (credit.source === 'offline') await completeCourseIfDone(env, student, course.slug, 'cert');
     return no(`Unit ${unit} is already passed.`, 409);
+  };
+  const before = await credited();
+  if (before) return alreadyPassed(before);
 
-  const t = nowIso();
+  const t = nowIso(), id = crypto.randomUUID();
   const passed = n >= NEEDED;
-  const row = await env.DB.prepare(
-    `INSERT INTO offline_results (id, group_id, student_id, course, unit, version, score, total, passed, sat_on, attestation, entered_by, entered_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(student_id, course, unit, version) DO NOTHING`)
-    .bind(crypto.randomUUID(), group.id, student.id, course.slug, unit, v, n, TOTAL, passed ? 1 : 0, day, OFFLINE_STATEMENT, enteredBy, t).run();
-  if (!row.meta?.changes)
+  /* One transaction (D1 batch): the result and its credit are saved together or
+     not at all. The first statement writes nothing when the unit is already
+     credited, so of two scores entered at once only one can give the credit; the
+     second takes the credit from the row just written, never from the request. */
+  const [saved] = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO offline_results (id, group_id, student_id, course, unit, version, score, total, passed, sat_on, attestation, entered_by, entered_at)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13
+       WHERE NOT EXISTS (SELECT 1 FROM unit_progress WHERE student_id = ?3 AND course = ?4 AND unit = ?5)
+       ON CONFLICT(student_id, course, unit, version) DO NOTHING`)
+      .bind(id, group.id, student.id, course.slug, unit, v, n, TOTAL, passed ? 1 : 0, day, OFFLINE_STATEMENT, enteredBy, t),
+    env.DB.prepare(
+      `INSERT INTO unit_progress (student_id, course, unit, completed_at, source)
+       SELECT student_id, course, unit, entered_at, 'offline' FROM offline_results WHERE id = ? AND passed = 1
+       ON CONFLICT(student_id, course, unit) DO NOTHING`).bind(id),
+  ]);
+  if (!saved.meta?.changes) {
+    const now = await credited();
+    if (now) return alreadyPassed(now);
     return no(`${student.name} has already sat version ${v} of Unit ${unit}. Use a different version.`, 409);
+  }
   if (!passed) return { passed, score: n, total: TOTAL, courseDone: false };
-  await env.DB.prepare(
-    `INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES (?, ?, ?, ?, 'offline')
-     ON CONFLICT(student_id, course, unit) DO NOTHING`).bind(student.id, course.slug, unit, t).run();
   const c = await completeCourseIfDone(env, student, course.slug, 'cert');
   return { passed, score: n, total: TOTAL, courseDone: c.done };
 }

@@ -147,6 +147,73 @@ for (const track of ['mdiv', 'jts']) {
   ok(!got.some((r) => r.track !== 'cert'), `all units offline, then ${track}: no completion above Certificate`, got);
 }
 
+/* ---- saved together, entered twice, entered at once (ChatGPT's review of #902) ---- */
+{
+  const c = await enrol(`Atomic ${tag}`);
+  // the credit cannot be written: the result must not be kept either
+  db(`CREATE TRIGGER offline_break BEFORE INSERT ON unit_progress WHEN NEW.student_id = '${c.code}' BEGIN SELECT RAISE(ABORT, 'test: credit refused'); END`);
+  const broken = await go(`/coord/members/${c.id}/score`, form(good), asCoord());
+  db('DROP TRIGGER offline_break');
+  ok(broken.status >= 500 && rows(c.code).length === 0 && credit(c.code).length === 0, 'if the credit cannot be saved, neither is the result', { status: broken.status, rows: rows(c.code).length });
+  ok(/Passed: 18 of 20/.test((await score(c.id)).t) && credit(c.code).length === 1, 'and the same version can then be entered again');
+  const twice = await Promise.all([score(c.id, { unit: '2' }), score(c.id, { unit: '2' })]);
+  ok(twice.filter((r) => /Passed: 18/.test(r.t)).length === 1 && rows(c.code).filter((r) => r.unit === 2).length === 1, 'the same score sent twice at once is recorded once', twice.map((r) => r.status));
+  const two = await Promise.all(['A', 'B', 'C', 'D'].map((v) => score(c.id, { unit: '3', version: v })));
+  ok(two.filter((r) => /Passed: 18/.test(r.t)).length === 1 && two.filter((r) => /already passed/.test(r.t)).length === 3
+    && rows(c.code).filter((r) => r.unit === 3).length === 1 && credit(c.code).filter((r) => r.unit === 3).length === 1, 'four versions sent at once: one pass, one credit', two.map((r) => r.status));
+  // stopped after the last credit, before the course was recorded
+  db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ${[4, 5, 6, 7, 8, 9, 10, 11, 12].map((u) => `('${c.code}', 'nt', ${u}, '2026-12-26T00:00:00Z', 'offline')`).join(', ')}`);
+  ok(comp(c.code).length === 0 && /already passed/.test((await score(c.id, { unit: '12' })).t) && comp(c.code)[0]?.track === 'cert', 'entering the last score again records a finished course that was left unrecorded', comp(c.code));
+}
+
+/* ---- finished on paper, then a higher program ---- */
+const tests = Object.keys(catalogTests).filter((t) => catalogTests[t].code === 'CTSNT');
+const papersNT = Object.keys(cat.assessments).filter((t) => cat.assessments[t].code === 'CTSNT');
+const oneTest = tests.find((t) => catalogTests[t].kind !== 'reading');
+const otherTests = (code) => db(`INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES ${[...tests, ...papersNT].filter((t) => t !== oneTest).map((t) => `('${code}', '${t}', '2026-12-26T00:00:00Z', 'server')`).join(', ')}`);
+const units = (code, list, source) => db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ${list.map((u) => `('${code}', 'nt', ${u}, '2026-12-26T00:00:00Z', '${source}')`).join(', ')} ON CONFLICT DO NOTHING`);
+const live = (code, list, track) => db(`INSERT INTO attempts (id, student_id, scope, track, lang, shadow, status, started_at, submitted_at, graded_at) VALUES ${list.map((u) =>
+  `('off-${code}-${track}-${u}', '${code}', 'u:CTSNT/${u}', '${track}', 'en', 0, 'passed', '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z', '2026-12-26T00:00:00Z')`).join(', ')}`);
+const move = (code, track) => db(`UPDATE students SET track = '${track}', email = 'off-${code.toLowerCase()}@example.test', email_verified_at = '2026-12-26T00:00:00Z' WHERE id = '${code}'`);
+const ALL = Array.from({ length: 12 }, (_, i) => i + 1);
+async function paperCourse(name) {
+  const c = await enrol(`${name} ${tag}`);
+  units(c.code, ALL.slice(0, 11), 'offline');
+  await score(c.id, { unit: '12' });
+  return c;
+}
+for (const track of ['mdiv', 'jts']) {
+  const c = await paperCourse(`Finished ${track}`);
+  ok(comp(c.code)[0]?.source === 'offline', `finished on paper before moving to ${track}`, comp(c.code));
+  move(c.code, track); otherTests(c.code);
+  ok(await passTest(c.code, oneTest) === 'passed' && JSON.stringify(comp(c.code)) === JSON.stringify([{ track: 'cert', source: 'offline' }]), `then ${track} and every course test: still a Certificate completion`, comp(c.code));
+  const sync = await post('/api/sync', { code: c.code, doneCodes: ['CTSNT'], completionTracks: { CTSNT: track }, progress: ALL.map((u) => ({ course: 'nt', unit: u, completedAt: '2001-01-01T00:00:00Z' })), textbooks: [] });
+  ok(sync.status === 200 && comp(c.code)[0].track === 'cert' && credit(c.code).every((r) => r.source === 'offline'), `a browser claiming ${track} changes neither the level nor the offline mark`, comp(c.code));
+  const award = await post('/api/certificate', { code: c.code, level: 'course', course: 'nt', title: 'Master of Divinity' });
+  const t = db(`SELECT title FROM certificates WHERE student_id = '${c.code}' AND level = 'course'`)[0][0]?.title;
+  ok(award.status === 201 && / — Certificate of Ministry$/.test(t || ''), `on ${track}, its course certificate still says Certificate of Ministry`, { status: award.status, t });
+}
+{
+  const c = await enrol(`Mixed ${tag}`);
+  units(c.code, [1], 'offline'); units(c.code, ALL.slice(1), 'server'); live(c.code, ALL.slice(1), 'mdiv');
+  move(c.code, 'mdiv'); otherTests(c.code);
+  await passTest(c.code, oneTest);
+  ok(comp(c.code)[0]?.track === 'cert', 'eleven units online at M.Div. level and one on paper: not an M.Div. completion', comp(c.code));
+}
+{
+  const c = await paperCourse('Retakes online');
+  move(c.code, 'mdiv'); otherTests(c.code); live(c.code, ALL, 'mdiv');
+  await passTest(c.code, oneTest);
+  ok(JSON.stringify(comp(c.code)) === JSON.stringify([{ track: 'mdiv', source: 'server' }]), 'every unit retaken online at M.Div. level: the course now counts toward the M.Div.', comp(c.code));
+}
+{
+  // The rule of 2 Dec 2026 for every student: a 'jts' completion never replaces an existing row.
+  const c = await paperCourse('Retakes for JTS');
+  move(c.code, 'jts'); otherTests(c.code); live(c.code, ALL, 'jts');
+  await passTest(c.code, oneTest);
+  ok(comp(c.code)[0]?.track === 'cert', 'JTS: an existing Certificate completion is kept, as for an online Certificate student', comp(c.code));
+}
+
 db(`DELETE FROM students WHERE id IN ('${a.code}')`);
 ok(rows(a.code).length === 0, 'deleting a student removes their offline results');
 if (fails.length) { console.error(`offline papers: ${fails.length} of ${checks} checks failed`); for (const f of fails) console.error('  ✗ ' + f); process.exit(1); }
