@@ -42,6 +42,7 @@ a{color:inherit;text-decoration:none}
 .word-header{background:#f6f1e6;border:.5pt solid #cbb98d;padding:2mm 4mm;margin:2mm 0 3mm;break-inside:avoid;break-after:avoid}.word-header .hb,.word-header .gk{font-size:23pt;line-height:1.4}.word-header .tx{font-style:italic;font-size:12pt}.word-header .sn,.word-header .gloss{font-size:10pt;display:inline-block;margin-right:6mm}
 .lead,.subtitle{font-style:italic;margin-bottom:3mm}div+p{margin-top:3mm}
 blockquote,.pull,.quote,.callout,.key,.box,.aside,.scripture,.illustration{border-left:2.5pt solid #b08324;margin:3mm 0;padding:1mm 0 1mm 4mm;break-inside:avoid-page}
+span.scripture,span.quote,span.pull,span.key,span.box,span.aside,span.callout,span.illustration,em.scripture,em.quote{border:0;margin:0;padding:0}
 img,svg.figure{max-width:100%!important;max-height:200mm;height:auto;display:block;margin:3mm auto;break-inside:avoid}
 table{border-collapse:collapse;width:100%;margin:3mm 0;font-size:10pt}td,th{border:.5pt solid #a99;padding:1.4mm 2mm;text-align:left;vertical-align:top}th{background:#f3ece0}tr{break-inside:avoid}
 .cover{height:232mm;display:flex;flex-direction:column;justify-content:center;text-align:center;break-after:page}
@@ -66,7 +67,11 @@ EXAM_HEAD = re.compile(r'^(Unit \d+ (Final )?Exam|Assessment|Part I+ ·|Part I+:
 FURNITURE = re.compile(r'^(Unit \d+ (Final )?Exam(ination)?$|Certificate track: the \d+|Submit|Reset|Catalog$|Back to|Next|Previous|← |→|Your Track$|Track:|'
                        r'(Master of (Theology|Divinity)|Certificate of Ministry|Associate) — |(Certificate|Associate|Assessment|Check My Answers)$|Written Work — |Review — |'
                        r'Required for the Th\.M\. and M\.Div\.|\d+ questions\. Tap|Part I+ · |\(\d+ · |Unit \d+ Examination|Dr\. Ted Rogers · Seminary Director$|'
+                       r'Your Track:?$|Certificate \(MC only\)$|Master of Divinity \(MC \+ SA\)$|Master of Theology \(Th\.M\.\) Track$|↺|'
+                       r'This is the final unit\. Once you pass|'
                        r'Glenda Rogers · Chapala|How We Got the Bible$|The Pentateuch$|Ruth and Esther$|Πεντάτευχος$|ΙΧΘΥΣ$)', re.I)
+# Old Testament Survey's reading room has its own page prefix.
+ROOM = {'CTS': 'CTSOTS'}
 norm = lambda s: re.sub(r'[\W_]+', '', unicodedata.normalize('NFKC', s)).lower()
 
 
@@ -153,6 +158,10 @@ def unit_part(dist, page, n):
     for x in main.find_all('div', recursive=False):
         if text(x).lstrip('📖 ').startswith('Course Readings — Required'):
             x.decompose()
+    # the same pointer, and the video link, when they sit deeper in the page
+    for x in main.find_all(['p', 'div', 'aside', 'section', 'h2', 'h3', 'h4']):
+        if not x.decomposed and len(text(x)) < 1500 and re.match(r'(Course Readings — Required|Certificate and Associate:|Further study video|Open Course Readings)', tidy(text(x))):
+            x.decompose()
     lines = []
     if head:
         for x in head.select(DROP):
@@ -171,7 +180,7 @@ def unit_title(dist, prefix, n):
     for li in s.select('ol.units li'):
         t = text(li)
         if re.match(rf'{n}\.\s', t):
-            return t.split('.', 1)[1].strip()
+            return re.sub(rf'^Unit {n}\s*[-–—:]\s*', '', t.split('.', 1)[1].strip())
     return None
 
 
@@ -335,7 +344,7 @@ def compose(dist, src, code, edition):
         t = unit_title(dist, prefix, n) or h1
         lines = ''.join(f'<p class="small">{H.escape(x)}</p>' for x in [h1] + others if norm(x) not in (norm(t), norm(name)) and re.search('[A-Za-z]{3}', x) and not re.search(r'— Unit \d+$', x))
         body.append(f'<section class="unit newpage" data-unit="{n}"><p class="kicker">UNIT {n}</p><h1 id="{add("u", f"Unit {n}. {t}")}">{H.escape(t)}</h1>{lines}{main}</section>')
-    rs = readings(dist, prefix)
+    rs = readings(dist, ROOM.get(prefix, prefix))
     if rs:
         part('Course readings', 'Five readings written by Chapala Theological Seminary. Part I is assigned; Part II goes deeper and is recommended for master’s students.')
         for i, (t, p1, p2, b1, b2) in enumerate(rs, 1):
@@ -349,7 +358,7 @@ def compose(dist, src, code, edition):
     for t, sub, cred, b in textbook(dist, src, code):
         part('Textbook', t)
         body.append(f'<section class="newpage textbook"><h1 id="{add("u", t)}">{H.escape(t)}</h1><p><em>{H.escape(sub)}</em></p><p class="small">{H.escape(cred)}</p>{b}</section>')
-    sh = shelf(dist, prefix)
+    sh = shelf(dist, ROOM.get(prefix, prefix))
     if sh:
         body.append(f'<section class="newpage"><h1 id="{add("p", "For further study")}">For further study</h1><p>Public-domain works, optional. The addresses open the full books online.</p>{"".join(sh)}</section>')
 
