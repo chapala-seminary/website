@@ -193,6 +193,33 @@ for (const track of ['mdiv', 'jts']) {
   const t = db(`SELECT title FROM certificates WHERE student_id = '${c.code}' AND level = 'course'`)[0][0]?.title;
   ok(award.status === 201 && / — Certificate of Ministry$/.test(t || ''), `on ${track}, its course certificate still says Certificate of Ministry`, { status: award.status, t });
 }
+// Recording the finished course was cut short, then the student moved and asked for the certificate first
+// (ChatGPT's second review of #902). No grading and no coordinator repairs the record before the request.
+for (const track of ['assoc', 'mdiv', 'jts']) {
+  for (const withTests of [true, false]) {
+    const c = await enrol(`Cut short ${track} ${withTests} ${tag}`);
+    units(c.code, ALL, 'offline');
+    move(c.code, track); if (withTests) { otherTests(c.code); db(`INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES ('${c.code}', '${oneTest}', '2026-12-26T00:00:00Z', 'server')`); }
+    const before = comp(c.code).length;
+    const award = await post('/api/certificate', { code: c.code, level: 'course', course: 'nt' });
+    const t = db(`SELECT title FROM certificates WHERE student_id = '${c.code}' AND level = 'course'`)[0][0]?.title;
+    ok(before === 0 && award.status === 201 && / — Certificate of Ministry$/.test(t || '') && JSON.stringify(comp(c.code)) === JSON.stringify([{ track: 'cert', source: 'offline' }]),
+      `course unrecorded, now ${track}${withTests ? ' with every test passed' : ''}: the certificate says Certificate of Ministry`, { status: award.status, t, comp: comp(c.code) });
+  }
+}
+{
+  const c = await enrol(`Cut short part ${tag}`);
+  units(c.code, ALL.slice(0, 11), 'offline'); move(c.code, 'cert');
+  const award = await post('/api/certificate', { code: c.code, level: 'course', course: 'nt' });
+  ok(award.status === 409 && comp(c.code).length === 0, 'eleven of twelve units on paper: no certificate and no completion', { status: award.status, comp: comp(c.code) });
+}
+{
+  const c = await enrol(`Cut short retaken ${tag}`);
+  units(c.code, ALL, 'offline'); live(c.code, ALL, 'mdiv'); move(c.code, 'mdiv'); otherTests(c.code);
+  db(`INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES ('${c.code}', '${oneTest}', '2026-12-26T00:00:00Z', 'server')`);
+  const award = await post('/api/certificate', { code: c.code, level: 'course', course: 'nt' });
+  ok(award.status === 201 && comp(c.code)[0]?.track === 'mdiv', 'unrecorded, but every unit retaken online at M.Div. level: an M.Div. course certificate', { status: award.status, comp: comp(c.code) });
+}
 {
   const c = await enrol(`Mixed ${tag}`);
   units(c.code, [1], 'offline'); units(c.code, ALL.slice(1), 'server'); live(c.code, ALL.slice(1), 'mdiv');
