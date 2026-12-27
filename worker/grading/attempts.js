@@ -218,12 +218,18 @@ export async function legacyUnitCredit(env, studentId, scope) {
 export async function bankedFor(env, studentId, scope, attemptId) {
   // An oral draws new questions and banks nothing: a retake is a new oral.
   if (/^o[rd]:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
-  const prior = (await env.DB.prepare(
+  let prior = (await env.DB.prepare(
     `SELECT id, status, track, mc_right, mc_total FROM attempts
      WHERE student_id = ? AND scope = ? AND shadow = 0 AND rowid < COALESCE((SELECT rowid FROM attempts WHERE id = ?), 9223372036854775807)
      ORDER BY rowid DESC`).bind(studentId, scope, attemptId || '').all()).results ?? [];
   const current = attemptId ? await env.DB.prepare('SELECT track FROM attempts WHERE id = ?').bind(attemptId).first() : null;
   const want = current ? (RANK[studentLevel(current.track)] ?? 0) : 0;
+  /* On the JTS track nothing is carried over from another track, not multiple
+     choice, not fill-ins, not a unit credited before live grading: the whole
+     exam is taken at JTS level (Dr. Cook, 27 Dec 2026). A JTS student's own
+     earlier JTS attempts at the unit still bank, as on every track. */
+  const jts = !!current && studentLevel(current.track) === 'jts';
+  if (jts) prior = prior.filter((a) => studentLevel(a.track) === 'jts');
   const ids = [];
   let mc = false, passedBefore = false;
   for (const a of prior) {
@@ -251,7 +257,7 @@ export async function bankedFor(env, studentId, scope, attemptId) {
      2026): work done at Certificate level keeps its credit, and master's credit
      asks only the master's-level work still missing. So an attempt above the
      Certificate level on such a unit keeps its multiple choice too. */
-  if (!mc && !passedBefore && want > RANK.cert) mc = await legacyUnitCredit(env, studentId, scope);
+  if (!mc && !passedBefore && want > RANK.cert && !jts) mc = await legacyUnitCredit(env, studentId, scope);
   if (!ids.length) return { mc, sa: [], saText: {}, fill: [], fillText: {} };
   const sa = (await env.DB.prepare(
     `SELECT qid, answer_text FROM answer_grades WHERE kind = 'sa' AND verdict = 'met' AND attempt_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`)
@@ -345,10 +351,13 @@ async function earnedLevel(env, student, code, level, held, evidence) {
   const want = studentLevel(level);
   if (RANK[want] === 0) return want;
   const prior = held.find((r) => r.code === code);
-  const { units, best } = await evidence;          // best: unit -> highest live rank passed; units: unit -> source
+  const { units, best, jts } = await evidence;     // best: unit -> highest live rank passed; units: unit -> source; jts: units passed live on the JTS track
   const upgrade = !!prior;
   const ok = (rank) => [...units.keys()].every((u) => (best.get(u) ?? -1) >= rank || (!upgrade && units.get(u) !== 'server' && units.get(u) !== 'offline'));
-  if (ok(RANK[want])) return want;
+  // JTS credit beside a completion already held: every unit passed again on the
+  // JTS track itself. A Th.M. or M.Div. pass is not that retake (27 Dec 2026).
+  const retaken = !(want === 'jts' && upgrade) || [...units.keys()].every((u) => jts.has(u));
+  if (retaken && ok(RANK[want])) return want;
   if (want !== 'assoc' && ok(RANK.assoc)) return 'assoc';
   return prior ? null : 'cert';
 }
@@ -370,14 +379,15 @@ async function unitEvidence(env, studentId, course, prefix, unitOf, meta, curren
   // The attempt being credited now is marked passed only after its credit is
   // written (creditPass), so it is counted here as the pass it is.
   if (current && current.scope >= prefix && current.scope < upper(prefix)) rows.push(current);
-  const best = new Map();
+  const best = new Map(), jts = new Set();
   for (const r of rows) {
     const u = unitOf(r.scope, r.data_json);
     if (u == null || Number.isNaN(u)) continue;
     const rank = RANK[studentLevel(r.track)] ?? 0;
+    if (studentLevel(r.track) === 'jts') jts.add(u);
     if (rank > (best.get(u) ?? -1)) best.set(u, rank);
   }
-  return { units, best };
+  return { units, best, jts };
 }
 
 /** The same check for a single-page course: every one of its units passed (unit_progress

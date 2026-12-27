@@ -93,6 +93,7 @@ test('JTS: a course held below the master\'s standard opens again; one held for 
   assert.equal(LG.covers({ code: 'CTSST', track: 'jts', lists: lists(), record: { CTSST: 'assoc' } }), false);
   assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists({ done: ['CTSST'] }) }), false);
   assert.equal(LG.covers({ stored: 'jts', code: 'CTSST', track: 'jts', lists: lists({ done: ['CTSST'] }) }), true);
+  assert.equal(LG.covers({ stored: 'thm', code: 'CTSST', track: 'jts', lists: lists({ done: ['CTSST'] }) }), false, 'a Th.M. or M.Div. unit pass is not the JTS retake');
   assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists(), record: { CTSST: 'jts' } }), true);
   assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists(), record: { CTSST: 'mdiv' } }), true);
 });

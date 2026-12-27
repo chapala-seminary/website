@@ -336,7 +336,7 @@
       state.unitLevels.forEach(function (u) {
         if (!u || !/^[A-Za-z0-9]{1,40}$/.test(String(u.course)) || !(Number(u.unit) > 0) || !(u.track in UR)) return;
         var k = 'cts_' + u.course + '_u' + Number(u.unit) + '_level', cur = get(k);
-        if (!(cur in UR) || UR[cur] < UR[u.track]) set(k, u.track);
+        if (!(cur in UR) || UR[cur] < UR[u.track] || (u.track === 'jts' && cur !== 'jts')) set(k, u.track);
       });
     }
     (state.completions || []).forEach(function (c) {

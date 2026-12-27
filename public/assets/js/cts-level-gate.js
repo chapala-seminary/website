@@ -32,7 +32,8 @@
  * The JTS Transfer Associate ('jts', 2 Dec 2026) ranks with the master's levels:
  * it is held to the same standard. A course held at the Certificate or Associate
  * level can be passed again in full on the JTS track and then counts for both
- * (Dr. Cook, 27 Dec 2026; worker/grading/attempts.js), so its units open again.
+ * (Dr. Cook, 27 Dec 2026; worker/grading/attempts.js), so its units open again,
+ * each until it is passed on the JTS track itself: a Th.M. or M.Div. pass is not enough.
  * A course held at a master's level is not sent back: it cannot count for JTS too.
  */
 (function (root) {
@@ -94,6 +95,7 @@
     var now = currentLevel(o.track, o.goal);
     var held = recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
     if (now === "jts" && held && RANK[held] >= RANK.jts) return true;   // held for JTS already, or at a master's level
+    if (now === "jts" && held) return norm(o.stored) === "jts";         // held below that: each unit again, on the JTS track
     var at = norm(o.stored) || held;
     if (!at) return true;                       // unknown: honoured, as before
     return RANK[at] >= RANK[now];

@@ -197,7 +197,8 @@ function unitLevelsOf(rows) {
     const rank = UNIT_RANK[level];
     if (!course || !rank) continue;
     const key = `${course}/${m[2]}`;
-    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
+    // a JTS pass is named over a Th.M. or M.Div. one: only it counts toward JTS credit beside a held course (27 Dec 2026)
+    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank || (level === 'jts' && UNIT_RANK[best.get(key).track] === rank)) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
   }
   return [...best.values()];
 }
