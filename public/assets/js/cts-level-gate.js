@@ -95,7 +95,7 @@
     var now = currentLevel(o.track, o.goal);
     var held = recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
     if (now === "jts" && held && RANK[held] >= RANK.jts) return true;   // held for JTS already, or at a master's level
-    if (now === "jts" && held) return norm(o.stored) === "jts";         // held below that: each unit again, on the JTS track
+    if (now === "jts") return norm(o.stored) === "jts";                 // otherwise each unit on the JTS track itself
     var at = norm(o.stored) || held;
     if (!at) return true;                       // unknown: honoured, as before
     return RANK[at] >= RANK[now];

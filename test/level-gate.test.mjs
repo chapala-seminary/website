@@ -101,7 +101,7 @@ test('JTS: a course held below the master\'s standard opens again; one held for 
 test('JTS: a unit passed below the master\'s standard, in a course not yet held, opens again', () => {
   assert.equal(LG.covers({ stored: 'cert', code: 'CTSST', track: 'jts', lists: lists() }), false);
   assert.equal(LG.covers({ stored: 'assoc', code: 'CTSST', track: 'jts', lists: lists() }), false);
-  assert.equal(LG.covers({ stored: 'thm', code: 'CTSST', track: 'jts', lists: lists() }), true);
+  assert.equal(LG.covers({ stored: 'thm', code: 'CTSST', track: 'jts', lists: lists() }), false, 'no other level counts toward JTS');
 });
 
 test('JTS work covers the master\'s tracks (same standard)', () => {

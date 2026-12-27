@@ -75,16 +75,21 @@ UPDATE students SET
 WHERE merged_into IS NULL AND EXISTS (SELECT 1 FROM students m WHERE m.merged_into = students.id);
 
 -- 3. Move: copy each merged record's rows to the one that stays, then remove them.
-INSERT INTO unit_progress (student_id, course, unit, completed_at)
-  SELECT m.merged_into, u.course, u.unit, u.completed_at
+-- How each credit was earned goes with it: 'offline' is a paper exam (Certificate
+-- work only) and 'legacy' a browser's report; neither may turn into the other.
+INSERT INTO unit_progress (student_id, course, unit, completed_at, source)
+  SELECT m.merged_into, u.course, u.unit, u.completed_at, u.source
   FROM unit_progress u JOIN students m ON m.id = u.student_id WHERE m.merged_into IS NOT NULL
-  ON CONFLICT(student_id, course, unit) DO UPDATE SET completed_at = MIN(completed_at, excluded.completed_at);
+  ON CONFLICT(student_id, course, unit) DO UPDATE SET completed_at = MIN(completed_at, excluded.completed_at),
+    source = CASE WHEN 'server' IN (unit_progress.source, excluded.source) THEN 'server'
+      WHEN 'legacy' IN (unit_progress.source, excluded.source) THEN 'legacy' ELSE unit_progress.source END;
 DELETE FROM unit_progress WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
-INSERT INTO textbook_results (student_id, textbook, passed_at)
-  SELECT m.merged_into, t.textbook, t.passed_at
+INSERT INTO textbook_results (student_id, textbook, passed_at, source)
+  SELECT m.merged_into, t.textbook, t.passed_at, t.source
   FROM textbook_results t JOIN students m ON m.id = t.student_id WHERE m.merged_into IS NOT NULL
-  ON CONFLICT(student_id, textbook) DO UPDATE SET passed_at = MIN(passed_at, excluded.passed_at);
+  ON CONFLICT(student_id, textbook) DO UPDATE SET passed_at = MIN(passed_at, excluded.passed_at),
+    source = CASE WHEN 'server' IN (textbook_results.source, excluded.source) THEN 'server' ELSE textbook_results.source END;
 DELETE FROM textbook_results WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
 INSERT INTO honors_readings (student_id, course, data, recorded_at)

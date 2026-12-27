@@ -572,9 +572,10 @@ export async function courseAward(env, student, name) {
   /* Units graded on paper but no completion: recording the course was cut short
      (worker/offline-papers.js). Record it now, at the level the work was done at,
      never at the student's present track: paper exams are Certificate work
-     (Dr. Cook, 26 Dec 2026). */
-  if (!completion && c.units && await env.DB.prepare(
-    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first()) {
+     (Dr. Cook, 26 Dec 2026). The same for any JTS student: a certificate names
+     JTS only when the record holds the course for JTS (27 Dec 2026). */
+  if (!completion && c.units && (own === 'jts' || await env.DB.prepare(
+    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first())) {
     const r = await completeCourseIfDone(env, student, c.slug, own);
     if (!r.done) await completeCourseIfDone(env, student, c.slug, 'cert');
     done = await readDone(); completion = held(done);
@@ -586,6 +587,7 @@ export async function courseAward(env, student, name) {
       'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
     const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
     if (why) return { why };
+    if (!completion && own === 'jts') return { why: 'course completion not recorded: ' + c.code };
   } else {
     // A single-page course keeps no units; its completion code is the record.
     if (!completion) return { why: 'course completion not recorded: ' + c.code };
