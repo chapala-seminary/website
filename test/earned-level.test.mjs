@@ -101,6 +101,34 @@ const submit = (code, a) => post(`/api/attempt/${a.attemptId}/submit`, { code })
   db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${f}', 'CTSCULTS', 'cert', '2026-09-01T00:00:00Z', 'server')`);
   await passTextbook(f);
   eq(levelOf(f), 'cert', 'JTS: an existing Certificate completion stays Certificate (never changed to jts)');
+  /* 6a-6g. ...and, with every unit and required test passed online on the JTS track,
+     the course counts for both (Dr. Cook, 27 Dec 2026). */
+  const jtsAt = (id) => db(`SELECT jts_at FROM course_completions WHERE student_id = '${id}' AND code = 'CTSCULTS'`)[0][0]?.jts_at ?? null;
+  const hold = (id, lv) => db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${id}', 'CTSCULTS', '${lv}', '2026-09-01T00:00:00Z', 'server')`);
+  eq(!!jtsAt(f), true, 'JTS: the same course also holds JTS credit');
+  {
+    const st = (await post('/api/sync', { code: f, doneCodes: [], progress: [] })).body;
+    eq(JSON.stringify((st?.completions || []).filter((x) => x.code === 'CTSCULTS').map((x) => [x.track, x.jts])), '[["cert",true]]', 'JTS: the record tells the browser the course counts for both');
+    // later master's work never adds a third use of the same course
+    db(`UPDATE students SET track = 'mdiv' WHERE id = '${f}'`); liveUnits(f, 'mdiv');
+    db(`DELETE FROM textbook_results WHERE student_id = '${f}'`); await passTextbook(f);
+    eq(levelOf(f), 'cert', 'JTS: a course with JTS credit does not rise to a master\'s level');
+  }
+  const f2 = await student('jts'); liveUnits(f2, 'jts'); hold(f2, 'assoc'); await passTextbook(f2);
+  eq(levelOf(f2) + ' ' + !!jtsAt(f2), 'assoc true', 'JTS: an Associate completion is kept and gains JTS credit');
+  for (const lv of ['thm', 'mdiv']) {
+    const m = await student('jts'); liveUnits(m, 'jts'); hold(m, lv); await passTextbook(m);
+    eq(levelOf(m) + ' ' + !!jtsAt(m), lv + ' false', `JTS: a ${lv} completion never gains JTS credit (no course counts toward two of these degrees)`);
+  }
+  for (const lv of ['cert', 'assoc']) {
+    const w = await student('jts'); liveUnits(w, lv); hold(w, 'cert'); await passTextbook(w);
+    eq(!!jtsAt(w), false, `JTS: units passed only at the ${lv} level give no JTS credit, even with the course's test`);
+  }
+  {
+    const p1 = await student('jts'); liveUnits(p1, 'jts'); hold(p1, 'cert');
+    db(`DELETE FROM attempts WHERE student_id = '${p1}' AND scope LIKE 'u:%/1'`); await passTextbook(p1);
+    eq(!!jtsAt(p1), false, 'JTS: one unit not passed again on the JTS track: no JTS credit');
+  }
 
   // 7. An existing completion with no level stays without one
   const g = await student('jts');

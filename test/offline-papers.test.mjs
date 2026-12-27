@@ -187,6 +187,7 @@ for (const track of ['mdiv', 'jts']) {
   ok(comp(c.code)[0]?.source === 'offline', `finished on paper before moving to ${track}`, comp(c.code));
   move(c.code, track); otherTests(c.code);
   ok(await passTest(c.code, oneTest) === 'passed' && JSON.stringify(comp(c.code)) === JSON.stringify([{ track: 'cert', source: 'offline' }]), `then ${track} and every course test: still a Certificate completion`, comp(c.code));
+  ok(!db(`SELECT jts_at FROM course_completions WHERE student_id = '${c.code}'`)[0][0]?.jts_at, `then ${track} and every course test: paper units give no JTS credit`);
   const sync = await post('/api/sync', { code: c.code, doneCodes: ['CTSNT'], completionTracks: { CTSNT: track }, progress: ALL.map((u) => ({ course: 'nt', unit: u, completedAt: '2001-01-01T00:00:00Z' })), textbooks: [] });
   ok(sync.status === 200 && comp(c.code)[0].track === 'cert' && credit(c.code).every((r) => r.source === 'offline'), `a browser claiming ${track} changes neither the level nor the offline mark`, comp(c.code));
   const award = await post('/api/certificate', { code: c.code, level: 'course', course: 'nt', title: 'Master of Divinity' });
@@ -234,11 +235,12 @@ for (const track of ['assoc', 'mdiv', 'jts']) {
   ok(JSON.stringify(comp(c.code)) === JSON.stringify([{ track: 'mdiv', source: 'server' }]), 'every unit retaken online at M.Div. level: the course now counts toward the M.Div.', comp(c.code));
 }
 {
-  // The rule of 2 Dec 2026 for every student: a 'jts' completion never replaces an existing row.
+  // A 'jts' completion never replaces an existing row (2 Dec 2026); the course counts for both (27 Dec 2026).
   const c = await paperCourse('Retakes for JTS');
   move(c.code, 'jts'); otherTests(c.code); live(c.code, ALL, 'jts');
   await passTest(c.code, oneTest);
-  ok(comp(c.code)[0]?.track === 'cert', 'JTS: an existing Certificate completion is kept, as for an online Certificate student', comp(c.code));
+  const jts = db(`SELECT jts_at FROM course_completions WHERE student_id = '${c.code}'`)[0][0]?.jts_at;
+  ok(comp(c.code)[0]?.track === 'cert' && comp(c.code)[0]?.source === 'offline' && !!jts, 'JTS: the paper Certificate completion is kept, and the course retaken online in full also counts for JTS', { comp: comp(c.code), jts });
 }
 
 db(`DELETE FROM students WHERE id IN ('${a.code}')`);

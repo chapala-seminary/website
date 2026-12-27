@@ -321,8 +321,11 @@
     // trusts it over the browser's own lists, which only ever grow.
     if (Array.isArray(state.completions)) {
       var recordLevels = {};
-      state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = String(c.track).toLowerCase(); });
+      state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = c.jts ? 'jts' : String(c.track).toLowerCase(); });
       set('cts_record_levels', JSON.stringify(recordLevels));
+      // Courses the record counts both for the Certificate or Associate and for JTS
+      // (27 Dec 2026): the degree pages count them for both (cts-degrees.js).
+      set('cts_jts_also', JSON.stringify(state.completions.filter(function (c) { return c && c.jts; }).map(function (c) { return c.code; })));
     }
     // The level each unit was passed at live (#298), kept where the unit page
     // looks for it (cts-engine.js, cts_<course>_u<N>_level). Only raised: a
@@ -340,6 +343,7 @@
       if (!c || !c.code) return;
       var lists = { mdiv: 'cts_mdiv_done_codes', thm: 'cts_thm_done_codes', assoc: 'cts_assoc_done_codes', jts: 'cts_jts_done_codes' };
       if (lists[c.track] && addTo(lists[c.track], c.code)) credit.push(c.track + ':' + c.code);
+      if (c.jts && addTo(lists.jts, c.code)) credit.push('jts:' + c.code);
       if (c.name) addTo('cts_degree_courses', c.name);
     });
 

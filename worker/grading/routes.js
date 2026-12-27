@@ -22,7 +22,7 @@ import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS
 import { wordCount } from './text.js';
 import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped, isExempt, followupRoute, followupAnswerRoute, isOralScope, watchStatus } from './oral.js';
 import { degreeDraw } from './attempts.js';
-import { degreeShortfall, onlyTrack } from '../awards.js';
+import { degreeShortfall, onlyTrack, withJts } from '../awards.js';
 import { jtsOpen } from '../jts-gate.js';
 import catalog from '../catalog.json';
 import { loadThmStudyPlan } from '../study-plans.js';
@@ -110,7 +110,7 @@ async function startAttempt(request, env, h) {
     return h.json({ error: 'this course is for students on the JTS Transfer Associate track', track: trackOf(student) }, 403);
   // The degree oral opens once the degree's courses are on the record.
   if (scope.type === 'od') {
-    const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+    const done = withJts((await env.DB.prepare('SELECT code, track, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
     const plan = scope.degree === 'thm' ? await loadThmStudyPlan(env, student.id) : null;
     const why = degreeShortfall(scope.degree, done, trackOf(student), plan?.substitutions);
     if (why) return h.json({ error: "finish the degree's courses first", shortfall: why }, 409);

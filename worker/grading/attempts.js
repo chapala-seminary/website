@@ -7,7 +7,7 @@
  * course_completions, all source = 'server') is written only by settle().
  */
 import catalog from '../catalog.json';
-import { courseShortfall, textbookShortfall, resolveCourse, studentLevel } from '../awards.js';
+import { courseShortfall, textbookShortfall, resolveCourse, studentLevel, withJts } from '../awards.js';
 import { testContext } from '../test-context.js';
 import { notifyBatch } from '../notify.js';
 import { exactFill, normAnswer, wordCount, copiedOnly } from './text.js';
@@ -146,7 +146,7 @@ export function drawFor(scope, attemptId) {
    level, one per course. A watched student (worker/grading/oral.js) gets more
    questions, from the courses finished fastest. */
 export async function degreeDraw(env, studentId, attemptId, watched) {
-  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv', 'jts')").bind(studentId).all()).results ?? [];
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track IN ('thm', 'mdiv', 'jts') OR jts_at IS NOT NULL)").bind(studentId).all()).results ?? [];
   const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
   const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
   let pick = courses;
@@ -313,7 +313,7 @@ export async function completeCourseIfDone(env, student, code, level, current) {
   const credit = (await env.DB.prepare('SELECT unit, source FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, c.slug).all()).results ?? [];
   const units = credit.map((r) => r.unit);
   const tbs = ((await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(student.id).all()).results ?? []).map((r) => r.textbook);
-  const held = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   if (courseShortfall(c.slug, units, level, tbs, testContext(env, held))) {
     return { done: held.some((r) => r.code === c.code), newly: false };
   }
@@ -385,7 +385,7 @@ async function unitEvidence(env, studentId, course, prefix, unitOf, meta, curren
 export async function completeSingleIfDone(env, student, code, level, current) {
   const s = SINGLES[code];
   const units = ((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, s.course).all()).results ?? []).map((r) => r.unit);
-  const held = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   const have = new Set(units.map(Number));
   if (s.units.some((u) => !have.has(u))) return { done: held.some((r) => r.code === code), newly: false };
   const tbs = ((await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(student.id).all()).results ?? []).map((r) => r.textbook);
@@ -397,15 +397,24 @@ export async function completeSingleIfDone(env, student, code, level, current) {
 }
 
 export async function writeCompletion(env, student, code, level, held, source = 'server') {
-  held = held || (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results || [];
+  held = held || withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   const had = held.some((r) => r.code === code);
-  // A completion's level only rises (the same rule as /api/sync). 'jts' is
-  // written only for a course the record does not hold: it never replaces an
-  // existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec 2026).
+  // A completion's level only rises (the same rule as /api/sync). 'jts' never
+  // replaces an existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec
+  // 2026). Beside a Certificate or Associate completion it is recorded as
+  // jts_at, so the course counts for both (27 Dec 2026); never beside a
+  // master's one, and a course with JTS credit does not rise to a master's:
+  // no course counts toward two of these degrees.
+  if (level === 'jts' && had) {
+    await env.DB.prepare(
+      `UPDATE course_completions SET jts_at = ? WHERE student_id = ? AND code = ? AND jts_at IS NULL AND track IN ('cert', 'assoc')`)
+      .bind(nowIso(), student.id, code).run();
+    return { done: true, newly: false };
+  }
   await env.DB.prepare(
     `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = excluded.source
-     WHERE excluded.track IS NOT 'jts' AND (
+     WHERE excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
            (course_completions.track IS NULL AND excluded.track IS NOT NULL)
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
         OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)

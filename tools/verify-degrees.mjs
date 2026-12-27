@@ -226,6 +226,16 @@ for (const [label, list, want] of JTS_CASES) {
   await ctx.close();
 }
 
+/* A course the record counts for both (cts_jts_also, 27 Dec 2026) counts toward each. */
+{
+  const codes = [...f7, ...electives.slice(0, 5)];
+  const { ctx, p } = await open(PAGE.certificate, { ...seedFor(at(codes, 'cert'), 'jts'), cts_jts_done_codes: JSON.stringify(codes) });
+  // set here, not in the seed: the page's own sync rewrites this list from the record
+  const st = await p.evaluate((both) => { localStorage.setItem('cts_jts_also', JSON.stringify(both)); return [window.CTSDegrees.status('certificate'), window.CTSDegrees.status('jts')]; }, codes);
+  ok(st[0]?.earned && st[1]?.count === codes.filter((c) => JTS_REQUIRED.includes(c)).length, 'courses the record counts for both count toward the Certificate and toward JTS in the browser', JSON.stringify(st.map((x) => x && x.count)));
+  await ctx.close();
+}
+
 /* ---- the one-time Associate step ------------------------------------------- */
 {
   const codes = pick(25, f7);
