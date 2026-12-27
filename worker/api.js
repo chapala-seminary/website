@@ -35,7 +35,7 @@ import { DEGREES_WITH_ORAL, degreeOralSlug, watchStatus } from './grading/oral.j
 import { isLive, legacySyncOpen, legacyCohortMember } from './grading/mode.js';
 import { completeCourseIfDone, completeSingleIfDone, loadStudent } from './grading/attempts.js';
 import { SINGLES } from './grading/singles.js';
-import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES, onlyTrack } from './awards.js';
+import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES, onlyTrack, withJts } from './awards.js';
 import catalog from './catalog.json';
 import { emailConfigured, emailLogOnly, sendEmail, verificationEmail, certificateEmail, codeEmail } from './email.js';
 import { sendWelcome } from './outreach.js';
@@ -138,7 +138,7 @@ async function loadState(env, id) {
   if (!student) return null;
   const [progress, completions, certs, textbooks, honors, unitPasses] = await Promise.all([
     env.DB.prepare('SELECT course, unit, completed_at FROM unit_progress WHERE student_id = ? ORDER BY course, unit').bind(id).all(),
-    env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
+    env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
     env.DB.prepare('SELECT verify_code, level, course, title, issued_at, revoked_at FROM certificates WHERE student_id = ? ORDER BY issued_at').bind(id).all(),
     env.DB.prepare('SELECT textbook, passed_at FROM textbook_results WHERE student_id = ? ORDER BY textbook').bind(id).all(),
     // before migration 0020 is applied there is no table: no honors, not a failed load
@@ -152,10 +152,12 @@ async function loadState(env, id) {
   // same rules that issue them, for the privacy page and the tracker.
   const done = (completions.results ?? []).map(r => ({
     code: r.code, track: r.track ?? null, name: catalog.completions[r.code]?.name ?? null, completed_at: r.completed_at,
+    ...(r.jts_at ? { jts: true } : {}),       // also passed in full on the JTS track (migration 0025)
   }));
+  const counted = withJts(completions.results ?? []);
   const thmStudyPlan = await loadThmStudyPlan(env, id);
   const degrees = {};
-  for (const level of Object.keys(DEGREES)) degrees[level] = degreeShortfall(level, done, studentLevel(student.track, student.goal), thmStudyPlan?.substitutions) === null;
+  for (const level of Object.keys(DEGREES)) degrees[level] = degreeShortfall(level, counted, studentLevel(student.track, student.goal), thmStudyPlan?.substitutions) === null;
   return {
     student,
     thmStudyPlan,
@@ -175,7 +177,7 @@ async function loadState(env, id) {
     // completion of the course it held before the test was activated
     // (worker/awards.js exemptBefore). The browser keeps them so its pages say
     // what the record says (cts-sync.js). Never a pass: passes are above.
-    exemptions: exemptionsFor(done, testContext(env, done)),
+    exemptions: exemptionsFor(counted, testContext(env, counted)),
     // The highest level each unit was passed at live, Associate and above
     // (#298): a new device, or one from before the pages stored it, would
     // otherwise take the course's level for every unit and reopen units the
@@ -195,7 +197,8 @@ function unitLevelsOf(rows) {
     const rank = UNIT_RANK[level];
     if (!course || !rank) continue;
     const key = `${course}/${m[2]}`;
-    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
+    // a JTS pass is named over a Th.M. or M.Div. one: only it counts toward JTS credit beside a held course (27 Dec 2026)
+    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank || (level === 'jts' && UNIT_RANK[best.get(key).track] === rank)) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
   }
   return [...best.values()];
 }
@@ -457,7 +460,9 @@ async function sync(request, env) {
   // work). A stale device reporting a lower level changes nothing.
   // A JTS completion is a different track, not a higher level (Dr. Cook,
   // 2 Dec 2026): 'jts' is written only for a course the record does not hold,
-  // never over an existing row, and a 'jts' row is never changed.
+  // never over an existing row, and a 'jts' row is never changed. JTS credit beside
+  // a Certificate or Associate row (jts_at, 27 Dec 2026) comes only from exams
+  // graded here (worker/grading/attempts.js), never from a browser's report.
   // An old device's track is not the student's (#298): only a chosen change counts.
   const trackNow = (s && typeof s === 'object' && s.trackChange === true && String(s.track || '').toLowerCase()) || exists.track;
   let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow, jtsOpen(env)) : [];
@@ -474,7 +479,7 @@ async function sync(request, env) {
   {
     const passed = new Set(textbookRowsNow.map(([, slug]) => slug));
     for (const r of (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? []) passed.add(r.textbook);
-    const recorded = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
+    const recorded = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(id).all()).results);
     const ctx = testContext(env, recorded);
     completions = completions.filter(([, code, track]) => !textbookShortfall(code, track, [...passed], ctx));
   }
@@ -494,7 +499,7 @@ async function sync(request, env) {
          WHEN course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv') THEN excluded.track
          WHEN course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv') THEN excluded.track
          ELSE course_completions.track END
-       WHERE excluded.track IS NOT 'jts' AND (
+       WHERE excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
              (course_completions.track IS NULL AND excluded.track IS NOT NULL)
           OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
           OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`).bind(...row));
@@ -561,25 +566,28 @@ export async function courseAward(env, student, name) {
   // One stored name per course, so "ots" and "CTSOTS" are the same award.
   const course = c.slug || c.code;
   const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
-  const readDone = async () => (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
+  const readDone = async () => withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(id).all()).results);
   const held = (list) => list.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
   let done = await readDone(), completion = held(done);
   /* Units graded on paper but no completion: recording the course was cut short
      (worker/offline-papers.js). Record it now, at the level the work was done at,
      never at the student's present track: paper exams are Certificate work
-     (Dr. Cook, 26 Dec 2026). */
-  if (!completion && c.units && await env.DB.prepare(
-    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first()) {
+     (Dr. Cook, 26 Dec 2026). The same for any JTS student: a certificate names
+     JTS only when the record holds the course for JTS (27 Dec 2026). */
+  if (!completion && c.units && (own === 'jts' || await env.DB.prepare(
+    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first())) {
     const r = await completeCourseIfDone(env, student, c.slug, own);
     if (!r.done) await completeCourseIfDone(env, student, c.slug, 'cert');
     done = await readDone(); completion = held(done);
   }
   if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
+  if (completion?.jts_at && own === 'jts') awardLevel = 'jts';     // earned at both levels: a JTS student's names JTS
   if (c.units) {
     const rows = await env.DB.prepare(
       'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
     const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
     if (why) return { why };
+    if (!completion && own === 'jts') return { why: 'course completion not recorded: ' + c.code };
   } else {
     // A single-page course keeps no units; its completion code is the record.
     if (!completion) return { why: 'course completion not recorded: ' + c.code };
@@ -668,9 +676,9 @@ async function issueCertificate(request, env) {
     ({ course, awardLevel } = r);
   } else {
     const rows = await env.DB.prepare(
-      'SELECT code, track FROM course_completions WHERE student_id = ?').bind(id).all();
+      'SELECT code, track, jts_at FROM course_completions WHERE student_id = ?').bind(id).all();
     const plan = level === 'thm' ? await loadThmStudyPlan(env, id) : null;
-    const why = degreeShortfall(level, rows.results ?? [], own, plan?.substitutions);
+    const why = degreeShortfall(level, withJts(rows.results), own, plan?.substitutions);
     if (why) return fail(409, why);
     // The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates). It applies when the degree is
     // awarded, whenever the courses were finished; a watched student's diploma also waits for staff

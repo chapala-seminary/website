@@ -202,7 +202,7 @@ export async function gradeRow(env, row, { deadline } = {}) {
 async function creditPaper(env, student, def, slug) {
   await env.DB.prepare(
     `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
-     ON CONFLICT(student_id, textbook) DO NOTHING`).bind(student.id, slug, nowIso()).run();
+     ON CONFLICT(student_id, textbook) DO UPDATE SET source = 'server' WHERE textbook_results.source = 'legacy'`).bind(student.id, slug, nowIso()).run();
   try { await completeCourseIfDone(env, student, def.code, trackOf(student)); }
   catch (e) { console.error('paper course check failed', e && e.message); }
 }

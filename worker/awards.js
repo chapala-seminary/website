@@ -24,7 +24,9 @@
  * track of its own, done to the full master's standard (written answers,
  * readings and textbook tests, the ministry paper, the master's pace). Its
  * completions are stored at level 'jts' and count toward nothing else, and no
- * other level counts toward it: 23 required courses (JTS_REQUIRED), fixed by
+ * other level counts toward it. A Certificate or Associate course later passed
+ * again online in full on the JTS track counts for both (Dr. Cook, 27 Dec 2026):
+ * its row keeps its level and carries jts_at (withJts below): 23 required courses (JTS_REQUIRED), fixed by
  * CTS on 9 Dec 2026. The elective pool (JTS_ELECTIVE_POOL) is kept for a later
  * change but is empty, and JTS_ELECTIVES is 0.
  */
@@ -321,6 +323,12 @@ export function textbookShortfall(code, level, textbooks, ctx) {
       : `ministry paper not recorded as passed: ${slug}`;
   }
   return null;
+}
+
+/** Rows of course_completions as completions: a course that also holds JTS credit
+ *  (jts_at) is there twice, at its own level first and then at level jts. */
+export function withJts(rows) {
+  return (rows || []).flatMap((r) => (r.jts_at && r.track !== 'jts' ? [r, { ...r, track: 'jts', completed_at: r.jts_at }] : [r]));
 }
 
 /** completions: [{code, track}] (a bare code string is taken as track

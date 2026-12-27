@@ -89,11 +89,11 @@ const submit = (code, a) => post(`/api/attempt/${a.attemptId}/submit`, { code })
   eq((await passTextbook(d))?.status, 'passed', 'JTS: the textbook test passes on the JTS track');
   eq(levelOf(d), 'jts', 'JTS: units passed live on the JTS track and the textbook test complete the course at level jts');
 
-  // 5. Th.M. attempts are evidence for a JTS completion (same standard)
+  // 5. No other level counts toward JTS (Dr. Cook, 2 and 27 Dec 2026): Th.M. attempts are no evidence for it
   const e = await student('jts');
   liveUnits(e, 'thm');
   await passTextbook(e);
-  eq(levelOf(e), 'jts', 'JTS: units passed live on the Th.M. count as evidence for a JTS completion');
+  eq(levelOf(e), 'assoc', 'JTS: units passed live on the Th.M. are kept as a course completion, but not a JTS one');
 
   // 6. An existing Certificate completion is never changed to jts
   const f = await student('jts');
@@ -101,6 +101,34 @@ const submit = (code, a) => post(`/api/attempt/${a.attemptId}/submit`, { code })
   db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${f}', 'CTSCULTS', 'cert', '2026-09-01T00:00:00Z', 'server')`);
   await passTextbook(f);
   eq(levelOf(f), 'cert', 'JTS: an existing Certificate completion stays Certificate (never changed to jts)');
+  /* 6a-6g. ...and, with every unit and required test passed online on the JTS track,
+     the course counts for both (Dr. Cook, 27 Dec 2026). */
+  const jtsAt = (id) => db(`SELECT jts_at FROM course_completions WHERE student_id = '${id}' AND code = 'CTSCULTS'`)[0][0]?.jts_at ?? null;
+  const hold = (id, lv) => db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${id}', 'CTSCULTS', '${lv}', '2026-09-01T00:00:00Z', 'server')`);
+  eq(!!jtsAt(f), true, 'JTS: the same course also holds JTS credit');
+  {
+    const st = (await post('/api/sync', { code: f, doneCodes: [], progress: [] })).body;
+    eq(JSON.stringify((st?.completions || []).filter((x) => x.code === 'CTSCULTS').map((x) => [x.track, x.jts])), '[["cert",true]]', 'JTS: the record tells the browser the course counts for both');
+    // later master's work never adds a third use of the same course
+    db(`UPDATE students SET track = 'mdiv' WHERE id = '${f}'`); liveUnits(f, 'mdiv');
+    db(`DELETE FROM textbook_results WHERE student_id = '${f}'`); await passTextbook(f);
+    eq(levelOf(f), 'cert', 'JTS: a course with JTS credit does not rise to a master\'s level');
+  }
+  const f2 = await student('jts'); liveUnits(f2, 'jts'); hold(f2, 'assoc'); await passTextbook(f2);
+  eq(levelOf(f2) + ' ' + !!jtsAt(f2), 'assoc true', 'JTS: an Associate completion is kept and gains JTS credit');
+  for (const lv of ['thm', 'mdiv']) {
+    const m = await student('jts'); liveUnits(m, 'jts'); hold(m, lv); await passTextbook(m);
+    eq(levelOf(m) + ' ' + !!jtsAt(m), lv + ' false', `JTS: a ${lv} completion never gains JTS credit (no course counts toward two of these degrees)`);
+  }
+  for (const lv of ['cert', 'assoc']) {
+    const w = await student('jts'); liveUnits(w, lv); hold(w, 'cert'); await passTextbook(w);
+    eq(!!jtsAt(w), false, `JTS: units passed only at the ${lv} level give no JTS credit, even with the course's test`);
+  }
+  {
+    const p1 = await student('jts'); liveUnits(p1, 'jts'); hold(p1, 'cert');
+    db(`DELETE FROM attempts WHERE student_id = '${p1}' AND scope LIKE 'u:%/1'`); await passTextbook(p1);
+    eq(!!jtsAt(p1), false, 'JTS: one unit not passed again on the JTS track: no JTS credit');
+  }
 
   // 7. An existing completion with no level stays without one
   const g = await student('jts');
@@ -175,6 +203,128 @@ const seedLive = (code, rows) => db(
     'single-page: and its certificate is a Master of Theology award', cert);
 }
 
+
+/* ---- JTS credit beside a held course: the whole retake, on the JTS track (Dr. Cook, 27 Dec 2026;
+   ChatGPT's review of #905). Real exams through the API, starting from real lower-level passes. ---- */
+{
+  const catalog = JSON.parse(fs.readFileSync('worker/catalog.json', 'utf8'));
+  const { textbookQuestions } = await import('../tools/grading-keys-lib.mjs');
+  const bank = textbookQuestions('.', 'cults').questions;
+  const unit = (n) => JSON.parse(fs.readFileSync(`src/content/units/CTSCults/${n}.json`, 'utf8'));
+  const keyOf = (kind, qid) => { const u = unit(qid.split('/')[1]); return kind === 'mc' ? u.mc[idx(qid)].answer : u.fill[idx(qid)].answer.en; };
+  const at = '2026-10-01T00:00:00Z';
+  // every test a master's completion of Cults may ask for; `now`: the ones this suite's Worker asks for
+  const suite = JSON.parse(/"TEST_REQUIRED_FROM":\s*("(?:[^"\\]|\\.)*")/.exec(fs.readFileSync(process.env.CONFIG || 'test/wrangler.local.jsonc', 'utf8'))?.[1] ?? '"{}"');
+  const dates = JSON.parse(suite);
+  const needs = [...Object.entries(catalog.textbooks), ...Object.entries(catalog.assessments)].filter(([, t]) => t.code === 'CTSCULTS')
+    .map(([slug, t]) => ({ slug, now: dates[slug] ? Date.parse(dates[slug]) <= Date.now() : !('requiredFrom' in t) || !!(t.requiredFrom && Date.parse(t.requiredFrom) <= Date.now()) }));
+  const tests = (code, but) => { const l = needs.filter((t) => t.slug !== but); if (l.length) db(`INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES ${l.map((t) => `('${code}', '${t.slug}', '${at}', 'server')`).join(', ')}`); };
+  const passed = (code, units, track) => db(`INSERT INTO attempts (id, student_id, scope, track, lang, shadow, status, started_at, submitted_at, graded_at) VALUES ${units.map((u) => `('j-${code}-${track}-${u}', '${code}', 'u:CTSCults/${u}', '${track}', 'en', 0, 'passed', '${at}', '${at}', '${at}')`).join(', ')}`);
+  const credit = (code, units, source = 'server') => db(`INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES ${units.map((u) => `('${code}', 'cults', ${u}, '${at}', '${source}')`).join(', ')} ON CONFLICT DO NOTHING`);
+  const hold = (code, lv) => db(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES ('${code}', 'CTSCULTS', '${lv}', '${at}', 'server') ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track`);
+  const row = (code) => { const r = q1(`SELECT track, jts_at FROM course_completions WHERE student_id = '${code}' AND code = 'CTSCULTS'`)[0]; return [r?.track ?? null, !!r?.jts_at]; };
+  const toJts = (code) => db(`UPDATE students SET track = 'jts', goal = NULL WHERE id = '${code}'`);
+  const NINE = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  for (const from of ['cert', 'associate', 'legacy']) {
+    const code = await student(from === 'legacy' ? 'cert' : from);
+    if (from === 'legacy') credit(code, [10], 'legacy');
+    else {
+      const a = (await start(code, 'u:CTSCults/10')).body;
+      await answerAll(code, a, keyOf);
+      eq((await submit(code, a)).body?.status, 'passed', `JTS retake (${from}): unit 10 really passed at the lower level first`);
+    }
+    credit(code, NINE); passed(code, NINE, 'jts'); hold(code, from === 'associate' ? 'assoc' : 'cert'); tests(code);
+    toJts(code);
+    const j = (await start(code, 'u:CTSCults/10')).body;
+    eq([j.banked?.mc, j.banked?.fill?.length, j.banked?.sa?.length, j.items?.mc?.length, j.items?.fill?.length, j.items?.sa?.length], [false, 0, 0, 20, 10, 10],
+      `JTS retake (${from}): the whole exam is asked, and nothing is carried over`);
+    // only the additional written work
+    await answerAll(code, { ...j, items: { mc: [], fill: from === 'associate' ? [] : j.items.fill, sa: j.items.sa } }, keyOf);
+    const part = await submit(code, j);
+    eq([part.body?.status === 'passed', row(code)[1]], [false, false], `JTS retake (${from}): the additional work alone neither passes nor gives JTS credit`);
+    // then the whole exam
+    db(`DELETE FROM answer_grades WHERE attempt_id = '${j.attemptId}'; DELETE FROM attempts WHERE id = '${j.attemptId}'`);
+    const k = (await start(code, 'u:CTSCults/10')).body;
+    await answerAll(code, k, keyOf);
+    eq([(await submit(code, k)).body?.status, ...row(code)], ['passed', from === 'associate' ? 'assoc' : 'cert', true], `JTS retake (${from}): the whole exam passed gives JTS credit beside the course already held`);
+  }
+
+  // Th.M. or M.Div. unit passes are not the JTS retake
+  for (const held of ['cert', 'assoc']) for (const by of ['thm', 'mdiv']) for (const some of [10, 1]) {
+    const code = await student('jts');
+    credit(code, [...NINE, 10]); hold(code, held); tests(code, 'cults');
+    passed(code, [...NINE, 10].slice(0, some), by); if (some < 10) passed(code, [...NINE, 10].slice(some), 'jts');
+    const tb = (await start(code, 'tb:cults')).body;
+    for (let i = 0; i < 20; i += 10) await post('/api/grade', { code, attemptId: tb.attemptId, items: tb.items.fill.slice(i, i + 10).map((qid) => ({ qid, answer: bank[idx(qid)].answer.en })) });
+    eq([(await submit(code, tb)).body?.status, row(code)[1]], ['passed', false], `JTS: ${some} of 10 units passed only on the ${by} track, ${held} held: no JTS credit`);
+  }
+
+  // first completion, no row held: one unit from before live grading, or on the Th.M., is not JTS work
+  for (const odd of ['legacy', 'thm']) {
+    const code = await student('jts');
+    credit(code, [10], odd === 'legacy' ? 'legacy' : 'server'); credit(code, NINE); passed(code, NINE, 'jts'); if (odd === 'thm') passed(code, [10], 'thm');
+    tests(code, 'cults');
+    db(`UPDATE students SET email_verified_at = '${at}' WHERE id = '${code}'`);
+    const early = await post('/api/certificate', { code, level: 'course', course: 'CTSCULTS', title: 'x' });
+    const title = () => q1(`SELECT title FROM certificates WHERE student_id = '${code}' AND level = 'course'`)[0]?.title || '';
+    ok(!/JTS|Transfer/i.test(title()), `JTS first completion (${odd} unit): no certificate names JTS before the course is earned for it`, { early, title: title() });
+    const tb = (await start(code, 'tb:cults')).body;
+    for (let i = 0; i < 20; i += 10) await post('/api/grade', { code, attemptId: tb.attemptId, items: tb.items.fill.slice(i, i + 10).map((qid) => ({ qid, answer: bank[idx(qid)].answer.en })) });
+    const done = (await submit(code, tb)).body?.status;
+    ok(done === 'passed' && row(code)[0] !== 'jts' && !row(code)[1], `JTS first completion (${odd} unit): the final test passed, and still no JTS credit`, { done, row: row(code) });
+    const j = (await start(code, 'u:CTSCults/10')).body;
+    eq([j.banked?.mc, j.items?.mc?.length], [false, 20], `JTS first completion (${odd} unit): that unit is asked whole`);
+    await answerAll(code, j, keyOf);
+    eq([(await submit(code, j)).body?.status, row(code)[0] === 'jts' || row(code)[1]], ['passed', true], `JTS first completion (${odd} unit): passed on the JTS track, the course counts for JTS`);
+  }
+
+  // a required test a browser reported before live grading is kept, but is no JTS evidence until passed here
+  for (const held of ['cert', null]) {
+    const code = await student('jts');
+    credit(code, [...NINE, 10]); if (held) hold(code, held); passed(code, NINE, 'jts'); tests(code);
+    db(`UPDATE textbook_results SET source = 'legacy' WHERE student_id = '${code}' AND textbook = 'cults'`);
+    const j = (await start(code, 'u:CTSCults/10')).body;
+    await answerAll(code, j, keyOf);
+    const u = (await submit(code, j)).body?.status;
+    ok(u === 'passed' && row(code)[0] !== 'jts' && !row(code)[1], `JTS (${held || 'nothing'} held): a browser-reported textbook test gives no JTS credit`, { u, row: row(code) });
+    eq(q1(`SELECT COUNT(*) n FROM textbook_results WHERE student_id = '${code}' AND textbook = 'cults'`)[0].n, 1, 'and the earlier result is kept');
+    const tb = (await start(code, 'tb:cults')).body;
+    for (let i = 0; i < 20; i += 10) await post('/api/grade', { code, attemptId: tb.attemptId, items: tb.items.fill.slice(i, i + 10).map((qid) => ({ qid, answer: bank[idx(qid)].answer.en })) });
+    eq([(await submit(code, tb)).body?.status, row(code)[0] === 'jts' || row(code)[1]], ['passed', true], `JTS (${held || 'nothing'} held): the test passed online gives it`);
+  }
+
+  // each required test on its own: without it, no JTS credit; it is what completes the course
+  for (const t of needs.filter((x) => x.now)) {
+    const code = await student('jts');
+    credit(code, [...NINE, 10]); hold(code, 'cert'); tests(code, t.slug); passed(code, NINE, 'jts');
+    const j = (await start(code, 'u:CTSCults/10')).body;
+    await answerAll(code, j, keyOf);
+    eq([(await submit(code, j)).body?.status, row(code)[1]], ['passed', false], `JTS: every unit passed on the JTS track but not ${t.slug}: no JTS credit`);
+  }
+  ok(needs.some((x) => x.now), 'at least one required test was checked on its own', needs);
+  /* The suite's Worker does not yet ask for the readings, papers and orals, so the rule that
+     decides them (worker/awards.js, called before any completion or jts_at is written) is
+     checked here for every JTS course: with one missing, at level jts, the course is held. */
+  const src = fs.readFileSync('worker/awards.js', 'utf8').replace(/import catalog from '\.\/catalog\.json';/, `const catalog = ${fs.readFileSync('worker/catalog.json', 'utf8')};`);
+  const { textbookShortfall, JTS_REQUIRED } = await import('data:text/javascript,' + encodeURIComponent(src));
+  let kinds = new Set(), let_by = [];
+  for (const c of JTS_REQUIRED) {
+    const all = [...Object.entries(catalog.textbooks), ...Object.entries(catalog.assessments)].filter(([, t]) => t.code === c);
+    const ctx = { completions: [{ code: c, track: 'cert', completed_at: '2020-01-01T00:00:00Z' }], now: '2030-01-01T00:00:00Z',
+      requiredFrom: Object.fromEntries(all.map(([slug]) => [slug, '2001-01-01T00:00:00Z'])) };
+    const slugs = all.map(([slug]) => slug);
+    if (textbookShortfall(c, 'jts', slugs, ctx)) let_by.push(`${c}: held with every test passed`);
+    for (const [slug, t] of all) {
+      const why = textbookShortfall(c, 'jts', slugs.filter((x) => x !== slug), ctx);
+      if (why) kinds.add(t.kind || 'textbook'); else let_by.push(`${c}: complete without ${slug} (${t.kind || 'textbook'})`);
+    }
+  }
+  // Finals are optional (Dr. Cook, 24 Nov 2026), and Christian Education takes either of its two textbooks.
+  const allowed = (x) => /\(final\)$/.test(x) || /^CTSCE: complete without (curriculumjones|teaching) \(textbook\)$/.test(x);
+  eq(let_by.filter((x) => !allowed(x)), [], 'every required test, in every JTS course, holds the course when it is missing');
+  ok(['reading', 'paper', 'oral'].every((k) => kinds.has(k)), 'a missing reading test, ministry paper or oral exam each holds a JTS course', [...kinds]);
+}
 
 /* ---- An Associate-earned Hermeneutics course never becomes an M.Div. award
  * by changing enrollment, even if a legacy certificate page supplies the
