@@ -1461,6 +1461,14 @@ Dr. Hennis finished reviewing all five courses on 30 November 2026; Dr. Cook ask
 - **Citation checks, settled by Claude on 7 December:** the Assemblies of God has, as far as we can find, no position papers titled "Mental Health and Mental Illness" or "Worship and Praise" (neither appears in its published list of papers). Course 3 units 6–7 and Course 4 unit 6 now cite the AG News article "Mental Health Matters", labelled as a news article, not a position paper; Course 4 unit 2 cites the real paper "Worship in the Bible"; Course 4 unit 3's duplicate entry [U3.2] was removed (no lesson text cited it). Ziefle's dissertation (Course 5 unit 10) is a Princeton Theological Seminary Ph.D., 2010; Northwest University only hosts a copy, and the note now says so. The repeated Gordon Fee sentence in Course 5 unit 6 was removed in all languages.
 - Prose baseline re-recorded for the 30 units.
 
+## 26 December 2026 — Language Appreciation, Units 1, 2 and 4 (CTSLA)
+
+Approved by Dr. Cook on 26 December 2026.
+
+- **Lesson text, seven blocks (u1 b038; u2 b047, b048, b080, b090; u4 b022, b024), all seven languages:** *zakar*/*zakhar* no longer explained by carrying a weapon; *bara* has God as its subject when it means "create" (Joshua 17:15 noted); *Abba* no longer called a toddler's word; *chesed* is "covenant love"; *kotevet* replaced by *ketav*. Translations by Claude, marked `machine`.
+- **Exams:** unchanged. Some questions and model answers still use the old wording.
+- `test/fixtures/prose-baseline.json`: only those blocks' 14 hashes (English and Spanish) replaced.
+
 ## 1 December 2026 — Dr. Alex Hennis's revision of Pentecostal and Charismatic Theology (CTSElecPC2)
 
 Approved by Dr. Hennis on 29 November 2026 ("Go ahead with the previous two", covering Courses 1 and 2).
