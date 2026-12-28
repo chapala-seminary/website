@@ -21,7 +21,7 @@ export async function overviewData(env, asOf = new Date()) {
   const certs = await q(`SELECT DISTINCT c.student_id, c.verify_code FROM certificates c JOIN student_activity a ON a.student_id = c.student_id
     WHERE c.revoked_at IS NULL AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
   const comps = await q(`SELECT c.completed_at FROM course_completions c JOIN student_activity a ON a.student_id = c.student_id
-    WHERE c.source IN ('server','legacy') AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
+    WHERE c.source IN ('server','legacy','offline') AND lower(COALESCE(a.email, '')) <> ?`, TESTER_EMAIL);
   const work = async (sql) => new Set((await q(sql, TESTER_EMAIL)).map((r) => r.student_id));
   const passedBy = (prefix) => work(`SELECT DISTINCT t.student_id FROM attempts t JOIN student_activity a ON a.student_id = t.student_id
     WHERE t.status = 'passed' AND t.shadow = 0 AND t.scope LIKE '${prefix}%' AND lower(COALESCE(a.email, '')) <> ?`);

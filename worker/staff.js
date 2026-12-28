@@ -28,6 +28,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  *   POST /staff/fair-grading/send   send it to the next batch (FAIR_GRADING_NOTICE_MODE=send only)
  *   GET/POST /staff/groups          coordinator-led study groups (worker/coord.js)
  *   POST /staff/groups/sheet        enter one paper sheet, the same rules as /coord
+ *   POST /staff/groups/score        enter a paper version A-K score (worker/offline-papers.js)
  *   /staff/grading/...              the faculty's grading pages (worker/staff-grading.js):
  *                                   appeals, pending answers, calibration, fill-in rulings,
  *                                   possible copying, AI usage
@@ -161,7 +162,7 @@ async function roster(env, asOf = new Date()) {
     if (level === 'jts') {
       // JTS counts only completions recorded at level jts (worker/awards.js
       // degreeShortfall): the 23 required (and up to JTS_ELECTIVES electives from the pool: now 0).
-      const have = withEither(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track = 'jts'").bind(r.student_id).all()).results || []).map(c => c.code));
+      const have = withEither(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track = 'jts' OR jts_at IS NOT NULL)").bind(r.student_id).all()).results || []).map(c => c.code));
       const required = JTS_REQUIRED.filter(c => have.has(c)).length;
       const electives = JTS_ELECTIVE_POOL.filter(c => !JTS_REQUIRED.includes(c) && have.has(c)).length;
       counted = required + Math.min(electives, JTS_ELECTIVES);
@@ -305,7 +306,7 @@ export async function handleStaff(request, env) {
     const from = request.headers.get('origin');
     if (from && from !== url.origin) return html('<p>Refused: the request did not come from this site.</p>', 403);
   }
-  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/certificate') {
+  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/score' || path === '/staff/groups/certificate') {
     const r = await handleStaffGroups(request, env, user, url, path, { esc, html, STYLE });
     if (r) return r;
   }

@@ -75,16 +75,21 @@ UPDATE students SET
 WHERE merged_into IS NULL AND EXISTS (SELECT 1 FROM students m WHERE m.merged_into = students.id);
 
 -- 3. Move: copy each merged record's rows to the one that stays, then remove them.
-INSERT INTO unit_progress (student_id, course, unit, completed_at)
-  SELECT m.merged_into, u.course, u.unit, u.completed_at
+-- How each credit was earned goes with it: 'offline' is a paper exam (Certificate
+-- work only) and 'legacy' a browser's report; neither may turn into the other.
+INSERT INTO unit_progress (student_id, course, unit, completed_at, source)
+  SELECT m.merged_into, u.course, u.unit, u.completed_at, u.source
   FROM unit_progress u JOIN students m ON m.id = u.student_id WHERE m.merged_into IS NOT NULL
-  ON CONFLICT(student_id, course, unit) DO UPDATE SET completed_at = MIN(completed_at, excluded.completed_at);
+  ON CONFLICT(student_id, course, unit) DO UPDATE SET completed_at = MIN(completed_at, excluded.completed_at),
+    source = CASE WHEN 'server' IN (unit_progress.source, excluded.source) THEN 'server'
+      WHEN 'legacy' IN (unit_progress.source, excluded.source) THEN 'legacy' ELSE unit_progress.source END;
 DELETE FROM unit_progress WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
-INSERT INTO textbook_results (student_id, textbook, passed_at)
-  SELECT m.merged_into, t.textbook, t.passed_at
+INSERT INTO textbook_results (student_id, textbook, passed_at, source)
+  SELECT m.merged_into, t.textbook, t.passed_at, t.source
   FROM textbook_results t JOIN students m ON m.id = t.student_id WHERE m.merged_into IS NOT NULL
-  ON CONFLICT(student_id, textbook) DO UPDATE SET passed_at = MIN(passed_at, excluded.passed_at);
+  ON CONFLICT(student_id, textbook) DO UPDATE SET passed_at = MIN(passed_at, excluded.passed_at),
+    source = CASE WHEN 'server' IN (textbook_results.source, excluded.source) THEN 'server' ELSE textbook_results.source END;
 DELETE FROM textbook_results WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
 INSERT INTO honors_readings (student_id, course, data, recorded_at)
@@ -93,18 +98,24 @@ INSERT INTO honors_readings (student_id, course, data, recorded_at)
   ON CONFLICT(student_id, course) DO NOTHING;
 DELETE FROM honors_readings WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
-INSERT INTO course_completions (student_id, code, track, completed_at)
-  SELECT m.merged_into, c.code, c.track, c.completed_at
+INSERT INTO course_completions (student_id, code, track, completed_at, jts_at)
+  SELECT m.merged_into, c.code, c.track, c.completed_at, c.jts_at
   FROM course_completions c JOIN students m ON m.id = c.student_id WHERE m.merged_into IS NOT NULL
   ON CONFLICT(student_id, code) DO UPDATE SET
     completed_at = MIN(course_completions.completed_at, excluded.completed_at),
     track = CASE
-      -- a JTS completion never replaces another row (Dr. Cook, 2 Dec 2026)
+      -- a JTS completion never replaces another row (Dr. Cook, 2 Dec 2026), and
+      -- a course with JTS credit does not rise to a master's level (27 Dec 2026)
       WHEN excluded.track = 'jts' THEN course_completions.track
       WHEN course_completions.track IS NULL THEN excluded.track
+      WHEN course_completions.jts_at IS NOT NULL AND excluded.track IN ('thm', 'mdiv') THEN course_completions.track
       WHEN course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv') THEN excluded.track
       WHEN course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv') THEN excluded.track
-      ELSE course_completions.track END;
+      ELSE course_completions.track END,
+    -- JTS credit beside a Certificate or Associate completion only
+    jts_at = CASE WHEN course_completions.track IN ('cert', 'assoc') AND COALESCE(excluded.track, '') NOT IN ('thm', 'mdiv')
+      THEN COALESCE(course_completions.jts_at, excluded.jts_at, CASE WHEN excluded.track = 'jts' THEN excluded.completed_at END)
+      ELSE course_completions.jts_at END;
 DELETE FROM course_completions WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
 UPDATE certificates SET student_id = (SELECT m.merged_into FROM students m WHERE m.id = certificates.student_id)

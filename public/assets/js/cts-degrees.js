@@ -109,14 +109,16 @@
     var out = {};
     /* A JTS completion is in the gating list too, but it is not Certificate
        work: on the record it is level jts, which counts toward the JTS award
-       only. It counts here only if a ranked list also holds it. */
-    var jts = jtsCodes();
+       only. It counts here only if a ranked list also holds it, or the record
+       counts the course for both (cts_jts_also, 27 Dec 2026). */
+    var jts = jtsCodes(), both = {};
+    list("cts_jts_also").forEach(function (raw) { var c = canonical(raw); if (c) both[c.code] = true; });
     [["cts_done_codes", "cert"], ["cts_assoc_done_codes", "assoc"],
      ["cts_thm_done_codes", "thm"], ["cts_mdiv_done_codes", "mdiv"]].forEach(function (p) {
       list(p[0]).forEach(function (raw) {
         var c = canonical(raw);
         if (!c) return;
-        if (p[1] === "cert" && jts[c.code] && !c.level) return;
+        if (p[1] === "cert" && jts[c.code] && !both[c.code] && !c.level) return;
         if (JTS_ONLY[c.code]) return;   // counts toward the JTS award alone
         var lv = c.level && RANK[c.level] > RANK[p[1]] ? c.level : p[1];
         if (!(c.code in out) || RANK[lv] >= RANK[out[c.code]]) out[c.code] = lv;

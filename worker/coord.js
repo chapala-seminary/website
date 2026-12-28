@@ -16,11 +16,13 @@
  *   GET  /coord/exam/<unit>?lang=xx      the printable exam for a unit, no answers
  *   GET  /coord/members/<id>/sheet       the form for one answer sheet
  *   POST /coord/members/<id>/sheet       grade it: unit + the letters, in order
+ *   GET/POST /coord/members/<id>/score   the score of a paper version A-K, graded by the coordinator (offline-papers.js)
  *   GET  /coord/members/<id>/certificate that member's certificate, to print, once staff have issued it
  *
  *   GET  /staff/groups                   staff: groups, paper results, forms
  *   POST /staff/groups                   staff: create a group (name, country, coordinator email)
  *   POST /staff/groups/sheet             staff: enter one paper sheet, same rules as /coord
+ *   POST /staff/groups/score             staff: enter a paper version A-K score, same rules as /coord
  *   POST /staff/groups/certificate       staff: issue a finished learner's certificate, for the coordinator to print
  *
  * WHO CAN SEE IT. A second Cloudflare Access application on /coord/*, whose
@@ -51,6 +53,7 @@ import { loadScope, loadKeys, loadStudent, trackOf, nowIso, settle } from './gra
 import { isLive } from './grading/mode.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
 import { OWN_WORK, LETTERS, LANGS, EXAM_WORDS, ALPHABET, esc, title, examVersion, examBody } from './exam-paper.js';
+import { hasPapers, enterScore, recentScores, scoreFields, NEEDED } from './offline-papers.js';
 import { groupCertificate, issueGroupCertificate, certificatePage } from './group-certificates.js';
 
 export { OWN_WORK };
@@ -109,6 +112,10 @@ export async function handleCoord(request, env) {
     if (method === 'GET') return sheetForm(env, group, course, +m[1], url.searchParams.get('unit'));
     if (method === 'POST') return sheetEntry(request, env, group, course, +m[1], email);
   }
+  if ((m = /^\/coord\/members\/(\d+)\/score$/.exec(path))) {
+    if (method === 'GET') return scoreForm(env, group, course, +m[1], url.searchParams.get('unit'));
+    if (method === 'POST') return scoreEntry(request, env, group, course, +m[1], email);
+  }
   return page('Not found', '<p>No such page.</p>' + back, 404);
 }
 
@@ -152,7 +159,7 @@ async function home(env, group, course, email) {
     const marks = units.map((u) => `<span class="u ${p.units.has(u) ? 'ok' : ''}" title="Unit ${u}">${p.units.has(u) ? '✓' : u}</span>`).join('');
     return `<tr><td>${esc(mb.name)}<br><small>${esc(LANGS[mb.lang] || 'English')}</small></td>
       <td>${marks}<br><small>${p.units.size} of ${units.length} passed${p.last ? ' · last ' + esc(p.last.slice(0, 10)) : ''}</small></td>
-      <td><a href="/coord/members/${mb.id}/sheet">Enter a sheet</a><br><a href="/coord/members/${mb.id}/code">Student code</a>${issued.has(mb.student_id) ? `<br><a href="/coord/members/${mb.id}/certificate">Print the certificate</a>` : ''}</td></tr>`;
+      <td><a href="/coord/members/${mb.id}/sheet">Enter a sheet</a><br>${hasPapers(course.slug) ? `<a href="/coord/members/${mb.id}/score">Enter a score (versions A–K)</a><br>` : ''}<a href="/coord/members/${mb.id}/code">Student code</a>${issued.has(mb.student_id) ? `<br><a href="/coord/members/${mb.id}/certificate">Print the certificate</a>` : ''}</td></tr>`;
   }).join('');
   const examLinks = units.map((u) => `<a href="/coord/exam/${u}">Unit ${u}</a>`).join(' · ');
   return page(group.name, `<h1>${esc(group.name)}</h1>
@@ -176,7 +183,11 @@ ${members.length ? `<table><tr><th>Name</th><th>Units passed</th><th></th></tr>$
 <h2>Exams to print</h2>
 <p>Print the exam for the sitting from these links. The order of questions and of the choices A, B, C, D on these pages
 is the order the answer sheet is graded in, so use these pages, not another copy. They have no answers on them.</p>
-<p>${examLinks}</p>`);
+<p>${examLinks}</p>
+${hasPapers(course.slug) ? `<h2>Paper versions A to K</h2>
+<p>CTS sends these papers and their answer key separately. You grade them with the key and enter only the score.
+They count toward the Certificate, not toward a master's degree or JTS: for those, the learner takes this course's exams on the website.
+After a paper that did not pass, use a different version. Keep the answer sheets; CTS may ask to see some of them.</p>` : ''}`);
 }
 
 async function enroll(request, env, group, course, email) {
@@ -359,6 +370,49 @@ async function sheetEntry(request, env, group, course, id, email) {
 <p><a href="/coord/members/${mb.id}/sheet">Enter another sheet for ${esc(mb.name)}</a></p>${back}`);
 }
 
+async function scoreForm(env, group, course, id, unitRaw, message = '') {
+  const mb = await memberOf(env, group, id);
+  if (!mb) return page('Not found', '<p>No such learner in this group.</p>' + back, 404);
+  if (!hasPapers(course.slug)) return page('Not available', '<p>This course has no paper versions A to K yet.</p>' + back, 404);
+  const done = new Set(((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?')
+    .bind(mb.student_id, course.slug).all()).results ?? []).map((r) => r.unit));
+  const open = (course.units || []).filter((u) => !done.has(u));
+  return page(`Score — ${mb.name}`, `<h1>Paper version A to K: ${esc(mb.name)}</h1>${message}
+${open.length ? `<form method="post">${scoreFields(esc, open, Number(unitRaw))}
+<p><button>Record this score</button></p></form>` : '<p class="ok">Every unit of this course is passed.</p>'}${back}`);
+}
+
+const scoreInput = (form) => ({ unit: Number(form?.get('unit')), version: form?.get('version'), score: form?.get('score'),
+  satOn: form?.get('sat_on'), vouched: form?.get('vouched') === 'yes' });
+
+async function scoreEntry(request, env, group, course, id, email) {
+  const mb = await memberOf(env, group, id);
+  if (!mb) return page('Not found', '<p>No such learner in this group.</p>' + back, 404);
+  const input = scoreInput(await request.formData().catch(() => null));
+  const r = await enterScore(env, { group, course, member: mb, ...input, enteredBy: email });
+  if (r.error) return scoreForm(env, group, course, id, String(input.unit), `<p class="no">${esc(r.error)}</p>`);
+  return page('Recorded', `<h1>Unit ${input.unit}: ${esc(mb.name)}</h1>
+${r.passed ? `<p class="ok">Passed: ${r.score} of ${r.total}.</p>${r.courseDone ? `<p class="ok">${esc(mb.name)} has now completed ${esc(title(course))}.</p>` : ''}`
+    : `<p class="no">Not passed: ${r.score} of ${r.total} (${NEEDED} needed).</p><p>The learner may study the unit again and sit a different version.</p>`}
+<p><a href="/coord/members/${mb.id}/score">Enter another score for ${esc(mb.name)}</a></p>${back}`);
+}
+
+/* Staff enter an A-K score with the same rules as the coordinator. */
+async function staffScore(request, env, user, { e, html, S }) {
+  const form = await request.formData().catch(() => null);
+  const say = (text, status = 200) => html(`<style>${S}</style><p>${text}</p><p><a href="/staff/groups">Back to study groups</a></p>`, status);
+  const row = await env.DB.prepare(
+    `SELECT m.id, m.student_id, m.group_id, s.name, g.course, g.closed_at
+     FROM study_group_members m JOIN students s ON s.id = m.student_id JOIN study_groups g ON g.id = m.group_id
+     WHERE m.id = ?`).bind(Number(form?.get('member'))).first();
+  if (!row || row.closed_at) return say('No such learner in an open group.', 404);
+  const course = courseOf({ course: row.course });
+  if (!course) return say('This group\'s course is not on the site.', 503);
+  const r = await enterScore(env, { group: { id: row.group_id }, course, member: row, ...scoreInput(form), enteredBy: String(user).trim().toLowerCase() });
+  if (r.error) return say(e(r.error), r.status);
+  return say(`<b>${e(row.name)}</b>: ${r.passed ? 'passed' : 'not passed'}, ${r.score} of ${r.total}.${r.courseDone ? ' The course is complete.' : ''}`);
+}
+
 /* ---- staff: setting up a group ---------------------------------------------------- */
 
 const unitLabel = (scope) => {
@@ -427,6 +481,7 @@ export async function handleStaffGroups(request, env, user, url, path, { esc: e,
   const method = request.method.toUpperCase();
   if (method === 'POST' && path === '/staff/groups/certificate') return staffCertificate(request, env, url, { e, html, S });
   if (method === 'POST' && path === '/staff/groups/sheet') return staffSheet(request, env, user, { e, html, S });
+  if (method === 'POST' && path === '/staff/groups/score') return staffScore(request, env, user, { e, html, S });
   if (method === 'POST' && path === '/staff/groups') {
     const form = await request.formData().catch(() => null);
     const name = String(form?.get('name') || '').trim();
@@ -464,6 +519,14 @@ export async function handleStaffGroups(request, env, user, url, path, { esc: e,
      JOIN study_groups g ON g.id = p.group_id
      JOIN attempts a ON a.id = p.attempt_id
      ORDER BY p.entered_at DESC LIMIT 100`).all()).results ?? [];
+  const paperMembers = (await env.DB.prepare(
+    `SELECT m.id, s.name, g.name AS group_name, g.course FROM study_group_members m
+     JOIN students s ON s.id = m.student_id JOIN study_groups g ON g.id = m.group_id
+     WHERE g.closed_at IS NULL ORDER BY g.name, s.name COLLATE NOCASE`).all()).results?.filter((m) => hasPapers(m.course)) ?? [];
+  // beta gets its migrations by hand: without the table the rest of this page still works
+  const scores = await recentScores(env).catch((err) => { console.error('offline_results not readable', err && err.message); return []; });
+  const scoreRows = scores.map((s) => `<tr><td>${e(s.name)}</td><td>${e(s.group_name)}</td><td>${e(title(courseOf(s)))}</td><td>Unit ${s.unit}</td>
+    <td>${e(s.version)}</td><td>${s.score} of ${s.total}</td><td>${s.passed ? 'Passed' : 'Not passed'}</td><td>${e(s.sat_on)}</td><td>${e(s.entered_by)}</td></tr>`).join('');
   const finished = await finishedMembers(env);
   const finishedRows = finished.map((f) => `<tr><td>${e(f.name)}</td><td>${e(f.group_name)}</td><td>${e(title(courseOf(f)))}</td><td>${e(f.code || '')}</td>
     <td><form method="post" action="/staff/groups/certificate"><input type="hidden" name="member" value="${f.id}"><button>${f.code ? 'Tell the coordinator again' : 'Issue the certificate'}</button></form></td></tr>`).join('');
@@ -497,6 +560,14 @@ ${members.length ? `<h2>Enter a paper sheet</h2>
 <p><label>Letters, in order<br><input name="letters" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font-family:ui-monospace,monospace"></label></p>
 <p><label><input type="checkbox" name="own_work" value="yes"> ${e(OWN_WORK)}</label></p>
 <p><button>Grade this sheet</button></p></form>` : ''}
+${scores.length ? `<h2>Paper versions A to K (offline credit)</h2>
+<p>Graded by the coordinator with the paper key. This credit counts toward the Certificate, never toward a master's degree or JTS.</p>
+<table><tr><th>Learner</th><th>Group</th><th>Course</th><th>Unit</th><th>Version</th><th>Score</th><th></th><th>Exam day</th><th>Entered by</th></tr>${scoreRows}</table>` : ''}
+${paperMembers.length ? `<h2>Enter a score (versions A to K)</h2>
+<form method="post" action="/staff/groups/score">
+<p><label>Learner<br><select name="member">${paperMembers.map((m) => `<option value="${m.id}">${e(m.group_name)} — ${e(m.name)}</option>`).join('')}</select></label></p>
+${scoreFields(e, null)}
+<p><button>Record this score</button></p></form>` : ''}
 <h2>New group</h2>
 <form method="post" action="/staff/groups">
 <p><label>Name<br><input name="name" required maxlength="120"></label></p>

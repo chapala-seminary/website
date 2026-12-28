@@ -207,14 +207,14 @@
     },
     resultReady: { en: "Your result is ready.", es: "Su resultado está listo.", fr: "Votre résultat est prêt." },
     register: {
-      en: "To take these questions you need a student record. Register in the box above, or restore your record with your student code.",
-      es: "Para responder estas preguntas necesita un registro de estudiante. Regístrese en el cuadro de arriba, o recupere su registro con su código de estudiante.",
-      fr: "Pour répondre à ces questions, il vous faut un dossier d’étudiant. Inscrivez-vous dans le cadre ci-dessus, ou retrouvez votre dossier avec votre code étudiant."
+      en: "Already a student? Restore your record to open these questions. If you do not have your student code, the next page can email it to you if you registered with an email address; if you did not, write to info@chapalaseminary.org. Do not register again. New here? To take these questions you need a student record: register in the box near the top of the page.",
+      es: "¿Ya es estudiante? Recupere su registro para abrir estas preguntas. Si no tiene su código de estudiante, la página siguiente puede enviárselo si se registró con un correo electrónico; si no, escriba a info@chapalaseminary.org. No se registre de nuevo. ¿Es nuevo aquí? Para responder estas preguntas necesita un registro de estudiante: regístrese en el cuadro que está cerca del principio de la página.",
+      fr: "Déjà étudiant ? Retrouvez votre dossier pour ouvrir ces questions. Si vous n’avez pas votre code étudiant, la page suivante peut vous l’envoyer si vous vous êtes inscrit avec une adresse e-mail ; sinon, écrivez à info@chapalaseminary.org. Ne vous inscrivez pas de nouveau. Nouveau ici ? Pour répondre à ces questions, il vous faut un dossier d’étudiant : inscrivez-vous dans le cadre près du haut de la page."
     },
     registerPage: {
-      en: "To take this test you need a student record. Register on the home page, or restore your record with your student code.",
-      es: "Para presentar este examen necesita un registro de estudiante. Regístrese en la página principal, o recupere su registro con su código de estudiante.",
-      fr: "Pour passer cet examen, il vous faut un dossier d’étudiant. Inscrivez-vous sur la page d’accueil, ou retrouvez votre dossier avec votre code étudiant."
+      en: "Already a student? Restore your record to open this test. If you do not have your student code, the next page can email it to you if you registered with an email address; if you did not, write to info@chapalaseminary.org. Do not register again. New here? To take this test you need a student record: register on the home page.",
+      es: "¿Ya es estudiante? Recupere su registro para abrir este examen. Si no tiene su código de estudiante, la página siguiente puede enviárselo si se registró con un correo electrónico; si no, escriba a info@chapalaseminary.org. No se registre de nuevo. ¿Es nuevo aquí? Para presentar este examen necesita un registro de estudiante: regístrese en la página principal.",
+      fr: "Déjà étudiant ? Retrouvez votre dossier pour ouvrir cet examen. Si vous n’avez pas votre code étudiant, la page suivante peut vous l’envoyer si vous vous êtes inscrit avec une adresse e-mail ; sinon, écrivez à info@chapalaseminary.org. Ne vous inscrivez pas de nouveau. Nouveau ici ? Pour passer cet examen, il vous faut un dossier d’étudiant : inscrivez-vous sur la page d’accueil."
     },
     registerHome: { en: "Register", es: "Registrarse", fr: "S’inscrire" },
     registerRestore: { en: "Restore my record", es: "Recuperar mi registro", fr: "Retrouver mon dossier" },
@@ -493,7 +493,9 @@
 
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
 
-  /* The registration prompt, for a visitor with no student record. Pages that
+  /* The registration prompt, for a visitor with no student record. Restoring
+     comes first (Dr. Cook, 26 Dec 2026): a returning student on another browser
+     was told to register, which makes a second record. Pages that
      carry the registration card (units) point at it; the test pages, which do
      not, point at the home page. Both point at the restore page, where a
      student with a code gets their record back. */
@@ -514,8 +516,8 @@
     }) : bi(onTestPage ? S.registerPage : S.register);
     return '<div class="cts-grade-register" role="status" style="margin:12px 0;padding:12px 16px;border-left:4px solid #b08324;background:#fbf6ea;color:#2a241d">' +
       "<p>" + message + "</p><p>" +
-      (onTestPage && !restoreFirst ? '<a class="btn solid" href="/index.html#register">' + bi(S.registerHome) + "</a> " : "") +
-      '<a class="btn" href="/cts-backup.html">' + bi(S.registerRestore) + "</a></p></div>";
+      '<a class="btn solid" href="/cts-backup.html">' + bi(S.registerRestore) + "</a>" +
+      (onTestPage && !restoreFirst ? ' <a class="btn" href="/index.html#register">' + bi(S.registerHome) + "</a>" : "") + "</p></div>";
   }
 
   // ---- appeals --------------------------------------------------------------
