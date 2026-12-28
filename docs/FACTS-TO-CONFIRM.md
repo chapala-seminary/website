@@ -51,7 +51,8 @@ Mark each row when you have checked it.
 ## Do not publish until confirmed
 
 - A street address or plus-code for Little Chapel (About names the area only).
-- Years the seminary began, student counts, or country counts.
+- Student counts or country counts. (Founding year: 2026, confirmed by
+  Dr. Cook on 27 December 2026. The seal reads MMXXVI.)
 - Any claim that a CTS title is recognized by a government, denomination, or
   university.
 - Testimonials (need the person’s consent — Phase 5).

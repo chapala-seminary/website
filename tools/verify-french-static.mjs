@@ -1,5 +1,5 @@
 /* The French pages of Narrative Preaching, Biblical Counseling and Christian
- * Ethics, in a browser: draft notice and noindex, French question wording with
+ * Ethics, in a browser: draft notice, French question wording with
  * the answer index unchanged, every French model answer accepted by the page's
  * own grader (and English source answers as on the English page), French
  * fill-in keys accepted, French interface after a submit, no script errors.
@@ -27,7 +27,7 @@ try {
       await page.waitForTimeout(300);
       // Course gating (prerequisites) is not under test here.
       await page.evaluate(() => document.getElementById('cts-lock-overlay')?.remove());
-      assert.ok(await page.locator('meta[name="robots"][content*="noindex"]').count(), `${file}: noindex`);
+      assert.equal(await page.locator('meta[name="robots"][content*="noindex"]').count(), 0, `${file}: French pages can be found by search engines (Dr. Cook, 27 Dec 2026)`);
       assert.ok((await page.locator('.cts-translation-pending[lang="fr"]').count()) > 0, `${file}: draft notice`);
       assert.equal(await page.locator('[data-cts-fallback]').count(), 0, `${file}: English fallback blocks on the French page`);
       const unit = c.kind === 'ethics' ? Number(/(\d+)\.html$/.exec(file)[1]) : null;
