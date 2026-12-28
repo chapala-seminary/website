@@ -51,7 +51,7 @@ translated by their own dictionary in `src/data/french-pages/<page>.json`
 (keyed by the English markup; missing and unused entries both stop the build),
 and the reading rooms share `src/data/french-pages/_rooms.json` for their
 instructions and honors form. Such pages are machine drafts: they carry the
-draft-review notice and stay `noindex`. `src/lib/french-titles.ts` gives every
+draft-review notice. `src/lib/french-titles.ts` gives every
 French page a French `<title>` from the canonical French course names
 (certificate pages keep theirs, because their scripts read it). A last pass
 gives French text nodes no-break spaces before `: ; ! ?` and inside « »,
@@ -59,7 +59,8 @@ never in attributes or scripts.
 
 Each page has canonical, en/es/fr and `x-default` (English) `hreflang` links.
 Spanish sitemap entries follow the same inclusion/exclusion policy as English.
-French routes are excluded except the French home page, `/fr/index.html`. Shared assets stay at their original root paths.
+Every other language is listed too, French included (Dr. Cook, 27 December 2026);
+pages marked `noindex` stay out. Shared assets stay at their original root paths.
 
 ## Checks
 
@@ -90,6 +91,6 @@ Spanish and French keep their words in the layouts as before. A later
 language (Swahili first) gets its interface words from a dictionary,
 `src/data/interface/<code>.json`, applied by `tools/language-dictionary.mjs`
 while its pages are built, and in the browser by `/assets/js/cts-ui-<code>.js`.
-Its pages carry the same hreflang links (now four), are `noindex` until
-reviewed, and are left out of the sitemap. Course text comes from the lesson
+Its pages carry the same hreflang links, are open to search engines and are
+listed in the sitemap, with the draft notice shown to readers. Course text comes from the lesson
 and question files as for French. See `docs/swahili.md`.

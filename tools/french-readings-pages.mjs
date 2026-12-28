@@ -8,7 +8,8 @@
  *           language pages then pair it with the English on /fr/ and drop
  *           it from the English and Spanish pages, which do not change.
  *   after   marks every French page with machine-translated reading content
- *           as a draft: the review notice, and noindex.
+ *           as a draft with the review notice. It is open to search
+ *           engines (Dr. Cook, 27 Dec 2026) unless its English page is closed.
  *
  * Textbooks and reading tests need neither: their French is in their
  * collection records and their pages render it (src/pages/[textbook].astro,
@@ -83,7 +84,9 @@ export function frenchReadingsAfter(dir) {
     if (!fs.existsSync(target)) continue;
     let html = fs.readFileSync(target, 'utf8');
     const before = html;
-    if (!/<meta name="robots"[^>]*noindex/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
+    const english = path.join(dir, file);
+    const closed = fs.existsSync(english) && /<meta name="robots"[^>]*noindex/.test(fs.readFileSync(english, 'utf8'));
+    if (!closed && /class="cts-reading"[^>]*lang="fr"/.test(html)) html = html.replace('<meta name="robots" content="noindex,follow">', '');
     // A page whose French is in its test data alone (a reading test) was
     // built as if untranslated: it is not, so the "not available" notice
     // goes, and the reader may show the English source beside the French.
@@ -109,7 +112,7 @@ export function frenchReadingsIntegrations() {
     } } },
     { name: 'cts-french-readings-drafts', hooks: { 'astro:build:done': ({ dir, logger }) => {
       const n = frenchReadingsAfter(dirOf(dir));
-      logger.info(`${n} French reading page(s) marked as drafts (notice, noindex)`);
+      logger.info(`${n} French reading page(s) marked as drafts (notice)`);
     } } },
   ];
 }
