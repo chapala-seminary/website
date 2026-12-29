@@ -267,6 +267,8 @@ node tools/verify-seo-meta.mjs dist
 # accepts is one the grader marks right, and no staff-only answer file is
 # published.
 node tools/verify-textbooks.mjs dist
+# 1 Peter: ten whole chapters in seven languages, linked from the book page; the five tested passages stand in them.
+node tools/whole-chapter-books.mjs
 node test/wayne-feedback.test.mjs --static
 # French reading material (tools/french-readings.mjs): stored with
 # provenance, every French and English key graded right on the French page,
@@ -362,6 +364,7 @@ API_BASE="http://127.0.0.1:$PORT" node test/honors-on-record.test.mjs
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/legacy-sync-window.test.mjs
 API_BASE="http://127.0.0.1:$PORT" SYNC_WRITE_STATE="$STATE" node test/sync-writes.test.mjs
 API_BASE="http://127.0.0.1:$PORT" EMAIL_TEST_STATE="$STATE" node test/email-options.test.mjs
+node test/email-failure-reason.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/student-language.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/registration-entry.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/beta-activation.test.mjs

@@ -53,7 +53,7 @@ import { loadThmStudyPlan } from './study-plans.js';
  *                      was taken for it (Wayne, 5 Oct 2026). /staff/digest
  *                      still shows any site's summary on request.
  */
-import { emailConfigured, emailLogOnly, sendEmail } from './email.js';
+import { emailConfigured, emailLogOnly, failureText, sendEmail } from './email.js';
 import { MAX_FAILED_SENDS, mailName, sendable } from './email-address.js';
 import { LEGACY_REMINDER, legacyNote, legacyReminderCandidates } from './legacy-reminder.js';
 import { degreeShortfall, studentLevel } from './awards.js';
@@ -511,7 +511,7 @@ export async function sendWelcome(env, studentId, { asOf = new Date() } = {}) {
       await sendEmail({ ...env, EMAIL_FROM: env.OUTREACH_FROM || env.EMAIL_FROM,
                         EMAIL_REPLY_TO: env.OUTREACH_REPLY_TO || env.EMAIL_REPLY_TO }, { to: email, ...msg });
     } catch (e) {
-      status = 'failed'; error = String(e && e.message || e).slice(0, 300);
+      status = 'failed'; error = failureText(e);
     }
     await env.DB.prepare('INSERT INTO outreach (student_id, kind, status, error, sent_at) VALUES (?, ?, ?, ?, ?)')
       .bind(st.id, 'welcome', status, error, asOf.toISOString()).run();
@@ -539,7 +539,7 @@ export async function runOutreach(env, { asOf = new Date(), send = env.OUTREACH_
       await sendEmail({ ...env, EMAIL_FROM: env.OUTREACH_FROM || env.EMAIL_FROM,
                         EMAIL_REPLY_TO: env.OUTREACH_REPLY_TO || env.EMAIL_REPLY_TO }, { to: st.email, ...msg });
     } catch (e) {
-      status = 'failed'; error = String(e && e.message || e).slice(0, 300);
+      status = 'failed'; error = failureText(e);
     }
     await env.DB.prepare('INSERT INTO outreach (student_id, kind, status, error, sent_at) VALUES (?, ?, ?, ?, ?)')
       .bind(st.student_id, kind, status, error, asOf.toISOString()).run();

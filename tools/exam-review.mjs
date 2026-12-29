@@ -212,7 +212,9 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
     const extra = new Set();
     // Three complete commentaries live in separate assigned readers; World
     // Religions likewise links five readers rather than embedding them.
+    // (a book's whole chapters are further reading: the test and its explanations stay with the passages on the book page)
     for (const a of page?.copy.querySelectorAll('main a[href], .tb-book a[href]') || []) {
+      if (a.hasAttribute('data-cts-whole-chapters')) continue;
       const href = a.getAttribute('href');
       if (!href || /^(https?:|#|mailto:)/.test(href)) continue;
       const u = new URL(href, `https://chapalaseminary.org/${main}`);
