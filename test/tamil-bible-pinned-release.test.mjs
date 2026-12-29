@@ -32,8 +32,9 @@ const allAliases=JSON.parse(fs.readFileSync('src/data/exam-review-anchor-aliases
 // pages (printing errors corrected 23 Dec 2026), and the Language Appreciation rooms, whose laboratory text was
 // English in sw/ta/ht/pt until 23 Dec 2026, and the Doctrinal Preaching room (one sentence reworded 23 Dec 2026,
 // English and Spanish), and World Religions units 1 and 8 (plain slips in the English corrected 24 Dec 2026);
-// this test proves the Tamil denominational rooms.
-const elsewhere=file=>/^(ht|fr)\//.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^(es\/)?CTSDPReadings\.html$/.test(file)||/^(es\/)?CTSWRUnit[18]\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
+// and the Tamil Reformed 1-2 and Wesleyan 4 rooms (native reader's terms applied 29 Dec 2026), whose banks
+// are not in these releases; this test proves the Tamil denominational rooms.
+const elsewhere=file=>/^(ht|fr)\//.test(file)||/^ta\/CTSElec(Ref[12]|Wes4)Readings\.html$/.test(file)||/^(sw|ta|pt)\/CTSLAReadings\.html$/.test(file)||/^(es\/)?CTSDPReadings\.html$/.test(file)||/^(es\/)?CTSWRUnit[18]\.html$/.test(file)||/^([a-z]{2}\/)?CTSTextbook\w+\.html$/.test(file);
 const aliases=Object.fromEntries(Object.entries(allAliases).filter(([file])=>!elsewhere(file)));
 let stage='setup';
 try{
