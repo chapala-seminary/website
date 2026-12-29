@@ -54,7 +54,9 @@ if (!BASE) {
     if (r.body?.fr) {
       const en = bodyLeaves(r.body.en).list, fr = bodyLeaves(r.body.fr).list;
       ok(en.length === fr.length, `${r.slug}: the French body has ${fr.length} passages, the English ${en.length}`);
-      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(l.innerHTML, fr[i].innerHTML) || !translatable(l),
+      // the link to a book's whole chapters (tools/whole-chapter-books.mjs) goes to the French file in French
+      const own = (html) => html.replace(/(href="\/textbooks\/[^"]+)_English(\.html" data-cts-whole-chapters)/g, '$1_French$2');
+      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(own(l.innerHTML), fr[i].innerHTML) || !translatable(l),
         `${r.slug}: French passage ${i + 1} does not keep its English markup`));
       ok(['human', 'machine', 'machine-edited'].includes(r.tr?.body?.fr?.status), `${r.slug}: the French body has no provenance`);
     }

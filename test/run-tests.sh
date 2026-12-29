@@ -267,6 +267,8 @@ node tools/verify-seo-meta.mjs dist
 # accepts is one the grader marks right, and no staff-only answer file is
 # published.
 node tools/verify-textbooks.mjs dist
+# 1 Peter: ten whole chapters in seven languages, linked from the book page; the five tested passages stand in them.
+node tools/whole-chapter-books.mjs
 node test/wayne-feedback.test.mjs --static
 # French reading material (tools/french-readings.mjs): stored with
 # provenance, every French and English key graded right on the French page,
