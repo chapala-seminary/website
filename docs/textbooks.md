@@ -79,7 +79,11 @@ eighteen). They are built from `docs/readers/textbooks/1peter/<lang>/` by
 `node tools/whole-chapter-books.mjs --write`; without `--write` it checks
 paragraph counts, that every test answer stands in the chapters, and that the
 pages are current. The translations were made with AI and no native speaker
-has read them yet; each page says so. John and Acts are to follow the same way.
+has read them yet; each page says so.
+
+John (Dods) follows the same way: ten chapters from his two volumes, in
+`docs/readers/textbooks/john/<lang>/`, named by volume (`1-VII`, `2-IX`). Its
+English page has the ten chapters, not both volumes. Acts is to follow.
 
 Three more (11 Oct, ChatGPT's "complete course packages", reviewed by
 Claude): Acts (Stokes, five excerpts, Spanish newly translated in full where
