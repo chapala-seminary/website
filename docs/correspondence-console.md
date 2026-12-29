@@ -396,10 +396,46 @@ Still nothing deployed and nothing sent. Policy version `2026-12-21.1`:
 - **Bug:** one automatic reply whose sender had no contact row made the whole
   sending run fail; now it is handled on its own.
 
+## 12b. Technical-problem notes, 23 Dec 2026 (#631 item 12)
+
+Still nothing deployed and nothing sent. This is "what still needs work" no. 1
+of the 21 Dec status on #163, the first slice: the console now prepares the
+check, a person still does it and writes the reply.
+
+- **`src/diagnose.js`** reads a technical case's messages (rules only, no
+  model): course (by title in any of the seven languages, or a page address
+  such as `CTSNTUnit4.html`), unit or lesson, which part of the test, device,
+  system, browser, an HTTP code or quoted error text, and the student's
+  language. A follow-up such as "still not working" keeps what the first
+  message said. The course list is `src/courses.js`, generated from
+  `src/content/courses` by `tools/gen-courses.mjs` (a test fails if it is
+  stale: run the tool after adding or renaming a course).
+- **The case page** shows a "Technical check" box, for staff only: what the
+  student told us; what is missing (asked for in one reply, not one by one);
+  what to check before answering (try it on beta with a test account; for a
+  grading error, whether the request reached the site, its answer, the answer
+  key for that course, unit and language, and the attempts; an HTTP 409/500
+  is called a general error, never "the service is down"); and what the reply
+  should say, from the 24 Oct directive: what is known and not known, no repair
+  date, a safe next step (next open unit or course, or read ahead, never "the
+  test is waived"), what not to do (no repeated submissions, no clearing the
+  browser), and that CTS writes again once the fix is checked.
+- **Same problem, several students:** cases with the same course, unit and
+  problem share a key (`cases.tech_signature`, migration `0003`). The
+  dashboard and the digest say "same problem in N other open cases: fix once,
+  then write to each", and the case page links them.
+- Unchanged: technical cases are never answered automatically, and close only
+  with evidence that the fix was checked.
+
+**Still to build** (from the 21 Dec list): checking the site itself (the
+console does not read the site's database or logs; giving it that access is
+Wayne's decision), Gmail drafts for a reviewer, links to student records and the in-site
+support form, the 7/21/42-day reminders (a proposal only) and the tracker sheet.
+
 ## 13. Tests
 
-`npm run test:correspondence` (also in `test/run-tests.sh`): 70 tests, all
-passing on 21 Dec 2026 (11 new in `guardrails.test.mjs`); 59 on 12 Nov 2026. Added then: no automatic step after a failed, waiting
+`npm run test:correspondence` (also in `test/run-tests.sh`): 79 tests, all
+passing on 23 Dec 2026 (9 new in `diagnose.test.mjs`); 70 on 21 Dec 2026 (11 new in `guardrails.test.mjs`); 59 on 12 Nov 2026. Added then: no automatic step after a failed, waiting
 or partial read; Access users not on the roles list are refused; reading and
 sending tokens must carry exactly their one scope. On 23 Oct: 55 (19 new: personal-mail privacy, copies across mailboxes,
 shadow and live sending, approval, superseding answers from any mailbox, never-
