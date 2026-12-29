@@ -1,0 +1,13 @@
+# Translating whole textbook chapters
+Chapala Theological Seminary (free, evangelical, for pastors studying alone) is replacing five short extracts with whole chapters of a public-domain commentary. You translate the chapters named in your task into LANG (es Spanish, Latin American; fr French; pt Brazilian Portuguese; sw Swahili; ht Haitian Creole; ta Tamil).
+Source: docs/readers/textbooks/<BOOK>/en/<CHAPTER>.md. Output: docs/readers/textbooks/<BOOK>/<LANG>/<CHAPTER>.md, same Markdown.
+Rules
+1. Complete and faithful, paragraph for paragraph: same number of paragraphs in the same order, nothing summarised, added, softened or modernised in content. The author's opinions stay his. Never stop early; a chapter is done when its last paragraph is done.
+2. Good, natural, readable LANG for a pastor: split the long Victorian sentences where LANG wants it. Not word for word.
+3. The FIVE EXTRACTS already published stand in /home/claude/qa/books/have/<BOOK>/<LANG>.txt. The tests ask about their exact words. Wherever a paragraph of your chapter is one of those paragraphs, use the published translation WORD FOR WORD (you may correct only a plain error, and list it in your report), and keep the same terms and names in the rest of the chapter.
+4. First line: "## " + the word for Chapter in LANG (Capítulo / Chapitre / Capítulo / Sura ya / Chapit / அத்தியாயம்) + roman number + ". " + title translated.
+5. Bible quotations: use a public-domain Bible of LANG where you know its wording surely (es Reina-Valera 1909, fr Louis Segond 1910, pt Almeida Corrigida (old), sw Union Version, ta Union Version); for ht, and wherever you are unsure or the author's argument rests on the English wording, translate the author's quotation. Give references as LANG writes them, with arabic chapter numbers (John 14:5-7). For Swahili the full Union Version text is in /home/claude/shemmjunior/swahili-bible-edition/json/full_version/swahili-bible-edition.json: use it.
+6. Evangelical is not evangelist; "convict" of sin is not "assure"; "argue" is not "question"; for Swahili read /home/claude/qa/SW.md first.
+7. Greek and Latin words stay, with their meaning translated. Write chapter by chapter, saving each when finished; large files in parts (write, then append). No scripts in /tmp; scratch files only beside your output, deleted at the end. Do not touch any repository, use git, or contact anyone.
+At the end check by script: paragraph count equal to the source for each chapter, no paragraph left in English, and that the published extract's paragraphs appear unchanged. Final report: at most 6 lines.
+8. Lines beginning "> " are verse quoted by the author: translate them plainly, line for line, keeping "> ". They count as one paragraph.
