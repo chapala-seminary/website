@@ -261,6 +261,23 @@ const st3 = (await call('GET', `/api/student/${cert}`)).body;
 ok(!st3?.textbooks?.some((x) => x.textbook === 'oral-ctsst'), 'a browser cannot claim an oral pass', st3?.textbooks);
 
 // Delete My Record removes the transcripts
+// Opened, left without an answer, and come back to days later (28 Dec 2026):
+// a new oral with its full time, not a blank failure.
+const late = await student('mdiv');
+const old = await post('/api/attempt', { code: late, scope: 'or:CTSST', lang: 'pt' });
+const daysAgo = (id) => q(`UPDATE attempts SET started_at = '${new Date(Date.now() - 12 * 86400000).toISOString()}' WHERE id = '${id}'`);
+daysAgo(old.body.attemptId);
+const back = await post('/api/attempt', { code: late, scope: 'or:CTSST', lang: 'pt' });
+ok(back.status === 200 && back.body.status === 'open' && back.body.attemptId !== old.body.attemptId, 'an abandoned oral with no answers starts afresh', back);
+ok(Date.parse(back.body?.oral?.endsAt) - Date.now() > 119 * 60000 && back.body.items.sa.length === 5, 'with its full time and five questions', back.body?.oral);
+ok(q(`SELECT COUNT(*) AS n FROM attempts WHERE id = '${old.body.attemptId}'`)[0].n === 0, 'and the empty one is not left open');
+const same = await post('/api/attempt', { code: late, scope: 'or:CTSST', lang: 'pt' });
+ok(same.body?.attemptId === back.body.attemptId, 'an oral still within its time is resumed, not redrawn');
+await say(late, back.body.attemptId, back.body.items.sa[0], answer(1, 'met'));
+daysAgo(back.body.attemptId);
+const kept = await post('/api/attempt', { code: late, scope: 'or:CTSST', lang: 'pt' });
+ok(kept.body?.attemptId === back.body.attemptId && Date.parse(kept.body.oral.endsAt) < Date.now(), 'an oral with a recording keeps its questions and its clock', kept.body?.oral);
+
 const before = q(`SELECT COUNT(*) AS n FROM oral_takes WHERE student_id = (SELECT id FROM students WHERE email = 'oral-${RUN}-3@example.test')`)[0].n;
 ok(before >= 6, 'the transcripts are on the record', before);
 const sid = q(`SELECT id FROM students WHERE email = 'oral-${RUN}-3@example.test'`)[0].id;
