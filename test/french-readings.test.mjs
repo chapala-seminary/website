@@ -10,7 +10,7 @@
  * -- is marked right by the shipped grader on the French page, and a wrong
  * answer is not; every stored passage carries machine-or-reviewed provenance
  * and the same tags as its English. Built: each French page with French
- * reading content is noindex with the draft notice, shows the French with the
+ * reading content carries the draft notice and shows the French with the
  * English as its source, and the English and Spanish pages carry none of it.
  * Stale French (its English changed) is reported, not failed: lessons work
  * the same way, and `node tools/french-readings.mjs check` lists it. */
@@ -54,7 +54,9 @@ if (!BASE) {
     if (r.body?.fr) {
       const en = bodyLeaves(r.body.en).list, fr = bodyLeaves(r.body.fr).list;
       ok(en.length === fr.length, `${r.slug}: the French body has ${fr.length} passages, the English ${en.length}`);
-      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(l.innerHTML, fr[i].innerHTML) || !translatable(l),
+      // the link to a book's whole chapters (tools/whole-chapter-books.mjs) goes to the French file in French
+      const own = (html) => html.replace(/(href="\/textbooks\/[^"]+)_English(\.html" data-cts-whole-chapters)/g, '$1_French$2');
+      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(own(l.innerHTML), fr[i].innerHTML) || !translatable(l),
         `${r.slug}: French passage ${i + 1} does not keep its English markup`));
       ok(['human', 'machine', 'machine-edited'].includes(r.tr?.body?.fr?.status), `${r.slug}: the French body has no provenance`);
     }
@@ -133,7 +135,9 @@ if (!BASE) {
     for (const [page, sample] of pages) {
       const fr = fs.readFileSync(path.join('dist/fr', page), 'utf8');
       const root = parse(fr);
-      ok(/<meta name="robots" content="noindex/.test(fr), `fr/${page}: a draft French page must be noindex`);
+      // French is open to search engines (Dr. Cook, 27 Dec 2026), unless the English page is closed or no French text is shown.
+      const closed = /<meta name="robots"[^>]*noindex/.test(fs.readFileSync(path.join('dist', page), 'utf8'));
+      ok(/<meta name="robots"[^>]*noindex/.test(fr) === (closed || !root.querySelector('.cts-reading[lang="fr"]')), `fr/${page}: French pages are found by search engines`);
       ok(root.querySelectorAll('.cts-translation-pending[lang="fr"]').some((n) => n.text.startsWith('Traduction provisoire')), `fr/${page}: no draft notice`);
       ok(!root.querySelectorAll('.cts-translation-pending').some((n) => !n.text.startsWith('Traduction provisoire') && /not available|pas encore disponible/.test(n.text)), `fr/${page}: still says its French is not available`);
       const shown = root.querySelectorAll('.cts-reading[lang="fr"]').map((n) => n.text).join('\n');

@@ -71,6 +71,16 @@ book page itself (`files: {excerpts: true}`), rebuilt from
 `docs/readers/textbooks/<slug>/excerpts/{en,es}/{1..5}.md` by
 `node tools/excerpt-body.mjs <slug>` (`--check` to compare).
 
+1 Peter has whole chapters as well (28 Dec 2026): the book page still carries
+its five passages, and the test still asks only about them, but it now opens
+with a link to ten complete chapters of Lumby in the reader's language
+(`public/textbooks/CTS1Peter_Lumby_<Language>.html`; the English page has all
+eighteen). They are built from `docs/readers/textbooks/1peter/<lang>/` by
+`node tools/whole-chapter-books.mjs --write`; without `--write` it checks
+paragraph counts, that every test answer stands in the chapters, and that the
+pages are current. The translations were made with AI and no native speaker
+has read them yet; each page says so. John and Acts are to follow the same way.
+
 Three more (11 Oct, ChatGPT's "complete course packages", reviewed by
 Claude): Acts (Stokes, five excerpts, Spanish newly translated in full where
 the package had a condensed adaptation), Revelation (Milligan, ten short

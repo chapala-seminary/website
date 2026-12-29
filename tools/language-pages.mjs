@@ -244,7 +244,12 @@ export function buildLanguagePages(dir) {
       if (lang === 'fr') { frenchInterface(root, file); frenchTitle(root, file, lesson, translated); }
       for (const node of h.querySelectorAll('link[rel="alternate"][hreflang], link[rel="canonical"]')) node.remove();
       h.insertAdjacentHTML('beforeend', LANGUAGES.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${localeHref(file, l)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${SITE}${localeHref(file, 'en')}">` + `<link rel="canonical" href="${SITE}${localeHref(file, lang)}"><link rel="stylesheet" href="/assets/css/cts-languages.css">`);
-      if (lang === 'fr' && (!translated || !complete || /^CTSWRLectura\d[A-Za-z]+-fr\.html$/.test(file))) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
+      // French is indexed like the other languages (Dr. Cook, 27 Dec 2026): readers find translation
+      // problems and tell us. A French address that still shows only English or Spanish text stays out.
+      const frenchText = () => root.querySelector(lesson
+        ? '#lesson .cts-reading[lang="fr"][data-cts-block], #lesson [data-cts-block] .cts-reading[lang="fr"]'
+        : '.cts-reading[lang="fr"]');
+      if (lang === 'fr' && (!translated || !frenchText() || /^CTSWRLectura\d[A-Za-z]+-fr\.html$/.test(file))) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
       // A dictionary language (Swahili) is indexed so search engines can find it (Wayne, 3 Nov 2026): readers
       // find translation problems and tell us; the draft notice on each page invites them to.
       // Said in the reader's language. Where the page asks questions, a French
@@ -276,7 +281,6 @@ export function buildLanguagePages(dir) {
       const draftDictionary = fromDictionary(lang) && translated && !!lesson?.blocks.some(block => block.tr?.[lang]?.status === 'machine');
       if (draftDictionary) b.insertAdjacentHTML('afterbegin', `<aside class="cts-translation-pending" lang="${lang}">${dictNotice(lang, asks ? 'draftAnswers' : 'draft')}</aside>`);
       if (draftFrench) {
-        if (!h.querySelector('meta[name="robots"]')) h.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex,follow">');
         b.insertAdjacentHTML('afterbegin', '<aside class="cts-translation-pending" lang="fr">Traduction provisoire préparée avec l’aide de l’IA et encore en cours de relecture. Si un terme vous semble peu clair, cochez « Afficher l’anglais » ou comparez avec l’espagnol, et écrivez-nous à <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a>.' + (asks ? ' Vos réponses sont acceptées en français ou en anglais.' : '') + '</aside>');
       }
       if (notice) { const main = root.querySelector('main'); if (main) main.insertAdjacentHTML('afterbegin', notice); else b.insertAdjacentHTML('afterbegin', notice); }
@@ -308,19 +312,15 @@ export function buildLanguagePages(dir) {
     for (const [text, files] of Object.entries(missing).slice(0, 60))
       console.log(`[cts-language-pages]   ${l} missing: ${JSON.stringify(text)} (${files[0]})`);
   }
-  // Spanish aliases follow the existing inclusion policy. Untranslated and
-  // draft French pages are not indexed; only the French home page is listed.
+  // Spanish aliases follow the existing inclusion policy; the other languages are listed below.
   const map = path.join(dir, 'sitemap.xml');
   if (fs.existsSync(map)) {
     let xml = fs.readFileSync(map, 'utf8');
     const additions = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => `<url>${m[1].replace(/<loc>https:\/\/chapalaseminary\.org\/([^<]*)<\/loc>/, (_m, page) => `<loc>${SITE}/es/${page || 'index.html'}</loc>`)}</url>`).join('\n');
-    // The French home page is the one French page meant to be found: it is
-    // indexable, and says which courses have a French draft.
-    const french = `<url>\n    <loc>${SITE}/fr/index.html</loc>\n    <priority>0.9</priority>\n  </url>`;
-    /* Portuguese (Dr. Cook, 5 Dec 2026: Brazilian students arrive, but no search engine
-       found CTS in Portuguese). Every Portuguese page that is open to search engines is
-       listed, beside the English page it translates; a page marked noindex stays out. */
-    const SITEMAP_LANGUAGES = ['pt'];
+    /* Every other language (Portuguese, Dr. Cook, 5 Dec 2026; all of them, 27 Dec 2026). Each
+       page that is open to search engines is listed, beside the English page it translates;
+       a page marked noindex stays out. */
+    const SITEMAP_LANGUAGES = LANGUAGES.filter((l) => l !== 'en' && l !== 'es');
     const extra = [];
     for (const l of SITEMAP_LANGUAGES) {
       for (const m of xml.matchAll(/<url>\s*<loc>https:\/\/chapalaseminary\.org\/([^<]*)<\/loc>\s*<priority>([0-9.]+)<\/priority>/g)) {
@@ -331,7 +331,7 @@ export function buildLanguagePages(dir) {
         extra.push(`<url>\n    <loc>${SITE}/${l}/${page}</loc>\n    <priority>${m[2]}</priority>\n  </url>`);
       }
     }
-    xml = xml.replace('</urlset>', additions + '\n' + french + '\n' + extra.join('\n') + '\n</urlset>');
+    xml = xml.replace('</urlset>', additions + '\n' + extra.join('\n') + '\n</urlset>');
     fs.writeFileSync(map, xml);
   }
   return files.length;

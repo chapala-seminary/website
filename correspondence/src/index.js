@@ -27,6 +27,7 @@ import { syncAll, retention } from './sync.js';
 import { autoReport } from './autoreply.js';
 import { TEMPLATES, LANGS, render, templateVersion } from './templates.js';
 import { FACTS, POLICY_VERSION } from './policy.js';
+import { diagnosisNote } from './diagnose.js';
 
 const NOSTORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer',
   'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'" };
@@ -61,7 +62,7 @@ function card(r) {
   const pr = r.priority === 'urgent' || r.priority === 'high' ? ` ${r.priority}` : '';
   return `<div class="card"><a href="/console/cases/${r.id}"><div class="who">${esc(r.who)}</div>
 <div class="meta"><span class="pill${pr}">${esc(r.priority)}</span><span class="pill">${esc(r.category.replace(/_/g, ' '))}</span>${esc(r.track === 'relations' ? 'faculty / partner' : 'student')} · ${r.age_hours}h · ${esc(r.mailbox || '')}</div>
-<div class="next">${esc(r.owner_reason ? 'Decide: ' + r.owner_reason : r.next_action)}</div></a>
+<div class="next">${esc(r.owner_reason ? 'Decide: ' + r.owner_reason : r.next_action)}</div>${r.same_problem ? `<div class="meta"><span class="pill high">same problem: ${r.same_problem} other open</span></div>` : ''}</a>
 ${r.link ? `<div class="meta"><a href="${esc(r.link)}" rel="noopener">Open in Gmail →</a></div>` : ''}</div>`;
 }
 
@@ -133,11 +134,25 @@ async function caseView(env, id, user) {
   const msgs = (await env.DB.prepare(`SELECT m.*, t.link_state FROM messages m JOIN threads t ON t.id = m.thread_id WHERE t.case_id = ? ORDER BY m.internal_ms`).bind(id).all()).results || [];
   const evs = (await env.DB.prepare('SELECT * FROM case_events WHERE case_id = ? ORDER BY id').bind(id).all()).results || [];
   const can = user.role !== 'viewer';
+  const diag = c.diagnosis_json ? JSON.parse(c.diagnosis_json) : null;
+  const related = diag && c.tech_signature ? ((await env.DB.prepare(`SELECT c.id, k.display_name, k.address_norm, c.status FROM cases c JOIN contacts k ON k.id = c.contact_id
+    WHERE c.tech_signature = ? AND c.id <> ? AND c.status <> 'resolved' ORDER BY c.id`).bind(c.tech_signature, id).all()).results || []) : [];
+  const note = diag ? diagnosisNote(diag, related.map((r) => r.id)) : null;
+  const list = (rows) => rows.map((x) => `<div>• ${esc(x)}</div>`).join('');
+  const techHtml = note ? `<h2>Technical check · for staff, nothing here is sent</h2><div class="card">
+<div class="who">What the student told us</div>${list(note.known)}
+${note.missing.length ? `<div class="who" style="margin-top:8px">Still missing</div>${list(note.missing)}` : ''}
+<div class="who" style="margin-top:8px">Check before answering</div>${list(note.checks)}
+<div class="who" style="margin-top:8px">The reply should</div>${list(note.reply)}
+<div class="meta">${esc(note.resume_when)}</div>
+${related.length ? `<div class="who" style="margin-top:8px">Same problem, other open cases · ${related.length}</div>${related.map((r) => `<div>• <a href="/console/cases/${r.id}">case ${r.id}</a> ${esc(r.display_name || r.address_norm)} (${esc(r.status)})</div>`).join('')}` : ''}
+</div>` : '';
   const opts = ['new', 'draft', 'waiting_on_us', 'waiting_on_them', 'scheduled_follow_up', 'escalated', 'resolved'].map((s) => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('');
   return html(page(`Case ${id}`, `<p><a class="sub" href="/console">← Console</a></p><h1>${esc(c.display_name || c.address_norm)}</h1>
 <div class="sub">${esc(c.address_norm)} · ${esc(c.track)} · ${esc(c.category.replace(/_/g, ' '))} · ${esc(c.priority)} · ${esc(c.status)}${c.assignee ? ' · ' + esc(c.assignee) : ''}</div>
 ${c.needs_owner ? `<div class="card"><b>For Dr. Cook:</b> ${esc(c.owner_reason)}</div>` : ''}
 <h2>Summary</h2><div class="card">${esc(c.summary || '')}<div class="next"><b>Next:</b> ${esc(c.next_action || '')}</div></div>
+${techHtml}
 ${JSON.parse(c.commitments_json).length ? `<h2>CTS has promised</h2><div class="card">${JSON.parse(c.commitments_json).map((p) => `<div>• ${esc(p)}</div>`).join('')}</div>` : ''}
 ${JSON.parse(c.facts_json).length ? `<h2>Facts</h2><div class="card">${JSON.parse(c.facts_json).map((p) => `<div>• ${esc(p)}</div>`).join('')}</div>` : ''}
 <h2>Messages · ${msgs.length}</h2>${msgs.map((m) => `<div class="card"><div class="meta">${m.direction === 'in' ? 'From ' + esc(m.from_norm) : 'CTS (' + esc(m.mailbox_id) + ') to ' + esc(m.to_norm)} · ${new Date(m.internal_ms).toISOString().slice(0, 16).replace('T', ' ')}${m.flags ? ' · ' + esc(m.flags) : ''}${m.link_state === 'needs_review' ? ' · <span class="pill high">link unconfirmed</span>' : ''}</div>

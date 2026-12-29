@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+/* The whole assigned chapters of a public-domain textbook whose book page
+ * carries only five short passages (files: {excerpts: true}); first
+ * 1 Peter (Dr. Cook, 24 and 28 Dec 2026).
+ *
+ *   node tools/whole-chapter-books.mjs           # check: sources, pages and links agree
+ *   node tools/whole-chapter-books.mjs --write   # write the pages and the book page's opening section
+ *
+ * Sources: docs/readers/textbooks/<key>/<lang>/<CHAPTER>.md ("## title", then
+ * paragraphs; "> " lines are verse). English has every chapter of the book;
+ * the other languages have the assigned ones. Pages:
+ * public/textbooks/<file>_<Language>.html, linked from body.<lang> of
+ * src/content/textbooks/<slug>.json.
+ *
+ * The textbook test is unchanged: its forty questions are on the five
+ * passages, which stay on the book page and stand word for word in the
+ * chapters. The check confirms that, paragraph counts against the English,
+ * and (when assessment-keys is at hand) that every answer is in the chapters.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { resolveKeysRoot } from './grading-keys-lib.mjs';
+
+const WRITE = process.argv.includes('--write');
+const LANGS = ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht'];
+const SUFFIX = { en: 'English', es: 'Spanish', fr: 'French', sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'HaitianCreole' };
+const BOOKS = [{
+  key: '1peter', slug: 'firstpeter', file: 'CTS1Peter_Lumby', author: 'J. Rawson Lumby', year: '1893', gutenberg: 42273,
+  assigned: ['I', 'IV', 'VI', 'VIII', 'IX', 'X', 'XI', 'XIV', 'XVI', 'XVIII'],
+  title: { en: 'The Epistles of St. Peter: the First Epistle', es: 'Las epístolas de San Pedro: la primera epístola', fr: 'Les épîtres de saint Pierre : la première épître', sw: 'Nyaraka za Mtume Petro: Waraka wa Kwanza', pt: 'As epístolas de São Pedro: a primeira epístola', ta: 'பேதுருவின் நிருபங்கள்: முதலாம் நிருபம்', ht: 'Lèt apòt Pyè yo: premye lèt la' },
+}];
+
+const COPY = {
+  en: { back: '← The textbook page', chapters: 'Chapters', star: 'Assigned for the Master’s textbook',
+    kicker: 'Master’s textbook · the whole commentary on this letter',
+    note: (b) => `<b>CTS note.</b> The author’s complete English text, in the public domain (Project Gutenberg no. ${b.gutenberg}). A few printing slips in Bible references and names have been corrected. The ten chapters marked ★ are the assigned reading. The opinions are the author’s and belong to his time; CTS does not necessarily share them.`,
+    h: 'The assigned chapters, complete', p: 'Read the ten assigned chapters of Lumby’s commentary in full:', a: 'the whole commentary on 1 Peter, with the ten assigned chapters marked ★', after: 'The five passages below come from those chapters. The textbook test asks about these five passages.' },
+  es: { back: '← Página del libro de texto', chapters: 'Capítulos asignados', kicker: 'Libro de texto de maestría · capítulos asignados completos',
+    note: (b) => `<b>Nota del STC.</b> Traducción completa, párrafo por párrafo, de los diez capítulos asignados. Se hizo con ayuda de IA y todavía no la ha revisado un hablante nativo; si algo no está claro, compare con el inglés y escriba a info@chapalaseminary.org. Las opiniones son del autor y de su época, y el STC no necesariamente las comparte. Los capítulos llevan la numeración de la edición inglesa (Project Gutenberg n.º ${b.gutenberg}).`,
+    h: 'Los capítulos asignados, completos', p: 'Lea completos los diez capítulos asignados del comentario de Lumby:', a: 'los diez capítulos en español', after: 'Los cinco pasajes que siguen están tomados de esos capítulos. El examen del libro pregunta sobre estos cinco pasajes.' },
+  fr: { back: '← Page du manuel', chapters: 'Chapitres assignés', kicker: 'Manuel de master · chapitres assignés en entier',
+    note: (b) => `<b>Note du STC.</b> Traduction complète, paragraphe par paragraphe, des dix chapitres assignés. Elle a été faite avec l’aide de l’IA et n’a pas encore été relue par un francophone ; si un passage n’est pas clair, comparez avec l’anglais et écrivez à info@chapalaseminary.org. Les opinions sont celles de l’auteur et de son époque ; le STC ne les partage pas nécessairement. Les chapitres portent la numérotation de l’édition anglaise (Project Gutenberg nº ${b.gutenberg}).`,
+    h: 'Les chapitres assignés, en entier', p: 'Lisez en entier les dix chapitres assignés du commentaire de Lumby :', a: 'les dix chapitres en français', after: 'Les cinq passages ci-dessous sont tirés de ces chapitres. L’examen du manuel porte sur ces cinq passages.' },
+  sw: { back: '← Ukurasa wa kitabu cha kiada', chapters: 'Sura zilizoagizwa', kicker: 'Kitabu cha kiada cha shahada ya uzamili · sura kamili zilizoagizwa',
+    note: (b) => `<b>Neno la CTS.</b> Tafsiri kamili, aya kwa aya, ya sura kumi zilizoagizwa. Ilifanywa kwa msaada wa akili bandia (AI) na bado haijakaguliwa na mzungumzaji wa Kiswahili; kama jambo halieleweki, linganisha na Kiingereza na uandike kwa info@chapalaseminary.org. Maoni ni ya mwandishi na ya wakati wake, na CTS haikubaliani nayo lazima. Sura zinafuata namba za toleo la Kiingereza (Project Gutenberg na. ${b.gutenberg}).`,
+    h: 'Sura zilizoagizwa, kamili', p: 'Soma kwa ukamilifu sura kumi zilizoagizwa za ufafanuzi wa Lumby:', a: 'sura kumi kwa Kiswahili', after: 'Vifungu vitano vilivyo hapa chini vimetoka katika sura hizo. Mtihani wa kitabu unauliza kuhusu vifungu hivi vitano.' },
+  pt: { back: '← Página do livro-texto', chapters: 'Capítulos indicados', kicker: 'Livro-texto do mestrado · capítulos indicados completos',
+    note: (b) => `<b>Nota do CTS.</b> Tradução completa, parágrafo por parágrafo, dos dez capítulos indicados. Foi feita com ajuda de IA e ainda não foi revisada por um falante nativo; se algo não estiver claro, compare com o inglês e escreva para info@chapalaseminary.org. As opiniões são do autor e de sua época, e o CTS não necessariamente as compartilha. Os capítulos seguem a numeração da edição inglesa (Project Gutenberg n.º ${b.gutenberg}).`,
+    h: 'Os capítulos indicados, completos', p: 'Leia por inteiro os dez capítulos indicados do comentário de Lumby:', a: 'os dez capítulos em português', after: 'Os cinco trechos abaixo foram tirados desses capítulos. A prova do livro-texto pergunta sobre estes cinco trechos.' },
+  ta: { back: '← பாடநூல் பக்கம்', chapters: 'ஒதுக்கப்பட்ட அதிகாரங்கள்', kicker: 'முதுநிலைப் பாடநூல் · முழுமையான ஒதுக்கப்பட்ட அதிகாரங்கள்',
+    note: (b) => `<b>CTS குறிப்பு.</b> ஒதுக்கப்பட்ட பத்து அதிகாரங்களின் முழுமையான, பத்திக்குப் பத்தி மொழிபெயர்ப்பு இது. இது AI உதவியுடன் செய்யப்பட்டது; தமிழைத் தாய்மொழியாகக் கொண்ட ஒருவர் இதை இன்னும் சரிபார்க்கவில்லை. ஏதாவது தெளிவாக இல்லாவிட்டால் ஆங்கிலத்துடன் ஒப்பிட்டு, info@chapalaseminary.org க்கு எழுதுங்கள். கருத்துகள் ஆசிரியருடையவை, அவருடைய காலத்துக்குரியவை; CTS அவற்றை அவசியமாக ஏற்றுக்கொள்வதில்லை. அதிகார எண்கள் ஆங்கிலப் பதிப்பின்படி உள்ளன (Project Gutenberg எண் ${b.gutenberg}).`,
+    h: 'ஒதுக்கப்பட்ட அதிகாரங்கள், முழுமையாக', p: 'லம்பியின் விளக்கவுரையில் ஒதுக்கப்பட்ட பத்து அதிகாரங்களை முழுமையாக வாசியுங்கள்:', a: 'தமிழில் பத்து அதிகாரங்கள்', after: 'கீழே உள்ள ஐந்து பகுதிகள் அந்த அதிகாரங்களிலிருந்து எடுக்கப்பட்டவை. பாடநூல் தேர்வு இந்த ஐந்து பகுதிகளைப் பற்றியே கேட்கிறது.' },
+  ht: { back: '← Paj liv etid la', chapters: 'Chapit yo bay pou li', kicker: 'Liv etid metriz · chapit yo bay pou li, konplè',
+    note: (b) => `<b>Nòt CTS.</b> Tradiksyon konplè, paragraf pa paragraf, dis chapit yo bay pou li yo. Li fèt ak èd entèlijans atifisyèl (IA) epi yon moun ki pale kreyòl kòm lang manman poko revize l; si yon bagay pa klè, konpare ak angle a epi ekri info@chapalaseminary.org. Opinyon yo se pou otè a ak epòk li; CTS pa fòseman dakò ak yo. Chapit yo swiv nimewo edisyon angle a (Project Gutenberg n° ${b.gutenberg}).`,
+    h: 'Chapit yo bay pou li, konplè', p: 'Li dis chapit yo bay pou li nan kòmantè Lumby a, nèt:', a: 'dis chapit yo an kreyòl', after: 'Senk pasaj ki anba yo soti nan chapit sa yo. Egzamen sou liv la poze kesyon sou senk pasaj sa yo.' },
+};
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII'];
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+const blocks = (md) => md.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+const render = (b) => (b.startsWith('>')
+  ? `<blockquote>${b.split('\n').map((l) => inline(l.replace(/^>\s?/, ''))).join('<br>')}</blockquote>`
+  : `<p>${inline(b.replace(/\n/g, ' '))}</p>`);
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{M}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+const sha = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
+
+let problems = 0;
+const bad = (m) => { problems++; console.error('  ✗ ' + m); };
+/* Write, or in a check say that the file on disk is not what the sources give. */
+const put = (file, text) => {
+  if (WRITE) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }
+  else if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) bad(`${file} is out of date: run node tools/whole-chapter-books.mjs --write`);
+};
+
+function page(b, lang, chapters) {
+  const c = COPY[lang], star = (ch) => (lang === 'en' && b.assigned.includes(ch) ? ' ★' : '');
+  const others = lang === 'en' ? '' : ` · <a href="${b.file}_English.html" lang="en">English</a>`;
+  return `<!DOCTYPE html>
+<!-- Written by tools/whole-chapter-books.mjs from docs/readers/textbooks/${b.key}/${lang}/: edit there, then run it with --write. -->
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(b.title[lang])} (${esc(b.author)}) — CTS</title>
+<style>
+  :root{--ink:#2b2124; --soft:#6f5b60; --line:#e6dccf; --paper:#fbf8f3; --accent:#7a4a1e; --note:#f3ebe0;}
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.62; font-size:18px; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:44rem; margin:0 auto; padding:2rem 1.25rem 4rem;}
+  header.doc{border-bottom:2px solid var(--line); padding-bottom:1.1rem; margin-bottom:1.4rem;}
+  .kicker,.back{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:.9rem;}
+  .kicker{color:var(--accent); margin:0;}
+  h1{font-size:1.7rem; line-height:1.25; margin:.3rem 0 .4rem;}
+  .by{color:var(--soft); font-style:italic; margin:0 0 .6rem;}
+  .note{background:var(--note); border-left:3px solid var(--accent); padding:.9rem 1rem; margin:1.4rem 0; font-size:.95rem; line-height:1.55;}
+  .note p{margin:0;}
+  .toc{font-size:.95rem; margin:1rem 0 1.6rem;} .toc ul{margin:.3rem 0 0; padding:0; list-style:none;} .toc li{margin:.45rem 0;}
+  h2{font-size:1.3rem; margin:2.4rem 0 .4rem; padding-top:.6rem; border-top:2px solid var(--line);}
+  p{margin:0 0 1rem;}
+  blockquote{margin:1.2rem 0; padding:.2rem 0 .2rem 1rem; border-left:3px solid var(--line);}
+  a{color:var(--accent); overflow-wrap:anywhere;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="${lang === 'en' ? '/' : `/${lang}/`}${b.page}.html">${c.back}</a>${others}</p>
+<header class="doc">
+<p class="kicker">${c.kicker}</p>
+<h1>${esc(b.title[lang])}</h1>
+<p class="by">${esc(b.author)} · The Expositor’s Bible · ${b.year}</p>
+</header>
+<div class="note"><p>${c.note(b)}</p></div>
+<nav class="toc"><b>${c.chapters}</b><ul>${chapters.map((x) => `<li><a href="#chapter-${x.ch}">${inline(x.title)}</a>${star(x.ch)}</li>`).join('')}</ul></nav>
+${chapters.map((x) => `<section id="chapter-${x.ch}">\n<h2>${inline(x.title)}${star(x.ch)}</h2>\n${x.paras.map(render).join('\n')}\n</section>`).join('\n')}
+</div>
+</body>
+</html>
+`;
+}
+
+const MARK = /^<h2 id="[a-z]{2}-chapters">[\s\S]*?<\/p><p>[\s\S]*?<\/p>/;
+const keysRoot = resolveKeysRoot('.');
+for (const b of BOOKS) {
+  const recFile = `src/content/textbooks/${b.slug}.json`;
+  const rec = JSON.parse(fs.readFileSync(recFile, 'utf8'));
+  b.page = rec.page;
+  const read = (lang, ch) => {
+    const f = `docs/readers/textbooks/${b.key}/${lang}/${ch}.md`;
+    if (!fs.existsSync(f)) { bad(`${f} is missing`); return null; }
+    const [title, ...paras] = blocks(fs.readFileSync(f, 'utf8'));
+    if (!title.startsWith('## ')) bad(`${f} does not begin with its title`);
+    return { ch, title: title.slice(3).trim(), paras };
+  };
+  const english = new Map();
+  const keyFile = keysRoot && path.join(keysRoot, 'textbooks', `${b.slug}.json`);
+  const key = keyFile && fs.existsSync(keyFile) ? JSON.parse(fs.readFileSync(keyFile, 'utf8')).test.questions : null;
+  for (const lang of LANGS) {
+    const list = (lang === 'en' ? ROMAN : b.assigned).map((ch) => read(lang, ch)).filter(Boolean);
+    if (lang === 'en') list.forEach((x) => english.set(x.ch, x));
+    else for (const x of list) {
+      const e = english.get(x.ch);
+      if (e.paras.length !== x.paras.length) bad(`${b.key} ${lang} ${x.ch}: ${x.paras.length} paragraphs, the English has ${e.paras.length}`);
+      e.paras.forEach((p, i) => { if (x.paras[i] && p.startsWith('>') !== x.paras[i].startsWith('>')) bad(`${b.key} ${lang} ${x.ch}: paragraph ${i + 1} is ${p.startsWith('>') ? 'not ' : ''}set as verse`); });
+    }
+    const text = ` ${fold(list.filter((x) => b.assigned.includes(x.ch)).flatMap((x) => x.paras).join(' '))} `;
+    if (key) for (const [i, q] of key.entries()) {
+      const answers = [q.answer[lang], ...(q.accept?.[lang] || [])].filter(Boolean).map(fold);
+      if (!answers.some((a) => text.includes(` ${a}`))) bad(`${b.key} ${lang}: the answer to question ${i + 1} is not in the assigned chapters`);
+    }
+    const out = `textbooks/${b.file}_${SUFFIX[lang]}.html`;
+    put(path.join('public', out), page(b, lang, list));
+    const c = COPY[lang], body = rec.body[lang].replace(MARK, '');
+    // Heading ids as on the passages: one id for every language but Spanish. An id found in one
+    // language only leaves an empty hidden copy on the others' pages (language-content.ts).
+    // data-cts-whole-chapters: tools/exam-review.mjs keeps its explanations to the five passages
+    rec.body[lang] = `<h2 id="${lang === 'es' ? 'es' : 'en'}-chapters">${c.h}</h2><p>${c.p} <a href="/${out}" data-cts-whole-chapters>${c.a}</a>.</p><p>${c.after}</p>${body}`;
+    console.log(`${b.key} ${lang}: ${list.length} chapters${key ? ', test answers checked' : ''}`);
+  }
+  for (const s of Object.values(rec.tr?.body || {})) s.from = sha(rec.body.en);
+  put(recFile, JSON.stringify(rec, null, 2) + '\n');
+}
+if (problems) { console.error(`FAIL: ${problems} problem(s)`); process.exit(1); }
+console.log(WRITE ? 'written' : 'PASS');
