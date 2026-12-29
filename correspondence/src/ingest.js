@@ -15,6 +15,7 @@ import { lane as laneOf, bouncedAddress, classify, flagsFor, decide, POLICY, QUI
 import { updateSummary, nextAction, promisesIn, summaryPrompt, checkModelSummary, SUMMARY_PROMPT_VERSION } from './summary.js';
 import { ctsReason } from './relevance.js';
 import { planAutoReply } from './autoreply.js';
+import { technicalDetails, mergeDetails, signature, DIAGNOSIS_VERSION } from './diagnose.js';
 
 export const DUPLICATE_QUESTION_SIMILARITY = 0.6;
 export const SOFT_BOUNCE_REVIEW_AFTER = 3;
@@ -106,16 +107,17 @@ async function saveCase(db, c, at) {
   c.next_action = nextAction(c);
   await run(db, `UPDATE cases SET category = ?, priority = ?, status = ?, needs_owner = ?, owner_reason = ?, assignee = ?,
                  summary = ?, facts_json = ?, commitments_json = ?, next_action = ?, last_inbound_at = ?, last_outbound_at = ?,
-                 track = ?, updated_at = ? WHERE id = ?`,
+                 track = ?, diagnosis_json = ?, tech_signature = ?, updated_at = ? WHERE id = ?`,
     c.category, c.priority, c.status, c.needs_owner, c.owner_reason || null, c.assignee || null,
     c.summary, JSON.stringify(c.facts), JSON.stringify(c.commitments), c.next_action, c.last_inbound_at, c.last_outbound_at,
-    c.track, at, c.id);
+    c.track, c.diagnosis ? JSON.stringify(c.diagnosis) : null, c.diagnosis ? signature(c.diagnosis) || null : null, at, c.id);
 }
 
 async function loadCase(db, id) {
   const c = await one(db, 'SELECT * FROM cases WHERE id = ?', id);
   c.facts = JSON.parse(c.facts_json || '[]');
   c.commitments = JSON.parse(c.commitments_json || '[]');
+  c.diagnosis = c.diagnosis_json ? JSON.parse(c.diagnosis_json) : null;
   return c;
 }
 
@@ -334,8 +336,16 @@ export async function ingestMessage(env, msg) {
       if (d2.escalate) c.status = 'escalated';
     }
   }
+  // something on the site is broken: note what the student said, for the
+  // person who takes the case (src/diagnose.js). Nothing is sent.
+  let diag = null;
+  if (c.category === 'technical_issue' || c.status === 'escalated') {
+    c.diagnosis = mergeDetails(c.diagnosis, technicalDetails(ex, msg.subject));
+    diag = { version: DIAGNOSIS_VERSION, signature: signature(c.diagnosis), problem: c.diagnosis.problem };
+  }
   await saveCase(db, c, at);
   await event(db, at, caseId, messageId, 'rules', 'inbound', { category, flags, decision: d, link });
+  if (diag) await event(db, at, caseId, messageId, 'rules', 'diagnosis', diag);
   const auto = await planAutoReply(env, { caseId, messageId, msg, excerpt: ex, category, flags, contact: counterpart, link });
   return { messageId, lane, caseId, category, flags, link, status: auto.status || c.status, needs_owner: c.needs_owner, auto };
 }

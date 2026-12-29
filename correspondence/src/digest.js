@@ -15,7 +15,9 @@ export async function dashboardData(env, now = env.NOW ? env.NOW() : new Date().
   const open = (await db.prepare(`SELECT c.*, k.address_norm, k.display_name,
       (SELECT t.mailbox_id || '|' || COALESCE(m.view_url, '') FROM threads t JOIN messages m ON m.thread_id = t.id
         WHERE t.case_id = c.id ORDER BY m.internal_ms DESC LIMIT 1) AS latest,
-      (SELECT COUNT(*) FROM threads t WHERE t.case_id = c.id AND t.link_state = 'needs_review') AS unlinked
+      (SELECT COUNT(*) FROM threads t WHERE t.case_id = c.id AND t.link_state = 'needs_review') AS unlinked,
+      (SELECT COUNT(*) FROM cases o WHERE c.tech_signature IS NOT NULL AND o.tech_signature = c.tech_signature
+        AND o.id <> c.id AND o.status <> 'resolved') AS same_problem
     FROM cases c JOIN contacts k ON k.id = c.contact_id
     WHERE c.status <> 'resolved' AND c.track <> 'automated'
     ORDER BY CASE c.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 WHEN 'normal' THEN 2 ELSE 3 END, c.updated_at`).all()).results || [];
@@ -26,7 +28,7 @@ export async function dashboardData(env, now = env.NOW ? env.NOW() : new Date().
     const age = hoursSince(c.last_inbound_at || c.opened_at, now);
     const row = { id: c.id, who: c.display_name || c.address_norm, address: c.address_norm, track: c.track, category: c.category,
       priority: c.priority, status: c.status, summary: c.summary, next_action: c.next_action, owner_reason: c.owner_reason,
-      assignee: c.assignee, age_hours: Math.round(age), mailbox, link, due_at: c.due_at };
+      assignee: c.assignee, age_hours: Math.round(age), mailbox, link, due_at: c.due_at, same_problem: c.same_problem || 0 };
     if (c.status === 'waiting_on_them' || c.status === 'scheduled_follow_up') { sections.waiting.push(row); continue; }
     if (c.unlinked) sections.review_links.push(row);
     if (c.needs_owner) sections.owner.push(row);
@@ -68,7 +70,7 @@ export function digestText(d) {
   };
   const more = (rows) => rows.length > 25 && L.push(`  …and ${rows.length - 25} more on the console.`);
   block('For Dr. Cook to decide', d.sections.owner, (r) => r.owner_reason || r.next_action); more(d.sections.owner);
-  block('Technical escalations (open until verified)', d.sections.escalated, (r) => r.next_action); more(d.sections.escalated);
+  block('Technical escalations (open until verified)', d.sections.escalated, (r) => `${r.next_action}${r.same_problem ? ` Same problem in ${r.same_problem} other open case(s): fix once, then write to each.` : ''}`); more(d.sections.escalated);
   block('Replies overdue', d.sections.overdue, (r) => `Assigned: ${r.assignee || 'nobody'}.`); more(d.sections.overdue);
   block('Conversation links to confirm', d.sections.review_links, () => 'Same subject in two mailboxes; not proven to be one conversation.');
   const c = d.counts;
