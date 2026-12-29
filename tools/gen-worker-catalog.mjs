@@ -77,7 +77,9 @@ for (const f of fs.readdirSync('public').sort()) {
       // old certificate pages cut only at a dash, which is how "Romans |"
       // reached the seminary's count (Dr. Cook's review, 29 Sept 2026). Courses
       // are matched by code everywhere, never by this name; it is for reading.
-      const parts = t.split(/[\u2014\u2013\-(|\u00b7]/).map((x) => x.trim()).filter(Boolean);
+      // A hyphen inside a word is not a separator: "Thirty-Nine Articles"
+      // was cut to "the Thirty" on the Anglican 2 honors record (21 Dec 2026).
+      const parts = t.split(/[\u2014\u2013(|\u00b7]|(?<!\p{L})-|-(?!\p{L})/u).map((x) => x.trim()).filter(Boolean);
       t = /^chapala theological seminary$/i.test(parts[0] || '') && parts[1] ? parts[1] : (parts[0] || '');
       t = t.replace(/certificate.*$/i, '').trim();
       name = t || f.replace(/\.html$/, '');
@@ -126,10 +128,10 @@ for (const [slug, c] of Object.entries(courses)) {
 // French title would put an English name in a French sentence, so all three
 // are required.
 {
-  const titles = {};
+  const titles = {}, cards = {};
   for (const f of fs.readdirSync('src/content/courses')) {
     const j = JSON.parse(fs.readFileSync(path.join('src/content/courses', f), 'utf8'));
-    if (j.entry && j.title) titles[j.entry] = j.title;
+    if (j.entry && j.title) { titles[j.entry] = j.title; cards[j.entry] = j; }
   }
   const ptTitles = JSON.parse(fs.readFileSync('src/data/interface/pt.json', 'utf8'))['@course'];
   const ptAliases = { CTS_WiseSpeak_Preaching: 'CTSPreaching', CTS_Narrative_Preaching: 'CTSNarrative', ethics_unit01: 'CTSEthics' };
@@ -142,8 +144,13 @@ for (const [slug, c] of Object.entries(courses)) {
   for (const [slug, c] of Object.entries(courses)) {
     const t = titles[`${c.pages}Unit${c.units[0]}.html`];
     if (!t?.en || !t?.es || !t?.fr) { console.error(`${slug}: no English, Spanish and French title in src/content/courses for ${c.pages}Unit${c.units[0]}.html`); process.exit(2); }
-    c.title = both(t, c.pages);
-    completions[c.code].title = both(t, c.pages);
+    const card = cards[`${c.pages}Unit${c.units[0]}.html`];
+    // a course written in fewer languages (card.languages) is named in English where it has no title
+    c.title = card.languages && !card.languages.includes('pt') ? { en: t.en, es: t.es, fr: t.fr, pt: t.en } : both(t, c.pages);
+    completions[c.code].title = c.title;
+    // offered on one track only (card.track): the Worker opens its exams to that track alone and counts it
+    // toward no other award, and no public list or count includes it
+    if (card.track) { c.track = card.track; completions[c.code].track = card.track; }
   }
   // The single-page courses, by the code their certificate page names.
   const PAGES = { COUNSELING: 'CTSCounseling.html', STORYTEL: 'CTS_Narrative_Preaching.html', WISESPEAK: 'CTS_WiseSpeak_Preaching.html', ETHICS: 'ethics_unit01.html' };

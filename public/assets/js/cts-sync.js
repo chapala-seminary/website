@@ -39,6 +39,13 @@
   function keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
   function parse(s, fallback) { try { var v = JSON.parse(s); return v == null ? fallback : v; } catch (e) { return fallback; } }
 
+  /* The student's registration record, or null when what is saved is not one.
+     Two certificate pages used to save a typed name in its place. */
+  function record() {
+    var v = parse(get('cts_student'), null);
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : null;
+  }
+
   function available() {
     try { localStorage.setItem('cts_sync_probe', '1'); localStorage.removeItem('cts_sync_probe'); return true; }
     catch (e) { return false; }
@@ -121,7 +128,7 @@
   }
 
   function snapshot() {
-    var student = parse(get('cts_student'), null);
+    var student = record();
     var track = get('cts_track');
     var done = parse(get('cts_done_codes'), []);
     var seen = {};
@@ -267,7 +274,16 @@
     var credit = [];
     // Server-owned approval cache: replace or clear it; never send it in snapshot().
     set('cts_thm_study_plan', JSON.stringify({ studentId: state.student.id, plan: state.thmStudyPlan || null }));
-    var local = parse(get('cts_student'), {}) || {};
+    // A record that is no longer whole starts from the track still saved beside
+    // it, so a track change on its way is kept, and takes the rest from the server.
+    var local = record();
+    if (!local) {
+      local = {};
+      if (get('cts_student') && get('cts_track')) {
+        local.track = get('cts_track');
+        if (get('cts_goal') != null) local.goal = get('cts_goal');
+      }
+    }
     // The server's copy fills gaps; it does not overwrite what this browser
     // has, because this browser is where the student is typing right now.
     ['name', 'email', 'country', 'track', 'goal', 'heard', 'bachelor'].forEach(function (f) {
@@ -305,8 +321,11 @@
     // trusts it over the browser's own lists, which only ever grow.
     if (Array.isArray(state.completions)) {
       var recordLevels = {};
-      state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = String(c.track).toLowerCase(); });
+      state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = c.jts ? 'jts' : String(c.track).toLowerCase(); });
       set('cts_record_levels', JSON.stringify(recordLevels));
+      // Courses the record counts both for the Certificate or Associate and for JTS
+      // (27 Dec 2026): the degree pages count them for both (cts-degrees.js).
+      set('cts_jts_also', JSON.stringify(state.completions.filter(function (c) { return c && c.jts; }).map(function (c) { return c.code; })));
     }
     // The level each unit was passed at live (#298), kept where the unit page
     // looks for it (cts-engine.js, cts_<course>_u<N>_level). Only raised: a
@@ -317,13 +336,14 @@
       state.unitLevels.forEach(function (u) {
         if (!u || !/^[A-Za-z0-9]{1,40}$/.test(String(u.course)) || !(Number(u.unit) > 0) || !(u.track in UR)) return;
         var k = 'cts_' + u.course + '_u' + Number(u.unit) + '_level', cur = get(k);
-        if (!(cur in UR) || UR[cur] < UR[u.track]) set(k, u.track);
+        if (!(cur in UR) || UR[cur] < UR[u.track] || (u.track === 'jts' && cur !== 'jts')) set(k, u.track);
       });
     }
     (state.completions || []).forEach(function (c) {
       if (!c || !c.code) return;
       var lists = { mdiv: 'cts_mdiv_done_codes', thm: 'cts_thm_done_codes', assoc: 'cts_assoc_done_codes', jts: 'cts_jts_done_codes' };
       if (lists[c.track] && addTo(lists[c.track], c.code)) credit.push(c.track + ':' + c.code);
+      if (c.jts && addTo(lists.jts, c.code)) credit.push('jts:' + c.code);
       if (c.name) addTo('cts_degree_courses', c.name);
     });
 
@@ -424,17 +444,47 @@
   var lastDigest = null;
   var inFlight = null;
 
+  /* Something is saved where the record belongs, but no name can be read from
+     it. With a student code, the seminary's copy is fetched and put back; if
+     it cannot be reached, nothing is changed and the next sync tries again.
+     With no code there is no copy: what can still be read is kept, and
+     otherwise the course asks the student to register again. The units passed
+     are saved under other keys and are not touched. */
+  var mending = null;
+  function damaged() {
+    if (!get('cts_student')) return false;
+    var r = record();
+    return !r || (!r.name && !!get(CODE_KEY));
+  }
+  function mend(force) {
+    if (mending) return mending;
+    if (get(CODE_KEY)) {
+      mending = apiPresent().then(function (up) { return up ? restore(get(CODE_KEY)) : null; })
+        .then(function (r) { mending = null; return r && r.ok && !damaged() ? syncOnce(force) : null; });
+      return mending;
+    }
+    var raw = get('cts_student'), kept = {};
+    ['name', 'email', 'country', 'track', 'goal', 'heard', 'bachelor'].forEach(function (f) {
+      var m = new RegExp('"' + f + '":("(?:[^"\\\\]|\\\\.)*")').exec(raw);
+      if (m) kept[f] = parse(m[1], '');
+    });
+    if (!kept.name) return Promise.resolve(null);
+    set('cts_student', JSON.stringify(kept));
+    return syncOnce(force);
+  }
+
   function syncOnce(force) {
     // A track change must wait for an older snapshot, then send the new one.
     if (inFlight) return inFlight.then(function () { return syncOnce(force); });
     if (!available() || optedOut()) return Promise.resolve(null);
+    if (damaged()) return mend(force);
     var snap = snapshot();
     // Nothing to sync until the student has registered in this browser.
     if (!snap.student || !snap.student.name) return Promise.resolve(null);
     // Nor for the placeholder "Course Tester" that tester mode creates: it is
     // not a person, and the seminary's roster (and its notes to students who
     // have gone quiet) must not count it as one.
-    if ((parse(get('cts_student'), {}) || {})._tester) return Promise.resolve(null);
+    if ((record() || {})._tester) return Promise.resolve(null);
     var d = digest(snap);
     if (!force && d === lastDigest) return Promise.resolve(null);
 
@@ -535,7 +585,7 @@
       if (input) {
         var value = input.value.trim();
         if (value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { input.reportValidity(); return; }
-        var st = parse(get('cts_student'), {}); st.email = value;
+        var st = record() || {}; st.email = value;
         set('cts_student', JSON.stringify(st));
       }
       note.remove(); syncOnce(true);
@@ -611,6 +661,31 @@
     strip.appendChild(open); strip.appendChild(close);
     note.insertBefore(strip, note.firstChild);
   }
+  /* A student whose faith is dangerous where they live (Wayne Cook, 25 Dec
+     2026). Said on every registration form, under the country, before anything
+     is saved. Swahili, Tamil and Creole are machine drafts. */
+  function riskNote() {
+    var country = document.getElementById('reg-country') || document.getElementById('regCountry') || document.getElementById('studentCountry')
+      || document.getElementById('regEmail'); // the Ethics form asks no country
+    if (!country || document.getElementById('cts-risk-note')) return;
+    var p = document.createElement('p');
+    p.id = 'cts-risk-note';
+    p.style.cssText = 'margin:0;font:14px/1.45 Georgia,serif;color:inherit;grid-column:1/-1';
+    p.textContent = words({
+      en: 'If studying with a Christian school could put you in danger, leave the email blank and choose “Other / Prefer not to say” for country. You may also register under another name; your course certificates will show that name, but a degree needs your real one. Keep your student code somewhere safe: without an email we cannot send it to you again. We cannot hide your internet use from other people.',
+      es: 'Si estudiar con una escuela cristiana pudiera ponerle en peligro, deje el correo en blanco y elija “Otro / Prefiero no decir” en el país. También puede inscribirse con otro nombre; sus certificados de curso llevarán ese nombre, pero un título requiere su nombre verdadero. Guarde su código de estudiante en un lugar seguro: sin correo no podemos volver a enviárselo. No podemos ocultar a otros su uso de internet.',
+      fr: 'Si étudier dans une école chrétienne peut vous mettre en danger, laissez l’adresse e-mail vide et choisissez « Autre / Je préfère ne pas répondre » pour le pays. Vous pouvez aussi vous inscrire sous un autre nom ; vos certificats de cours porteront ce nom, mais un diplôme exige votre vrai nom. Gardez votre code étudiant en lieu sûr : sans adresse e-mail, nous ne pouvons pas vous le renvoyer. Nous ne pouvons pas cacher aux autres votre utilisation d’Internet.',
+      pt: 'Se estudar em uma escola cristã puder colocar você em perigo, deixe o e-mail em branco e escolha a opção “Outro / Prefiro não dizer” no país. Você também pode se inscrever com outro nome; seus certificados de curso mostrarão esse nome, mas um diploma exige seu nome verdadeiro. Guarde seu código de estudante em lugar seguro: sem e-mail não podemos enviá-lo novamente. Não podemos esconder de outras pessoas o seu uso da internet.',
+      sw: 'Ikiwa kusoma katika shule ya Kikristo kunaweza kukuhatarisha, acha barua pepe wazi na uchague “Nyingine / Sipendi kusema” kwenye nchi. Unaweza pia kujisajili kwa jina lingine; vyeti vyako vya kozi vitaonyesha jina hilo, lakini shahada inahitaji jina lako halisi. Hifadhi msimbo wako wa mwanafunzi mahali salama: bila barua pepe hatuwezi kukutumia tena. Hatuwezi kuficha matumizi yako ya intaneti kwa watu wengine.',
+      ta: 'கிறிஸ்தவப் பள்ளியில் படிப்பது உங்களுக்கு ஆபத்தை ஏற்படுத்தக்கூடும் என்றால், மின்னஞ்சலைக் காலியாக விடுங்கள்; நாட்டிற்கு “மற்றவை / சொல்ல விரும்பவில்லை” என்பதைத் தேர்ந்தெடுங்கள். வேறொரு பெயரிலும் நீங்கள் பதிவு செய்யலாம்; உங்கள் பாடநெறிச் சான்றிதழ்களில் அந்தப் பெயரே இருக்கும், ஆனால் பட்டத்திற்கு உங்கள் உண்மையான பெயர் தேவை. உங்கள் மாணவர் குறியீட்டைப் பாதுகாப்பான இடத்தில் வைத்திருங்கள்: மின்னஞ்சல் இல்லாமல் அதை மீண்டும் அனுப்ப முடியாது. உங்கள் இணையப் பயன்பாட்டை மற்றவர்களிடமிருந்து எங்களால் மறைக்க முடியாது.',
+      ht: 'Si etidye nan yon lekòl kretyen ka mete ou an danje, kite imèl la vid epi chwazi “Lòt / Mwen pito pa di” pou peyi a. Ou ka enskri tou ak yon lòt non; sètifika kou ou yo ap pote non sa a, men yon diplòm mande vrè non ou. Kenbe kòd etidyan ou yon kote ki an sekirite: san imèl, nou pa ka voye l ba ou ankò. Nou pa ka kache pou lòt moun jan ou sèvi ak entènèt la.'
+    });
+    country.insertAdjacentElement('afterend', p);
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', riskNote);
+    else riskNote();
+  }
   function postJson(path, payload) {
     return fetch(API + path, {
       method: 'POST',
@@ -625,7 +700,7 @@
     if (!code || typeof document === 'undefined' || !document.body) return;
     var email = (snap.student && snap.student.email) || '';
     if (!validEmail(email)) { if (!email) encourageEmail(code); return; }
-    var verified = (state && state.student && state.student.email_verified_at) || (parse(get('cts_student'), {}) || {}).email_verified_at;
+    var verified = (state && state.student && state.student.email_verified_at) || (record() || {}).email_verified_at;
     var existing = document.getElementById('cts-email-confirm');
     if (verified) { if (existing) existing.remove(); return; }
     if (sessionGet('cts_email_dismiss') === code) return;
@@ -677,7 +752,7 @@
         });
         return;
       }
-      var local = parse(get('cts_student'), {}) || {};
+      var local = record() || {};
       local.email = value;
       set('cts_student', JSON.stringify(local));
       note.remove();
@@ -728,7 +803,7 @@
     link.style.color = '#6d2233';
     link.textContent = words({ en: 'Open the confirmation page', es: 'Abrir la página de confirmación', fr: 'Ouvrir la page de confirmation', sw: 'Fungua ukurasa wa uthibitisho' });
     sendBtn.addEventListener('click', function () {
-      var local = parse(get('cts_student'), {}) || {};
+      var local = record() || {};
       sendConfirmation(code, local.email || '', note);
     });
     confirmBtn.addEventListener('click', function () {
@@ -743,7 +818,7 @@
       }
       postJson('/email/confirm', { code: code, verification: typed }).then(function (r) {
         if (r.ok && r.body && r.body.verified) {
-          var local = parse(get('cts_student'), {}) || {};
+          var local = record() || {};
           local.email_verified_at = new Date().toISOString();
           if (r.body.email) local.email = r.body.email;
           set('cts_student', JSON.stringify(local));

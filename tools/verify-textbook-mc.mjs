@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { chromium } from 'playwright';
 import { textbookQuestions } from './grading-keys-lib.mjs';
+import { writtenIn } from './written-in.mjs';
 const BASE = process.argv[2] || 'http://127.0.0.1:8798';
 let checks = 0;
 const ok = (condition, label) => { assert.ok(condition, label); checks++; };
@@ -15,7 +16,7 @@ for (const file of fs.readdirSync('src/content/textbooks')) {
   const keyed = textbookQuestions('.', book.slug).questions;
   for (const [i, q] of keyed.entries()) {
     ok(!q.options, `${book.slug} Q${i + 1}: typed answer, no choices`);
-    for (const lang of ['en', 'es']) {
+    for (const lang of ['en', 'es'].filter((l) => writtenIn(book.course, l))) {
       ok(w.CTSFill.fillRight(q, q.answer[lang]), `${book.slug} Q${i + 1}/${lang}: key accepted`);
       for (const variant of q.accept?.[lang] || []) ok(w.CTSFill.fillRight(q, variant), `${book.slug} Q${i + 1}/${lang}: published variant accepted`);
       ok(!w.CTSFill.fillRight(q, 'unrelated incorrect response'), `${book.slug} Q${i + 1}/${lang}: wrong answer rejected`);

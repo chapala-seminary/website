@@ -19,6 +19,7 @@
  */
 import fs from 'node:fs';
 import { chromium } from 'playwright';
+import { fillBank } from './private-singles.mjs';
 
 const BASE = process.argv[2] || 'http://127.0.0.1:8798';
 const CHROME = process.env.CHROME_PATH;
@@ -43,9 +44,7 @@ const COURSES = {
   ethics: { units: 10, pages: Array.from({ length: 10 }, (_, i) => `ethics_unit${String(i + 1).padStart(2, '0')}.html`) },
 };
 for (const [key, c] of Object.entries(COURSES)) {
-  const win = {};
-  new Function('window', fs.readFileSync(`public/assets/js/fill/${key}.js`, 'utf8'))(win);
-  const data = win.CTS_FILL_DATA?.[key] || {};
+  const data = fillBank('.', key);
   ok(Object.keys(data).length === c.units, `${key}: questions for all ${c.units} units`, `found ${Object.keys(data).length}`);
   for (const [u, qs] of Object.entries(data)) {
     ok(qs.length === 10, `${key} unit ${u}: ten questions`, `found ${qs.length}`);

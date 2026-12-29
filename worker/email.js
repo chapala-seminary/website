@@ -90,9 +90,24 @@ async function viaResend(env, msg) {
     // Resend's error body names the problem (unverified domain, bad key,
     // quota). Log it; the student is told only that sending failed.
     console.error('resend error', res.status, withoutAddresses(await res.text()).slice(0, 500));
-    const e = new Error('the email could not be sent'); e.status = 502; throw e;
+    throw notSent(`resend ${res.status}`);
   }
   return { ...(await res.json()), via: 'resend' };
+}
+
+/* The error a caller gets. Its message is safe to show a student; `reason` is
+ * for the seminary's own records: which service refused, and its code. Never
+ * the service's free text, which can repeat an address. */
+function notSent(reason) {
+  const e = new Error('the email could not be sent');
+  e.status = 502; e.reason = reason;
+  return e;
+}
+
+/** What to keep in the record of a failed send: "the email could not be sent (cloudflare E_...)". */
+export function failureText(e) {
+  const message = String((e && e.message) || e);
+  return (e && e.reason ? `${message} (${e.reason})` : message).slice(0, 300);
 }
 
 /** { to, subject, text, html? } -> { id, via } | { logged: true }; throws on failure. */
@@ -111,7 +126,7 @@ export async function sendEmail(env, msg) {
       const code = err && err.code;
       console.error('cloudflare email error', code || '', withoutAddresses((err && err.message) || err).slice(0, 300));
       if (!(env.RESEND_API_KEY && FALL_BACK_ON.has(code))) {
-        const e = new Error('the email could not be sent'); e.status = 502; throw e;
+        throw notSent(`cloudflare ${/^[A-Z0-9_]{1,60}$/.test(code) ? code : 'no code'}`);
       }
     }
   }

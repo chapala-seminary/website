@@ -62,10 +62,16 @@ the exam they are sitting.
 
 The seven foundation courses already have printable lessons. Nothing new is
 built for those packets. The exam the learner sits is printed from
-`/coord/exam`, in English, Spanish, or French, because that printout is the
+`/coord/exam`, in English, Spanish, French, or Portuguese, because that printout is the
 order the sheet is graded in, and it carries an exam version. A sheet from an
 older printout is refused before anything is written. The printout has no
 answer key. Haitian Creole is not on the site.
+
+The Portuguese lesson book and exam packet are made from the site's own
+content by `tools/offline-book.mjs` (25 Dec 2026, for the group in Mozambique).
+The lesson book holds no exam questions. The packet is for the coordinator, and
+carries the same exam versions as `/coord/exam`. Neither file is published.
+Reprint the packet when a unit's questions change.
 
 ## Paper, or the coordinator's device
 
@@ -111,17 +117,57 @@ student on that track. This pathway does not waive them, and it does not
 transcribe written answers. Associate fill-in and master's short answers on
 paper wait.
 
+## Paper versions A to K, graded by the coordinator
+
+_Dr. Cook, 26 Dec 2026. The code is `worker/offline-papers.js`._
+
+There are two kinds of paper exam. Do not mix them up.
+
+| | Printed from `/coord` | Versions A to K |
+|---|---|---|
+| Questions | the website's own | separate, used only on paper |
+| Graded by | the website, from the letters | the coordinator, with the paper key |
+| Key | never leaves CTS | sent to the approved coordinator |
+| Credit | the same as an online exam | "offline": Certificate only |
+
+For versions A to K the coordinator (at `/coord`) or staff (at `/staff/groups`)
+enters the unit, the version, the number right and the day, and confirms having
+supervised and graded it. 18 of 20 passes. After a paper that did not pass, the
+learner needs a different version. No one can enter their own score.
+
+Offline credit counts fully toward the Certificate and its course certificate.
+It never counts toward a master's degree or JTS. A learner who moves to one of
+those takes that course's exams on the website, all of them.
+
+Only courses listed in `PAPERS` accept scores, and a course is added there only
+when its papers and keys have been written and checked. New Testament Survey is
+the first. Associate learners also need fill-ins on paper; until those exist,
+their scores are refused.
+
+Never put an A to K paper or key in this repository.
+
 ## Certificates
 
-Not in this version. A pass on the record is. A certificate is still refused
-until the learner has a verified email of their own, and the coordinator
-cannot issue one.
+_25 Dec 2026, for testing on beta before Dr. Cook approves it for the live site.
+The code is `worker/group-certificates.js`._
 
-The next change is a staff action: the same completion rule as today, allowed
-for a group member with no verified email, one PDF sent to the coordinator's
-own address for that learner, for the coordinator to print and hand over.
-The public verification page already shows the name, the award, and the date,
-and does not show the student code.
+A learner who has finished the course and has no confirmed email appears at
+`/staff/groups` under "Finished the course". A staff member presses **Issue the
+certificate**. Then:
+
+- The record is checked by the same rule as every course certificate
+  (`courseAward` in `worker/api.js`). Nothing is waived except the learner's
+  own confirmed email, and no address is made up for them.
+- It goes on the register in the learner's own name, with its own verification
+  code, and the public verification page shows it like any other.
+- The coordinator of that learner's group, and no one else, is emailed. They
+  print it at `/coord` in the learner's language and hand it over. Another
+  group's coordinator cannot open it.
+
+Pressing the button again keeps the same certificate and sends the notice
+again. A coordinator cannot issue one. A learner with a confirmed email claims
+their own on the website, and so does anyone above the Certificate track. This
+covers course certificates, not the Certificate of Ministry (12 courses).
 
 ## Where it runs
 

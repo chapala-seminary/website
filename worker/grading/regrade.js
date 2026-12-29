@@ -46,8 +46,8 @@
 import { loadKeys, loadScope, standing, settle, nowIso } from './attempts.js';
 import { rubricOf } from './prompt.js';
 import { evaluate, isMasters, requirements } from './rules.js';
-import { SEND_STUDENT_EMAIL, REASONS, LIMITS, BUG_FROM, BUG_TO, isUpgrade, isFillUpgrade, raisedTo, isPassUpgrade, isOral, recheckable, decideBug, decideRubric, decideOlder, upgradeRecord, distinctRounds, parseRequest } from './regrade-rules.js';
-import { gradeBatch, CHUNK } from './model.js';
+import { SEND_STUDENT_EMAIL, REASONS, LIMITS, REGRADE_BUDGET_MS, MAX_AI_TRIES, BUG_FROM, BUG_TO, isUpgrade, isFillUpgrade, raisedTo, isPassUpgrade, isOral, recheckable, decideBug, decideRubric, decideOlder, upgradeRecord, aiCalls, parseRequest } from './regrade-rules.js';
+import { gradeBatch, aiAvailable, CAPACITY } from './model.js';
 import CHANGES from './regrade-changes.json';
 import HISTORY from './regrade-history.json';
 import { exactFill, normAnswer } from './text.js';
@@ -244,17 +244,32 @@ async function credited(env, attempt, scope) {
 
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
+/** How often the AI has failed on each answer, from the log (one 'unresolved' row a try; a try
+ *  the AI was too busy for, how 'ai-busy', counts as asked but not as failed). Returns item -> { tries, last }. */
+async function aiTries(env, items) {
+  const key = (reason, id) => `${reason}|${id}`;
+  const rows = items.some((x) => x.how === 'ai')
+    ? await all(env, `SELECT reason, grade_id, SUM(how = 'ai') AS tries, MAX(id) AS last FROM regrade_log WHERE action = 'unresolved' GROUP BY reason, grade_id`) : [];
+  const by = new Map(rows.map((r) => [key(r.reason, r.grade_id), r]));
+  return (x) => by.get(key(x.reason, x.row.id)) || { tries: 0, last: 0 };
+}
+
 /** Dry run (opts.apply false) or apply. Returns a report; writes only when applying. */
 export async function regrade(env, opts, { by }) {
   if (!(await env.DB.prepare(`SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'regrade_log'`).first()))
     return { error: 'The regrade_log table is not in this database yet (migrations/0023_regrade_log.sql).' };
   const t = nowIso();
-  const { items, skipped, refused } = await plan(env, opts);
+  const { items: found, skipped, refused } = await plan(env, opts);
+  // An answer the AI has failed on MAX_AI_TRIES times is not offered again: it keeps its grade.
+  const tries = await aiTries(env, found);
+  const givenUp = (x) => x.how === 'ai' && tries(x).tries >= MAX_AI_TRIES;
+  for (const x of found.filter(givenUp)) bump(skipped, `${x.reason}: the AI tried ${MAX_AI_TRIES} times and could not grade it`);
+  const items = found.filter((x) => !givenUp(x));
   const rep = {
     mode: opts.apply ? 'apply' : 'dry-run', by, at: t, studentEmails: 0,
     saRule: requirements('thm', { mc: 20, fill: 10, sa: 10 }, null).sa.need,
     answers: { rule: 0, ai: 0, list: 0 }, byCourse: {}, byReason: {}, skipped, refused,
-    upgraded: [], aiKept: 0, aiUnresolved: 0, attempts: [], left: {},
+    upgraded: [], aiKept: 0, aiUnresolved: 0, aiGivenUp: found.length - items.length, attempts: [], left: {},
   };
   const course = (r) => (rep.byCourse[courseOf(r.scope)] ||= { answers: 0, needAI: 0, unitsPass: 0, recordOnly: 0 });
   for (const it of items) {
@@ -303,22 +318,23 @@ export async function regrade(env, opts, { by }) {
     if (await raise(env, x, { by, t, how: x.how, rubricVersion: ['rubric-fairness-21dec', 'fairer-rubrics-22dec'].includes(x.reason) && x.key ? rubricOf(x.key).version : null })) rep.upgraded.push(x.row.id);
   }
   // ---- answers the AI grades again (normal grader, today's rubric); only a "met" is used
-  // One the AI could not grade before goes to the back, so it never blocks the others.
+  // Never asked first, then the least recently asked (aiCalls), so a few hard ones never block the rest.
   const asked = items.filter((x) => x.how === 'ai');
-  const tried = new Set(asked.length ? (await all(env, `SELECT grade_id FROM regrade_log WHERE action = 'unresolved'`)).map((r) => r.grade_id) : []);
-  const ask = [...asked.filter((x) => !tried.has(x.row.id)), ...asked.filter((x) => tried.has(x.row.id))];
-  const now = ask.slice(0, LIMITS.ai);
-  if (ask.length > now.length) rep.left['answers for the AI'] = ask.length - now.length;
-  // The grader names its results by question, so one call must never hold two students' answers to the same question.
-  await Promise.all(distinctRounds(now).map(async ({ lang, items: xs }) => {
+  const calls = aiCalls(asked, tries);
+  let waiting = asked.length - calls.reduce((n, c) => n + c.items.length, 0);
+  const deadline = Date.now() + REGRADE_BUDGET_MS;
+  await Promise.all(calls.map(async ({ lang, items: xs }) => {
     let res;
-    try { res = await gradeBatch(env, 'sa', lang, xs.map((x) => ({ qid: x.row.qid, key: x.key, answer: String(x.row.answer_text ?? '') })), { chunk: CHUNK.sa }); }
+    try { res = await gradeBatch(env, 'sa', lang, xs.map((x) => ({ qid: x.row.qid, key: x.key, answer: String(x.row.answer_text ?? '') })), { deadline }); }
     catch (e) { console.error('re-grade: the AI could not grade', e && e.message); res = { results: new Map() }; }
+    // the AI was full or switched off: that says nothing about the answer, so it is not one of its tries
+    const how = !aiAvailable(env) || CAPACITY.test(res.error || '') ? 'ai-busy' : 'ai';
     for (const x of xs) {
       const r = res.results.get(x.row.qid);
       if (!r || r.verdict === 'pending') {
         rep.aiUnresolved++;
-        if (!tried.has(x.row.id)) await logAnswer(env, x, 'unresolved', null, by, t).run();
+        await logAnswer(env, x, 'unresolved', null, by, t, how).run();
+        if (how === 'ai' && tries(x).tries + 1 >= MAX_AI_TRIES) rep.aiGivenUp++; else waiting++;
         continue;
       }
       if (isUpgrade('sa', x.row.verdict, r.verdict)) {
@@ -332,6 +348,7 @@ export async function regrade(env, opts, { by }) {
       }
     }
   }));
+  if (waiting) rep.left['answers for the AI'] = waiting;
   // ---- attempts: settle again only a failed attempt that now passes
   const { passing, failing } = await review(env, checkWhy, new Map());
   if (passing.length > LIMITS.passes) rep.left['failed tests that now pass'] = passing.length - LIMITS.passes;
@@ -373,5 +390,5 @@ async function raise(env, x, { by, t, how, ai = null, feedback = null, rubricVer
 }
 
 const LOG = `INSERT INTO regrade_log (reason, grade_id, attempt_id, action, from_verdict, to_verdict, how, decided_by, decided_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`;
-const logAnswer = (env, x, action, to, by, t) => env.DB.prepare(LOG).bind(x.reason, x.row.id, x.row.attempt_id, action, x.row.verdict, to, 'ai', by, t);
+const logAnswer = (env, x, action, to, by, t, how = 'ai') => env.DB.prepare(LOG).bind(x.reason, x.row.id, x.row.attempt_id, action, x.row.verdict, to, how, by, t);
 const logAttempt = (env, reason, attemptId, action, from, to, by, t) => env.DB.prepare(LOG).bind(reason, null, attemptId, action, from, to, 'recheck', by, t);

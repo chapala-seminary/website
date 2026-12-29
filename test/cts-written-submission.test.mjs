@@ -12,7 +12,7 @@ assert.ok(begin !== -1 && end > begin, 'liveSubmit source is present');
 const create = new Function('state', 'with (state) {\n' + source.slice(begin, end) + '\nreturn liveSubmit;\n}');
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
-function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectAt = 0, shortQids = [], doomed = false } = {}) {
+function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectAt = 0, shortQids = [], doomed = false, stale = false } = {}) {
   const log = { grades: [], submit: 0, errors: [], saves: 0, result: null };
   const fill = Array.from({ length: fillCount }, (_, i) => ({ qid: 'fill-' + i }));
   const sa = Array.from({ length: saCount }, (_, i) => ({ qid: 'sa-' + i }));
@@ -25,6 +25,8 @@ function scenario({ saCount = 10, fillCount = 0, failAt = 0, omitAt = 0, rejectA
     lockedMinutes: () => 0,
     cannotPass: () => (doomed ? { en: 'synthetic' } : null),
     saCounts: () => true,
+    // written answers kept unchanged from a try that did not accept them: asked about once
+    askStale: () => { const ask = stale; stale = false; return ask; },
     // a master's sitting: no reflection answers go with the submit (#805)
     writtenOwn: () => null,
     renderQuestions: () => {},
@@ -132,4 +134,23 @@ test('an attempt that can still pass asks for the short answer to be expanded, a
   assert.equal(x.log.submit, 0);
   assert.equal(x.log.errors.length, 1);
   assert.equal(x.log.errors[0].status, 422);
+});
+
+test('answers unchanged from a try that did not accept them are asked about once, then sent', async () => {
+  const s = scenario({ stale: true });
+  s.run();
+  await s.wait();
+  assert.equal(s.log.grades.length, 0, 'the first Submit sends nothing');
+  assert.equal(s.log.submit, 0);
+  s.run();
+  await s.wait();
+  assert.equal(s.log.grades.length, 2, 'the second Submit sends them');
+  assert.equal(s.log.submit, 1);
+});
+
+test('an attempt that cannot pass is recorded without asking about old answers', async () => {
+  const s = scenario({ stale: true, doomed: true });
+  s.run();
+  await s.wait();
+  assert.equal(s.log.submit, 1);
 });

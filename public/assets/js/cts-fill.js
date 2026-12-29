@@ -378,7 +378,7 @@
 
     function resetLive() { res = {}; busy = {}; trouble = null; review = null; }
     return { render: render, submit: submit, reset: reset, n: n,
-             absorb: absorb, sendUnchecked: sendUnchecked, liveScore: liveScore, resetLive: resetLive,
+             absorb: absorb, sendUnchecked: sendUnchecked, liveScore: liveScore, liveResults: function () { return res; }, resetLive: resetLive,
              setTrouble: function (r, retry) { trouble = { r: r, retry: retry }; render(); },
              results: function () { return res; } };
   }

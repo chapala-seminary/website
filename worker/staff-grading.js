@@ -39,6 +39,7 @@ import catalog from './catalog.json';
 import { passPaperByFaculty } from './assignments.js';
 import { WATCH_RULES } from './grading/oral.js';
 import { regrade, parseRequest, REASONS, SEND_STUDENT_EMAIL } from './grading/regrade.js';
+import { goesOn, MAX_IDLE, MAX_AI_TRIES } from './grading/regrade-rules.js';
 
 const DAY = 86400000;
 const WRITTEN = { sa: ['met', 'partly', 'not_met'], fill: ['right', 'wrong'] };
@@ -641,27 +642,37 @@ ${Object.entries(REASONS).map(([k, d]) => `<div class="row"><label><input type="
 }
 
 /* An Apply with work left goes on by itself: the staff member has already confirmed it, and
-   there can be thirty batches. Only while a batch gets something done; Stop ends it safely. */
+   there can be many batches. After MAX_IDLE batches in a row that got nothing done it stops
+   and says so (`idle` carries the count from page to page); Stop ends it safely at any time. */
 function regradeContinue(kit, rep, f) {
   const { esc } = kit;
-  const did = rep.upgraded.length + rep.aiKept + rep.attempts.length;
-  const hide = (name, value) => `<input type="hidden" name="${name}" value="${esc(value)}">`;
-  return `<form method="post" action="/staff/grading/regrade" id="more" class="row">${(f.reasons || []).map((x) => hide('reason', x)).join('')}
-${hide('upgrades', f.upgrades || '')}${hide('attempts', f.attempts || '')}${hide('list_reason', f.listReason || '')}${hide('confirm', 'yes')}
-<button name="mode" value="apply">Continue</button>${did ? ' <a href="/staff/grading/regrade">Stop</a> <span class="meta">The next batch starts by itself in 5 seconds. Keep this page open.</span>' : ''}</form>
-${did ? "<script>setTimeout(function(){document.querySelector('#more button').click()},5000)</script>" : ''}`;
+  const { idle, auto } = goesOn(rep, f.idle);
+  const hide = (name, value) => `<input type="hidden" name="${name}" value="${esc(String(value))}">`;
+  const form = `<form method="post" action="/staff/grading/regrade" id="more" class="row">${(f.reasons || []).map((x) => hide('reason', x)).join('')}
+${hide('upgrades', f.upgrades || '')}${hide('attempts', f.attempts || '')}${hide('list_reason', f.listReason || '')}${hide('confirm', 'yes')}${hide('idle', auto ? idle : 0)}
+<button name="mode" value="apply">Continue</button>${auto ? ' <a href="/staff/grading/regrade">Stop</a> <span class="meta">The next batch starts by itself in 5 seconds. Keep this page open.</span>' : ''}</form>`;
+  if (auto) return `${form}\n<script>setTimeout(function(){document.querySelector('#more button').click()},5000)</script>`;
+  return `<p><strong>This page has stopped by itself.</strong> The last ${MAX_IDLE} batches got nothing done; the AI may be busy. Nothing is lost and no grade was lowered. You can press Continue now or on another day to try the rest again, or leave them as they are: they keep the grade they have.</p>\n${form}`;
 }
 
-function regradeReport(kit, rep, f = {}) {
+/* What the AI could not grade after its last try, once nothing else waits for it. */
+function regradeGivenUp(rep) {
+  const n = rep.aiGivenUp;
+  if (!n || rep.left['answers for the AI'] || (rep.mode !== 'apply' && rep.answers.ai)) return '';
+  const one = n === 1;
+  return `<p class="flash">The AI tried ${n} ${one ? 'answer' : 'answers'} ${MAX_AI_TRIES} times and could not grade ${one ? 'it' : 'them'}. It will not try again. You do not need to do anything: ${one ? 'this answer keeps the grade it has' : 'these answers keep the grades they have'}, and may be left as ${one ? 'it is' : 'they are'}.</p>`;
+}
+
+export function regradeReport(kit, rep, f = {}) {
   const { esc } = kit;
   const courses = Object.entries(rep.byCourse).sort((a, b) => (b[1].unitsPass - a[1].unitsPass) || (b[1].answers - a[1].answers));
   const left = Object.entries(rep.left).map(([k, n]) => `${n} ${k}`).join(', ');
   return `<h2>${rep.mode === 'apply' ? 'Applied' : 'Dry run: nothing was changed'}</h2>
 <p>Answers ${rep.mode === 'apply' ? 'raised' : 'that would be raised'}: <strong>${rep.mode === 'apply' ? rep.upgraded.length : rep.answers.rule + rep.answers.list}</strong>.
- Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade now; they are tried again on the next Apply)` : ''}.
+ Answers the AI ${rep.mode === 'apply' ? 'graded again and kept as they were' : 'would grade again (only a "met" is used)'}: <strong>${rep.mode === 'apply' ? rep.aiKept : rep.answers.ai}</strong>${rep.aiUnresolved ? ` (${rep.aiUnresolved} the AI could not grade this time; it tries each answer up to ${MAX_AI_TRIES} times)` : ''}.
  Failed tests that ${rep.mode === 'apply' ? 'now pass' : 'would pass'}: <strong>${rep.attempts.length}</strong>, of them units newly credited: <strong>${rep.attempts.filter((a) => a.newlyCredited).length}</strong> (the rest were passed later; only the record changes).
  A master's unit now needs ${rep.saRule} of 10 short answers met. Student emails sent: ${rep.studentEmails}.</p>
-${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. </p>${rep.mode === 'apply' ? regradeContinue(kit, rep, f) : ''}` : ''}
+${left ? `<p class="flash">Not finished: ${esc(left)} are left for the next Apply. </p>${rep.mode === 'apply' ? regradeContinue(kit, rep, f) : ''}` : ''}${regradeGivenUp(rep)}
 <table class="plain"><thead><tr><th>Course</th><th class="n">Answers raised</th><th class="n">AI to grade again</th><th class="n">Units newly passed</th><th class="n">Record only</th></tr></thead><tbody>
 ${courses.map(([c, v]) => `<tr><td>${esc(c)}</td><td class="n">${v.answers}</td><td class="n">${v.needAI}</td><td class="n">${v.unitsPass}</td><td class="n">${v.recordOnly}</td></tr>`).join('') || '<tr><td colspan="5">nothing</td></tr>'}
 </tbody></table>
@@ -673,7 +684,7 @@ ${rep.refused.length ? `<h3>Refused</h3><ul>${rep.refused.map((r) => `<li>${r.gr
 async function regradeTab(env, kit, user, flash, body = '', f = {}) {
   return frame(kit, 'regrade', user, await tabCounts(env), `
 <p>Raise past grades where the grading was unfair, as an appeal overturn does, but for many answers at once. It can only raise a short answer to <strong>met</strong>, a fill-in to <strong>right</strong> and a failed test to <strong>passed</strong>; it never lowers, deletes or resets anything. Each change records who made it, when and why, and keeps the AI's first verdict. A test that now passes credits the unit and the course. Students are <strong>not</strong> emailed by this page (the fairer-grading notice goes separately).</p>
-<p>Run a dry run first: it shows what would change and writes nothing. Then tick the box and Apply. Apply works in batches and goes on by itself until nothing is left; you can stop at any time and Apply again later. Running it again changes nothing already done.</p>
+<p>Run a dry run first: it shows what would change and writes nothing. Then tick the box and Apply. Apply works in batches and goes on by itself until nothing is left, or until ${MAX_IDLE} batches in a row get nothing done; you can stop at any time and Apply again later. Running it again changes nothing already done.</p>
 ${regradeForm(kit, f)}${body}`, flash);
 }
 
@@ -683,6 +694,7 @@ async function regradeAction(env, kit, user, request, url) {
   const f = {
     reasons: form.getAll('reason').map(String), upgrades: text(form, 'upgrades', 20000), attempts: text(form, 'attempts', 40000),
     listReason: text(form, 'list_reason', 40), apply: text(form, 'mode', 10) === 'apply', confirm: text(form, 'confirm', 5) === 'yes',
+    idle: Math.max(0, Math.min(MAX_IDLE, Number.parseInt(text(form, 'idle', 3), 10) || 0)),
   };
   const asJson = url.searchParams.get('format') === 'json';
   const opts = parseRequest(f);

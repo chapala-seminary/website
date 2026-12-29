@@ -62,10 +62,14 @@ const argv = process.argv.slice(2);
 const WRITE = argv.includes('--write');
 const opt = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
 const CODE = argv.find((a, i) => !a.startsWith('--') && argv[i - 1] !== '--content');
-/* ISLAM: the core course Defending the Christian Faith in Conversation with
-   Islam (tools/import-islam.mjs) uses the same room and test layout. */
-const ISLAM = CODE === 'ISLAM';
-if (!CODE || !(ISLAM || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … E-C5 | ISLAM> [--write] [--content DIR]'); process.exit(2); }
+/* Core courses with the same room and test layout: ISLAM, Defending the
+   Christian Faith in Conversation with Islam (tools/import-islam.mjs), and
+   ST2, Systematic Theology II (tools/import-st2.mjs). */
+const CORE = {
+  ISLAM: { prefix: 'CTSIslam', slug: 'islamreadings', importer: 'tools/import-islam.mjs', sources: 'islam' },
+  ST2: { prefix: 'CTSST2', slug: 'sttworeadings', importer: 'tools/import-st2.mjs', sources: 'st2' },
+}[CODE];
+if (!CODE || !(CORE || /^[A-E]-C[1-5]$/.test(CODE))) { console.error('usage: node tools/build-elective-readings.mjs <A-C1 … E-C5 | ISLAM | ST2> [--write] [--content DIR]'); process.exit(2); }
 refuseHeld(CODE, 'reading room and reading test');
 const CONTENT = path.resolve(opt('--content') || process.env.ELECTIVE_CONTENT || path.join(ROOT, '..', 'elective-content'), CODE);
 const LANGS = ['en', 'es', 'fr'];
@@ -82,8 +86,8 @@ const run = (args) => {
 };
 
 /* ---- names ---- */
-const prefix = ISLAM ? 'CTSIslam' : prefixOf(CODE);
-const slug = ISLAM ? 'islamreadings' : `elec${TRADITIONS[CODE[0]].tag.toLowerCase()}${NUM[+CODE.slice(-1) - 1]}readings`;
+const prefix = CORE ? CORE.prefix : prefixOf(CODE);
+const slug = CORE ? CORE.slug : `elec${TRADITIONS[CODE[0]].tag.toLowerCase()}${NUM[+CODE.slice(-1) - 1]}readings`;
 const page = `${prefix}Readings`;
 const roomFile = `src/body/rooms/${page}.html`;
 const cardFile = `src/content/courses/${prefix}.json`;
@@ -295,6 +299,22 @@ if (!new RegExp(`\\n  ${prefix}: "${page}\\.html",`).test(ts)) {
   fs.writeFileSync(partials, ts);
 }
 const SOURCES = path.join(keys, 'sources', 'denominational');
-const reimport = ISLAM ? ['tools/import-islam.mjs', path.join(keys, 'sources', 'islam'), keys, '--write'] : ['tools/import-electives.mjs', SOURCES, keys, CODE, '--write'];
-console.log(`4. READING_ROOM.${prefix}; ${run(reimport)}; ${run(['tools/private-units.mjs'])}; ${run(['tools/gen-worker-catalog.mjs'])}`);
+/* A core course's importer (import-islam, import-st2) reads only en/es/fr/sw
+   sources, so re-running it would drop the pt/ta/ht text added since. For an
+   imported core course the units only need the honours marker the importer
+   would add; it is added in place. */
+const lessonDir = `src/content/lessons/${prefix}`;
+let units;
+if (CORE && fs.existsSync(lessonDir)) {
+  let added = 0;
+  for (const f of fs.readdirSync(lessonDir).filter((x) => x.endsWith('.json'))) {
+    const file = path.join(lessonDir, f), raw = fs.readFileSync(file, 'utf8'), d = JSON.parse(raw);
+    if (d.template.includes('<!--cts-part:honours-->')) continue;
+    d.template += '\n<!--cts-part:honours-->\n';
+    fs.writeFileSync(file, JSON.stringify(d, null, raw.startsWith('{\n "') ? 1 : 2) + '\n');
+    added++;
+  }
+  units = `${prefix}: honours box added to ${added} unit(s) in place`;
+} else units = run(CORE ? [CORE.importer, path.join(keys, 'sources', CORE.sources), keys, '--write'] : ['tools/import-electives.mjs', SOURCES, keys, CODE, '--write']);
+console.log(`4. READING_ROOM.${prefix}; ${units}; ${run(['tools/private-units.mjs'])}; ${run(['tools/gen-worker-catalog.mjs'])}`);
 console.log(`Done. Now: npm run build; node tools/exam-review.mjs dist --refresh-missing; npm run build.`);

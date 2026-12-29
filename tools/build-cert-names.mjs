@@ -47,7 +47,8 @@ for (const f of fs.readdirSync('public').filter((f) => /certificate/i.test(f) &&
   const c = courses[key];
   if (!c) { problems.push(`${f}: no catalog entry for "${base}"`); continue; }
   const m = byCatalog[key];
-  const pt = ptTitles[ptAliases[key] || key];
+  // a course written in fewer languages is named in English
+  const pt = ptTitles[ptAliases[key] || key] || (c.languages && c.title.en);
   if (!pt) { problems.push(`${f}: no Portuguese title for ${key}`); continue; }
   // French: the catalog's name (the Certificate Maker has no French yet).
   names[f.toLowerCase()] = m ? { en: m.en, es: m.es, fr: c.title.fr, pt, authors: m.authors } : { en: c.title.en, es: c.title.es, fr: c.title.fr, pt, authors: ['cook'] };

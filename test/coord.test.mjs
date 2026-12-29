@@ -112,6 +112,10 @@ ok(exText.indexOf(strip(unit1.mc[0].options.en[0]).slice(0, 30)) > -1 && exText.
 ok(!unit1.mc.some((q) => q.why && q.why.en && exText.includes(strip(q.why.en).slice(0, 40))), 'with no explanation (they name the answer)');
 const exFr = unesc(await (await go('/coord/exam/1?lang=fr', {}, asCoord())).text());
 ok(exFr.includes(strip(unit1.mc[0].stem.fr).slice(0, 25)), 'and in French when asked');
+const exPt = unesc(await (await go('/coord/exam/1?lang=pt', {}, asCoord())).text());
+ok(exPt.includes(strip(unit1.mc[0].stem.pt).slice(0, 25)) && exPt.includes(strip(unit1.mc[0].options.pt[0]).slice(0, 25)) && exPt.includes('Folha de respostas') && !exPt.includes('Answer sheet'),
+  'and in Portuguese, with the words around it in Portuguese');
+ok((/exam-version">([0-9A-Z]+)</.exec(exPt) || [])[1] === (/exam-version">([0-9A-Z]+)</.exec(exText) || [])[1], 'every language prints the same exam version');
 ok(exText.includes('completed this exam as their own work'), 'the printout carries the statement the coordinator signs');
 
 /* ---- answer sheets ------------------------------------------------------------------------ */
@@ -241,6 +245,53 @@ ok(/not on the Certificate track/.test(unesc(await mSheet.text())), 'a master\'s
 ok(db(`SELECT COUNT(*) AS n FROM attempts WHERE student_id = '${mdivCode}'`)[0][0].n === 0, 'and no attempt is made for them');
 const home2 = unesc(await (await go('/coord', {}, asCoord())).text());
 ok(home2.includes('Add a learner who has already registered') && home2.includes(`Online cert ${tag}`), 'the home page has the add form and lists the added learner');
+
+/* ---- a certificate for a learner with no email (worker/group-certificates.js) --------------- */
+const issue = (id, who = asStaff) => go('/staff/groups/certificate', form({ member: String(id) }), who);
+const certsOf = (c) => db(`SELECT verify_code, student_name, level, course, title FROM certificates WHERE student_id = '${c}'`)[0];
+const certPage = (id, who = asCoord()) => go(`/coord/members/${id}/certificate`, {}, who);
+const early = await issue(memberId);
+ok(early.status === 409 && /units not recorded as passed: 2, 5/.test(await early.text()) && certsOf(code).length === 0, 'an unfinished course gets no certificate, and the units missing are named');
+const finishedRow = (html) => unesc(html).split('<tr>').map((r) => r.split('</tr>')[0]).find((r) => r.includes(NAME) && r.includes('/staff/groups/certificate'));
+ok(!finishedRow(await (await go('/staff/groups', {}, asStaff)).text()), 'nor is the learner listed as finished');
+ok((await certPage(memberId)).status === 404, 'and there is nothing for the coordinator to print');
+db(`UPDATE attempts SET locked_until = NULL WHERE student_id = '${code}'`);
+db(`UPDATE students SET lang = 'pt' WHERE id = '${code}'`);
+let last = '';
+for (const n of [2, 5, 6, 7, 8, 9, 10, 11, 12, 13]) {
+  const u = JSON.parse(fs.readFileSync(`src/content/units/CTS/${n}.json`, 'utf8'));
+  last = await (await sheet(n, u.mc.map((q) => L[q.answer]).join(''))).text();
+  if (n === 12) ok((await issue(memberId)).status === 409, 'twelve of thirteen units is still not enough');
+}
+ok(/has now completed/.test(last), 'the last sheet completes the course', last.slice(0, 300));
+const ready = await (await go('/staff/groups', {}, asStaff)).text();
+ok(/Issue the certificate/.test(finishedRow(ready) || '') && !ready.includes(code), 'staff now see the learner as finished, with no student code shown');
+ok((await issue(memberId, asCoord())).status === 403 && certsOf(code).length === 0, 'a coordinator cannot issue it');
+ok((await go('/staff/groups/certificate', { ...form({ member: String(memberId) }), headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://elsewhere.example' } }, asStaff)).status === 403, 'nor can another website through a staff member\'s browser');
+const given = await issue(memberId);
+const givenText = unesc(await given.text());
+const [cert] = certsOf(code);
+ok(given.status === 200 && cert && cert.student_name === NAME && cert.level === 'course' && cert.course === 'ots' && /Certificate of Ministry$/.test(cert.title),
+  'staff issue it: on the register, in the learner\'s own name, at the Certificate level', JSON.stringify(cert) + givenText);
+if (!cert) { console.error(fails.join('\n')); process.exit(1); }
+ok(givenText.includes(cert.verify_code) && givenText.includes(`${COORD} has been told`), 'and the group\'s coordinator is told', givenText.slice(-300));
+ok(db(`SELECT COUNT(*) AS n FROM students WHERE id = '${code}' AND email IS NULL AND email_verified_at IS NULL`)[0][0].n === 1, 'the learner still has no email: none is made up');
+await issue(memberId);
+ok(certsOf(code).length === 1 && certsOf(code)[0].verify_code === cert.verify_code, 'pressing the button again keeps the same certificate and code');
+const printed = await certPage(memberId);
+const printedText = unesc(await printed.text());
+ok(printed.status === 200 && printedText.includes(NAME) && printedText.includes(cert.verify_code) && printedText.includes('Panorama do Antigo Testamento') && printedText.includes('Certificado de Conclusão'),
+  'the coordinator prints it, in Portuguese for a Portuguese learner');
+ok((printedText.match(/data:image\/png/g) || []).length === 2 && !printedText.includes(code), 'with both signatures and no student code');
+ok((await certPage(memberId, asCoord(COORD2))).status === 404, 'another group\'s coordinator cannot open it');
+ok((await (await go('/coord', {}, asCoord())).text()).includes(`/coord/members/${memberId}/certificate`), 'the group page links to it');
+const checked = unesc(await (await go(`/pt/verify/${cert.verify_code}`)).text());
+ok(checked.includes(NAME) && checked.includes('Certificado verificado'), 'the public verification page confirms it');
+db(`UPDATE students SET email = 'own-${tag}@example.test', email_verified_at = '2026-12-25T00:00:00.000Z' WHERE id = '${code}'`);
+ok((await issue(memberId)).status === 409 && (await certPage(memberId)).status === 404, 'a learner with a confirmed email claims their own; the coordinator no longer sees it');
+db(`UPDATE students SET email = NULL, email_verified_at = NULL WHERE id = '${code}'`);
+db(`UPDATE certificates SET revoked_at = '2026-12-25T00:00:00.000Z' WHERE student_id = '${code}'`);
+ok((await certPage(memberId)).status === 404, 'a revoked certificate cannot be printed');
 
 for (const c of [code, certCode, mdivCode]) if (c) await fetch(`${BASE}/api/student/${c}`, { method: 'DELETE', headers: { connection: 'close' } });
 

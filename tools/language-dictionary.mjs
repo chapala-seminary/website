@@ -54,6 +54,8 @@ export function notice(lang, key, vars = {}) {
   if (!text) throw new Error(`src/data/interface/${lang}.json has no @notice.${key}`);
   return text.replace(/\{(\w+)\}/g, (_m, k) => vars[k] ?? '');
 }
+/** Whether a language has an optional notice (its own words for one kind of page). */
+export const hasNotice = (lang, key) => !!dictionary(lang).dict['@notice']?.[key];
 export const showSourceLabel = (lang) => notice(lang, 'showSource', { source: ENGLISH_IN[lang] || 'English' });
 export const languageGroupLabel = (lang) => notice(lang, 'language');
 

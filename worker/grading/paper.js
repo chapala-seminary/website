@@ -21,7 +21,7 @@
 import { runModel, modelsOf, aiAvailable, addUsage, parseJson, replyText, quoteFound, quoteWords, CAPACITY, maxTokensFor } from './model.js';
 import { LANG_NAMES } from './prompt.js';
 
-export const PAPER_PROMPT_VERSION = '2026-11-02.paper.1';
+export const PAPER_PROMPT_VERSION = '2026-12-26.paper.2';
 /* A score above half needs a real quotation of at least two words, found in the paper.
    Dr. Cook, 30 Nov 2026: it was five, and a live test paper the model scored 91 was cut
    to 77 (revise) only because the model quoted 2- and 3-word phrases ("Main point",
@@ -46,7 +46,14 @@ Rules that never change:
 
 For each criterion in "criteria", give "score": a whole number from 0 to its "max_points", judged against its "standard" and the assignment's topic and format. Give "quote": ONE phrase (5 to 15 words where the paper allows) copied letter for letter from a single place in the paper or the notes that best shows the strongest part of the student's work on that criterion, with its own accents and punctuation; never join passages, never use "...", never translate. If nothing in the paper earns the criterion, give a low score and an empty quote. Give "comment": one or two plain sentences that explain the score and name one concrete way to improve, in the language named in "feedback_language".
 
-Score honestly and consistently. A paper that meets the standard of a criterion well earns most of its points; a paper that only touches it earns about half; a paper that does not attempt it earns few or none. A paper that is off the topic chosen earns little under "interpretation" and "application". Count citations of the course sources (textbooks, readings, course units) with page or section under "sources".
+Score honestly and consistently. A paper that meets the standard of a criterion well earns most of its points; a paper that only touches it earns about half; a paper that does not attempt it earns few or none. A paper that is off the topic chosen earns little under "interpretation" and "application".
+
+Under "sources", judge whether each citation is relevant, accurate as far as you can tell, and properly credited. Where the standard asks for citations "from the textbooks and readings", count all of these equally:
+- the assigned textbooks;
+- the course's own units, lessons, required readings and suggested further reading;
+- reliable outside works of theology, Bible study, history or ministry (books, commentaries, Bible dictionaries, academic articles);
+- a published translation of any of these, in any language.
+Never lower a score because a source is not an assigned textbook, is in another language, or is a translation. Accept any clear locator: a page, a chapter, a section, or a unit of the course; an online or translated edition may have different page numbers. Bible verses are expected and belong under "interpretation"; they do not count as one of the citations. A bare title with no locator, a source that has nothing to do with the point it supports, or a quotation with no author or title counts for little.
 
 Then write "feedback": three to five sentences in the language named in "feedback_language", for the student: what the paper does well, and the most important improvements to make. Do not state a total or say whether the paper passed; the server works that out.`;
 
@@ -77,7 +84,7 @@ export function paperMessages(def, paper, version = PAPER_PROMPT_VERSION) {
     prompt_version: version,
     kind: 'paper',
     feedback_language: LANG_NAMES[paper.lang] || 'English',
-    assignment: 'A ministry assignment of about 1,200 to 1,800 words, written by the student and applied to their own church or ministry setting, using the course textbooks, units and readings.',
+    assignment: 'A ministry assignment of about 1,200 to 1,800 words, written by the student and applied to their own church or ministry setting, using the course textbooks, units and readings, and reliable outside sources where they help.',
     format: paper.format,
     format_description: FORMATS[paper.format] || FORMATS.study,
     topic: topic ? topic.en : String(paper.topic || ''),

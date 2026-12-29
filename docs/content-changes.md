@@ -622,8 +622,9 @@ Students also receive their certificate by email once it is registered
   script, `public/assets/js/cts-fill.js`, whose grader is the engine's word for
   word, and each page's own submit decides the pass.
 * **The questions** live in `public/assets/js/fill/<course>.js`, written by
-  `tools/add-fill-ins-page.mjs` from `_review/fill-ins/drafts/<course>/`
-  (review sheets `_review/fill-ins/{counseling,narrative,wisespeak,ethics}.md`).
+  `tools/add-fill-ins-page.mjs` from the drafts in
+  `assessment-keys/review/fill-ins/`, which also holds the review sheets; their
+  grading data is in `assessment-keys/singles/<course>/`.
   They include accepted synonyms from the start.
 * **Saved progress:** no new storage keys. The answers go inside each page's
   existing saved state (`fillAnswers`, `fillChecked`); a state saved before
@@ -1459,6 +1460,14 @@ Dr. Hennis finished reviewing all five courses on 30 November 2026; Dr. Cook ask
 - **Exams (113 questions):** Dr. Cook decided on 7 December that the exams could be aligned with the revised text without going back to Dr. Hennis. 34 questions in Course 3, 38 in Course 4 and 41 in Course 5: MC stems and options, short-answer prompts, model answers, keywords and rubrics, and fill-in prompts and answers, rewritten so no question rewards wording the lessons no longer use. Answer positions unchanged. One answer changed: Course 3 unit 9 fill 5 (Max Weber is no longer in the lesson) now asks for "accountability". Course 4 unit 2's "anxious bench" became Finney's own "anxious seat" (English-only typo fix; "bench" still accepted). All six translations written by Claude and applied with `tools/fix-questions.mjs` (marked `machine`). Keys: assessment-keys PR #130.
 - **Citation checks, settled by Claude on 7 December:** the Assemblies of God has, as far as we can find, no position papers titled "Mental Health and Mental Illness" or "Worship and Praise" (neither appears in its published list of papers). Course 3 units 6–7 and Course 4 unit 6 now cite the AG News article "Mental Health Matters", labelled as a news article, not a position paper; Course 4 unit 2 cites the real paper "Worship in the Bible"; Course 4 unit 3's duplicate entry [U3.2] was removed (no lesson text cited it). Ziefle's dissertation (Course 5 unit 10) is a Princeton Theological Seminary Ph.D., 2010; Northwest University only hosts a copy, and the note now says so. The repeated Gordon Fee sentence in Course 5 unit 6 was removed in all languages.
 - Prose baseline re-recorded for the 30 units.
+
+## 26 December 2026 — Language Appreciation, Units 1, 2 and 4 (CTSLA)
+
+Approved by Dr. Cook on 26 December 2026.
+
+- **Lesson text, seven blocks (u1 b038; u2 b047, b048, b080, b090; u4 b022, b024), all seven languages:** *zakar*/*zakhar* no longer explained by carrying a weapon; *bara* has God as its subject when it means "create" (Joshua 17:15 noted); *Abba* no longer called a toddler's word; *chesed* is "covenant love"; *kotevet* replaced by *ketav*. Translations by Claude, marked `machine`.
+- **Exams:** unchanged. Some questions and model answers still use the old wording.
+- `test/fixtures/prose-baseline.json`: only those blocks' 14 hashes (English and Spanish) replaced.
 
 ## 1 December 2026 — Dr. Alex Hennis's revision of Pentecostal and Charismatic Theology (CTSElecPC2)
 

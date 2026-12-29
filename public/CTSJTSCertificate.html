@@ -65,12 +65,15 @@ main{max-width:940px;margin:0 auto;padding:28px 18px 56px}.nav{display:flex;just
   function kind(code){return BRIDGING.indexOf(code)===-1
     ?'<span class="kind" data-jts-kind="transfer">'+say('Transfers to JTS','Se transfiere a JTS','Transférable au JTS')+'</span>'
     :'<span class="kind bridge" data-jts-kind="bridging">'+say('CTS bridging course','Curso puente de CTS','Cours passerelle du CTS')+'</span>'}
-  function tile(grid,code,done,core){var d=document.createElement("div");d.className="req"+(done?" done":"");d.innerHTML=(done?"✓ ":"○ ")+label(code)+(core?kind(code):"");grid.appendChild(d)}
+  // A course only JTS students take is not in the catalog, so its name here opens it. Where another course fills
+  // the place (D.JTS_EITHER), the tile names the course the student took.
+  function name(code,by){return by?label(by):D.JTS_ONLY&&D.JTS_ONLY[code]?'<a href="'+D.JTS_ONLY[code]+'">'+label(code)+'</a>':label(code)}
+  function tile(grid,code,done,core,by){var d=document.createElement("div");d.className="req"+(done?" done":"");d.innerHTML=(done?"✓ ":"○ ")+name(code,by)+(core?kind(code):"");grid.appendChild(d)}
   function render(){
   var st=D.status("jts");
   var R=D.JTS_REQUIRED.length, E=D.JTS_ELECTIVES;
   var grid=document.getElementById("reqGrid");grid.innerHTML="";
-  st.core.forEach(function(c){tile(grid,c,!!st.have[c],true)});
+  st.core.forEach(function(c){tile(grid,c,!!st.have[c],true,st.by&&st.by[c])});
   var pool=document.getElementById("poolGrid");pool.innerHTML="";
   st.pool.forEach(function(c){tile(pool,c,!!st.have[c])});
   document.getElementById("poolNote").style.display=st.poolSet?"none":"";

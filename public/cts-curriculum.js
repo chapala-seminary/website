@@ -187,7 +187,8 @@
     try {
       var existing = JSON.parse(localStorage.getItem("cts_student") || "null");
       if (existing && existing.name && !existing._tester) return;
-    } catch (e) {}
+      if (existing && typeof existing !== "object") return;
+    } catch (e) { return; }   // something is saved there that is not a record: a student's, so leave it
     // Per-unit exam state across all engine families: *_progress *_passed *_state
     // *_full_lock *_sa_lock *_lockout. Reset it on every unit so a previously-passed or
     // locked unit re-grades. Deliberately leaves cts_student (identity), cts_track,

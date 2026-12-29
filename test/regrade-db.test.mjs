@@ -14,7 +14,8 @@ register('data:text/javascript,' + encodeURIComponent(
    }`));
 const { regrade, parseRequest } = await import('../worker/grading/regrade.js');
 const { needSa } = await import('../worker/grading/rules.js');
-const { LIMITS } = await import('../worker/grading/regrade-rules.js');
+const { LIMITS, MAX_AI_TRIES } = await import('../worker/grading/regrade-rules.js');
+const { regradeReport } = await import('../worker/staff-grading.js');
 const CHANGES = JSON.parse(fs.readFileSync(new URL('../worker/grading/regrade-changes.json', import.meta.url), 'utf8'))['rubric-fairness-21dec'];
 
 const BY = 'staff@example.test', WHEN = '2026-12-01T10:00:00.000Z';
@@ -56,7 +57,7 @@ function world() {
   const status = (id) => q('SELECT status FROM attempts WHERE id = ?', id)[0].status;
   const units = (sid) => q('SELECT course, unit, source FROM unit_progress WHERE student_id = ? ORDER BY unit', sid).map((r) => ({ ...r }));
   const dump = () => JSON.stringify([q('SELECT * FROM answer_grades'), q('SELECT * FROM attempts'), q('SELECT * FROM unit_progress'), q('SELECT * FROM regrade_log'), q('SELECT * FROM notifications')]);
-  return { x, q, unit, student, attempt, run, status, units, dump, calls: () => { const c = calls; calls = 0; return c; } };
+  return { env, x, q, unit, student, attempt, run, status, units, dump, calls: () => { const c = calls; calls = 0; return c; } };
 }
 const sa = (met, rest = 'not_met', n = 10) => Array.from({ length: n }, (_, i) => (i < met ? 'met' : rest));
 
@@ -208,4 +209,64 @@ test('any course: an older rubric and newly accepted fill-ins, with no course li
   const after = w.dump();
   await w.run({ reasons, apply: true });
   assert.equal(w.dump(), after, 'a second Apply changes nothing');
+});
+
+/* n answers the AI must grade again (each its own student), all with this hint in the text. */
+function forTheAI(w, hints) {
+  const [qid, ch] = Object.entries(CHANGES).find(([, c]) => c.reworded.some((id) => c.essentialBefore.includes(id) && !c.demoted.includes(id)));
+  const [, scope, n] = /^(.*)\/sa\/(\d+)$/.exec(qid);
+  const ess = [...new Set([...ch.essentialBefore.filter((id) => !ch.demoted.includes(id)), ...ch.promoted])];
+  w.unit(scope, () => ({ v: ch.to, points: ess.map((id) => ({ id, essential: true, en: `Point ${id}` })) }));
+  return hints.map((h, i) => {
+    w.student(`s${i}`);
+    const list = Array.from({ length: 10 }, () => null);
+    list[+n] = { verdict: 'partly', v: ch.from, text: `${h} this is what student number ${i} wrote about the question` };
+    return w.attempt(`att-s${i}`, `s${i}`, scope, list)[+n];
+  });
+}
+const AGAIN = { reasons: ['rubric-fairness-21dec'], apply: true };
+const triesOf = (w, id, how = 'ai') => w.q(`SELECT COUNT(*) AS n FROM regrade_log WHERE action = 'unresolved' AND how = ? AND grade_id = ?`, how, id)[0].n;
+
+test('answers the AI cannot grade take turns, never hold up the others, and are left after three tries', async () => {
+  const w = world();
+  // twenty the AI never manages, and behind them two it does
+  const ids = forTheAI(w, [...Array.from({ length: 20 }, () => '[[pending]]'), '[[met]]', '[[not_met]]']);
+  const hard = ids.slice(0, 20), raised = [];
+  let r, runs = 0;
+  do {
+    r = await w.run(AGAIN);
+    raised.push(...r.upgraded);
+    const n = hard.map((id) => triesOf(w, id));
+    assert.ok(Math.max(...n) - Math.min(...n) <= 1, 'no answer is asked a second time more than another');
+  } while (r.left['answers for the AI'] && ++runs < 50);
+  assert.deepEqual(raised, [ids[20]]);
+  assert.ok(hard.every((id) => triesOf(w, id) === MAX_AI_TRIES));
+  assert.equal(r.aiGivenUp, 20);
+  assert.ok(hard.every((id) => w.q('SELECT verdict FROM answer_grades WHERE id = ?', id)[0].verdict === 'partly'), 'and they keep their grade');
+  const before = w.dump();
+  const more = await w.run(AGAIN);
+  assert.equal(w.dump(), before, 'they are not offered again');
+  assert.deepEqual([more.answers.ai, more.aiGivenUp, more.left], [0, 20, {}]);
+});
+
+test('a try the AI was too busy for is not counted against the answer', async () => {
+  const w = world();
+  const [id] = forTheAI(w, ['[[error:3040]]']);
+  for (let i = 0; i < MAX_AI_TRIES + 1; i++) assert.equal((await w.run(AGAIN)).left['answers for the AI'], 1);
+  assert.deepEqual([triesOf(w, id), triesOf(w, id, 'ai-busy')], [0, MAX_AI_TRIES + 1]);
+});
+
+test('the page goes on by itself, stops after three empty batches, and says when the rest may be left', () => {
+  const kit = { esc: (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;') };
+  const rep = (o) => ({ mode: 'apply', byCourse: {}, byReason: {}, skipped: {}, refused: [], left: {}, upgraded: [], attempts: [], aiKept: 0, aiUnresolved: 6, aiGivenUp: 0, answers: { rule: 0, ai: 0, list: 0 }, ...o });
+  const page = (o, idle = 0) => regradeReport(kit, rep(o), { reasons: ['fairer-rubrics-22dec'], idle });
+  const left = { 'answers for the AI': 9 };
+  const first = page({ left });
+  assert.match(first, /setTimeout/); assert.match(first, />Stop</); assert.match(first, /name="idle" value="1"/); assert.match(first, /name="confirm" value="yes"/);
+  const third = page({ left }, 2);
+  assert.doesNotMatch(third, /setTimeout/); assert.match(third, /stopped by itself/); assert.match(third, />Continue</); assert.match(third, /name="idle" value="0"/);
+  assert.match(page({ left, aiKept: 1 }, 2), /setTimeout/);
+  const done = page({ aiGivenUp: 4 });
+  assert.doesNotMatch(done, /setTimeout|id="more"/); assert.match(done, /tried 4 answers 3 times and could not grade them/); assert.match(done, /may be left as they are/);
+  assert.doesNotMatch(page({ left, aiGivenUp: 4 }), /may be left as they are\.<\/p>\n<table/);
 });

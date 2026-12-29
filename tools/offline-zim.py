@@ -165,8 +165,16 @@ def build_subset(courses, work):
     if 'examReviewIntegration(), ' not in text:
         sys.exit('offline-zim: astro.config.mjs changed; update the exam-review patch in tools/offline-zim.py')
     open(cfg, 'w', encoding='utf8').write(text.replace('examReviewIntegration(), ', ''))
+    # The single-page courses' placeholders (tools/private-singles.mjs). Their
+    # French packets are stamped with the real data, so that check is relaxed too.
+    fs = os.path.join(site, 'tools/french-static-courses.mjs')
+    text = open(fs, encoding='utf8').read()
+    if 'if (f.tr?.from !== sha(source)) throw' not in text:
+        sys.exit('offline-zim: french-static-courses.mjs changed; update the subset patch in tools/offline-zim.py')
+    open(fs, 'w', encoding='utf8').write(text.replace('if (f.tr?.from !== sha(source)) throw', 'if (false) throw'))
     env = {'ASSESSMENT_KEYS': keys, 'CTS_GRADING_MODE': 'live', 'ASTRO_TELEMETRY_DISABLED': '1'}
     run(['node', 'tools/private-units.mjs'], site, env)
+    run(['node', 'tools/private-singles.mjs', '--stub', keys], site, env)
     run(['node', '--max-old-space-size=5000', 'node_modules/astro/bin/astro.mjs', 'build'], site, env)
     return site
 

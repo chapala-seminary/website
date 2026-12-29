@@ -255,6 +255,19 @@ export function buildTest(t, name, { keysRoot = null } = {}) {
      stamps it, so its check sees it as current until the English changes. */
   const stamps = questionStamps(questions);
   questions.forEach((q, i) => { if (q.prompt.fr != null) q.tr = { fr: { status: 'machine', from: stamps[i] } }; });
+  /* A later language of a bank not yet in force is kept in its own file beside it,
+     <bank>.<lang>.json ({ questions: { <id>: { en, prompt, answer, accept } } }), and
+     joins the bank here; a question whose English has changed since is left out. */
+  for (const file of t.next?.bank === name ? fs.readdirSync(dir).filter((x) => x.startsWith(`${name}.`) && /^\.(?!en\.|es\.)[a-z]{2}\.json$/.test(x.slice(name.length))) : []) {
+    const lang = file.slice(name.length + 1, -5), own = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')).questions;
+    bank.questions.forEach((b, i) => {
+      const o = own[String(b.id)], q = questions[i];
+      if (!o || o.en !== b.en) { console.error(`${name} #${b.id}: ${o ? 'the English changed after its' : 'no'} ${lang} translation; left out`); return; }
+      if (o.prompt.split('____').length !== 2 || !o.answer || !o.accept?.length || o.accept.length + 1 > 5) { console.error(`${name} #${b.id}: ${lang} needs one blank, an answer and one to four alternates`); problems++; return; }
+      q.prompt[lang] = o.prompt; q.answer[lang] = o.answer; q.accept[lang] = o.accept;
+      (q.tr ??= {})[lang] = { status: 'machine', from: stamps[i] };
+    });
+  }
   // a test made required by tools/activate-required.mjs takes its moment from
   // src/data/required-from.json; one in force since its install has no requiredFrom
   if ('requiredFrom' in t && SCHEDULED[t.slug]) t.requiredFrom = SCHEDULED[t.slug];

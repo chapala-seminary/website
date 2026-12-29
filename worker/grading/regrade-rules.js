@@ -15,9 +15,22 @@ export const REASONS = {
 export const REASON_CODE = /^[a-z0-9][a-z0-9-]{2,39}$/;
 export const BUG_FROM = '2026-10-22T00:00:00.000Z', BUG_TO = '2026-12-18T00:00:00.000Z';
 
-/* What one Apply does: answers raised, answers sent to the AI, failed tests passed.
+/* What one Apply does: answers raised, failed tests passed (the AI's share is AI_BATCH).
    Settling a test is about 35 database calls, and a Worker request may make 10,000. */
-export const LIMITS = { upgrades: 300, ai: 24, passes: 60 };
+export const LIMITS = { upgrades: 300, passes: 60 };
+
+/* The AI's share of one Apply. A student waits on a graded test, so that has 40 s
+   (model.js GRADING_BUDGET_MS); 24 answers in calls of three did not fit in it, and 321 of
+   816 came back ungraded (23 Dec 2026). Nobody waits here but the page itself. A Worker's
+   web request has no time limit of its own, but a proxy may give up at 100 s, so: 75 s for
+   the AI, the rest for the database (the queue, with no browser waiting, has 90 s). Six
+   calls, because a Worker may have six requests waiting for an answer at once. */
+export const REGRADE_BUDGET_MS = 75000;
+export const AI_BATCH = { calls: 6, perCall: 2 };
+/* An answer the AI has failed on this often is not offered again: it keeps its grade. */
+export const MAX_AI_TRIES = 3;
+/* Batches in a row that got nothing done before the page stops going on by itself. */
+export const MAX_IDLE = 3;
 
 /* ---- the guards: upgrade only -------------------------------------------------- */
 
@@ -125,18 +138,30 @@ export function upgradeRecord(row, info) {
   return JSON.stringify({ ...kept, regrade: { ...info, from: row.verdict, ai_record: rest } });
 }
 
-/** The answers for the AI in groups that each hold one language and no question twice.
- *  gradeBatch() names its results by question id, so two students' answers to the same
+/** The next AI calls: [{ lang, items }], at most AI_BATCH.calls of them, all made side by side.
+ *  `triesOf(item)` gives { tries, last }: how often the AI has failed on it, and the log id of
+ *  the last time (0 = never asked). Answers never asked come first, two to a call; then those
+ *  asked least recently, each in a call of its own. A call holds one language and no question
+ *  twice: gradeBatch() names its results by question id, so two students' answers to the same
  *  question in one call would both get one student's result. */
-export function distinctRounds(items) {
-  const rounds = [];
-  for (const x of items) {
+export function aiCalls(items, triesOf) {
+  const calls = [];
+  const order = items.map((x) => ({ x, last: triesOf(x).last })).sort((a, b) => a.last - b.last);
+  for (const { x, last } of order) {
     const lang = x.row.lang || x.row.a_lang || 'en';
-    let r = rounds.find((g) => g.lang === lang && !g.items.some((y) => y.row.qid === x.row.qid));
-    if (!r) rounds.push(r = { lang, items: [] });
-    r.items.push(x);
+    const room = last ? null : calls.find((c) => !c.retry && c.lang === lang && c.items.length < AI_BATCH.perCall && !c.items.some((y) => y.row.qid === x.row.qid));
+    if (room) room.items.push(x);
+    else if (calls.length < AI_BATCH.calls) calls.push({ lang, retry: !!last, items: [x] });
   }
-  return rounds;
+  return calls;
+}
+
+/** After an Apply: does the page go on by itself? `idleBefore` is how many batches in a row
+ *  had got nothing done before this one. */
+export function goesOn(rep, idleBefore = 0) {
+  const did = rep.upgraded.length + rep.aiKept + rep.attempts.length;
+  const idle = did ? 0 : idleBefore + 1;
+  return { idle, auto: Object.keys(rep.left).length > 0 && idle < MAX_IDLE };
 }
 
 /* ---- what the staff member asked for -------------------------------------------- */

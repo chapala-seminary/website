@@ -61,6 +61,12 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
   done('J1', 'CTSOTS', 'cert', T('4-01')); done('J2', 'CTSOTS', 'jts', T('4-02'));
   done('J1', 'CTSNT', null, T('4-01')); done('J2', 'CTSNT', 'jts', T('4-02'));
   done('J2', 'CTSST', 'jts', T('4-02'));
+  // How each credit was earned survives the merge (27 Dec 2026): paper stays paper, and a test
+  // graded here outranks a browser's report of the same test.
+  const from = (id, n, source) => db.prepare("INSERT INTO unit_progress (student_id, course, unit, completed_at, source) VALUES (?, 'nt', ?, ?, ?)").run(id, n, T('4-01'), source);
+  const test = (id, slug, source) => db.prepare('INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, ?)').run(id, slug, T('4-01'), source);
+  from('J2', 1, 'offline'); from('J2', 2, 'server'); from('J1', 3, 'offline'); from('J2', 3, 'server'); from('J1', 4, 'legacy'); from('J2', 4, 'offline'); from('J2', 5, 'legacy');
+  test('J2', 'cults', 'server'); test('J1', 'broadus', 'legacy'); test('J2', 'broadus', 'server'); test('J2', 'pastor', 'legacy');
   // Two people, one address: never merged.
   student('C1', 'Carlos Pérez', 'family@example.org', 'mdiv', T('1-01'));
   student('C2', 'Lucía Pérez', 'family@example.org', 'cert', T('1-02'));
@@ -84,6 +90,15 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
   ok(db.prepare('SELECT COUNT(*) AS n FROM students WHERE merged_into IS NOT NULL').get().n === 0, 'preview changes nothing');
 
   db.exec(MERGE);
+  {
+    const joy = db.prepare("SELECT id FROM students WHERE name = 'Joy' AND merged_into IS NULL").get().id;
+    const u = db.prepare("SELECT unit, source FROM unit_progress WHERE student_id = ? AND course = 'nt' ORDER BY unit").all(joy).map((r) => r.source).join();
+    ok(u === 'offline,server,server,legacy,legacy', 'merge: each unit keeps how it was earned; paper never becomes older online credit', u);
+    const t = db.prepare('SELECT textbook, source FROM textbook_results WHERE student_id = ? ORDER BY textbook').all(joy).map((r) => `${r.textbook}:${r.source}`).join();
+    ok(t === 'broadus:server,cults:server,pastor:legacy', 'merge: each test keeps how it was passed', t);
+    const c = db.prepare("SELECT code, track, jts_at FROM course_completions WHERE student_id = ? AND code = 'CTSOTS'").get(joy);
+    ok(c.track === 'cert' && !!c.jts_at, 'merge: a Certificate and a JTS completion of one course are kept as both', JSON.stringify(c));
+  }
   const s = (id) => db.prepare('SELECT * FROM students WHERE id = ?').get(id);
   ok(s('A2').merged_into === 'A1' && s('A2').merged_at, 'the later record points at the first');
   ok(s('A1').merged_into === null, 'the first record stays live');

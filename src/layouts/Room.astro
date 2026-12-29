@@ -18,7 +18,7 @@ interface Props {
   title: string;                    // <title>, as the page always had it
   heading: Bi;
   tagline?: Bi | null;
-  course?: { entry: string; title: Bi } | null;
+  course?: { entry: string; title: Bi; track?: string } | null;   // track: offered on that track only
   accent?: string | null;           // the course's storage slug, for its colour
   body: string;
 }
@@ -80,7 +80,11 @@ const { page, kind, title, heading, tagline = null, course = null, accent = null
     <main class="wrap" id="content">
       {kind !== 'honors' && <EditorialNotice kind="perspectives" />}
       {page === 'CTSJoshReadings' && <EditorialNotice kind="blaikie" />}
-      {kind !== 'honors' && <section class="card" data-cts-chrome>
+      {kind !== 'honors' && course?.track && <section class="card" data-cts-chrome>
+        <h2><span class="lang-en">Assigned Readings (all five)</span><span class="lang-es">Lecturas asignadas (las cinco)</span><span class="lang-fr">Lectures assignées (les cinq)</span></h2>
+        <p><span class="lang-en">Read all five and pass the separate test on them; both are required to complete the course.</span><span class="lang-es">Lea las cinco y apruebe el examen separado sobre ellas; ambas cosas son obligatorias para completar el curso.</span><span class="lang-fr">Lisez les cinq et réussissez l’examen distinct qui porte sur elles ; les deux sont obligatoires pour terminer le cours.</span></p>
+      </section>}
+      {kind !== 'honors' && !course?.track && <section class="card" data-cts-chrome>
         <h2><span class="lang-en">Master’s Assigned Readings (all five)</span><span class="lang-es">Lecturas asignadas de maestría (las cinco)</span><span class="lang-fr">Lectures assignées du master (les cinq)</span></h2>
         <p><span class="lang-en">M.Div. and Th.M. students read all five assigned selections and must pass the separate test on them. Certificate and Associate students may take it if they wish. Master’s completions already on record remain valid.</span><span class="lang-es">Los estudiantes de M.Div. y Th.M. leen las cinco selecciones asignadas y deben aprobar el examen separado sobre ellas. Los estudiantes de Certificado y Asociado pueden presentarlo si lo desean. Las finalizaciones de maestría ya registradas siguen siendo válidas.</span><span class="lang-fr">Les étudiants de M.Div. et de Th.M. lisent les cinq textes assignés et doivent réussir l’examen distinct qui porte sur eux. Les étudiants du Certificat et du diplôme associé peuvent le passer s’ils le souhaitent. Les validations de niveau master déjà enregistrées restent acquises.</span></p>
         {page === 'CTSWRReadings' && <p><a href="/CTSWRRequired.html"><span class="lang-en">World Religions: open the separate assigned readings</span><span class="lang-es">Religiones del Mundo: abrir las lecturas asignadas separadas</span><span class="lang-fr">Religions du monde : ouvrir les lectures assignées distinctes</span></a></p>}

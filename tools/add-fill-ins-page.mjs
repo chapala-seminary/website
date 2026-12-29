@@ -9,8 +9,9 @@
 //   node tools/add-fill-ins-page.mjs --course counseling   check the drafts
 //                                           (--units 1,2 checks only those)
 //   node tools/add-fill-ins-page.mjs --course counseling --write   check, write
-//                                           public/assets/js/fill/<course>.js and
-//                                           the review sheet
+//                                           public/assets/js/fill/<course>.js (sentences),
+//                                           assessment-keys/singles/<course> (answers)
+//                                           and the review sheet
 //
 // Drafts: _review/fill-ins/drafts/<course>/<n>.json, ten
 //   { prompt: {en, es}, answer: {en, es}, accept?: {en?: [..], es?: [..]} }
@@ -25,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { resolveKeysRoot } from './grading-keys-lib.mjs';
+import { writeFillBank } from './private-singles.mjs';
 /* Review packets quote answers, so they are private (docs/answer-exposure-audit.md):
    assessment-keys/review/. */
 const REVIEW = path.join(resolveKeysRoot('.') || '../assessment-keys', 'review');
@@ -203,13 +205,7 @@ for (const r of rows) {
   data[r.n] = r.fill.map((q) => ({ prompt: { en: q.prompt.en, es: q.prompt.es },
     answer: { en: q.answer.en, es: q.answer.es }, ...(q.accept ? { accept: q.accept } : {}) }));
 }
-fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT,
-  `/* Fill-in-the-blank questions for ${C.title}, by unit. Written by\n` +
-  `   tools/add-fill-ins-page.mjs from _review/fill-ins/drafts/${course}/ --\n` +
-  `   change the drafts and re-run it, not this file. Read by cts-fill.js. */\n` +
-  `window.CTS_FILL_DATA = window.CTS_FILL_DATA || {};\n` +
-  `window.CTS_FILL_DATA[${JSON.stringify(course)}] = ${JSON.stringify(data, null, 1)};\n`);
+writeFillBank('.', course, data);   // the sentences to OUT, the answers to assessment-keys/singles
 console.log(`wrote ${rows.length * 10} fill-in questions into ${OUT}`);
 fs.writeFileSync(SHEET, sheet(rows));
 console.log(`wrote ${SHEET}`);

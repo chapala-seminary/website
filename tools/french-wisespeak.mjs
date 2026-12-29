@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {parse} from 'node-html-parser';
 import {markedLanguage} from '../src/lib/language-content.ts';
+import {frenchPacket, wiseSpeakFrench} from './private-singles.mjs';
 import {frenchRuntimeSpans, replaceLiterals, replaceOnce, pageChrome} from './french-static-runtime.mjs';
 const norm=s=>parse(String(s).replaceAll('\\xa0',' ')).text.replace(/\s+/g,' ').trim();
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -32,13 +33,12 @@ export function insertChrome(root, label){
 }
 export function frenchWiseSpeak(root){
  const source=[];const units={};
- const vocabulary=json('tools/data/french-wisespeak-keywords.json');
- const labels=json('tools/data/french-wisespeak-labels.json');
+ const {vocabulary,labels}=wiseSpeakFrench();
  const ui=json('tools/data/french-wisespeak-ui.json');
  const originals=new Function(root.querySelectorAll('script').find(s=>s.innerHTML.includes('const UNITS = {}')).innerHTML.split('const UNITS = {}')[1].split('// ============= STATE =============')[0].replace(/^/, 'const UNITS = {};')+'return UNITS;')();
  for(let n=0;n<=10;n++){
   const base=`_review/french/WiseSpeak/WiseSpeak-unit${n}`;
-  const s=json(base+'-source.json'),f=json(base+'-fr.json');
+  const s=json(base+'-source.json'),f=frenchPacket('.','WiseSpeak',n);
   const blocks=Array.isArray(f.blocks)?Object.fromEntries(f.blocks.map(b=>[b.id,b.fr])):f.blocks;
   for(const b of s.blocks)source.push([norm(b.en),blocks[b.id],b.id]);
   if(n){

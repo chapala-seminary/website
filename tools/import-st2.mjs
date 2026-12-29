@@ -1,4 +1,4 @@
-/* Systematic Theology II: Christian Doctrine in Depth (CTSST2, 12 units,
+/* Systematic Theology II (CTSST2, 12 units,
  * Wayne 8 Dec 2026: JTS counts systematic theology as 6 credit hours, so a
  * second, deeper course follows the 13-unit survey). Markdown sources kept in
  * the private assessment-keys repo (sources/st2/U<n>-<lang>-<lesson|exam>.md,
@@ -19,9 +19,9 @@ if (!SRC || !KEYS) { console.error('usage: node tools/import-st2.mjs <sources> <
 
 const PREFIX = 'CTSST2', SLUG = 'st2', UNITS = 12;
 const TITLE = {
-  en: 'Systematic Theology II: Christian Doctrine in Depth',
-  es: 'Teología Sistemática II: La doctrina cristiana a fondo',
-  fr: 'Théologie systématique II : la doctrine chrétienne en profondeur',
+  en: 'Systematic Theology II',
+  es: 'Teología Sistemática II',
+  fr: 'Théologie systématique II',
 };
 const CARD = {
   code: PREFIX, entry: `${PREFIX}Unit1.html`, engine: true, group: 'theology-doctrine-and-discipleship', order: 21,

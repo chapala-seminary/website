@@ -2,6 +2,7 @@
 // placeholder, no raw markup in a title, no "not in your language" notice on a
 // test that is, no unexplained "after activation", Bible texts as the version
 // named has them, and one registration box that says what the others say.
+import { writtenIn } from '../tools/written-in.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -41,6 +42,7 @@ test('a test page counts as translated when its questions are', () => {
   const page = (attrs) => parse(`<html><body ${attrs}></body></html>`);
   for (const [kind, dir] of [['reading-test', 'readings'], ['test', 'textbooks'], ['final', 'finals'], ['paper', 'papers']])
     for (const f of files(`src/content/${dir}`, '.json')) {
+      if (!writtenIn(json(f).course, 'es')) continue;   // a course in English only
       const slug = json(f).slug, root = page(`data-textbook-page="${kind}" data-textbook="${slug}"`);
       assert.equal(testPageLanguage(root, 'es'), 'all', `${slug} in Spanish`);
       if (kind === 'reading-test') for (const l of ['fr', ...DICTIONARY_LANGUAGES])

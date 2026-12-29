@@ -6,9 +6,12 @@ are hand-written pages with no collection files. Their French is a build-time
 augmentation of the `/fr/` page only, like WiseSpeak (`tools/french-wisespeak.mjs`).
 
 - Packets: `_review/french/<NarrativePreaching|Counseling|Ethics>/`.
+  They hold the lesson and the question wording; the explanations, model answers,
+  fill-in answers, keywords and notes are in `assessment-keys/singles/<course>/<unit>.json`
+  under `languages.fr` (`tools/private-singles.mjs` joins the two).
   `*-source.json` is extracted from the page (`node tools/french-static-courses.mjs --extract`);
   `*-fr.json` is the French draft, `tr.status: "machine"` with `tr.from` = sha256 of its
-  source packet. Edit the French there; after an English change re-extract, update the
+  source packet. Edit the French in those places; after an English change re-extract, update the
   French, then `--finalize <course>` (no-break spaces, new hash). `--check` reports stale packets;
   the build refuses a draft whose source changed.
 - Build: `tools/language-pages.mjs` calls `frenchStaticCourse()` for each `/fr/` page. Each
