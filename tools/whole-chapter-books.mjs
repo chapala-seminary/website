@@ -152,8 +152,10 @@ for (const b of BOOKS) {
     const out = `textbooks/${b.file}_${SUFFIX[lang]}.html`;
     put(path.join('public', out), page(b, lang, list));
     const c = COPY[lang], body = rec.body[lang].replace(MARK, '');
+    // Heading ids as on the passages: one id for every language but Spanish. An id found in one
+    // language only leaves an empty hidden copy on the others' pages (language-content.ts).
     // data-cts-whole-chapters: tools/exam-review.mjs keeps its explanations to the five passages
-    rec.body[lang] = `<h2 id="${lang}-chapters">${c.h}</h2><p>${c.p} <a href="/${out}" data-cts-whole-chapters>${c.a}</a>.</p><p>${c.after}</p>${body}`;
+    rec.body[lang] = `<h2 id="${lang === 'es' ? 'es' : 'en'}-chapters">${c.h}</h2><p>${c.p} <a href="/${out}" data-cts-whole-chapters>${c.a}</a>.</p><p>${c.after}</p>${body}`;
     console.log(`${b.key} ${lang}: ${list.length} chapters${key ? ', test answers checked' : ''}`);
   }
   for (const s of Object.values(rec.tr?.body || {})) s.from = sha(rec.body.en);
