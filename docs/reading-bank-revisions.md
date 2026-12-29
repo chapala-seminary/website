@@ -164,6 +164,21 @@ essays' places among the five honors selections, and their study notes
 (`.cts-study`, not `.dg-block`) carry the teaching passages that
 `tools/exam-review.mjs` pins for questions 17–32.
 
+The second laboratories release (22 Dec 2026), `lalabs2-20261222`, adds French,
+Portuguese, Swahili, Tamil and Haitian Creole to questions 17–32 and changes
+nothing else. It retains `lalabs-20261211` and takes the legacy archive from it.
+The sync adds 41 rows and changes none.
+`test/lalabs-languages-release.test.mjs` proves that only those languages were
+added.
+
+A pinned page's `title` and `room` are display text: they are in no question,
+private bank or grading row. Naming them in a further language therefore needs
+no new revision (which would open a new sitting for every student).
+`test/lib/pinned-display-text.mjs` allows exactly that and nothing else: wording
+the frozen copy already has, and every other field, must still match it. The
+missing titles of Baptist C2–5 and Pentecostal C2–5 were added this way on
+22 Dec 2026.
+
 Run the complete site suite and journeys before publication. Focused checks are:
 
 ```sh

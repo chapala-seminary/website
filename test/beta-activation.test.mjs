@@ -35,7 +35,7 @@ async function start(){
  }
  throw new Error('isolated activation Worker did not start');
 }
-async function stop(){if(worker){try{process.kill(-worker.pid,'SIGTERM');}catch{}await new Promise(r=>worker.once('exit',r));worker=null;fs.closeSync(log);}}
+async function stop(){if(worker){try{process.kill(-worker.pid,'SIGTERM');}catch{}if(worker.exitCode===null&&worker.signalCode===null)await new Promise(r=>worker.once('exit',r)); /* one that already died never says 'exit' again, and waiting hid the real error (26 Dec 2026) */worker=null;fs.closeSync(log);}}
 try{
  const migration=path.join(dir,'setup.sql');
  fs.writeFileSync(migration,fs.readdirSync('migrations').filter(f=>f.endsWith('.sql')).sort().map(f=>fs.readFileSync('migrations/'+f,'utf8')).join('\n')+`\n

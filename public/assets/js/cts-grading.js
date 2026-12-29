@@ -42,7 +42,10 @@
   function jget(k, d) { try { return JSON.parse(lsGet(k)) || d; } catch (e) { return d; } }
 
   // ---- the student ------------------------------------------------------
-  function student() { return jget("cts_student", null); }
+  function student() {
+    var s = jget("cts_student", null);
+    return s && typeof s === "object" && !Array.isArray(s) ? s : null;   // anything else is not a record
+  }
   function registered() { var s = student(); return !!(s && s.name); }
   function code() { return lsGet("cts_student_code") || (window.CTS_SYNC && window.CTS_SYNC.code && window.CTS_SYNC.code()) || null; }
 
@@ -80,12 +83,15 @@
   /* Always resolves: { ok, status, data } for any answer from the server,
      { ok: false, offline: true } when none came. The caller decides what to
      say; nothing is graded here and nothing is retried silently. */
-  function call(method, path, body) {
+  function call(method, path, body, studentCode) {
+    var headers = {};
+    if (body !== undefined) headers["content-type"] = "application/json";
+    if (studentCode) headers["x-cts-code"] = String(studentCode).replace(/[^0-9A-Za-z-]/g, "");   // never in the address
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, TEST.timeoutMs || 60000) : null;
     return fetch(API + path, {
       method: method,
-      headers: body === undefined ? undefined : { "content-type": "application/json" },
+      headers: headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       credentials: "omit",
       signal: ctl ? ctl.signal : undefined
@@ -108,7 +114,7 @@
        own answers { qid: text }. The server sends the model answer of a passed
        attempt only beside one of them (worker/grading/attempts.js modelAnswersOf). */
     submit: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/submit", written ? { code: c, written: written } : { code: c }); }); },
-    status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId) + "?code=" + encodeURIComponent(c)); }); },
+    status: function (attemptId) { return withCode(function (c) { return call("GET", "/attempt/" + encodeURIComponent(attemptId), undefined, c); }); },
     review: function (attemptId, written) { return withCode(function (c) { return call("POST", "/attempt/" + encodeURIComponent(attemptId) + "/review", { code: c, written: written || {} }); }); },
     appeal: function (o) { return withCode(function (c) { return call("POST", "/appeal", { code: c, gradeId: o.gradeId, attemptId: o.attemptId, qid: o.qid, note: o.note || "" }); }); }
   };
@@ -201,14 +207,14 @@
     },
     resultReady: { en: "Your result is ready.", es: "Su resultado está listo.", fr: "Votre résultat est prêt." },
     register: {
-      en: "To take these questions you need a student record. Register in the box above, or restore your record with your student code.",
-      es: "Para responder estas preguntas necesita un registro de estudiante. Regístrese en el cuadro de arriba, o recupere su registro con su código de estudiante.",
-      fr: "Pour répondre à ces questions, il vous faut un dossier d’étudiant. Inscrivez-vous dans le cadre ci-dessus, ou retrouvez votre dossier avec votre code étudiant."
+      en: "Already a student? Restore your record to open these questions. If you do not have your student code, the next page can email it to you if you registered with an email address; if you did not, write to info@chapalaseminary.org. Do not register again. New here? To take these questions you need a student record: register in the box near the top of the page.",
+      es: "¿Ya es estudiante? Recupere su registro para abrir estas preguntas. Si no tiene su código de estudiante, la página siguiente puede enviárselo si se registró con un correo electrónico; si no, escriba a info@chapalaseminary.org. No se registre de nuevo. ¿Es nuevo aquí? Para responder estas preguntas necesita un registro de estudiante: regístrese en el cuadro que está cerca del principio de la página.",
+      fr: "Déjà étudiant ? Retrouvez votre dossier pour ouvrir ces questions. Si vous n’avez pas votre code étudiant, la page suivante peut vous l’envoyer si vous vous êtes inscrit avec une adresse e-mail ; sinon, écrivez à info@chapalaseminary.org. Ne vous inscrivez pas de nouveau. Nouveau ici ? Pour répondre à ces questions, il vous faut un dossier d’étudiant : inscrivez-vous dans le cadre près du haut de la page."
     },
     registerPage: {
-      en: "To take this test you need a student record. Register on the home page, or restore your record with your student code.",
-      es: "Para presentar este examen necesita un registro de estudiante. Regístrese en la página principal, o recupere su registro con su código de estudiante.",
-      fr: "Pour passer cet examen, il vous faut un dossier d’étudiant. Inscrivez-vous sur la page d’accueil, ou retrouvez votre dossier avec votre code étudiant."
+      en: "Already a student? Restore your record to open this test. If you do not have your student code, the next page can email it to you if you registered with an email address; if you did not, write to info@chapalaseminary.org. Do not register again. New here? To take this test you need a student record: register on the home page.",
+      es: "¿Ya es estudiante? Recupere su registro para abrir este examen. Si no tiene su código de estudiante, la página siguiente puede enviárselo si se registró con un correo electrónico; si no, escriba a info@chapalaseminary.org. No se registre de nuevo. ¿Es nuevo aquí? Para presentar este examen necesita un registro de estudiante: regístrese en la página principal.",
+      fr: "Déjà étudiant ? Retrouvez votre dossier pour ouvrir cet examen. Si vous n’avez pas votre code étudiant, la page suivante peut vous l’envoyer si vous vous êtes inscrit avec une adresse e-mail ; sinon, écrivez à info@chapalaseminary.org. Ne vous inscrivez pas de nouveau. Nouveau ici ? Pour passer cet examen, il vous faut un dossier d’étudiant : inscrivez-vous sur la page d’accueil."
     },
     registerHome: { en: "Register", es: "Registrarse", fr: "S’inscrire" },
     registerRestore: { en: "Restore my record", es: "Recuperar mi registro", fr: "Retrouver mon dossier" },
@@ -218,25 +224,31 @@
       es: "No pudimos confirmar el resultado de la calificación. Revise su conexión e inténtelo de nuevo. Sus respuestas están guardadas.",
       fr: "Nous n’avons pas pu confirmer le résultat de la correction. Vérifiez votre connexion et réessayez. Vos réponses sont conservées."
     },
+    // en, es and fr: {when} is "at {time}" (es: "a la/a las"), {n} {minutes} the wait.
+    // {rule} is the clock-start rule, drawn at regular weight. Other languages keep
+    // the older rule text with the tooSoonAt line in front.
     tooSoon: {
-      en: "On the master's tracks a unit test can be submitted 15 minutes after it starts (a textbook or readings test, 10 minutes). Your answers are saved. Use the time to review them, then press the button again.",
-      es: "En los programas de maestría un examen de unidad puede enviarse 15 minutos después de comenzarlo (un examen del libro de texto o de lecturas, 10 minutos). Sus respuestas están guardadas. Aproveche el tiempo para revisarlas y luego vuelva a pulsar el botón.",
-      fr: "Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après son début (un test du manuel ou des lectures, 10 minutes). Vos réponses sont conservées. Profitez-en pour les relire, puis appuyez de nouveau sur le bouton.",
+      en: "You can submit this test at {time}, in {n} {minutes}. {rule}",
+      es: "Podrá enviar este examen {a} {time}, dentro de {n} {minutes}. {rule}",
+      fr: "Vous pourrez envoyer cet examen à {time}, dans {n} {minutes}. {rule}",
       pt: "Nos programas de mestrado, um teste de unidade pode ser enviado 15 minutos depois de começar (um teste do livro-texto ou das leituras, 10 minutos). Suas respostas estão salvas. Aproveite o tempo para revisá-las e depois pressione o botão novamente.",
       sw: "Katika programu za uzamili, mtihani wa sehemu unaweza kuwasilishwa dakika 15 baada ya kuanza (mtihani wa kitabu cha kiada au wa masomo, dakika 10). Majibu yako yamehifadhiwa. Tumia muda huu kuyapitia, kisha ubonyeze kitufe tena.",
       ta: "முதுநிலைப் படிப்புகளில், ஒரு அலகுத் தேர்வைத் தொடங்கி 15 நிமிடங்களுக்குப் பிறகு சமர்ப்பிக்கலாம் (பாடநூல் அல்லது வாசிப்புத் தேர்வு என்றால் 10 நிமிடங்கள்). உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன. அந்த நேரத்தில் அவற்றைச் சரிபாருங்கள்; பிறகு பொத்தானை மீண்டும் அழுத்துங்கள்.",
       ht: "Nan pwogram metriz yo, ou ka voye yon egzamen inite 15 minit apre li kòmanse (yon egzamen liv kou oswa lekti, 10 minit). Repons ou yo anrejistre. Pwofite tan an pou revize yo, epi peze bouton an ankò."
     },
-    // {time} and {min} are filled from the server's `earliest` (#620).
+    tooSoonRule: {
+      en: "On the master's tracks a unit test opens for submission 15 minutes after your first answer (a textbook or readings test, 10 minutes after you open it). Your answers are saved.",
+      es: "En los programas de maestría un examen de unidad puede enviarse 15 minutos después de su primera respuesta (un examen del libro de texto o de lecturas, 10 minutos después de abrirlo). Sus respuestas están guardadas.",
+      fr: "Dans les programmes de master, un examen d’unité peut être envoyé 15 minutes après votre première réponse (un test du manuel ou des lectures, 10 minutes après son ouverture). Vos réponses sont conservées."
+    },
+    // pt, sw, ta, ht: {time} and {min} are filled from the server's `earliest` (#620).
     tooSoonAt: {
-      en: "You can submit this test at {time} (in {min} min).",
-      es: "Podrá enviar este examen a las {time} (dentro de {min} min).",
-      fr: "Vous pourrez envoyer cet examen à {time} (dans {min} min).",
       pt: "Você poderá enviar este teste às {time} (daqui a {min} min).",
       sw: "Utaweza kuwasilisha mtihani huu saa {time} (baada ya dakika {min}).",
       ta: "இந்தத் தேர்வை {time} மணிக்குச் சமர்ப்பிக்கலாம் (இன்னும் {min} நிமிடத்தில்).",
       ht: "Ou ka voye egzamen sa a a {time} (nan {min} minit)."
     },
+    tooSoonMinute: { en: ["minute", "minutes"], es: ["minuto", "minutos"], fr: ["minute", "minutes"] },
     otherOpen: {
       en: "On the master's tracks only one test may be open at a time. Finish and submit the test you already started, then come back to this one.",
       es: "En los programas de maestría solo puede haber un examen abierto a la vez. Termine y envíe el examen que ya comenzó y luego vuelva a este.",
@@ -303,6 +315,43 @@
       ta: "சமர்ப்பிக்கும் முன், ஒவ்வொரு பதிலும் அதற்குரிய கேள்வியின் கீழ் இருக்கிறதா என்று சரிபாருங்கள், குறிப்பாக நீங்கள் அதை ஒட்டியிருந்தால்.",
       ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li."
     },
+    /* A written answer kept from the last try, unchanged, after it was not
+       accepted (Dec 2026): it used to be sent again without a word. en, es and
+       fr are written for this; pt, sw, ta, ht are machine translations, not yet
+       reviewed by a speaker. staleNote is beside the answer, staleAsk beside Submit. */
+    staleNote: {
+      en: "This is your answer from the last try, and it was not accepted. Check that it answers this question, and rewrite it before you submit.",
+      es: "Esta es su respuesta del intento anterior y no fue aceptada. Compruebe que responde a esta pregunta y vuelva a escribirla antes de enviar.",
+      fr: "Ceci est votre réponse de l’essai précédent ; elle n’a pas été acceptée. Vérifiez qu’elle répond à cette question et réécrivez-la avant d’envoyer.",
+      pt: "Esta é a sua resposta da tentativa anterior e ela não foi aceita. Verifique se ela responde a esta pergunta e reescreva-a antes de enviar.",
+      sw: "Hili ni jibu lako la jaribio lililopita, na halikukubaliwa. Hakikisha linajibu swali hili, kisha uliandike upya kabla ya kuwasilisha.",
+      ta: "இது உங்கள் முந்தைய முயற்சியின் பதில்; அது ஏற்கப்படவில்லை. இது இந்தக் கேள்விக்குப் பதிலளிக்கிறதா என்று சரிபார்த்து, சமர்ப்பிக்கும் முன் மீண்டும் எழுதுங்கள்.",
+      ht: "Sa a se repons ou te bay nan dènye esè a, epi yo pa t aksepte li. Verifye ke li reponn kesyon sa a, epi reekri li anvan ou voye."
+    },
+    staleAsk: {
+      en: "Nothing has been sent yet. One or more written answers are the same as in your last try, when they were not accepted. They are marked above. Rewrite them, or press Submit again to send them as they are.",
+      es: "Todavía no se ha enviado nada. Una o más respuestas escritas son iguales a las del intento anterior, cuando no fueron aceptadas. Están señaladas arriba. Vuelva a escribirlas, o pulse Enviar otra vez para enviarlas como están.",
+      fr: "Rien n’a encore été envoyé. Une ou plusieurs réponses écrites sont identiques à celles de l’essai précédent, qui n’avaient pas été acceptées. Elles sont signalées ci-dessus. Réécrivez-les, ou appuyez de nouveau sur Envoyer pour les envoyer telles quelles.",
+      pt: "Nada foi enviado ainda. Uma ou mais respostas escritas são iguais às da tentativa anterior, quando não foram aceitas. Elas estão assinaladas acima. Reescreva-as ou pressione Enviar novamente para enviá-las como estão.",
+      sw: "Bado hakuna kilichotumwa. Jibu moja au zaidi ni sawa na la jaribio lililopita, ambalo halikukubaliwa. Yamewekwa alama hapo juu. Yaandike upya, au bonyeza Wasilisha tena kuyatuma jinsi yalivyo.",
+      ta: "இன்னும் எதுவும் அனுப்பப்படவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்கள் ஏற்கப்படாத முந்தைய முயற்சியின் பதில்களாகவே உள்ளன. அவை மேலே குறிக்கப்பட்டுள்ளன. அவற்றை மீண்டும் எழுதுங்கள், அல்லது அப்படியே அனுப்ப மீண்டும் சமர்ப்பி என்பதை அழுத்துங்கள்.",
+      ht: "Anyen poko voye. Youn oswa plizyè repons ekri menm jan ak dènye esè a, lè yo pa t aksepte yo. Yo make anwo a. Reekri yo, oswa peze Soumèt ankò pou voye yo jan yo ye a."
+    },
+    // under the "too soon" notice when the answers already pass
+    autoWait: {
+      en: "Your answers are enough to pass. Keep this page open and your result will be recorded by itself at that time. If you close it, open this test again later to record it.",
+      es: "Sus respuestas son suficientes para aprobar. Deje esta página abierta y su resultado se registrará solo a esa hora. Si la cierra, abra de nuevo este examen más tarde para registrarlo.",
+      fr: "Vos réponses suffisent pour réussir. Laissez cette page ouverte et votre résultat sera enregistré automatiquement à cette heure-là. Si vous la fermez, rouvrez cet examen plus tard pour l’enregistrer.",
+      pt: "Suas respostas são suficientes para passar. Deixe esta página aberta e o resultado será registrado automaticamente nesse horário. Se a fechar, abra este teste novamente mais tarde para registrá-lo.",
+      sw: "Majibu yako yanatosha kufaulu. Acha ukurasa huu wazi na matokeo yako yatarekodiwa yenyewe wakati huo. Ukiufunga, fungua mtihani huu tena baadaye ili kuyarekodi.",
+      ta: "தேர்ச்சி பெற உங்கள் பதில்கள் போதும். இந்தப் பக்கத்தைத் திறந்தே வைத்திருங்கள்; அந்த நேரத்தில் உங்கள் முடிவு தானாகப் பதிவாகும். மூடினால், பதிவு செய்ய இந்தத் தேர்வைப் பின்னர் மீண்டும் திறங்கள்.",
+      ht: "Repons ou yo ase pou pase. Kite paj sa a louvri epi rezilta ou ap anrejistre poukont li lè sa a. Si ou fèmen li, louvri egzamen sa a ankò pita pou anrejistre li."
+    },
+    recording: {
+      en: "Every required answer is in and passing. Recording your result now…",
+      es: "Todas las respuestas requeridas están completas y aprobadas. Registrando su resultado…",
+      fr: "Toutes les réponses requises sont complètes et réussies. Enregistrement de votre résultat…"
+    },
     notGraded: {
       en: "For your own reflection: written answers do not count on your track and are not graded.",
       es: "Para su propia reflexión: las respuestas escritas no cuentan en su trayecto y no se califican.",
@@ -346,7 +395,7 @@
     if (r.status === 422 && r.data && r.data.tooLong) return "tooLong";
     if (r.offline) return "offline";
     if (r.status === 429) return "throttled";
-    if (r.status === 425 && r.data && r.data.earliest) return "tooSoon";
+    if (r.status === 425 && r.data && r.data.earliest && isFinite(Date.parse(r.data.earliest))) return "tooSoon";
     if (r.status === 409 && r.data && r.data.otherOpen) return "otherOpen";
     if (r.status === 404 || r.status === 401 || r.status === 403) return "unknownStudent";
     return "serverError";
@@ -357,25 +406,55 @@
   /* When a master's test may be submitted, from the 425 reply's `earliest`
      (ISO): the local clock time and the whole minutes left (at least 1), or
      null when the time is missing or unreadable. */
-  function tooSoonWhen(earliest, now) {
+  function tooSoonWhen(earliest, now, lang) {
     var t = Date.parse(earliest);
     if (!isFinite(t)) return null;
     var ms = t - (now === undefined ? Date.now() : now);
     var time;
-    try { time = new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
-    catch (e) { time = new Date(t).toTimeString().slice(0, 5); }
-    return { time: time, min: Math.max(1, Math.ceil(ms / 60000)) };
+    try {
+      var nav = (typeof navigator !== "undefined" && navigator.language) || "";
+      var loc = lang ? (nav.toLowerCase().split("-")[0] === lang ? nav : lang) : undefined;
+      time = new Intl.DateTimeFormat(loc, { hour: "numeric", minute: "2-digit" }).format(new Date(t));
+    } catch (e) { time = new Date(t).toTimeString().slice(0, 5); }
+    return { time: time, min: Math.max(1, Math.ceil(ms / 60000)), iso: new Date(t).toISOString() };
   }
-  function tooSoonLine(r, bi) {
-    var w = r && r.data ? tooSoonWhen(r.data.earliest) : null;
-    if (!w) return "";
-    return bi(S.tooSoonAt).replace(/\{time\}/g, esc(w.time)).replace(/\{min\}/g, String(w.min)) + " ";
+  /* The notice text as a language map, each language with its own time. */
+  function tooSoonMap(earliest) {
+    var out = {};
+    Object.keys(S.tooSoon).forEach(function (lang) {
+      var w = tooSoonWhen(earliest, undefined, lang);
+      if (!S.tooSoonRule[lang]) {
+        out[lang] = S.tooSoonAt[lang].replace(/\{time\}/g, esc(w.time)).replace(/\{min\}/g, String(w.min)) + " " + S.tooSoon[lang];
+        return;
+      }
+      var words = S.tooSoonMinute[lang];
+      out[lang] = S.tooSoon[lang]
+        .replace("{a}", /^0?1[:.]/.test(w.time) ? "a la" : "a las")
+        .replace("{time}", '<time datetime="' + w.iso + '">' + esc(w.time) + "</time>")
+        .replace("{n}", String(w.min))
+        .replace("{minutes}", words[w.min === 1 ? 0 : 1])
+        .replace("{rule}", '<span style="font-weight:400">' + S.tooSoonRule[lang] + "</span>");
+    });
+    return out;
+  }
+
+  /* Milliseconds until a "too soon" reply's test may be submitted, or null.
+     At least 20 seconds, so a device whose clock runs ahead does not keep asking. */
+  function tooSoonDelay(r, now) {
+    if (troubleKey(r) !== "tooSoon") return null;
+    return Math.max(20000, Date.parse(r.data.earliest) - (now || Date.now()) + 1500);
+  }
+  /* Written answers a failed try did not accept, by box, so the next try can
+     say when one is about to be sent again unchanged. */
+  function sameAnswer(a, b) {
+    var f = function (t) { return String(t || "").trim().replace(/\s+/g, " "); };
+    return !!f(a) && f(a) === f(b);
   }
 
   function troubleHtml(r, bi, attrs) {
     var key = troubleKey(r);
     return '<div class="cts-grade-trouble" role="alert" style="margin:12px 0;padding:12px 16px;border-left:4px solid #8a1f1f;background:rgba(138,31,31,.06);color:#8a1f1f;font-weight:600">' +
-      (key === "tooSoon" ? tooSoonLine(r, bi) : "") + bi(S[key]) + (key === "register" || key === "unknownStudent" ? "" :
+      (key === "tooSoon" ? bi(tooSoonMap(r.data.earliest)) : bi(S[key])) + (key === "register" || key === "unknownStudent" ? "" :
         ' <button type="button" class="btn" data-cts-retry' + (attrs ? " " + attrs : "") + ">" + bi(key === "attemptGone" ? S.reload : S.retry) + "</button>") + "</div>";
   }
 
@@ -414,7 +493,9 @@
 
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
 
-  /* The registration prompt, for a visitor with no student record. Pages that
+  /* The registration prompt, for a visitor with no student record. Restoring
+     comes first (Dr. Cook, 26 Dec 2026): a returning student on another browser
+     was told to register, which makes a second record. Pages that
      carry the registration card (units) point at it; the test pages, which do
      not, point at the home page. Both point at the restore page, where a
      student with a code gets their record back. */
@@ -435,8 +516,8 @@
     }) : bi(onTestPage ? S.registerPage : S.register);
     return '<div class="cts-grade-register" role="status" style="margin:12px 0;padding:12px 16px;border-left:4px solid #b08324;background:#fbf6ea;color:#2a241d">' +
       "<p>" + message + "</p><p>" +
-      (onTestPage && !restoreFirst ? '<a class="btn solid" href="/index.html#register">' + bi(S.registerHome) + "</a> " : "") +
-      '<a class="btn" href="/cts-backup.html">' + bi(S.registerRestore) + "</a></p></div>";
+      '<a class="btn solid" href="/cts-backup.html">' + bi(S.registerRestore) + "</a>" +
+      (onTestPage && !restoreFirst ? ' <a class="btn" href="/index.html#register">' + bi(S.registerHome) + "</a>" : "") + "</p></div>";
   }
 
   // ---- appeals --------------------------------------------------------------
@@ -496,7 +577,7 @@
     poll: poll,
     S: S, plain: plain, esc: esc,
     showExpansion: showExpansion, clearExpansion: clearExpansion,
-    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonWhen: tooSoonWhen, attemptGone: attemptGone, registerHtml: registerHtml,
+    troubleHtml: troubleHtml, troubleKey: troubleKey, tooSoonDelay: tooSoonDelay, sameAnswer: sameAnswer, tooSoonWhen: tooSoonWhen, tooSoonMap: tooSoonMap, attemptGone: attemptGone, registerHtml: registerHtml,
     appeal: { html: appealHtml, remember: appealRemember, onChange: function (fn) { redraw = fn; } }
   };
 })();

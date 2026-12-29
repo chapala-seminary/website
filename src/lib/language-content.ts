@@ -155,12 +155,47 @@ function hasLanguageAncestor(el: HTMLElement) {
   for (let p = el.parentNode; p; p = p.parentNode) if (markedLanguage(p)) return true;
   return false;
 }
+/* Several source paragraphs in a row, then as many in the other language
+   (EN EN EN ES ES ES): the partner of each is the one in the same place.
+   Only when nothing else stands between them, every pair has the same block
+   tag, and no pair differs so much in length that it can hardly be one text
+   and its translation. Otherwise null: the caller pairs neighbours only, and a
+   paragraph without a certain partner stays visible in the source language. */
+const textLength = (el: HTMLElement) => el.text.replace(/\s+/g, ' ').trim().length;
+export function runPartner(source: HTMLElement, lang: string, sourceLang = 'en'): HTMLElement | null {
+  if (lang === sourceLang || markedLanguage(source) !== sourceLang || !source.parentNode) return null;
+  const nodes = source.parentNode.childNodes.filter(n => n.nodeType !== 8 && (n.nodeType === 1 || n.rawText.trim())) as HTMLElement[];
+  // Loose text between the paragraphs belongs to neither language: it ends a run.
+  const mark = (n?: HTMLElement) => n?.nodeType === 1 && !n.hasAttribute('data-cts-legacy-control') ? markedLanguage(n) : null;
+  const at = nodes.indexOf(source);
+  // Other languages may stand between the source paragraphs or after them
+  // (EN FR EN FR ES ES, as the build leaves a reading room; EN EN FR FR ES ES).
+  const other = (n?: HTMLElement) => { const m = mark(n); return m && m !== lang; };
+  let start = at, from = at + 1;
+  while (other(nodes[start - 1])) start--;
+  while (other(nodes[from])) from++;
+  const sources = nodes.slice(start, from).filter(n => mark(n) === sourceLang);
+  const count = sources.length;
+  if (count < 2) return null;
+  let to = from;
+  while (mark(nodes[to]) === lang) to++;
+  if (to - from !== count) return null;
+  for (let i = 0; i < count; i++) {
+    const a = sources[i], b = nodes[from + i];
+    if (a.tagName !== b.tagName || !FLOW.test(a.tagName)) return null;
+    const x = textLength(a), y = textLength(b);
+    if (!y !== !x || (Math.max(x, y) > 60 && Math.max(x, y) > 2 * Math.min(x, y))) return null;
+  }
+  return nodes[from + sources.indexOf(source)];
+}
 export function localizeMarkup(html: string, lang: string, sourceLang = 'en'): string {
   const root = parse(html, { comment: true, parseNoneClosedTags: true });
   const nodes = root.querySelectorAll('*').filter(el => markedLanguage(el) === sourceLang
     && !el.closest('[data-cts-legacy-control]')
     && !el.parentNode?.closest('.cts-text-pair')
     && !hasLanguageAncestor(el));
+  // Looked up before anything changes: the loop unmarks and empties nodes.
+  const partners = new Map(nodes.map(source => [source, runPartner(source, lang, sourceLang)]));
   for (const source of nodes) {
     if (!source.parentNode) continue;
     const siblings = source.parentNode.childNodes.filter(n => (n as HTMLElement).tagName) as HTMLElement[];
@@ -168,7 +203,7 @@ export function localizeMarkup(html: string, lang: string, sourceLang = 'en'): s
     const following = siblings.slice(at + 1);
     const nextSource = following.findIndex(n => markedLanguage(n) === sourceLang);
     const group = nextSource < 0 ? following : following.slice(0, nextSource);
-    const target = lang === sourceLang ? null : group.find(n => markedLanguage(n) === lang) || null;
+    const target = lang === sourceLang ? null : partners.get(source) || group.find(n => markedLanguage(n) === lang) || null;
     source.set_content(pairedMarkup(source, target, lang, sourceLang));
     neutral(source);
     // Remove the other language's copy, even on the source-language page.

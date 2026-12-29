@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Print what is needed to write the rubrics of one single-page course unit:
  * the English lesson text, then each short-answer question with its English
- * model answer and keywords. Read-only; the rubric files are
- * src/data/single-rubrics/<course>.json (tools/rubric-guidelines.md).
+ * model answer and keywords. Read-only; the rubrics are in
+ * assessment-keys/singles/<course>/<unit>.json, sa[i].rubric (tools/rubric-guidelines.md).
  *
  *   node tools/single-rubric-dump.mjs <course> <unit> [--no-lesson]
  */

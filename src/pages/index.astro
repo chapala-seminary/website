@@ -26,6 +26,8 @@ const tail = (await import('../body/index/tail.html?raw')).default;
 
 const courses = (await getCollection('courses'))
   .map((e) => e.data)
+  // a course offered on one track only is not in the public catalog or its count (its track's page links it)
+  .filter((c) => !c.track)
   .sort((a, b) => a.order - b.order);
 
 // The textbook and reading directories are on the Study Library page
@@ -60,7 +62,8 @@ if (empty.length)
 // finished a course before completion moved off the certificate page, and
 // never opens one of its units again, is recorded when they visit the front
 // page. Single-page courses record themselves (CTSCurriculum.markComplete).
-const recordable = Object.entries(catalog.courses as Record<string, { code: string; units: number[]; tests?: string[] }>)
+const recordable = Object.entries(catalog.courses as Record<string, { code: string; units: number[]; tests?: string[]; track?: string }>)
+  .filter(([, c]) => !c.track)
   .map(([slug, c]) => ({ slug, code: c.code, units: c.units, textbook: c.tests?.[0] ?? null,
     // every test, where there is more to say than the first (two tests, or an activation date: 9 Oct 2026)
     ...((t) => t.length > 1 || t.some((x) => 'requiredFrom' in x) ? { tests: t } : {})(requiredTests(c.tests)),

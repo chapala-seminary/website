@@ -65,6 +65,18 @@ for (const track of ['mdiv', 'jts']) {
       });
     });
 
+    await test.step('a phone that reports how often the page asks its screen to stay on', async () => {
+      await page.addInitScript(() => {
+        window.__awake = { asked: 0, held: 0 };
+        Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: async () => {
+          window.__awake.asked++; window.__awake.held++;
+          const lock = new EventTarget();
+          lock.release = async () => { window.__awake.held--; lock.dispatchEvent(new Event('release')); };
+          return lock;
+        } } });
+      });
+    });
+
     await test.step('opens the oral exam: it is the required master\'s exam, not optional practice', async () => {
       await page.goto('/CTSOralExam.html?course=st');
       await expect(page.locator('#or-title')).toContainText(/Systematic Theology/);
@@ -83,12 +95,14 @@ for (const track of ['mdiv', 'jts']) {
         await expect(next, 'the question is done').toBeVisible({ timeout: 30_000 });
         await next.click();
       }
+      expect(await page.evaluate(() => window.__awake), 'one request, held through the whole exam').toEqual({ asked: 1, held: 1 });
       await page.locator('#or-finish').click();
     });
 
     await test.step('the page says it passed, and the pass is on the record as oral-ctsst', async () => {
       await expect(page.locator('#or-result')).toContainText(/passed|aprob/i, { timeout: 60_000 });
       await expect(page.locator('#or-result')).toContainText('5 / 5');
+      expect((await page.evaluate(() => window.__awake)).held, 'the screen may sleep again').toBe(0);
       expect(await ls(page, 'cts_textbook_oral-ctsst_passed'), 'kept in this browser like every required test').toBeTruthy();
       const rec = await record(code);
       expect(rec.textbooks.map((t) => t.textbook), 'the record holds the pass').toContain('oral-ctsst');

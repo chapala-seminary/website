@@ -33,9 +33,13 @@
   /* The JTS Transfer Associate (Dr. Cook, 2 Dec 2026): the same lists as
      worker/awards.js JTS_REQUIRED / JTS_ELECTIVE_POOL / JTS_ELECTIVES. Twenty-three
      fixed courses (9 Dec 2026): no elective pool, JTS_ELECTIVES is 0. */
-  var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2", "CTSLA", "CTSGENESIS"];
+  var JTS_REQUIRED = ["CTSOTS", "CTSNT", "CTSST", "CTSHERMENEUTICS", "CTSCH", "CTSAL", "CTSCS", "CTSAPOL", "WISESPEAK", "CTSCE", "CTSMISSIONS", "CTSEVANGELISM", "CTSWORSHIP", "CTSPM", "COUNSELING", "ETHICS", "CTSBIBLE", "CTSROMANS", "CTSJOHN", "CTSHS", "CTSST2C", "CTSLA", "CTSGENESIS"];
   // required but not credited by JTS: CTS's bridging courses (worker/awards.js JTS_BRIDGING)
-  var JTS_BRIDGING = ["CTSST2", "CTSLA", "CTSGENESIS"];
+  var JTS_BRIDGING = ["CTSST2C", "CTSLA", "CTSGENESIS"];
+  // a place either of two courses fills, and the courses only JTS students take, with the
+  // page each opens on (worker/awards.js JTS_EITHER and onlyTrack)
+  var JTS_EITHER = { CTSST2C: ["CTSST2"] };
+  var JTS_ONLY = { CTSST2C: "CTSST2CCourse.html" };
   var JTS_ELECTIVE_POOL = [];
   var JTS_ELECTIVES = 0;
   var DEGREES = {
@@ -105,14 +109,17 @@
     var out = {};
     /* A JTS completion is in the gating list too, but it is not Certificate
        work: on the record it is level jts, which counts toward the JTS award
-       only. It counts here only if a ranked list also holds it. */
-    var jts = jtsCodes();
+       only. It counts here only if a ranked list also holds it, or the record
+       counts the course for both (cts_jts_also, 27 Dec 2026). */
+    var jts = jtsCodes(), both = {};
+    list("cts_jts_also").forEach(function (raw) { var c = canonical(raw); if (c) both[c.code] = true; });
     [["cts_done_codes", "cert"], ["cts_assoc_done_codes", "assoc"],
      ["cts_thm_done_codes", "thm"], ["cts_mdiv_done_codes", "mdiv"]].forEach(function (p) {
       list(p[0]).forEach(function (raw) {
         var c = canonical(raw);
         if (!c) return;
-        if (p[1] === "cert" && jts[c.code] && !c.level) return;
+        if (p[1] === "cert" && jts[c.code] && !both[c.code] && !c.level) return;
+        if (JTS_ONLY[c.code]) return;   // counts toward the JTS award alone
         var lv = c.level && RANK[c.level] > RANK[p[1]] ? c.level : p[1];
         if (!(c.code in out) || RANK[lv] >= RANK[out[c.code]]) out[c.code] = lv;
       });
@@ -176,14 +183,18 @@
      jtsShortfall). count is the required courses done plus the electives
      that count, at most poolNeeded. An empty pool is never earned. */
   function jtsStatus(d) {
-    var have = jtsCodes();
+    var have = jtsCodes(), by = {};
+    Object.keys(JTS_EITHER).forEach(function (listed) {
+      if (have[listed]) return;
+      JTS_EITHER[listed].forEach(function (c) { if (have[c] && !have[listed]) { have[listed] = true; by[listed] = c; } });
+    });
     var missing = d.core.filter(function (c) { return !have[c]; });
     var pool = d.pool.filter(function (c) { return d.core.indexOf(c) === -1; });
     var electives = pool.filter(function (c) { return have[c]; }).length;
     var count = d.core.length - missing.length + Math.min(electives, d.poolNeeded);
     shown.jts = sig(count, missing.length);
     return {
-      degree: "jts", count: count, required: d.courses, have: have,
+      degree: "jts", count: count, required: d.courses, have: have, by: by,
       core: d.core, coreDone: d.core.length - missing.length, missing: missing,
       pool: pool, poolSet: pool.length > 0 || !d.poolNeeded, electives: electives, electivesNeeded: d.poolNeeded,
       earned: missing.length === 0 && (!d.poolNeeded || (pool.length > 0 && electives >= d.poolNeeded))
@@ -192,7 +203,7 @@
 
   window.CTSDegrees = {
     FOUNDATION: FOUNDATION, MDIV_CORE: MDIV_CORE, DEGREES: DEGREES,
-    JTS_REQUIRED: JTS_REQUIRED, JTS_BRIDGING: JTS_BRIDGING, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
+    JTS_REQUIRED: JTS_REQUIRED, JTS_BRIDGING: JTS_BRIDGING, JTS_EITHER: JTS_EITHER, JTS_ONLY: JTS_ONLY, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
     studyPlan: studyPlan, grandfather: grandfather, levels: levels, status: status, goalIsAssoc: goalIsAssoc
   };
 })();

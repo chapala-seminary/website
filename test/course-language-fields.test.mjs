@@ -11,6 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writtenIn, courseOf } from '../tools/written-in.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIRS = ['lessons', 'units-public', 'textbooks', 'readings', 'papers', 'finals', 'courses'];
@@ -45,10 +46,7 @@ for (const [lang, name] of [['pt', 'Portuguese'], ['fr', 'French'], ['sw', 'Swah
   test(`every public English course field has ${name}`, () => {
     const gaps = [];
     for (const [rel, json] of files) {
-      // A pinned reading page (keyRevision) changes only through a new release in
-      // assessment-keys; the release tests prove it byte-for-byte. The Baptist and
-      // Pentecostal 2-5 titles await such a release.
-      if (json.keyRevision && rel.includes('/readings/')) continue;
+      if (!writtenIn(courseOf(json), lang)) continue;   // a course in English only
       missing(json, rel, gaps, lang);
     }
     assert.deepEqual(gaps, [], `English with no ${name}:\n  ${gaps.slice(0, 40).join('\n  ')}`);

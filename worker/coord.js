@@ -16,10 +16,14 @@
  *   GET  /coord/exam/<unit>?lang=xx      the printable exam for a unit, no answers
  *   GET  /coord/members/<id>/sheet       the form for one answer sheet
  *   POST /coord/members/<id>/sheet       grade it: unit + the letters, in order
+ *   GET/POST /coord/members/<id>/score   the score of a paper version A-K, graded by the coordinator (offline-papers.js)
+ *   GET  /coord/members/<id>/certificate that member's certificate, to print, once staff have issued it
  *
  *   GET  /staff/groups                   staff: groups, paper results, forms
  *   POST /staff/groups                   staff: create a group (name, country, coordinator email)
  *   POST /staff/groups/sheet             staff: enter one paper sheet, same rules as /coord
+ *   POST /staff/groups/score             staff: enter a paper version A-K score, same rules as /coord
+ *   POST /staff/groups/certificate       staff: issue a finished learner's certificate, for the coordinator to print
  *
  * WHO CAN SEE IT. A second Cloudflare Access application on /coord/*, whose
  * policy names the coordinators' emails. Its audience tag is COORD_ACCESS_AUD,
@@ -30,7 +34,8 @@
  *
  * WHAT A COORDINATOR CANNOT DO. See another group; see an email; mark a unit
  * passed; see an answer key, which item was wrong, or the right option;
- * change a sheet after it is entered; issue a certificate.
+ * change a sheet after it is entered; issue a certificate (staff do, and the
+ * coordinator prints it: worker/group-certificates.js).
  *
  * GRADING. A sheet becomes an ordinary attempt for that student and is
  * settled by the same code as an online attempt (worker/grading/attempts.js
@@ -47,16 +52,12 @@ import { accessUser } from './staff.js';
 import { loadScope, loadKeys, loadStudent, trackOf, nowIso, settle } from './grading/attempts.js';
 import { isLive } from './grading/mode.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
+import { OWN_WORK, LETTERS, LANGS, EXAM_WORDS, ALPHABET, esc, title, examVersion, examBody } from './exam-paper.js';
+import { hasPapers, enterScore, recentScores, scoreFields, NEEDED } from './offline-papers.js';
+import { groupCertificate, issueGroupCertificate, certificatePage } from './group-certificates.js';
 
-/* Printed on the exam and stored with the sheet. The coordinator signs it on
-   the paper; the person who types the sheet confirms it. Credit is refused
-   until that confirmation is present. */
-export const OWN_WORK = 'I confirm that this learner completed this exam as their own work.';
+export { OWN_WORK };
 
-const LETTERS = 'ABCDEFGHIJ';
-const LANGS = { en: 'English', es: 'Español', fr: 'Français' };
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const plain = (s) => String(s ?? '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const NOSTORE = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' };
 const STYLE = `body{font-family:system-ui,sans-serif;margin:0;padding:16px;max-width:900px;background:#faf8f9;color:#2b1d27;line-height:1.45}
 h1{font-size:1.4rem;margin:.2rem 0 1rem}h2{font-size:1.1rem;margin:1.6rem 0 .5rem}
@@ -70,35 +71,15 @@ const page = (title, body, status = 200) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
 const back = '<p class="noprint"><a href="/coord">Back to the group</a></p>';
 
-/* Crockford base32 without I, L, O, U -- the same alphabet as worker/api.js. */
-const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const part = () => [...crypto.getRandomValues(new Uint8Array(4))].map((b) => ALPHABET[b % 32]).join('');
 const studentCode = () => `CTS-${part()}-${part()}-${part()}`;
 
-/* The exam version printed on a paper exam: a short code from each question's
-   position, its right option and how many options it has -- what grading a sheet
-   depends on. It tells nothing about the answers. When a key changes after a
-   paper was printed, the version changes, and that paper's sheet is refused
-   before any attempt is made (ChatGPT's review of #148, 20 Oct 2026): it is
-   never graded against keys it was not printed from. */
-async function examVersion(scope, keys) {
-  const parts = scope.qids.mc.map((qid) => {
-    const k = keys.get(qid)?.key || {};
-    // Every language's question and choices, not just the answer: a reworded
-    // choice can change what a printed letter means (ChatGPT review, 20 Oct).
-    return JSON.stringify({ qid, prompt: k.prompt ?? null, options: k.options ?? null, answer: k.answer ?? null });
-  });
-  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('\n'))));
-  return [...digest.slice(0, 6)].map((b) => ALPHABET[b % 32]).join('');
-}
 const cleanVersion = (v) => String(v || '').toUpperCase().replace(/[^0-9A-Z]/g, '');
 
 function courseOf(group) {
   const c = catalog.courses[group.course];
   return c ? { slug: group.course, ...c } : null;
 }
-const title = (course, lang = 'en') => course?.title?.[lang] || course?.title?.en || course?.slug || '';
-
 /* ---- the coordinator's pages ---------------------------------------------------- */
 
 export async function handleCoord(request, env) {
@@ -125,10 +106,15 @@ export async function handleCoord(request, env) {
   if (method === 'POST' && path === '/coord/enroll') return enroll(request, env, group, course, email);
   if (method === 'POST' && path === '/coord/add') return addExisting(request, env, group, email);
   if (method === 'GET' && (m = /^\/coord\/members\/(\d+)\/code$/.exec(path))) return showCode(env, group, +m[1]);
+  if (method === 'GET' && (m = /^\/coord\/members\/(\d+)\/certificate$/.exec(path))) return showCertificate(env, group, course, +m[1], url.origin);
   if (method === 'GET' && (m = /^\/coord\/exam\/(\d{1,3})$/.exec(path))) return exam(env, course, +m[1], url.searchParams.get('lang'));
   if ((m = /^\/coord\/members\/(\d+)\/sheet$/.exec(path))) {
     if (method === 'GET') return sheetForm(env, group, course, +m[1], url.searchParams.get('unit'));
     if (method === 'POST') return sheetEntry(request, env, group, course, +m[1], email);
+  }
+  if ((m = /^\/coord\/members\/(\d+)\/score$/.exec(path))) {
+    if (method === 'GET') return scoreForm(env, group, course, +m[1], url.searchParams.get('unit'));
+    if (method === 'POST') return scoreEntry(request, env, group, course, +m[1], email);
   }
   return page('Not found', '<p>No such page.</p>' + back, 404);
 }
@@ -137,6 +123,14 @@ async function memberOf(env, group, id) {
   return await env.DB.prepare(
     `SELECT m.id, m.student_id, s.name, s.lang, s.track FROM study_group_members m JOIN students s ON s.id = m.student_id
      WHERE m.id = ? AND m.group_id = ?`).bind(id, group.id).first();
+}
+
+/* Issued by staff, for a learner of this group with no confirmed email. */
+async function showCertificate(env, group, course, id, origin) {
+  const mb = await memberOf(env, group, id);
+  const cert = mb && await groupCertificate(env, course, mb.student_id);
+  if (!cert || cert.email_verified_at) return page('Not found', '<p>There is no certificate to print for this learner.</p>' + back, 404);
+  return new Response(await certificatePage(env, { course, cert, origin }), { headers: { 'content-type': 'text/html; charset=utf-8', ...NOSTORE } });
 }
 
 async function home(env, group, course, email) {
@@ -155,13 +149,17 @@ async function home(env, group, course, email) {
       if (r.completed_at > p.last) p.last = r.completed_at;
     }
   }
+  const issued = new Set(((await env.DB.prepare(
+    `SELECT c.student_id FROM certificates c JOIN study_group_members m ON m.student_id = c.student_id JOIN students s ON s.id = c.student_id
+     WHERE m.group_id = ? AND c.level = 'course' AND c.course = ? AND c.revoked_at IS NULL AND s.email_verified_at IS NULL`)
+    .bind(group.id, course.slug).all()).results ?? []).map((r) => r.student_id));
   const units = course.units || [];
   const rows = members.map((mb) => {
     const p = passed.get(mb.student_id) || { units: new Set(), last: '' };
     const marks = units.map((u) => `<span class="u ${p.units.has(u) ? 'ok' : ''}" title="Unit ${u}">${p.units.has(u) ? '✓' : u}</span>`).join('');
     return `<tr><td>${esc(mb.name)}<br><small>${esc(LANGS[mb.lang] || 'English')}</small></td>
       <td>${marks}<br><small>${p.units.size} of ${units.length} passed${p.last ? ' · last ' + esc(p.last.slice(0, 10)) : ''}</small></td>
-      <td><a href="/coord/members/${mb.id}/sheet">Enter a sheet</a><br><a href="/coord/members/${mb.id}/code">Student code</a></td></tr>`;
+      <td><a href="/coord/members/${mb.id}/sheet">Enter a sheet</a><br>${hasPapers(course.slug) ? `<a href="/coord/members/${mb.id}/score">Enter a score (versions A–K)</a><br>` : ''}<a href="/coord/members/${mb.id}/code">Student code</a>${issued.has(mb.student_id) ? `<br><a href="/coord/members/${mb.id}/certificate">Print the certificate</a>` : ''}</td></tr>`;
   }).join('');
   const examLinks = units.map((u) => `<a href="/coord/exam/${u}">Unit ${u}</a>`).join(' · ');
   return page(group.name, `<h1>${esc(group.name)}</h1>
@@ -185,7 +183,11 @@ ${members.length ? `<table><tr><th>Name</th><th>Units passed</th><th></th></tr>$
 <h2>Exams to print</h2>
 <p>Print the exam for the sitting from these links. The order of questions and of the choices A, B, C, D on these pages
 is the order the answer sheet is graded in, so use these pages, not another copy. They have no answers on them.</p>
-<p>${examLinks}</p>`);
+<p>${examLinks}</p>
+${hasPapers(course.slug) ? `<h2>Paper versions A to K</h2>
+<p>CTS sends these papers and their answer key separately. You grade them with the key and enter only the score.
+They count toward the Certificate, not toward a master's degree or JTS: for those, the learner takes this course's exams on the website.
+After a paper that did not pass, use a different version. Keep the answer sheets; CTS may ask to see some of them.</p>` : ''}`);
 }
 
 async function enroll(request, env, group, course, email) {
@@ -255,27 +257,10 @@ async function exam(env, course, unit, langRaw) {
   const scope = await loadScope(env, `u:${course.pages}/${unit}`);
   if (!scope || !scope.qids.mc.length) return page('Not ready', '<p>This unit\'s exam is not on the server yet.</p>' + back, 409);
   const keys = await loadKeys(env, scope.qids.mc);
-  const pick = (o) => (o && (o[lang] ?? o.en)) ?? '';
-  const items = scope.qids.mc.map((qid, i) => {
-    const k = keys.get(qid)?.key || {};
-    const opts = (pick(k.options) || []).map((o, j) => `<li><b>${LETTERS[j]}.</b> ${esc(plain(o))}</li>`).join('');
-    return `<li style="margin-bottom:12px"><p style="margin:0 0 4px">${esc(plain(pick(k.prompt)))}</p><ul style="list-style:none;padding-left:8px;margin:0">${opts}</ul></li>`;
-  }).join('');
   const langLinks = Object.entries(LANGS).map(([k, v]) => k === lang ? `<b>${v}</b>` : `<a href="?lang=${k}">${v}</a>`).join(' · ');
-  const n = scope.qids.mc.length;
-  const version = await examVersion(scope, keys);
-  const grid = Array.from({ length: n }, (_, i) => `<td style="border:1px solid #999;padding:6px 8px">${i + 1}. ____</td>${(i + 1) % 5 === 0 ? '</tr><tr>' : ''}`).join('');
-  return page(`${title(course, lang)} — Unit ${unit}`, `<p class="noprint">${langLinks} · <a href="javascript:print()">Print</a></p>${back}
-<h1>${esc(title(course, lang))} — Unit ${unit}</h1>
-<p>Exam version: <b class="exam-version">${version}</b></p>
-<p>Name: ______________________________ &nbsp; Student code: ______________________</p>
-<p>Write the letter of the one best answer for each question on the answer sheet below.</p>
-<ol>${items}</ol>
-<h2>Answer sheet — Unit ${unit} — exam version ${version}</h2>
-<p>Name: ______________________________ &nbsp; Student code: ______________________</p>
-<table style="width:auto"><tr>${grid}</tr></table>
-<p style="margin-top:16px">${esc(OWN_WORK)}</p>
-<p>Coordinator signature: ______________________________ &nbsp; Date: ______________</p>`);
+  const w = EXAM_WORDS[lang] || EXAM_WORDS.en;
+  return page(`${title(course, lang)} — ${w.unit} ${unit}`, `<p class="noprint">${langLinks} · <a href="javascript:print()">Print</a></p>${back}
+${await examBody(course, unit, lang, scope, keys)}`);
 }
 
 async function sheetForm(env, group, course, id, unitRaw, message = '') {
@@ -336,7 +321,7 @@ export async function enterSheet(env, { group, course, member, unit, letters, ve
   const clean = String(letters || '').toUpperCase().replace(/[^A-Z]/g, '');
   const n = scope.qids.mc.length;
   if (clean.length !== n) return { error: `The sheet has ${clean.length} letters; this unit has ${n} questions.`, status: 400 };
-  const lang = ['en', 'es', 'fr'].includes(student.lang) ? student.lang : 'en';
+  const lang = LANGS[student.lang] ? student.lang : 'en';
   const choices = [];
   for (let i = 0; i < n; i++) {
     const k = keys.get(scope.qids.mc[i]);
@@ -385,6 +370,49 @@ async function sheetEntry(request, env, group, course, id, email) {
 <p><a href="/coord/members/${mb.id}/sheet">Enter another sheet for ${esc(mb.name)}</a></p>${back}`);
 }
 
+async function scoreForm(env, group, course, id, unitRaw, message = '') {
+  const mb = await memberOf(env, group, id);
+  if (!mb) return page('Not found', '<p>No such learner in this group.</p>' + back, 404);
+  if (!hasPapers(course.slug)) return page('Not available', '<p>This course has no paper versions A to K yet.</p>' + back, 404);
+  const done = new Set(((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?')
+    .bind(mb.student_id, course.slug).all()).results ?? []).map((r) => r.unit));
+  const open = (course.units || []).filter((u) => !done.has(u));
+  return page(`Score — ${mb.name}`, `<h1>Paper version A to K: ${esc(mb.name)}</h1>${message}
+${open.length ? `<form method="post">${scoreFields(esc, open, Number(unitRaw))}
+<p><button>Record this score</button></p></form>` : '<p class="ok">Every unit of this course is passed.</p>'}${back}`);
+}
+
+const scoreInput = (form) => ({ unit: Number(form?.get('unit')), version: form?.get('version'), score: form?.get('score'),
+  satOn: form?.get('sat_on'), vouched: form?.get('vouched') === 'yes' });
+
+async function scoreEntry(request, env, group, course, id, email) {
+  const mb = await memberOf(env, group, id);
+  if (!mb) return page('Not found', '<p>No such learner in this group.</p>' + back, 404);
+  const input = scoreInput(await request.formData().catch(() => null));
+  const r = await enterScore(env, { group, course, member: mb, ...input, enteredBy: email });
+  if (r.error) return scoreForm(env, group, course, id, String(input.unit), `<p class="no">${esc(r.error)}</p>`);
+  return page('Recorded', `<h1>Unit ${input.unit}: ${esc(mb.name)}</h1>
+${r.passed ? `<p class="ok">Passed: ${r.score} of ${r.total}.</p>${r.courseDone ? `<p class="ok">${esc(mb.name)} has now completed ${esc(title(course))}.</p>` : ''}`
+    : `<p class="no">Not passed: ${r.score} of ${r.total} (${NEEDED} needed).</p><p>The learner may study the unit again and sit a different version.</p>`}
+<p><a href="/coord/members/${mb.id}/score">Enter another score for ${esc(mb.name)}</a></p>${back}`);
+}
+
+/* Staff enter an A-K score with the same rules as the coordinator. */
+async function staffScore(request, env, user, { e, html, S }) {
+  const form = await request.formData().catch(() => null);
+  const say = (text, status = 200) => html(`<style>${S}</style><p>${text}</p><p><a href="/staff/groups">Back to study groups</a></p>`, status);
+  const row = await env.DB.prepare(
+    `SELECT m.id, m.student_id, m.group_id, s.name, g.course, g.closed_at
+     FROM study_group_members m JOIN students s ON s.id = m.student_id JOIN study_groups g ON g.id = m.group_id
+     WHERE m.id = ?`).bind(Number(form?.get('member'))).first();
+  if (!row || row.closed_at) return say('No such learner in an open group.', 404);
+  const course = courseOf({ course: row.course });
+  if (!course) return say('This group\'s course is not on the site.', 503);
+  const r = await enterScore(env, { group: { id: row.group_id }, course, member: row, ...scoreInput(form), enteredBy: String(user).trim().toLowerCase() });
+  if (r.error) return say(e(r.error), r.status);
+  return say(`<b>${e(row.name)}</b>: ${r.passed ? 'passed' : 'not passed'}, ${r.score} of ${r.total}.${r.courseDone ? ' The course is complete.' : ''}`);
+}
+
 /* ---- staff: setting up a group ---------------------------------------------------- */
 
 const unitLabel = (scope) => {
@@ -419,9 +447,41 @@ async function staffSheet(request, env, user, { e, html, S }) {
   return html(`<style>${S}</style><h1>${e(row.name)}</h1><p>${e(verdict)}</p><p><a href="/staff/groups">Back to study groups</a></p>`);
 }
 
+/* Staff issue a finished learner's certificate; the coordinator is told. */
+async function staffCertificate(request, env, url, { e, html, S }) {
+  const form = await request.formData().catch(() => null);
+  const say = (text, status = 200) => html(`<style>${S}</style><p>${text}</p><p><a href="/staff/groups">Back to study groups</a></p>`, status);
+  const row = await env.DB.prepare(
+    `SELECT m.id, m.student_id, m.group_id, g.course, g.name AS group_name, g.coordinator_email, g.closed_at
+     FROM study_group_members m JOIN study_groups g ON g.id = m.group_id WHERE m.id = ?`).bind(Number(form?.get('member'))).first();
+  if (!row || row.closed_at) return say('No such learner in an open group.', 404);
+  const group = { id: row.group_id, name: row.group_name, coordinator_email: row.coordinator_email, course: row.course };
+  const course = courseOf(group);
+  if (!course) return say('This group\'s course is not on the site.', 503);
+  const r = await issueGroupCertificate(env, { group, course, member: row, origin: url.origin });
+  if (r.error) return say(e(r.error), r.status);
+  return say(`<b>${e(r.name)}</b>: certificate registered, verification code <b>${e(r.code)}</b>. ${r.emailed
+    ? `${e(group.coordinator_email)} has been told that it is ready to print.`
+    : `The email to ${e(group.coordinator_email)} did not go out. Please press the button again later.`}`);
+}
+
+/* Learners in open groups whose record holds every unit of the group's course
+   and who have no confirmed email. The full check is made when staff press it. */
+async function finishedMembers(env) {
+  const rows = (await env.DB.prepare(
+    `SELECT m.id, s.name, g.name AS group_name, g.course, COUNT(DISTINCT u.unit) AS units,
+            (SELECT verify_code FROM certificates c WHERE c.student_id = s.id AND c.level = 'course' AND c.course = g.course AND c.revoked_at IS NULL) AS code
+     FROM study_group_members m JOIN students s ON s.id = m.student_id JOIN study_groups g ON g.id = m.group_id
+     JOIN unit_progress u ON u.student_id = s.id AND u.course = g.course
+     WHERE g.closed_at IS NULL AND s.email_verified_at IS NULL GROUP BY m.id ORDER BY g.name, s.name COLLATE NOCASE`).all()).results ?? [];
+  return rows.filter((r) => { const c = catalog.courses[r.course]; return c && r.units >= (c.units || []).length; });
+}
+
 export async function handleStaffGroups(request, env, user, url, path, { esc: e, html, STYLE: S }) {
   const method = request.method.toUpperCase();
+  if (method === 'POST' && path === '/staff/groups/certificate') return staffCertificate(request, env, url, { e, html, S });
   if (method === 'POST' && path === '/staff/groups/sheet') return staffSheet(request, env, user, { e, html, S });
+  if (method === 'POST' && path === '/staff/groups/score') return staffScore(request, env, user, { e, html, S });
   if (method === 'POST' && path === '/staff/groups') {
     const form = await request.formData().catch(() => null);
     const name = String(form?.get('name') || '').trim();
@@ -459,6 +519,17 @@ export async function handleStaffGroups(request, env, user, url, path, { esc: e,
      JOIN study_groups g ON g.id = p.group_id
      JOIN attempts a ON a.id = p.attempt_id
      ORDER BY p.entered_at DESC LIMIT 100`).all()).results ?? [];
+  const paperMembers = (await env.DB.prepare(
+    `SELECT m.id, s.name, g.name AS group_name, g.course FROM study_group_members m
+     JOIN students s ON s.id = m.student_id JOIN study_groups g ON g.id = m.group_id
+     WHERE g.closed_at IS NULL ORDER BY g.name, s.name COLLATE NOCASE`).all()).results?.filter((m) => hasPapers(m.course)) ?? [];
+  // beta gets its migrations by hand: without the table the rest of this page still works
+  const scores = await recentScores(env).catch((err) => { console.error('offline_results not readable', err && err.message); return []; });
+  const scoreRows = scores.map((s) => `<tr><td>${e(s.name)}</td><td>${e(s.group_name)}</td><td>${e(title(courseOf(s)))}</td><td>Unit ${s.unit}</td>
+    <td>${e(s.version)}</td><td>${s.score} of ${s.total}</td><td>${s.passed ? 'Passed' : 'Not passed'}</td><td>${e(s.sat_on)}</td><td>${e(s.entered_by)}</td></tr>`).join('');
+  const finished = await finishedMembers(env);
+  const finishedRows = finished.map((f) => `<tr><td>${e(f.name)}</td><td>${e(f.group_name)}</td><td>${e(title(courseOf(f)))}</td><td>${e(f.code || '')}</td>
+    <td><form method="post" action="/staff/groups/certificate"><input type="hidden" name="member" value="${f.id}"><button>${f.code ? 'Tell the coordinator again' : 'Issue the certificate'}</button></form></td></tr>`).join('');
   const sheetRows = sheets.map((s) => {
     const when = String(s.submitted_at || s.entered_at || '').slice(0, 16).replace('T', ' ');
     const score = s.mc_total ? `${s.mc_right} of ${s.mc_total}` : '';
@@ -476,6 +547,10 @@ ${groups.length ? `<table><tr><th>Group</th><th>Country</th><th>Coordinator</th>
 <p>Credit is written only after the server grades the sheet. This list is the score, the date, and who entered it.
 It does not show the answer key or which items were wrong.</p>
 ${sheets.length ? `<table><tr><th>Learner</th><th>Group</th><th>Unit</th><th>Score</th><th></th><th>Date</th><th>Entered by</th><th>Own work</th></tr>${sheetRows}</table>` : '<p>No paper sheets yet.</p>'}
+${finished.length ? `<h2>Finished the course</h2>
+<p>These learners have no confirmed email, so they cannot claim a certificate themselves. Issuing it here registers it in the
+learner's name, with its own verification code, and emails the group's coordinator to print it and hand it over.</p>
+<table><tr><th>Learner</th><th>Group</th><th>Course</th><th>Verification code</th><th></th></tr>${finishedRows}</table>` : ''}
 ${members.length ? `<h2>Enter a paper sheet</h2>
 <p>The same rules as the coordinator's page. Use the exam printed from /coord, including its exam version.</p>
 <form method="post" action="/staff/groups/sheet">
@@ -485,6 +560,14 @@ ${members.length ? `<h2>Enter a paper sheet</h2>
 <p><label>Letters, in order<br><input name="letters" required maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;font-family:ui-monospace,monospace"></label></p>
 <p><label><input type="checkbox" name="own_work" value="yes"> ${e(OWN_WORK)}</label></p>
 <p><button>Grade this sheet</button></p></form>` : ''}
+${scores.length ? `<h2>Paper versions A to K (offline credit)</h2>
+<p>Graded by the coordinator with the paper key. This credit counts toward the Certificate, never toward a master's degree or JTS.</p>
+<table><tr><th>Learner</th><th>Group</th><th>Course</th><th>Unit</th><th>Version</th><th>Score</th><th></th><th>Exam day</th><th>Entered by</th></tr>${scoreRows}</table>` : ''}
+${paperMembers.length ? `<h2>Enter a score (versions A to K)</h2>
+<form method="post" action="/staff/groups/score">
+<p><label>Learner<br><select name="member">${paperMembers.map((m) => `<option value="${m.id}">${e(m.group_name)} — ${e(m.name)}</option>`).join('')}</select></label></p>
+${scoreFields(e, null)}
+<p><button>Record this score</button></p></form>` : ''}
 <h2>New group</h2>
 <form method="post" action="/staff/groups">
 <p><label>Name<br><input name="name" required maxlength="120"></label></p>

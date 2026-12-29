@@ -332,8 +332,8 @@ like `/api/sync`, plus a per-student cap of 150 graded items an hour (429).
 | `POST /api/mc` | `{ code, attemptId, qid, choice }` | `{ right, choice }` (the stored choice; no key while the attempt is open) |
 | `POST /api/grade` | `{ code, attemptId, items: [{qid, answer}] }` | `{ items: [{ qid, verdict, feedback, points? }] }` |
 | `POST /api/attempt/<id>/submit` | `{ code, written? }` | `{ status: passed\|failed\|pending, scores: {...}, lock, unitDone: bool, courseDone: bool }` |
-| `GET /api/attempt/<id>?code=` | — | Same as the submit reply, plus the current verdicts, so pending results can be collected |
-| `POST /api/attempt/<id>/review` | `{ code, written }` | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
+| `GET /api/attempt/<id>` | the code in the `x-cts-code` header (`?code=` from an older page) | Same as the submit reply, plus the current verdicts, so pending results can be collected |
+| `POST /api/attempt/<id>/review` | `{ code, written }` (the code may come in the `x-cts-code` header instead) | Same as GET, plus the model answers of a passed reflection attempt for the questions in `written` |
 | `POST /api/appeal` | `{ code, gradeId, note }` | `{ ok }`. At most 3 open per student. Only for `not_met`, `partly` or `wrong` written answers. |
 | `POST /api/shadow` | `{ code, scope, lang, answers: [{qid, answer, choice?}], clientResult }` | `{ ok }`, returned at once; the work runs in `ctx.waitUntil` |
 
@@ -468,7 +468,9 @@ Notes on the routes (as built):
       ending on the same stem (`provides`/`providing`, `debemos`/`deben`),
       never for a negation or a number, never by letters added in front
       (`moral`/`amoral`) or by `-less`. Its words, in order, must lie in one
-      stretch of the answer at most 1.5 times its length plus 3 words. A quote
+      stretch of the answer at most 1.5 times its length plus 3 words (the
+      shortest one that holds the most of them, so a "not" in an earlier
+      clause that shares a first word does not count against it). A quote
       of 2-4 words needs every word; 5-6 words may miss one word of 3 letters
       or fewer; 7+ words may miss a quarter of its words and of its long words;
     - rules (3) and (4) refuse a missed word that is a negation or a limiting
@@ -662,6 +664,52 @@ adds to or differs from the table above:
   open appeals, m answers with faculty, AI and faculty agree on p% of N marked
   answers over 4 weeks", with "BELOW 85%: Robert decides whether to pause AI
   grading" appended when p is under 85, or "no calibration marks yet".
+- **Re-grade** (`/staff/grading/regrade`, `worker/grading/regrade.js`; Dr. Cook,
+  21 Dec 2026, #631). Raises past grades where the grading was unfair, many at
+  once, the way an appeal overturn raises one. It can only change a short
+  answer from partly or not met to **met**, a fill-in from wrong to **right**
+  (when the live key accepts it), and a failed test to **passed**
+  (`regrade-rules.js`, pinned by `test/regrade.test.mjs`); the SQL update
+  repeats the guard. It never lowers, deletes or resets anything, and never
+  settles an open, pending, passed, shadow or oral attempt (an answer in an
+  open or pending unit test may be raised; that test is scored as usual later).
+  An answer with an open appeal, or in an oral, is left. A raised answer is
+  recorded as an overturn is (`graded_by` human, the staff member's email, the
+  AI's verdict and points kept in `points_json`, plus the reason), and every
+  decision is a row in `regrade_log` (migration 0023). A test that now passes
+  is settled by the same `settle()` an overturn uses, so the unit and course
+  are credited and the seminary's completion notice is recorded as usual. **No
+  student email** is sent (`SEND_STUDENT_EMAIL = false`); the one-time
+  fairer-grading notice is separate (#799). Built-in reasons:
+  `grader-bug-16dec` (the AI said met; a quote repair dropped points it was not
+  asked about, graded 22 Oct–17 Dec; an answer whose missing point's own quote
+  failed is left), `rubric-fairness-21dec` (OT/NT Survey keys #269/#270:
+  met by rule when every missing point is no longer essential; the normal
+  grader asked again when a missing essential point was reworded, and only its
+  "met" is used; the point-id changes are in `regrade-changes.json`, made by
+  `tools/regrade-rubric-changes.mjs`), `fairer-rubrics-22dec` (every other
+  course, with no course list: an answer whose `rubric_version` is older than
+  the live one; met by rule when every point required now was credited and is
+  worded as it was then, left when an unchanged point is missing, otherwise
+  graded again by the AI; `regrade-history.json` holds point ids only, made from
+  the keys' history by `tools/regrade-rubric-history.mjs`, and when it does not
+  match the live rubric the AI decides), `fill-forms-22dec` (wrong fill-ins the
+  live key now accepts by the normal exact match, unless a person ruled them
+  wrong), and `pass-rule-8of10` (failed master's
+  unit tests checked against today's pass rules). A staff member can also list
+  answer ids (to met only) or attempt ids under a reason code of their own.
+  A dry run (the default) writes nothing and reports counts by course and
+  reason; Apply needs a ticked box, works in batches (300 answers, up to 12 AI
+  re-grades in six calls sharing 75 s, 60 tests passed per press, units not yet
+  credited first) and goes on to the next batch by itself, with a Stop link,
+  until nothing is left or three batches in a row get nothing done. Answers the
+  AI has never been asked about go first, two to a call; then the least recently
+  asked, one to a call. Each failed try is an `unresolved` row in `regrade_log`;
+  after three an answer is not offered again and keeps its grade (a try the AI
+  was too busy for, `how` = `ai-busy`, is not counted). Pressing Apply again changes nothing already done. A raised answer
+  counts in the student's later failed attempts at the same unit too, as every
+  met answer does. One AI call never holds two students' answers to the same
+  question, because the grader names its results by question.
 
 ## 10. Privacy
 
@@ -1002,9 +1050,12 @@ question.
 Every section has 20 multiple-choice questions, 10 fill-ins and 10 short answers
 (essays), ids `sp:<page>/mc|fill|sa/<i>` in page order, plus a meta row
 `sp:<page>/meta/0` = `{code, course, unit, units, page, file, lockMinutes?}`.
-The keys are read from the pages as they are (`tools/single-pages-lib.mjs`), the
-French from the drafts in `_review/french`, so the data was not moved and shadow
-pages are unchanged. The course table (`code`, the name its units are recorded
+The questions are read from the pages, the French from the packets in
+`_review/french` and the later languages from `src/data/static-exams`. The grading
+data lives with the other courses' in the private repo,
+`assessment-keys/singles/<course>/<unit>.json` (23 Dec 2026);
+`tools/private-singles.mjs` joins the two in memory, checks them before every
+build and names a missing or ill-fitting file. The course table (`code`, the name its units are recorded
 under, the unit numbers, any lock rule) is one file, `worker/grading/singles.js`:
 
 | Code | Recorded as (`unit_progress.course`) | Units | Browser state key |
@@ -1017,12 +1068,12 @@ under, the unit numbers, any lock rule) is one file, `worker/grading/singles.js`
 `cts-sync.js` now sends the first three's passed units too (its `LEGACY` table),
 so progress made before the switch is on the server when it comes.
 
-**Rubrics.** `src/data/single-rubrics/<course>/<unit>.json`, an array of ten
-rubrics in section order (counts: Counseling 110, Narrative 80, WiseSpeak 100,
+**Rubrics.** `sa[i].rubric` in `assessment-keys/singles/<course>/<unit>.json`, ten a
+section in page order (counts: Counseling 110, Narrative 80, WiseSpeak 100,
 Ethics 100), written by `tools/rubric-guidelines.md` from each lesson.
 `tools/verify-rubrics.mjs` checks them with the unit courses'. `tools/single-rubric-dump.mjs <course> <unit>`
 prints a unit's lesson, questions and model answers for whoever revises them.
-For Narrative and WiseSpeak the page's `rubricEn` text (what a strong answer
+For Narrative and WiseSpeak the shadow page's `rubricEn` text (what a strong answer
 holds) is the model answer.
 
 **Thresholds** are the engines' own, and are the server's: multiple choice
@@ -1056,7 +1107,8 @@ language pages, on `X.html` and every language's copy (`es/`, `fr/`, `sw/`, `pt/
   the page's own; the live script mirrors the server's outcome into them. The
   attempt starts on first use of a section, not at page load. Ethics units 2-10
   gain `cts-sync.js`, which only unit 1 loaded.
-- *shadow*: the page is untouched; `cts-shadow.js` and `cts-shadow-single.js`
+- *shadow*: the grading data is joined to the page, as it was before server
+  grading; `cts-shadow.js` and `cts-shadow-single.js`
   post each submitted unit (`sp:` ids) to `/api/shadow`.
 
 `tools/verify-no-keys.mjs` fails a live build if any of the 91 pages (13 in each of the seven languages) (or the fill
@@ -1134,7 +1186,7 @@ which it cannot change. No shadow trial; `/api/sync` cannot claim it.
 `worker/assignments.js`, `worker/grading/paper.js`, migration
 `0019_assignments.sql`). The student pastes the paper (a sermon also its
 exegetical notes); `POST /api/assignment {code, slug, format, topic, lang,
-body, notes}` and `GET /api/assignment?code=&slug=`. Refused with 422 (never
+body, notes}` and `GET /api/assignment?slug=` (the code in the `x-cts-code` header). Refused with 422 (never
 stored): over 25,000 characters (notes 12,000), under `minWords` in all, a
 sermon without `minNotesWords` of notes, or text `looksLikeInstruction`
 matches (no faculty step to hold it for). The AI scores each rubric criterion
@@ -1151,6 +1203,11 @@ English, Spanish and French; the French is for the French page only. The
 grader is given the English topic and rubric whatever the page language
 (`tools/gen-worker-catalog.mjs` copies only `en` into the catalog's topics and
 criteria), so adding or changing the French changes nothing in grading.
+
+_26 Dec 2026 (prompt `2026-12-26.paper.2`)._ Under "sources" the grader counts, equally: the
+assigned textbooks; the course's units, lessons, readings and suggested further reading;
+reliable outside works; and published translations of any of them. A page, chapter, section or
+unit is a good enough locator. The number asked for (four) and the 20 points do not change.
 
 ## 17. The oral exam (Dr. Cook, 5 Dec 2026)
 

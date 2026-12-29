@@ -26,6 +26,8 @@ const CODE = 'CTS-ABCD-EFGH-TEST';
 for (const [lang, hello, unitLink, subject] of [
   ['en', 'Dear Maria,', `${site}/CTSNTUnit1.html`, 'Welcome to Chapala Theological Seminary'],
   ['es', 'Estimado/a Maria:', `${site}/es/CTSNTUnit1.html?cts_lang=es`, 'Bienvenido/a al Seminario Teológico de Chapala'],
+  ['sw', 'Mpendwa Maria,', `${site}/sw/CTSNTUnit1.html?cts_lang=sw`, 'Karibu katika Seminari ya Kitheolojia ya Chapala'],
+  ['ta', 'அன்புள்ள Maria,', `${site}/ta/CTSNTUnit1.html?cts_lang=ta`, 'சப்பாலா இறையியல் கல்லூரிக்கு வரவேற்கிறோம்'],
   ['fr', 'Bonjour Maria,', `${site}/fr/CTSNTUnit1.html?cts_lang=fr`, 'Bienvenue au Séminaire théologique de Chapala'],
 ]) {
   const m = welcomeNote({ id: CODE, name: 'Maria  Lopez', lang }, { stopUrl, site });
@@ -36,7 +38,7 @@ for (const [lang, hello, unitLink, subject] of [
   ok(m.text.includes('Wayne Cook'), `${lang}: signed by Wayne Cook`);
   ok(!m.text.includes(CODE) && !/CTS-[0-9A-Z]{4}-[0-9A-Z]{4}/.test(m.text), `${lang}: never carries a student code (the address is not verified)`);
 }
-ok(welcomeNote({ name: 'Ana', lang: 'sw' }, { stopUrl, site }).subject === 'Welcome to Chapala Theological Seminary', 'a language without its own note gets English');
+ok(welcomeNote({ name: 'Ana', lang: 'de' }, { stopUrl, site }).subject === 'Welcome to Chapala Theological Seminary', 'a language without its own note gets English');
 
 /* ---- sending: once, only when on, never to the wrong people -------------- */
 function fakeDb(students) {

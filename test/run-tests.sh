@@ -18,6 +18,7 @@ STATE=.wrangler-local
 CONFIG=test/wrangler.local.jsonc
 
 node tools/private-units.mjs --check
+node tools/private-singles.mjs
 node test/reading-key-revisions.mjs
 node --test test/reading-bank-key-plan.test.mjs test/reading-bank-transition.test.mjs test/reading-history.test.mjs test/reading-revision-languages.test.mjs
 node --test test/cleanup-swahili-beta-probe.test.mjs
@@ -29,6 +30,8 @@ node test/tamil-pinned-release.test.mjs --built
 node test/creole-pinned-release.test.mjs --built
 node test/portuguese-pinned-release.test.mjs --built
 node test/tamil-bible-pinned-release.test.mjs --built
+node test/lalabs-languages-release.test.mjs
+node --test test/private-language-coverage.test.mjs
 node test/reading-bank-release.test.mjs --built
 node test/discipline-restoration.mjs
 node --test test/portuguese-services.test.mjs
@@ -36,8 +39,11 @@ node --test test/creole-services.test.mjs
 node --test test/paper-email-language.test.mjs
 # Ministry-paper pages in Swahili, Portuguese, Tamil and Creole: text, form strings and built pages.
 node test/paper-languages.test.mjs --built
+# Who must pass the paper and from when: the page's words against the catalog date and the server's rule.
+node test/paper-required.test.mjs --built
 node test/portuguese-pdf.test.mjs
 node test/portuguese-certificate-panel.test.mjs
+node test/certificate-hold-message.test.mjs
 node test/portuguese-email-confirm.test.mjs
 node --test test/release-governance.test.mjs
 # The correspondence console (correspondence/, issue #163): its own Worker
@@ -46,7 +52,16 @@ node --test correspondence/test/*.test.mjs
 # Faculty-review World Library catalog; counts, URLs, filters, accessibility.
 node --test test/world-library-v1.test.mjs
 node --test test/ethics-unit-links.test.mjs
+# No "[CHECK ...]", TBD or other note to the writer on any published page.
+node test/no-writer-notes.test.mjs --built
 node --test test/static-exam-languages.test.mjs
+# Course certificates in Portuguese, Swahili, Tamil and Creole: no English unit names, citation or verse.
+node --test test/certificate-languages.test.mjs
+# The name on a certificate is read from the student record and never replaces it.
+node --test test/certificate-name.test.mjs
+node --test test/single-private-models.test.mjs
+# The four single-page courses: questions here, grading data in assessment-keys/singles.
+node --test test/private-singles.test.mjs
 node --test test/track-sync-ack.test.mjs
 # Legacy Associate goals must reach the server on an ordinary sync poll.
 node --test test/track-adopt-poll.test.mjs
@@ -60,6 +75,10 @@ node --test test/cts-written-submission.test.mjs
 node --test test/assessment-keys.test.mjs
 # Portuguese inventory counts and redaction of private audit diagnostics.
 node --test test/portuguese-coverage.test.mjs test/portuguese-private-coverage.test.mjs test/course-language-fields.test.mjs
+# What every course has in all seven languages: a new gap fails, a listed one needs a reason.
+node --test test/language-coverage.test.mjs
+# English paragraphs in a row, then the Spanish ones: paired in order; unit names on the landing pages.
+node --test test/spanish-runs.test.mjs
 # The final synthesis exams: public prompts only, private keys joined, no key on a page (2 Nov 2026).
 node --test test/finals-keys.test.mjs
 node test/countries.test.mjs
@@ -73,15 +92,26 @@ node test/single-completion.test.mjs
 node test/single-record-track.test.mjs
 # the welcome note on registering (worker/outreach.js sendWelcome; Wayne, 12 Nov 2026)
 node test/welcome-email.test.mjs
+# the two getting-started letters, the Swahili and Tamil notes, the comparison query (23 Dec 2026)
+node --test test/start-letter.test.mjs
+# Emails are limited, registrations are not; the student code travels in a header.
+node --test test/email-limits.test.mjs
 # The grading rules with no server: the fill-in text rules against the browser
 # engine's own functions, copied questions, the pass rules per track, which
 # text is held for a person, what the model's reply must satisfy.
 node test/grading-unit.test.mjs
+node test/regrade.test.mjs
+node --test test/regrade-db.test.mjs
 node --test test/pledge-exam-opening.test.mjs
 node --test test/grading-feedback.test.mjs
 # The master's "too soon to submit" notice names the time submit opens (#620).
 node --test test/too-soon-notice.test.mjs
+node test/finished-test-records.test.mjs
 node --test test/paste-check-note.test.mjs
+# Where new students stop: after registering, after the last multiple choice, and on coming back.
+node --test test/retention-small-fixes.test.mjs
+# First pages a student meets: placeholders, raw markup, language notices, required tests, Bible texts.
+node --test test/student-page-polish.test.mjs
 node test/single-page-readings.test.mjs
 node test/elective-french-room-parity.test.mjs
 node --test test/elective-reading-manifest-integrity.test.mjs
@@ -103,6 +133,8 @@ mkdir -p "$STATE"
 # served by test/shadow-server.mjs beside the Worker), where that engine still
 # is. SKIP_SHADOW_BUILD=1 reuses an existing dist-shadow/.
 node tools/verify-no-keys.mjs dist
+# The course only JTS students take: hidden, English only, counted once; Systematic Theology II unchanged.
+node --test test/jts-only-course.test.mjs
 # Until the JTS agreement is signed, the live site sends no JTS wording (worker/jts-gate.js).
 node test/jts-public-text.test.mjs
 # Private reading banks (docs/reading-rooms.md): a throwaway bank in temporary
@@ -235,6 +267,8 @@ node tools/verify-seo-meta.mjs dist
 # accepts is one the grader marks right, and no staff-only answer file is
 # published.
 node tools/verify-textbooks.mjs dist
+# 1 Peter: ten whole chapters in seven languages, linked from the book page; the five tested passages stand in them.
+node tools/whole-chapter-books.mjs
 node test/wayne-feedback.test.mjs --static
 # French reading material (tools/french-readings.mjs): stored with
 # provenance, every French and English key graded right on the French page,
@@ -246,6 +280,8 @@ node test/french-readings.test.mjs
 # completions the record held before a reading test was activated: the rule
 # itself, case by case, without a server.
 node test/required-tests.test.mjs
+# Every course: ministry paper, textbook test and readings test, each with its bank and date (#631 item 3).
+node --test test/masters-set-all-courses.test.mjs
 node --test test/elective-masters-set.test.mjs
 # A replaced textbook (Christian Education: Trumbull -> Jones): a pass on
 # either test counts, in the Worker and in the browser.
@@ -329,6 +365,7 @@ API_BASE="http://127.0.0.1:$PORT" node test/honors-on-record.test.mjs
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/legacy-sync-window.test.mjs
 API_BASE="http://127.0.0.1:$PORT" SYNC_WRITE_STATE="$STATE" node test/sync-writes.test.mjs
 API_BASE="http://127.0.0.1:$PORT" EMAIL_TEST_STATE="$STATE" node test/email-options.test.mjs
+node test/email-failure-reason.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/student-language.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/registration-entry.test.mjs
 API_BASE="http://127.0.0.1:$PORT" node test/beta-activation.test.mjs
@@ -374,6 +411,9 @@ API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/welc
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/confirm-invite.test.mjs
 # Coordinator-led paper study: groups, enrollment without email, paper sheets (worker/coord.js).
 API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/coord.test.mjs
+# Paper versions A-K graded by the coordinator: Certificate credit only, never evidence for
+# a master's degree or JTS (worker/offline-papers.js; Dr. Cook, 26 Dec 2026).
+API_BASE="http://127.0.0.1:$PORT" STATE="$STATE" CONFIG="$CONFIG" node test/offline-papers.test.mjs
 # The final synthesis exam (fn:) and the ministry paper (/api/assignment), Dr. Cook, 2 Nov 2026:
 # graded by the server alone, credited once, and required of no one. After the grading and
 # calibration suites, so its AI-graded essays are not in their samples.

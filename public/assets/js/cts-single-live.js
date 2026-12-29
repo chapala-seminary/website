@@ -159,9 +159,99 @@
       cfg.save();
     }
 
+    /* Record a pass without waiting for Submit (Wayne, 14 Nov 2026), as
+       cts-engine.js autoRecord does on the unit pages. Only when the server's
+       own verdicts show every counted part complete and passing: written
+       answers still to be graded wait for the student's own Submit. On the
+       master's tracks a test finished before its 15 minutes is refused (425);
+       it is sent again once they are over. */
+    var autoTried = null, autoTimer = null;
+    function complete() {
+      if (!G || c.status !== "ready" || c.working || cfg.passed() || !c.attemptId || c.lockedMin()) return false;
+      var i, right = 0, v;
+      if (!c.mcBanked) {
+        for (i = 0; i < cfg.n.mc; i++) { v = c.mcRes[qid("mc", i)]; if (!v) return false; if (v.right) right++; }
+        if (right < Math.ceil(cfg.n.mc * 0.9)) return false;
+      }
+      if (c.fillCounts() && cfg.n.fill) {
+        var w = cfg.widget(), res = w && w.liveResults ? w.liveResults() : {};
+        for (i = 0, right = 0; i < cfg.n.fill; i++) {
+          v = res[qid("fill", i)];
+          if (!v || (v.verdict !== "right" && v.verdict !== "wrong")) return false;
+          if (v.verdict === "right") right++;
+        }
+        if (right < Math.ceil(cfg.n.fill * 0.9)) return false;
+      }
+      if (!c.saCounts()) {
+        // a reflection being written where it is not graded: the student presses Submit
+        for (i = 0; i < cfg.n.sa; i++) if (String(cfg.getSa(i) || "").trim()) return false;
+      } else {
+        for (i = 0, right = 0; i < cfg.n.sa; i++) {
+          v = c.saRes[qid("sa", i)];
+          if (!v || v.verdict === "pending") return false;
+          if (v.verdict === "met") right++;
+        }
+        if (right < Math.ceil(cfg.n.sa * 8 / 10)) return false;   // 8 of 10 (Dr. Cook, 21 Dec 2026)
+      }
+      return true;
+    }
+    c.autoRecord = function () {
+      if (autoTried === c.attemptId || !complete()) return;
+      autoTried = c.attemptId;
+      cfg.say(bi(G.S.recording), C_GOOD, "pass");
+      c.submit();
+    };
+    function recordWhenOpen(r) {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      var ms = G && G.tooSoonDelay ? G.tooSoonDelay(r) : null, id = c.attemptId;
+      if (ms == null || !complete()) return false;
+      autoTimer = setTimeout(function () {
+        autoTimer = null;
+        if (c.attemptId !== id) return;
+        autoTried = null; c.autoRecord();
+      }, ms);
+      return true;
+    }
+
+    /* The written answers the last try did not accept, { box: text }. */
+    var OLD_KEY = cfg.keys.attempt.replace(/_attempt$/, "_notmet");
+    function oldAnswers() { try { return JSON.parse(lsGet(OLD_KEY) || "{}") || {}; } catch (e) { return {}; } }
+    function keepOldAnswers() {
+      var out = {};
+      for (var i = 0; i < cfg.n.sa; i++) {
+        var v = c.saRes[qid("sa", i)];
+        if (v && (v.verdict === "not_met" || v.verdict === "partly")) out[i] = String(cfg.getSa(i) || "");
+      }
+      lsSet(OLD_KEY, JSON.stringify(out));
+    }
+    c.stale = function (i) {
+      return !!(G && G.sameAnswer && c.saCounts() && !c.closed() && !c.saRes[qid("sa", i)] && G.sameAnswer(cfg.getSa(i), oldAnswers()[i]));
+    };
+    c.staleHtml = function (i) {
+      return c.stale(i) ? '<p class="small cts-stale-answer" data-cts-stale="' + i + '" style="color:' + C_BAD + ';font-weight:600">' + bi(G.S.staleNote) + "</p>" : "";
+    };
+    /* The student is typing in box i: the note goes once the answer changes. */
+    c.typed = function (i, field) {
+      var note = field && field.parentNode ? field.parentNode.querySelector('[data-cts-stale="' + i + '"]') : null;
+      if (note && !c.stale(i)) note.remove();
+    };
+    var staleAsked = null;
+    function askStale() {
+      if (!c.attemptId || staleAsked === c.attemptId) return false;
+      for (var i = 0; i < cfg.n.sa; i++) if (c.stale(i)) {
+        staleAsked = c.attemptId;
+        cfg.draw(); cfg.say(bi(G.S.staleAsk), C_BAD, "fail");
+        return true;
+      }
+      return false;
+    }
+
     function trouble(r, retry) {
       if (G && G.attemptGone && G.attemptGone(r)) retry = c.start;   // #289: never resend to a closed attempt
-      c.working = ""; c.trouble = { r: r, retry: retry }; cfg.draw();
+      c.working = ""; c.trouble = { r: r, retry: retry };
+      c.trouble.auto = recordWhenOpen(r);
+      if (G && G.troubleKey(r) === "tooSoon") cfg.say("", "#000");
+      cfg.draw();
       var fields = [];
       for (var i = 0; i < cfg.n.sa; i++) fields.push({ qid: qid("sa", i), field: cfg.saField(i) });
       if (G) G.showExpansion(r, fields);
@@ -197,6 +287,7 @@
           applyAttempt(S);
           c.status = c.lockedMin() ? "locked" : "ready";
           cfg.draw(); cfg.watchLock();
+          setTimeout(c.autoRecord, 0);     // a pass left unrecorded on an earlier visit
           return c.status === "ready";
         });
       });
@@ -228,7 +319,7 @@
           var right = !!r.data.right;
           // while the attempt is open the reply is right or wrong only (answer-disclosure policy)
           c.mcRes[q] = { right: right, answer: r.data.answer != null ? idxOf(r.data.answer) : (right ? stored : -1), why: r.data.why == null ? null : r.data.why };
-          cfg.save(); cfg.draw();
+          cfg.save(); cfg.draw(); c.autoRecord();
         });
       });
     };
@@ -241,6 +332,7 @@
       c.working = "submitting"; c.trouble = null; cfg.draw();
       c.ensure().then(function (ok) {
         if (!ok) { c.working = ""; cfg.draw(); return; }
+        if (askStale()) { c.working = ""; cfg.draw(); return; }
         var w = cfg.widget();
         function written() {
           var items = [];
@@ -289,7 +381,7 @@
     c.pass = function (R, quiet) {
       c.status = "passed"; c.working = "";
       if (c.stopPoll) { c.stopPoll(); c.stopPoll = null; }
-      lsDel(cfg.keys.pending); lsDel(cfg.keys.attempt);
+      lsDel(cfg.keys.pending); lsDel(cfg.keys.attempt); lsDel(OLD_KEY);
       cfg.clearLock();
       cfg.markPassed(R);
       cfg.say(bi(T.passed), C_GOOD, "pass");
@@ -312,6 +404,7 @@
     }
     c.fail = function (R, quiet) {
       c.status = "failed"; c.working = "";
+      keepOldAnswers();
       lsDel(cfg.keys.pending);
       if (c.stopPoll) { c.stopPoll(); c.stopPoll = null; }
       var l = G.lockOf(R.lock);
@@ -369,7 +462,7 @@
       if (c.status === "unregistered") h += G.registerHtml(bi, false);
       else if (c.status === "connecting") h += '<p class="small" role="status">' + bi(G.S.connecting) + "</p>";
       if (c.working) h += '<p class="small" role="status" style="font-weight:600">' + bi(c.working === "reviewing" ? G.S.reviewing : G.S.submitting) + "</p>";
-      if (c.trouble) h += G.troubleHtml(c.trouble.r, bi);
+      if (c.trouble) h += G.troubleHtml(c.trouble.r, bi) + (c.trouble.auto ? '<p class="small cts-auto-wait" role="status" style="font-weight:600">' + bi(G.S.autoWait) + "</p>" : "");
       var m = c.lockedMin();
       if (m && c.status !== "passed") h += '<p class="small" role="status" style="color:' + C_BAD + ';font-weight:600">' + bi(T.locked) + m + bi(T.minutes) + "</p>";
       return h;
@@ -494,7 +587,7 @@
         lockedUntil: function () { return st(n).lockedUntil || 0; },
         passed: function () { return sectionPassed(n); },
         save: saveState,
-        live: { attemptId: function () { return c.attemptId; }, ensure: function () { return c.ensure(); }, onChecked: function () {} }
+        live: { attemptId: function () { return c.attemptId; }, ensure: function () { return c.ensure(); }, onChecked: function () { c.autoRecord(); } }
       });
       return widgets[n];
     }
@@ -538,13 +631,13 @@
           sh += '<div class="essay-card"><div class="essay-prompt">' + (i + 1) + ". " + bi(words(q[o.saText.en], q[o.saText.es], q[o.saText.fr], o.saText.l && q[o.saText.l])) + "</div>";
           if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
           else sh += '<textarea data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '" aria-label="Short answer"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
-          sh += c.verdict("sa", c.qid("sa", i), res, i);
+          sh += c.staleHtml(i) + c.verdict("sa", c.qid("sa", i), res, i);
           if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
           sh += "</div>";
         });
         saHost.innerHTML = sh; saHost.style.display = "block";
         wire(saHost, [
-          { sel: "textarea[data-live-sa]", ev: "input", fn: function (t) { c.cfg.setSa(+t.getAttribute("data-live-sa"), t.value); saveState(); } }
+          { sel: "textarea[data-live-sa]", ev: "input", fn: function (t) { c.cfg.setSa(+t.getAttribute("data-live-sa"), t.value); saveState(); c.typed(+t.getAttribute("data-live-sa"), t); } }
         ]);
       }
       var sb = document.querySelector('#unit' + n + ' .submit-btn'); if (sb) sb.disabled = !!(c.working || sectionPassed(n) || c.status === "unregistered");
@@ -634,7 +727,7 @@
         lockedUntil: function () { return lockFor(); },
         passed: function () { return unitPassed; },
         save: saveState,
-        live: { attemptId: function () { return c.attemptId; }, ensure: function () { return c.ensure(); }, onChecked: function () {} }
+        live: { attemptId: function () { return c.attemptId; }, ensure: function () { return c.ensure(); }, onChecked: function () { c.autoRecord(); } }
       });
       return w;
     }
@@ -673,14 +766,14 @@
         sh += '<div class="question"><p style="font-weight:bold;">' + (currentLang === "en" ? q.textEn : q.textEs) + "</p>";
         if (banked && !txt.trim()) sh += '<p class="small">' + bi(G.S.keptNoText) + "</p>";
         else sh += '<textarea class="kw-answer" rows="3" data-live-sa="' + i + '" placeholder="' + esc(word(T.yourAnswer)) + '"' + (ro ? " readonly" : "") + ">" + txt.replace(/</g, "&lt;") + "</textarea>";
-        sh += c.verdict("sa", c.qid("sa", i), res, i).replace(/class="feedback /, 'class="feedback-text ');
+        sh += c.staleHtml(i) + c.verdict("sa", c.qid("sa", i), res, i).replace(/class="feedback /, 'class="feedback-text ');
         if (c.models && c.models[c.qid("sa", i)] && c.attempted(txt)) sh += '<div class="model-answer"><strong>' + bi(T.model) + "</strong> " + bi(c.models[c.qid("sa", i)]) + "</div>";
         sh += "</div>";
       });
       var tail = document.createElement("div"); tail.id = "cts-live-sa"; tail.innerHTML = sh; box.appendChild(tail);
       wire(box, [
         { sel: "button[data-live-mc]", ev: "click", fn: function (b) { var p = b.getAttribute("data-live-mc").split(","); c.mc(+p[0], +p[1]); } },
-        { sel: "textarea[data-live-sa]", ev: "input", fn: function (t) { cfg.setSa(+t.getAttribute("data-live-sa"), t.value); saveState(); } },
+        { sel: "textarea[data-live-sa]", ev: "input", fn: function (t) { cfg.setSa(+t.getAttribute("data-live-sa"), t.value); saveState(); c.typed(+t.getAttribute("data-live-sa"), t); } },
         { sel: "[data-cts-retry]", ev: "click", fn: function () { var t = c.trouble; c.trouble = null; if (t && t.retry) t.retry(); else c.start(); } }
       ]);
       var sb = $("submitExamBtn"); if (sb) sb.disabled = !!(c.working || unitPassed || c.status === "unregistered" || c.status === "pending");

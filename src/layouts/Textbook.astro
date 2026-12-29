@@ -23,10 +23,10 @@ interface Props {
   back?: { href: string; en: string; es: string; fr: string };   // final, paper: the course's master's page
 }
 const { kind, book, course, accent, scripts = [], sync = false, back } = Astro.props;
-const title = kind === 'book' ? `CTS Textbook: ${book.title.en}`
-  : kind === 'reading-test' ? `CTS Required-Reading Test: ${book.title.en}`
-  : kind === 'final' || kind === 'paper' ? `CTS ${book.title.en}`
-  : `CTS Textbook Test: ${book.title.en}`;
+const title = kind === 'book' ? `CTS Textbook: ${plain(book.title.en)}`
+  : kind === 'reading-test' ? `CTS Required-Reading Test: ${plain(book.title.en)}`
+  : kind === 'final' || kind === 'paper' ? `CTS ${plain(book.title.en)}`
+  : `CTS Textbook Test: ${plain(book.title.en)}`;
 const reading = kind === 'reading-test';
 /* A final or a ministry paper is graded only by the server, in any build mode:
    it has no browser grader and no shadow trial. */
@@ -34,6 +34,8 @@ const serverOnly = kind === 'final' || kind === 'paper';
 const eyebrow = kind === 'final' ? { en: "Master's level · final synthesis exam", es: 'Nivel de maestría · examen final de síntesis', fr: 'Niveau master · examen final de synthèse' }
   : kind === 'paper' ? { en: "Master's level · ministry assignment", es: 'Nivel de maestría · tarea ministerial', fr: 'Niveau master · travail pastoral' }
   : null;
+/* Titles and credits are shown as text: markup such as <em> must not appear literally. */
+function plain(s?: string) { return (s ?? '').replace(/<[^>]+>/g, ''); }
 ---
 <!doctype html>
 <html lang="en">
@@ -58,12 +60,12 @@ const eyebrow = kind === 'final' ? { en: "Master's level · final synthesis exam
           <span class="lang-fr">{kind === 'book' ? 'Manuel de master' : reading ? 'Lectures obligatoires · examen' : 'Manuel de master · examen'}</span>
           </>)}
         </div>
-        <h1 data-cts-chrome>{kind === 'final' ? '🎓' : kind === 'paper' ? '✍️' : reading ? '📖' : '📘'} <span class="lang-en">{book.title.en}</span><span class="lang-es">{book.title.es}</span><span class="lang-fr">{book.title.fr}</span>{book.title.pt && <span class="lang-pt">{book.title.pt}</span>}</h1>
+        <h1 data-cts-chrome>{kind === 'final' ? '🎓' : kind === 'paper' ? '✍️' : reading ? '📖' : '📘'} <span class="lang-en">{plain(book.title.en)}</span><span class="lang-es">{plain(book.title.es)}</span><span class="lang-fr">{plain(book.title.fr)}</span>{book.title.pt && <span class="lang-pt">{plain(book.title.pt)}</span>}</h1>
         {book.subtitle && (book.subtitle.en || book.subtitle.es) && (
-          <h2><span class="lang-en">{book.subtitle.en}</span><span class="lang-es">{book.subtitle.es}</span>{book.subtitle.fr && <span class="lang-fr">{book.subtitle.fr}</span>}{book.subtitle.pt && <span class="lang-pt">{book.subtitle.pt}</span>}</h2>
+          <h2><span class="lang-en">{plain(book.subtitle.en)}</span><span class="lang-es">{plain(book.subtitle.es)}</span>{book.subtitle.fr && <span class="lang-fr">{plain(book.subtitle.fr)}</span>}{book.subtitle.pt && <span class="lang-pt">{plain(book.subtitle.pt)}</span>}</h2>
         )}
         {book.credits && (book.credits.en || book.credits.es) && (
-          <p class="credits"><span class="lang-en">{book.credits.en}</span><span class="lang-es">{book.credits.es}</span>{book.credits.fr && <span class="lang-fr">{book.credits.fr}</span>}{book.credits.pt && <span class="lang-pt">{book.credits.pt}</span>}</p>
+          <p class="credits"><span class="lang-en">{plain(book.credits.en)}</span><span class="lang-es">{plain(book.credits.es)}</span>{book.credits.fr && <span class="lang-fr">{plain(book.credits.fr)}</span>}{book.credits.pt && <span class="lang-pt">{plain(book.credits.pt)}</span>}</p>
         )}
       </div>
     </header>
@@ -97,9 +99,9 @@ const eyebrow = kind === 'final' ? { en: "Master's level · final synthesis exam
     <footer class="cts-foot" data-cts-chrome>
       <div class="wrap">
         <span>
-          <span class="lang-en">Chapala Theological Seminary · Free theological training in English, Spanish and French.</span>
-          <span class="lang-es">Seminario Teológico de Chapala · Formación teológica gratuita en inglés, español y francés.</span>
-          <span class="lang-fr">Séminaire théologique de Chapala · Formation théologique gratuite en anglais, en espagnol et en français.</span>
+          <span class="lang-en">Chapala Theological Seminary · Free theological training in seven languages.</span>
+          <span class="lang-es">Seminario Teológico de Chapala · Formación teológica gratuita en siete idiomas.</span>
+          <span class="lang-fr">Séminaire théologique de Chapala · Formation théologique gratuite en sept langues.</span>
         </span>
         <span>
           <a href="/CTSStudyLibrary.html#textbooks"><span class="lang-en">All textbooks</span><span class="lang-es">Todos los libros de texto</span><span class="lang-fr">Tous les manuels</span></a>

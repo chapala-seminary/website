@@ -4,7 +4,8 @@
  *   POST /api/mc                  one multiple-choice click
  *   POST /api/grade               written answers, 1 to 10 at a time
  *   POST /api/attempt/<id>/submit settle the attempt: credit, or the lockout
- *   GET  /api/attempt/<id>?code=  where the attempt stands (collect pending results)
+ *   GET  /api/attempt/<id>        where the attempt stands (collect pending results);
+ *                                 the code in the x-cts-code header, or ?code= from an older page
  *   POST /api/attempt/<id>/review the same, with the student's own reflections
  *                                 (`written`), for the model answers they earned
  *   POST /api/appeal              ask a person to look at a result again
@@ -21,7 +22,9 @@ import { MAX_FILL_CHARS, MAX_SA_CHARS, MAX_ESSAY_CHARS, HOURLY_CAP, OPEN_APPEALS
 import { wordCount } from './text.js';
 import { oralAllowed, oralTimeUp, transcribeRoute, takesOf, modeOf, recordTyped, isExempt, followupRoute, followupAnswerRoute, isOralScope, watchStatus } from './oral.js';
 import { degreeDraw } from './attempts.js';
-import { degreeShortfall } from '../awards.js';
+import { degreeShortfall, onlyTrack, withJts } from '../awards.js';
+import { jtsOpen } from '../jts-gate.js';
+import catalog from '../catalog.json';
 import { loadThmStudyPlan } from '../study-plans.js';
 import { SITE_LANGUAGES } from '../../src/lib/languages.mjs';
 
@@ -88,6 +91,26 @@ async function readingFamilyLock(env, studentId, scope) {
 const familyLockReply=(h,lock)=>h.json({error:'locked after a failed attempt',
   lock:{until:lock.locked_until,kind:lock.lock_kind},track:lock.track},423);
 
+/* An oral that was opened, left without a single answer, and is now past its
+   time. The clock runs from started_at, so the page used to submit it, blank and
+   failed, the moment the student came back (28 Dec 2026). Coming back starts a
+   new oral instead: a new id, so new questions, and a new clock. An oral with
+   any recording or answer keeps its clock and its questions. */
+async function freshOral(env, attempt, scope) {
+  if (!oralTimeUp(attempt)) return attempt;
+  const id = crypto.randomUUID();
+  const draw = scope.type === 'od' ? await degreeDraw(env, attempt.student_id, id, (await watchStatus(env, attempt.student_id)).watched) : null;
+  if (draw && !draw.qids.length) return attempt;
+  await env.DB.prepare(
+    `UPDATE attempts SET id = ?, started_at = ?, draw_json = ? WHERE id = ? AND status = 'open'
+       AND NOT EXISTS (SELECT 1 FROM oral_takes WHERE attempt_id = attempts.id)
+       AND NOT EXISTS (SELECT 1 FROM oral_followups WHERE attempt_id = attempts.id)
+       AND NOT EXISTS (SELECT 1 FROM answer_grades WHERE attempt_id = attempts.id)`)
+    .bind(id, nowIso(), draw ? JSON.stringify(draw) : null, attempt.id).run();
+  // not changed: it holds an answer, or another tab got here first
+  return (await loadAttempt(env, id)) || (await loadAttempt(env, attempt.id)) || attempt;
+}
+
 async function startAttempt(request, env, h) {
   const b = await h.body(request);
   const student = await studentFor(env, h, b.code);
@@ -100,9 +123,14 @@ async function startAttempt(request, env, h) {
   // (Dr. Cook, 12 Dec 2026): worker/grading/oral.js oralAllowed.
   if (isOralScope(scope) && !oralAllowed(trackOf(student), scope.type))
     return h.json({ error: "the degree oral exam is for students on a master's track", track: trackOf(student) }, 403);
+  // A course of one track ("Systematic Theology II: Contextual", JTS): its unit exams, tests and oral open to that track only,
+  // and to no one where the track is closed (worker/jts-gate.js).
+  const only = onlyTrack(scope.code || catalog.courses[scope.slug]?.code);
+  if (only && (trackOf(student) !== only || !jtsOpen(env)))
+    return h.json({ error: 'this course is for students on the JTS Transfer Associate track', track: trackOf(student) }, 403);
   // The degree oral opens once the degree's courses are on the record.
   if (scope.type === 'od') {
-    const done = (await env.DB.prepare('SELECT code, track FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+    const done = withJts((await env.DB.prepare('SELECT code, track, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
     const plan = scope.degree === 'thm' ? await loadThmStudyPlan(env, student.id) : null;
     const why = degreeShortfall(scope.degree, done, trackOf(student), plan?.substitutions);
     if (why) return h.json({ error: "finish the degree's courses first", shortfall: why }, 409);
@@ -117,6 +145,7 @@ async function startAttempt(request, env, h) {
   const pending = recent.find((a) => a.status === 'pending');
   const locked = recent.find((a) => a.locked_until && Date.parse(a.locked_until) > Date.now());
   let attempt = open || pending;
+  if (attempt && attempt === open && isOralScope(scope)) attempt = await freshOral(env, attempt, scope);
   if (!attempt && locked)
     return h.json({ error: 'locked after a failed attempt', lock: { until: locked.locked_until, kind: locked.lock_kind }, track: locked.track }, 423);
   // An open sitting follows a deliberate profile change. Submitted/pending
@@ -304,7 +333,7 @@ async function view(env, attempt, written = null) {
    student answered in `written`. Changes nothing. */
 async function review(request, env, h, attemptId) {
   const b = await h.body(request);
-  const student = await studentFor(env, h, b.code);
+  const student = await studentFor(env, h, h.headerCode(request) ?? b.code);
   if (!student) return noStudent(h);
   const attempt = await ownAttempt(env, h, student, attemptId);
   if (!attempt) return attemptGone(h);
@@ -313,7 +342,7 @@ async function review(request, env, h, attemptId) {
 
 async function collect(request, env, h, attemptId) {
   const url = new URL(request.url);
-  const student = await studentFor(env, h, url.searchParams.get('code'));
+  const student = await studentFor(env, h, h.headerCode(request) ?? url.searchParams.get('code'));
   if (!student) return noStudent(h);
   let attempt = await ownAttempt(env, h, student, attemptId);
   if (!attempt) return attemptGone(h);

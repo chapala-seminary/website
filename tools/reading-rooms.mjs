@@ -104,14 +104,17 @@ ${rows}
 function shelfHtml(room) {
   const n = room.entries.length + (room.panels || []).reduce((s, p) => s + p.entries.length, 0);
   const WORDS = { 3: ['three', 'tres'], 4: ['four', 'cuatro'], 5: ['five', 'cinco'], 6: ['six', 'seis'], 7: ['seven', 'siete'], 8: ['eight', 'ocho'], 9: ['nine', 'nueve'], 10: ['ten', 'diez'], 12: ['twelve', 'doce'], 14: ['fourteen', 'catorce'] }[n] || [String(n), String(n)];
-  const headEn = `Further Study: ${WORDS[0][0].toUpperCase() + WORDS[0].slice(1)} Public-Domain Works`;
-  const headEs = `Para Profundizar: ${WORDS[1]} obras de dominio público`;
+  /* "mixed": the shelf has works by present-day authors beside the public-domain ones. */
+  const headEn = `Further Study: ${WORDS[0][0].toUpperCase() + WORDS[0].slice(1)} ${room.mixed ? 'Free' : 'Public-Domain'} Works`;
+  const headEs = `Para Profundizar: ${WORDS[1]} obras ${room.mixed ? 'gratuitas' : 'de dominio público'}`;
+  const termsEn = room.mixed ? 'free to read online. Most are in the public domain; a few are by present-day authors. Each link opens the work online.' : 'in the public domain; each link opens the work online, and most can also be found in the Internet Archive or Project Gutenberg.';
+  const termsEs = room.mixed ? 'se pueden leer gratis en línea. La mayoría son de dominio público; algunas son de autores actuales. Cada enlace abre la obra en línea.' : 'están en el dominio público; cada enlace abre la obra en línea, y la mayoría también se encuentra en Internet Archive o en el Proyecto Gutenberg.';
   let h = `${SHELF[0]}
 ${companionHtml(room.companion)}<section class="cts-shelf" id="cts-shelf" aria-labelledby="cts-shelf-h">
 <div class="cts-shelf-head"><h2 id="cts-shelf-h">${L.inline(headEn, headEs)}</h2><div class="cts-shelf-rule"></div></div>
 ${L.block(
-  `These ${WORDS[0]} works are for further study, for the student who wants to go on reading. They are not part of the honors reading above: that stays as it is &mdash; the five CTS digests, any three read in full and recorded on your honor. All ${WORDS[0]} are in the public domain; each link opens the work online, and most can also be found in the Internet Archive or Project Gutenberg. Most are in English: the Chrome browser can translate a page (right-click, &ldquo;Translate to&hellip;&rdquo;; on a phone, the browser menu).`,
-  `Estas ${WORDS[1]} obras son para profundizar, para el estudiante que quiere seguir leyendo. No forman parte de la lectura con honores de arriba, que sigue igual: los cinco resúmenes del STC, tres cualesquiera leídos por completo y registrados bajo su honor. Las ${WORDS[1]} están en el dominio público; cada enlace abre la obra en línea, y la mayoría también se encuentra en Internet Archive o en el Proyecto Gutenberg. La mayoría están en inglés: el navegador Chrome puede traducir una página (clic derecho, &ldquo;Traducir a&hellip;&rdquo;; en un teléfono, el menú del navegador).`,
+  `These ${WORDS[0]} works are for further study, for the student who wants to go on reading. They are not part of the honors reading above: that stays as it is &mdash; the five CTS digests, any three read in full and recorded on your honor. All ${WORDS[0]} are ${termsEn} Most are in English: the Chrome browser can translate a page (right-click, &ldquo;Translate to&hellip;&rdquo;; on a phone, the browser menu).`,
+  `Estas ${WORDS[1]} obras son para profundizar, para el estudiante que quiere seguir leyendo. No forman parte de la lectura con honores de arriba, que sigue igual: los cinco resúmenes del STC, tres cualesquiera leídos por completo y registrados bajo su honor. Las ${WORDS[1]} ${termsEs} La mayoría están en inglés: el navegador Chrome puede traducir una página (clic derecho, &ldquo;Traducir a&hellip;&rdquo;; en un teléfono, el menú del navegador).`,
   'div', ' cts-shelf-note')}
 ${room.entries.map((e) => entryHtml(e)).join('\n')}
 `;

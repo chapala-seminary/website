@@ -1,5 +1,5 @@
 import { loadThmStudyPlan, handleThmStudyPlan } from './study-plans.js';
-import { thmFoundation, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES } from './awards.js';
+import { thmFoundation, withEither, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES } from './awards.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
 /* The seminary's own view of its students: /staff/...
  *
@@ -28,6 +28,7 @@ import { canonicalCountry } from '../src/lib/countries.mjs';
  *   POST /staff/fair-grading/send   send it to the next batch (FAIR_GRADING_NOTICE_MODE=send only)
  *   GET/POST /staff/groups          coordinator-led study groups (worker/coord.js)
  *   POST /staff/groups/sheet        enter one paper sheet, the same rules as /coord
+ *   POST /staff/groups/score        enter a paper version A-K score (worker/offline-papers.js)
  *   /staff/grading/...              the faculty's grading pages (worker/staff-grading.js):
  *                                   appeals, pending answers, calibration, fill-in rulings,
  *                                   possible copying, AI usage
@@ -161,7 +162,7 @@ async function roster(env, asOf = new Date()) {
     if (level === 'jts') {
       // JTS counts only completions recorded at level jts (worker/awards.js
       // degreeShortfall): the 23 required (and up to JTS_ELECTIVES electives from the pool: now 0).
-      const have = new Set(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track = 'jts'").bind(r.student_id).all()).results || []).map(c => c.code));
+      const have = withEither(((await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track = 'jts' OR jts_at IS NOT NULL)").bind(r.student_id).all()).results || []).map(c => c.code));
       const required = JTS_REQUIRED.filter(c => have.has(c)).length;
       const electives = JTS_ELECTIVE_POOL.filter(c => !JTS_REQUIRED.includes(c) && have.has(c)).length;
       counted = required + Math.min(electives, JTS_ELECTIVES);
@@ -249,7 +250,7 @@ async function notesPage(env, user) {
   const list = await candidates(env);
   const site = (env.SITE_ORIGIN || 'https://chapalaseminary.org').replace(/\/+$/, '');
   const sample = { name: 'María López', last_unit: Object.keys(catalog.courses).includes('acts') ? 'acts 3' : '' };
-  const ex = (kind, lang) => note(kind, { ...sample, lang }, { stopUrl: `${site}/stop-notes/…`, site });
+  const ex = (kind, lang) => note(kind === 'new_letter' ? 'not_started' : kind, { ...sample, lang }, { stopUrl: `${site}/stop-notes/…`, site, letter: kind === 'new_letter' ? 'new' : 'earlier' });
   const block = (kind, lang, title) => { const m = kind === 'welcome' ? welcomeNote({ ...sample, lang }, { stopUrl: `${site}/stop-notes/…`, site }) : ex(kind, lang); return `<h3>${title}</h3><pre>Subject: ${esc(m.subject)}\n\n${esc(m.text)}</pre>`; };
   const welcomeMode = env.WELCOME_MODE === 'send' ? 'ON: sent right after registering' : 'OFF: not sent (WELCOME_MODE is not "send")';
   const mode = env.OUTREACH_MODE === 'send' ? 'ON: notes are sent once a day' : 'OFF: nothing is sent (OUTREACH_MODE is not "send")';
@@ -268,6 +269,8 @@ ${list.map(({ kind, st }) => `<tr><td>${esc(st.name)}</td><td>${esc(st.email)}</
 ${block('welcome', 'en', 'Welcome, on registering (English)')}${block('welcome', 'es', 'Welcome, on registering (Spanish)')}
 ${block('quiet', 'en', 'Quiet for three weeks (English)')}${block('quiet', 'es', 'Quiet for three weeks (Spanish)')}
 ${block('not_started', 'en', 'Not started after a week (English)')}${block('not_started', 'es', 'Not started after a week (Spanish)')}
+<p>Half of the students who have not started get this letter instead, chosen by student id; Swahili and Tamil students all get it.</p>
+${block('new_letter', 'en', 'Not started, new letter (English)')}${block('new_letter', 'es', 'Not started, new letter (Spanish)')}
 <p><small>A student whose language is not known gets both, English first.</small></p>
 </body></html>`);
 }
@@ -303,7 +306,7 @@ export async function handleStaff(request, env) {
     const from = request.headers.get('origin');
     if (from && from !== url.origin) return html('<p>Refused: the request did not come from this site.</p>', 403);
   }
-  if (path === '/staff/groups' || path === '/staff/groups/sheet') {
+  if (path === '/staff/groups' || path === '/staff/groups/sheet' || path === '/staff/groups/score' || path === '/staff/groups/certificate') {
     const r = await handleStaffGroups(request, env, user, url, path, { esc, html, STYLE });
     if (r) return r;
   }

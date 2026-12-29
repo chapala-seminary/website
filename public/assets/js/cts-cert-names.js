@@ -806,11 +806,20 @@ window.CTS_CERT_NAMES = {
    "rogers"
   ]
  },
+ "ctsst2ccertificate.html": {
+  "en": "Systematic Theology II: Contextual",
+  "es": "Systematic Theology II: Contextual",
+  "fr": "Systematic Theology II: Contextual",
+  "pt": "Systematic Theology II: Contextual",
+  "authors": [
+   "cook"
+  ]
+ },
  "ctsst2certificate.html": {
-  "en": "Systematic Theology II: Christian Doctrine in Depth",
-  "es": "Teología Sistemática II: La doctrina cristiana a fondo",
-  "fr": "Théologie systématique II : la doctrine chrétienne en profondeur",
-  "pt": "Teologia Sistemática II: A Doutrina Cristã em Profundidade",
+  "en": "Systematic Theology II",
+  "es": "Teología Sistemática II",
+  "fr": "Théologie systématique II",
+  "pt": "Teologia Sistemática II",
   "authors": [
    "cook"
   ]
@@ -1292,11 +1301,17 @@ window.CTS_COURSE_NAMES = {
   "fr": "L’Épître aux Romains",
   "pt": "Epístola aos Romanos"
  },
+ "CTSST2C": {
+  "en": "Systematic Theology II: Contextual",
+  "es": "Systematic Theology II: Contextual",
+  "fr": "Systematic Theology II: Contextual",
+  "pt": "Systematic Theology II: Contextual"
+ },
  "CTSST2": {
-  "en": "Systematic Theology II: Christian Doctrine in Depth",
-  "es": "Teología Sistemática II: La doctrina cristiana a fondo",
-  "fr": "Théologie systématique II : la doctrine chrétienne en profondeur",
-  "pt": "Teologia Sistemática II: A Doutrina Cristã em Profundidade"
+  "en": "Systematic Theology II",
+  "es": "Teología Sistemática II",
+  "fr": "Théologie systématique II",
+  "pt": "Teologia Sistemática II"
  },
  "CTSST": {
   "en": "Systematic Theology",

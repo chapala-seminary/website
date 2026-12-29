@@ -187,7 +187,8 @@
     try {
       var existing = JSON.parse(localStorage.getItem("cts_student") || "null");
       if (existing && existing.name && !existing._tester) return;
-    } catch (e) {}
+      if (existing && typeof existing !== "object") return;
+    } catch (e) { return; }   // something is saved there that is not a record: a student's, so leave it
     // Per-unit exam state across all engine families: *_progress *_passed *_state
     // *_full_lock *_sa_lock *_lockout. Reset it on every unit so a previously-passed or
     // locked unit re-grades. Deliberately leaves cts_student (identity), cts_track,
@@ -345,6 +346,7 @@
     st.id = "cts-catalog-lock-style";
     st.textContent =
       "a.course.cts-locked{opacity:.55;filter:grayscale(.65)}" +
+      "a.course.cts-locked .c-go{display:none}" +
       "a.course.cts-locked .cts-lk-wrap{position:absolute;top:8px;right:8px;z-index:2}" +
       "a.course.cts-locked .cts-lk{background:#4A1E3A;color:#fff;font:600 11px/1 Georgia,serif;letter-spacing:.04em;padding:4px 8px;border-radius:20px;display:inline-flex;align-items:center;gap:4px}" +
       ".cts-lock-legend{max-width:760px;margin:0 auto 18px;padding:10px 14px;background:#faf6f9;border:1px solid #e7d8e4;border-radius:8px;color:#5a3550;font-size:.92rem;text-align:center}";

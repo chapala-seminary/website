@@ -29,7 +29,7 @@ export const QUEUE_BUDGET_MS = 90000;
 const CLAIM_MINUTES = 5;
 
 /** Minutes to wait before try n+1: 1, 2, 5, 15, 60, 240. A student is usually
- *  waiting on the page, so the first retries come quickly (Paul Cox's report,
+ *  waiting on the page, so the first retries come quickly (a student's report,
  *  7 Dec 2026: answers waited 15-77 minutes for the old 15-minute cron). */
 const BACKOFF = [1, 2, 5, 15, 60, 240];
 export const backoffMinutes = (tries) => BACKOFF[Math.min(Math.max(0, tries - 1), BACKOFF.length - 1)];

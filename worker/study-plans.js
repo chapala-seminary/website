@@ -1,4 +1,4 @@
-import { FOUNDATION, validThmSubstitutions } from './awards.js';
+import { FOUNDATION, onlyTrack, validThmSubstitutions } from './awards.js';
 import catalog from './catalog.json';
 
 export async function loadThmStudyPlan(env, id) {
@@ -40,7 +40,7 @@ export async function handleThmStudyPlan(request, env, n, staff) {
     return new Response(null, {status:303, headers:{location:new URL(request.url).pathname, 'cache-control':'no-store'}});
   }
   const plan = await loadThmStudyPlan(env, student.id);
-  const options = Object.entries(catalog.completions).filter(([c]) => !FOUNDATION.includes(c)).sort((a,b) => a[1].name.localeCompare(b[1].name));
+  const options = Object.entries(catalog.completions).filter(([c]) => !FOUNDATION.includes(c) && !onlyTrack(c)).sort((a,b) => a[1].name.localeCompare(b[1].name));
   return respond(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Th.M. course plan</title>
   <style>body{font:17px/1.5 system-ui;max-width:760px;margin:24px auto;padding:0 16px;color:#30222b}label{display:block;margin:18px 0}select{display:block;font:inherit;max-width:100%;width:100%;padding:8px}button{font:inherit;padding:10px;margin:6px 8px 6px 0}input[type=checkbox]{width:20px;height:20px}</style></head><body>
   <a href="/staff/students">← Students</a><h1>Th.M. course plan</h1><p>${esc(student.name)}</p>

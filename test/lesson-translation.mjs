@@ -18,6 +18,9 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cts-tr-'));
 const dir = path.join(root, 'src/content/lessons/CTSTest');
 fs.mkdirSync(dir, { recursive: true });
 fs.cpSync('src/lib', path.join(root, 'src/lib'), { recursive: true });
+// lesson.ts loads partials.ts, which reads this list of optional videos.
+fs.mkdirSync(path.join(root, 'src/data'), { recursive: true });
+fs.cpSync('src/data/further-video.json', path.join(root, 'src/data/further-video.json'));
 fs.mkdirSync(path.join(root, 'tools'), { recursive: true });
 for (const tool of ['translate-lesson.mjs', 'translation-plan.mjs', 'private-units.mjs']) fs.cpSync('tools/' + tool, path.join(root, 'tools', tool));
 const unitDir = path.join(root, 'src/content/units/CTSTest');

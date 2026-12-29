@@ -8,14 +8,15 @@
  * upload. The pledge ("This paper is my own work") and the
  * note for AI assistants come with the layout (cts-integrity.js, mounted on
  * #tb-questions with data-pledge="paper"). The page's script is
- * public/assets/js/cts-paper.js. Not a requirement of any track yet: a
- * paper becomes one only when Dr. Cook dates it (tools/activate-required.mjs;
- * a three-course pilot first, 12 Nov 2026). A faculty member may pass a paper
+ * public/assets/js/cts-paper.js. A master's track requires the paper from
+ * the date the catalog gives it (tools/activate-required.mjs); the page says
+ * so from that same date (src/lib/paper-required.mjs). A faculty member may pass a paper
  * on review (worker/assignments.js passPaperByFaculty, /staff/grading/papers). */
 import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Textbook from '../layouts/Textbook.astro';
 import catalog from '../../worker/catalog.json';
+import { paperRequirement, PAPER_JTS } from '../lib/paper-required.mjs';
 
 export async function getStaticPaths() {
   const papers = await getCollection('papers');
@@ -32,6 +33,7 @@ export async function getStaticPaths() {
 const { paper, course, accent } = Astro.props;
 const entry = (catalog as any).assessments?.[paper.slug];
 if (!entry || entry.kind !== 'paper') throw new Error(`worker/catalog.json does not carry the paper ${paper.slug}: run node tools/gen-worker-catalog.mjs`);
+const required = Object.entries(paperRequirement(entry.requiredFrom));
 const masters = paper.page.replace(/Paper$/, 'Masters');
 // A course without a master's page yet (Islam, 11 Nov 2026) links back to its first unit.
 const hasMasters = existsSync(`public/${masters}.html`);
@@ -45,7 +47,7 @@ const data = JSON.stringify({
 }).replace(/</g, '\\u003c');
 const book = { slug: paper.slug, page: paper.page, course: paper.course, title: { ...paper.title, fr: paper.title.fr ?? paper.title.en }, edition: 'paper' };
 ---
-<Textbook kind="paper" book={book} course={course} accent={accent} sync={true} scripts={['/assets/js/cts-paper.js']}
+<Textbook kind="paper" book={book} course={course} accent={accent} sync={true} scripts={['/assets/js/cts-jts-gate.js', '/assets/js/cts-paper.js']}
   back={back}>
   <section class="card tb-about" data-cts-chrome>
     <h2><span class="lang-en">Ministry assignment</span><span class="lang-es">Tarea ministerial</span><span class="lang-fr">Travail pastoral</span></h2>
@@ -54,10 +56,16 @@ const book = { slug: paper.slug, page: paper.page, course: paper.course, title: 
       <span class="lang-es">Extensión recomendada: 1.200–1.800 palabras (mínimo de entrega: 1.000 palabras, incluidas las notas de estudio), escritas por usted, sobre uno de los temas siguientes, aplicadas a su propia iglesia o ministerio. Elija un formato, elija un tema y pegue su trabajo en el cuadro (no se suben archivos). Un sermón necesita además sus notas de estudio: cómo interpretó el pasaje y las fuentes que usó. El trabajo se evalúa con la rúbrica de abajo; {paper.pass} de 100 cumple el nivel. Si no lo alcanza, recibe las puntuaciones y los comentarios, lo revisa y envía una nueva versión (hasta tres al día).</span>
       <span class="lang-fr">Longueur conseillée : 1 200 à 1 800 mots (minimum accepté : 1 000 mots, notes d’étude comprises), écrits par vous, sur l’un des sujets ci-dessous, appliqués à votre propre Église ou ministère. Choisissez un format et un sujet, puis collez votre travail dans la case (pas d’envoi de fichier). Un sermon demande aussi ses notes d’étude. Le travail est noté selon la grille ci-dessous ; {paper.pass} sur 100 atteint le niveau requis. Sinon, vous recevez les notes et les commentaires, vous révisez et vous envoyez une nouvelle version (trois au plus par jour).</span>
     </p>
+    <p id="pp-required">
+      {required.map(([lang, text]) => <span class={`lang-${lang}`}>{text}</span>)}
+    </p>
+    {entry.requiredFrom && <p data-jts hidden>
+      {Object.entries(PAPER_JTS).map(([lang, text]) => <span class={`lang-${lang}`}>{text}</span>)}
+    </p>}
     <p>
-      <span class="lang-en">This assignment is being introduced for the M.Div. and Th.M. tracks and is not yet required: nothing in any student's course, certificate or degree depends on it. A paper that meets the standard is kept in your record. Your paper is stored with your record so that you can see it and revise it; Delete My Record removes it.</span>
-      <span class="lang-es">Esta tarea se está introduciendo para los trayectos M.Div. y Th.M. y aún no es obligatoria: nada del curso, certificado o título de ningún estudiante depende de ella. Un trabajo que cumple el nivel queda en su registro. Su trabajo se guarda con su registro para que pueda verlo y revisarlo; «Borrar mi registro» lo elimina.</span>
-      <span class="lang-fr">Ce travail est en cours d’introduction pour les parcours M.Div. et Th.M. et n’est pas encore obligatoire : rien dans le cours, le certificat ou le diplôme d’un étudiant n’en dépend. Votre travail est conservé avec votre dossier pour que vous puissiez le revoir ; la suppression de votre dossier l’efface.</span>
+      <span class="lang-en">A paper that meets the standard is kept in your record. Your paper is stored with your record so that you can see it and revise it; Delete My Record removes it.</span>
+      <span class="lang-es">Un trabajo que cumple el nivel queda en su registro. Su trabajo se guarda con su registro para que pueda verlo y revisarlo; «Borrar mi registro» lo elimina.</span>
+      <span class="lang-fr">Un travail qui atteint le niveau requis est conservé dans votre dossier. Votre travail est conservé avec votre dossier pour que vous puissiez le revoir ; la suppression de votre dossier l’efface.</span>
     </p>
     <h3><span class="lang-en">How it is judged (100 points)</span><span class="lang-es">Cómo se evalúa (100 puntos)</span><span class="lang-fr">Comment il est noté (100 points)</span></h3>
     <table class="tb-rubric">

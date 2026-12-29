@@ -16,7 +16,7 @@
  * EMAIL_REPLY_TO, the seminary's inbox. Nothing is sent when email is not set
  * up; the row still records the attempt.
  */
-import { emailConfigured, sendEmail } from './email.js';
+import { emailConfigured, failureText, sendEmail } from './email.js';
 import catalog from './catalog.json';
 
 const MAX_ATTEMPTS = 5;
@@ -138,7 +138,7 @@ async function attempt(env, student, ev, row) {
     if (!to) throw new Error('NOTIFY_TO is not set');
     await sendEmail(env, { to, ...message(student, ev) });
   } catch (e) {
-    status = 'failed'; error = String(e && e.message || e).slice(0, 300);
+    status = 'failed'; error = failureText(e);
   }
   if (row) {
     await env.DB.prepare(
@@ -181,7 +181,7 @@ async function attemptBatch(env, student, evs, rows) {
     if (!to) throw new Error('NOTIFY_TO is not set');
     await sendEmail(env, { to, ...message(student, evs) });
   } catch (e) {
-    status = 'failed'; error = String(e && e.message || e).slice(0, 300);
+    status = 'failed'; error = failureText(e);
   }
   await env.DB.batch(evs.map((ev, i) => rows
     ? env.DB.prepare('UPDATE notifications SET status = ?, attempts = attempts + 1, error = ?, sent_at = ? WHERE id = ?')

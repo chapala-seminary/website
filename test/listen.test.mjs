@@ -250,7 +250,7 @@ try {
   await page.locator('#cts-listen [data-act="play"]').click();
   await page.waitForFunction(() => document.querySelector('#cts-listen').innerText.includes('Este aparelho não tem uma voz em português.'));
   ok((await page.evaluate(() => window.__said.length)) === 0, 'no Portuguese voice: no text is read in an English voice');
-  // The three one-page courses (Gabe's report, 1 Nov): a button in every unit; each reads that unit's
+  // The three one-page courses (a tester's report, 1 Nov): a button in every unit; each reads that unit's
   // teaching only -- never its quiz, fill-ins or written-answer prompts -- in the language on screen.
   for (const [path, units] of [['/CTSCounseling.html', 12], ['/CTS_Narrative_Preaching.html', 8], ['/CTS_WiseSpeak_Preaching.html', 10]]) {
     await page.goto(BASE + path + '?cts_lang=en');

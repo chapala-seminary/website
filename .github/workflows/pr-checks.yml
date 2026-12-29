@@ -11,7 +11,7 @@ jobs:
   pr-tests:
     name: CTS build and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,6 +36,7 @@ jobs:
           ref: main
           path: .assessment-keys
           token: ${{ secrets.ASSESSMENT_KEYS_TOKEN }}
+          persist-credentials: false
           fetch-depth: 1
       - name: Use private assessment keys when the checkout is present
         run: |
@@ -86,6 +87,7 @@ jobs:
           ref: main
           path: .assessment-keys
           token: ${{ secrets.ASSESSMENT_KEYS_TOKEN }}
+          persist-credentials: false
           fetch-depth: 1
       - name: Use private assessment keys when the checkout is present
         run: |

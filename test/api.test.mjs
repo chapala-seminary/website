@@ -287,6 +287,23 @@ await jpost('/api/sync', { code: CODE, student: { email: 'someone-else@example.o
 es = await jget(`/api/student/${CODE}`);
 ok(es.body?.student?.email === 'maria@example.org', `sync does not overwrite a verified email (got ${es.body?.student?.email})`);
 
+/* ---- a course certificate without an email (Wayne Cook, 25 Dec 2026) ----- */
+{
+  const p = await jpost('/api/register', { name: 'Private Student', track: 'cert' });
+  const pc = p.body?.code;
+  const claim = (extra) => jpost('/api/certificate', { code: pc, level: 'course', course: '1peter', ...extra });
+  ok((await claim({ withoutEmail: true })).status === 409, 'no email never means no coursework: an unfinished course is still refused');
+  await jpost('/api/sync', { code: pc, progress: Array.from({ length: 12 }, (_, i) => ({ course: '1peter', unit: i + 1, completedAt: '2026-12-01T00:00:00.000Z' })) });
+  const asked = await claim({});
+  ok(asked.status === 403 && asked.body?.needs === 'email' && asked.body?.withoutEmail === true, 'nothing is registered until the student asks for it');
+  const got = await claim({ withoutEmail: true });
+  ok(got.status === 201 && got.body?.verifyCode && got.body.emailed === false, `the finished course registers without an email and sends none (${got.status}: ${JSON.stringify(got.body)})`);
+  const rep = await claim({ withoutEmail: true });
+  ok(rep.body?.verifyCode === got.body?.verifyCode && rep.body?.reissued === true, 'asking again returns the same code');
+  for (const level of ['associate', 'thm', 'mdiv'])
+    ok((await jpost('/api/certificate', { code: pc, level, withoutEmail: true })).status === 403, `the ${level} still needs a verified email`);
+}
+
 /* ---- certificates and public verification -------------------------------- */
 
 // The record so far: 1 Peter units 1 and 2 of 12. No award is supported yet.

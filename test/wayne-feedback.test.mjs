@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { parse } from 'node-html-parser';
 import { chromium } from 'playwright';
+import { writtenIn } from '../tools/written-in.mjs';
 import { leafKey, loadStore } from '../tools/french-readings-lib.mjs';
 import { textbookQuestions, readingQuestions } from '../tools/grading-keys-lib.mjs';
 const base = process.argv[2] || 'http://127.0.0.1:8798';
@@ -75,6 +76,8 @@ for(const bank of books) for(const lang of langs) {
     es:['correcta o incorrecta en seguida','después de aprobar el intento'],
     fr:['correcte ou incorrecte','après la réussite de la tentative'],
   };
+  // The room of a course written in English only has its notices in English only.
+  const rooms=JSON.parse(fs.readFileSync('src/data/rooms.json','utf8')).rooms;
   let notices=0;
   for(const file of fs.readdirSync(roomDir).filter(f=>f.endsWith('.html'))){
     const root=parse(fs.readFileSync(`${roomDir}/${file}`,'utf8'));
@@ -82,12 +85,15 @@ for(const bank of books) for(const lang of langs) {
       const notice=root.querySelector(`#${id}`);if(!notice)continue;
       notices++;
       const en=notice.querySelector('.lang-en'),es=notice.querySelector('.lang-es');
+      const course=rooms[file.replace(/\.html$/,'')]?.course;
       for(const [lang,node] of [['en',en],['es',es]]){
+        if(!writtenIn(course,lang)){ok(!node,`${file} ${id}: no ${lang} notice in a course not written in it`);continue;}
         const text=normal(node?.text||'').toLowerCase();
         ok(!/right answer (?:is )?shown|se muestra la correcta|mostrando la respuesta correcta/.test(text),`${file} ${id}: ${lang} does not promise an immediate key`);
         if(id==='cts-textbook' || text.includes(expected[lang][0]))
           for(const phrase of expected[lang])ok(text.includes(phrase),`${file} ${id}: ${lang} states the live review rule`);
       }
+      if(!writtenIn(course,'fr'))continue;
       const translated=en&&memory.get(leafKey(en.innerHTML));
       ok(!!translated,`${file} ${id}: French translation follows the current English notice`);
       const fr=normal(translated?.fr||'').toLowerCase();

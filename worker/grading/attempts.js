@@ -7,7 +7,7 @@
  * course_completions, all source = 'server') is written only by settle().
  */
 import catalog from '../catalog.json';
-import { courseShortfall, textbookShortfall, resolveCourse, studentLevel } from '../awards.js';
+import { courseShortfall, textbookShortfall, resolveCourse, studentLevel, withJts } from '../awards.js';
 import { testContext } from '../test-context.js';
 import { notifyBatch } from '../notify.js';
 import { exactFill, normAnswer, wordCount, copiedOnly } from './text.js';
@@ -146,7 +146,7 @@ export function drawFor(scope, attemptId) {
    level, one per course. A watched student (worker/grading/oral.js) gets more
    questions, from the courses finished fastest. */
 export async function degreeDraw(env, studentId, attemptId, watched) {
-  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND track IN ('thm', 'mdiv', 'jts')").bind(studentId).all()).results ?? [];
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track IN ('thm', 'mdiv', 'jts') OR jts_at IS NOT NULL)").bind(studentId).all()).results ?? [];
   const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
   const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
   let pick = courses;
@@ -210,18 +210,26 @@ export async function legacyUnitCredit(env, studentId, scope) {
   if (!slug) return false;
   const row = await env.DB.prepare('SELECT source FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?')
     .bind(studentId, slug, Number(m[2])).first();
-  return !!row && row.source !== 'server';
+  // 'offline' is a coordinator-graded paper (worker/offline-papers.js): it is
+  // Certificate credit only and banks nothing toward a higher level.
+  return !!row && row.source !== 'server' && row.source !== 'offline';
 }
 
 export async function bankedFor(env, studentId, scope, attemptId) {
   // An oral draws new questions and banks nothing: a retake is a new oral.
   if (/^o[rd]:/.test(scope)) return { mc: false, sa: [], saText: {}, fill: [], fillText: {} };
-  const prior = (await env.DB.prepare(
+  let prior = (await env.DB.prepare(
     `SELECT id, status, track, mc_right, mc_total FROM attempts
      WHERE student_id = ? AND scope = ? AND shadow = 0 AND rowid < COALESCE((SELECT rowid FROM attempts WHERE id = ?), 9223372036854775807)
      ORDER BY rowid DESC`).bind(studentId, scope, attemptId || '').all()).results ?? [];
   const current = attemptId ? await env.DB.prepare('SELECT track FROM attempts WHERE id = ?').bind(attemptId).first() : null;
   const want = current ? (RANK[studentLevel(current.track)] ?? 0) : 0;
+  /* On the JTS track nothing is carried over from another track, not multiple
+     choice, not fill-ins, not a unit credited before live grading: the whole
+     exam is taken at JTS level (Dr. Cook, 27 Dec 2026). A JTS student's own
+     earlier JTS attempts at the unit still bank, as on every track. */
+  const jts = !!current && studentLevel(current.track) === 'jts';
+  if (jts) prior = prior.filter((a) => studentLevel(a.track) === 'jts');
   const ids = [];
   let mc = false, passedBefore = false;
   for (const a of prior) {
@@ -249,7 +257,7 @@ export async function bankedFor(env, studentId, scope, attemptId) {
      2026): work done at Certificate level keeps its credit, and master's credit
      asks only the master's-level work still missing. So an attempt above the
      Certificate level on such a unit keeps its multiple choice too. */
-  if (!mc && !passedBefore && want > RANK.cert) mc = await legacyUnitCredit(env, studentId, scope);
+  if (!mc && !passedBefore && want > RANK.cert && !jts) mc = await legacyUnitCredit(env, studentId, scope);
   if (!ids.length) return { mc, sa: [], saText: {}, fill: [], fillText: {} };
   const sa = (await env.DB.prepare(
     `SELECT qid, answer_text FROM answer_grades WHERE kind = 'sa' AND verdict = 'met' AND attempt_id IN (${ids.map(() => '?').join(',')}) ORDER BY id`)
@@ -299,6 +307,14 @@ const isTest = (scope) => scope.type === 'tb' || scope.type === 'rd' || scope.ty
 
 /* ---- credit ------------------------------------------------------------------- */
 
+/** The tests a completion at `level` may rest on. For JTS only one graded here
+ *  (source 'server': an online test or oral, or a paper graded by the seminary):
+ *  a result a browser reported before live grading is kept, but is no evidence. */
+export async function testsPassed(env, studentId, level) {
+  const rows = (await env.DB.prepare('SELECT textbook, source FROM textbook_results WHERE student_id = ?').bind(studentId).all()).results ?? [];
+  return rows.filter((r) => studentLevel(level) !== 'jts' || r.source === 'server').map((r) => r.textbook);
+}
+
 /** Record the course as complete when the record now supports it: every unit,
  *  and on the master's tracks every test the course requires. Returns whether
  *  the course is complete and whether this call made it so. */
@@ -308,14 +324,16 @@ export async function completeCourseIfDone(env, student, code, level, current) {
   // units under its own name in unit_progress and has no entry in catalog.courses
   if (c && !c.units && SINGLES[c.code]) return await completeSingleIfDone(env, student, c.code, level, current);
   if (!c || !c.units) return { done: false, newly: false };
-  const units = ((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, c.slug).all()).results ?? []).map((r) => r.unit);
-  const tbs = ((await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(student.id).all()).results ?? []).map((r) => r.textbook);
-  const held = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+  const credit = (await env.DB.prepare('SELECT unit, source FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, c.slug).all()).results ?? [];
+  const units = credit.map((r) => r.unit);
+  const tbs = await testsPassed(env, student.id, level);
+  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   if (courseShortfall(c.slug, units, level, tbs, testContext(env, held))) {
     return { done: held.some((r) => r.code === c.code), newly: false };
   }
   const at = await earnedLevel(env, student, c.code, level, held, unitEvidence(env, student.id, c.slug, `u:${catalog.courses[c.slug].pages}/`, (scope) => Number(scope.slice(scope.lastIndexOf('/') + 1)), false, current));
-  return at ? await writeCompletion(env, student, c.code, at, held) : { done: held.some((r) => r.code === c.code), newly: false };
+  const source = RANK[at] === 0 && credit.some((r) => r.source === 'offline') ? 'offline' : 'server';
+  return at ? await writeCompletion(env, student, c.code, at, held, source) : { done: held.some((r) => r.code === c.code), newly: false };
 }
 
 /* The level a completion may be written at (ChatGPT's review of #125, 19 Oct
@@ -328,21 +346,26 @@ export async function completeCourseIfDone(env, student, code, level, current) {
    - A unit credited before live grading (unit_progress.source other than
      'server') still counts towards a FIRST completion, as it always has: that
      record holds no level, and earlier credit is kept.
+   - A unit graded on paper by a coordinator (source 'offline', Dr. Cook, 26 Dec
+     2026) is Certificate work and never evidence for a higher level.
    - Raising an existing completion (cert -> assoc, assoc -> master's) counts
      only live attempts: earlier credit never raises a level.
    Returns the level to write: the one asked, or, when that is not earned, the
    best level the units support; null when not even that may be written. */
-// jts (the JTS Transfer Associate) is done to the master's standard, so a
-// Th.M. or M.Div. attempt is evidence for a JTS completion and the reverse.
+// jts (the JTS Transfer Associate) is done to the master's standard, so a JTS
+// attempt is evidence at any level; only a JTS attempt is evidence for JTS.
 const RANK = { cert: 0, assoc: 1, thm: 2, mdiv: 2, jts: 2 };
 async function earnedLevel(env, student, code, level, held, evidence) {
   const want = studentLevel(level);
   if (RANK[want] === 0) return want;
   const prior = held.find((r) => r.code === code);
-  const { units, best } = await evidence;          // best: unit -> highest live rank passed; units: unit -> source
+  const { units, best, jts } = await evidence;     // best: unit -> highest live rank passed; units: unit -> source; jts: units passed live on the JTS track
   const upgrade = !!prior;
-  const ok = (rank) => [...units.keys()].every((u) => (best.get(u) ?? -1) >= rank || (!upgrade && units.get(u) !== 'server'));
-  if (ok(RANK[want])) return want;
+  const ok = (rank) => [...units.keys()].every((u) => (best.get(u) ?? -1) >= rank || (!upgrade && units.get(u) !== 'server' && units.get(u) !== 'offline'));
+  // JTS: every unit passed on the JTS track itself, for a first completion and
+  // beside one already held. No other level counts toward JTS (Dr. Cook, 2 Dec
+  // 2026): not a Th.M. or M.Div. pass, not credit from before live grading.
+  if (want === 'jts' ? [...units.keys()].every((u) => jts.has(u)) : ok(RANK[want])) return want;
   if (want !== 'assoc' && ok(RANK.assoc)) return 'assoc';
   return prior ? null : 'cert';
 }
@@ -364,14 +387,15 @@ async function unitEvidence(env, studentId, course, prefix, unitOf, meta, curren
   // The attempt being credited now is marked passed only after its credit is
   // written (creditPass), so it is counted here as the pass it is.
   if (current && current.scope >= prefix && current.scope < upper(prefix)) rows.push(current);
-  const best = new Map();
+  const best = new Map(), jts = new Set();
   for (const r of rows) {
     const u = unitOf(r.scope, r.data_json);
     if (u == null || Number.isNaN(u)) continue;
     const rank = RANK[studentLevel(r.track)] ?? 0;
+    if (studentLevel(r.track) === 'jts') jts.add(u);
     if (rank > (best.get(u) ?? -1)) best.set(u, rank);
   }
-  return { units, best };
+  return { units, best, jts };
 }
 
 /** The same check for a single-page course: every one of its units passed (unit_progress
@@ -379,10 +403,10 @@ async function unitEvidence(env, studentId, course, prefix, unitOf, meta, curren
 export async function completeSingleIfDone(env, student, code, level, current) {
   const s = SINGLES[code];
   const units = ((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, s.course).all()).results ?? []).map((r) => r.unit);
-  const held = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
+  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   const have = new Set(units.map(Number));
   if (s.units.some((u) => !have.has(u))) return { done: held.some((r) => r.code === code), newly: false };
-  const tbs = ((await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(student.id).all()).results ?? []).map((r) => r.textbook);
+  const tbs = await testsPassed(env, student.id, level);
   if (textbookShortfall(code, level, tbs, testContext(env, held))) return { done: held.some((r) => r.code === code), newly: false };
   const at = await earnedLevel(env, student, code, level, held, unitEvidence(env, student.id, s.course, 'sp:', (scope, data) => {
     try { const m = JSON.parse(data || '{}'); return m.course === s.course && m.unit != null ? Number(m.unit) : null; } catch { return null; }
@@ -390,20 +414,29 @@ export async function completeSingleIfDone(env, student, code, level, current) {
   return at ? await writeCompletion(env, student, code, at, held) : { done: held.some((r) => r.code === code), newly: false };
 }
 
-export async function writeCompletion(env, student, code, level, held) {
-  held = held || (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results || [];
+export async function writeCompletion(env, student, code, level, held, source = 'server') {
+  held = held || withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
   const had = held.some((r) => r.code === code);
-  // A completion's level only rises (the same rule as /api/sync). 'jts' is
-  // written only for a course the record does not hold: it never replaces an
-  // existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec 2026).
+  // A completion's level only rises (the same rule as /api/sync). 'jts' never
+  // replaces an existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec
+  // 2026). Beside a Certificate or Associate completion it is recorded as
+  // jts_at, so the course counts for both (27 Dec 2026); never beside a
+  // master's one, and a course with JTS credit does not rise to a master's:
+  // no course counts toward two of these degrees.
+  if (level === 'jts' && had) {
+    await env.DB.prepare(
+      `UPDATE course_completions SET jts_at = ? WHERE student_id = ? AND code = ? AND jts_at IS NULL AND track IN ('cert', 'assoc')`)
+      .bind(nowIso(), student.id, code).run();
+    return { done: true, newly: false };
+  }
   await env.DB.prepare(
-    `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, 'server')
-     ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = 'server'
-     WHERE excluded.track IS NOT 'jts' AND (
+    `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = excluded.source
+     WHERE excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
            (course_completions.track IS NULL AND excluded.track IS NOT NULL)
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
         OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)
-    .bind(student.id, code, level, nowIso()).run();
+    .bind(student.id, code, level, nowIso(), source).run();
   if (!had) await notifyBatch(env, student, [{ kind: 'course', code, track: level }]);
   return { done: true, newly: !had };
 }
@@ -425,13 +458,13 @@ async function creditPass(env, attempt, scope) {
     // the degree oral: recorded for the degree check (worker/api.js); it completes no course
     await env.DB.prepare(
       `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
-       ON CONFLICT(student_id, textbook) DO NOTHING`).bind(student.id, scope.testSlug, t).run();
+       ON CONFLICT(student_id, textbook) DO UPDATE SET source = 'server' WHERE textbook_results.source = 'legacy'`).bind(student.id, scope.testSlug, t).run();
     return { unitDone: false, courseDone: false };
   }
   if (isTest(scope)) {
     await env.DB.prepare(
       `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
-       ON CONFLICT(student_id, textbook) DO NOTHING`).bind(student.id, scope.testSlug, t).run();
+       ON CONFLICT(student_id, textbook) DO UPDATE SET source = 'server' WHERE textbook_results.source = 'legacy'`).bind(student.id, scope.testSlug, t).run();
     const c = await completeCourseIfDone(env, student, scope.code, attempt.track);
     return { unitDone: true, courseDone: c.done, courseNew: c.newly };
   }

@@ -1,5 +1,5 @@
 import {canonicalReadingScope} from '../src/lib/reading-bank-scope.mjs';
-import { SENDABLE_EMAIL } from './email-address.js';
+import { SENDABLE_EMAIL, oneLine } from './email-address.js';
 import { loadThmStudyPlan } from './study-plans.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { canonicalCountry } from '../src/lib/countries.mjs';
@@ -35,7 +35,7 @@ import { DEGREES_WITH_ORAL, degreeOralSlug, watchStatus } from './grading/oral.j
 import { isLive, legacySyncOpen, legacyCohortMember } from './grading/mode.js';
 import { completeCourseIfDone, completeSingleIfDone, loadStudent } from './grading/attempts.js';
 import { SINGLES } from './grading/singles.js';
-import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES } from './awards.js';
+import { courseShortfall, textbookShortfall, exemptionsFor, degreeShortfall, resolveCourse, studentLevel, canonicalCode, certificateLevel, DEGREES, onlyTrack, withJts } from './awards.js';
 import catalog from './catalog.json';
 import { emailConfigured, emailLogOnly, sendEmail, verificationEmail, certificateEmail, codeEmail } from './email.js';
 import { sendWelcome } from './outreach.js';
@@ -138,7 +138,7 @@ async function loadState(env, id) {
   if (!student) return null;
   const [progress, completions, certs, textbooks, honors, unitPasses] = await Promise.all([
     env.DB.prepare('SELECT course, unit, completed_at FROM unit_progress WHERE student_id = ? ORDER BY course, unit').bind(id).all(),
-    env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
+    env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
     env.DB.prepare('SELECT verify_code, level, course, title, issued_at, revoked_at FROM certificates WHERE student_id = ? ORDER BY issued_at').bind(id).all(),
     env.DB.prepare('SELECT textbook, passed_at FROM textbook_results WHERE student_id = ? ORDER BY textbook').bind(id).all(),
     // before migration 0020 is applied there is no table: no honors, not a failed load
@@ -152,10 +152,12 @@ async function loadState(env, id) {
   // same rules that issue them, for the privacy page and the tracker.
   const done = (completions.results ?? []).map(r => ({
     code: r.code, track: r.track ?? null, name: catalog.completions[r.code]?.name ?? null, completed_at: r.completed_at,
+    ...(r.jts_at ? { jts: true } : {}),       // also passed in full on the JTS track (migration 0025)
   }));
+  const counted = withJts(completions.results ?? []);
   const thmStudyPlan = await loadThmStudyPlan(env, id);
   const degrees = {};
-  for (const level of Object.keys(DEGREES)) degrees[level] = degreeShortfall(level, done, studentLevel(student.track, student.goal), thmStudyPlan?.substitutions) === null;
+  for (const level of Object.keys(DEGREES)) degrees[level] = degreeShortfall(level, counted, studentLevel(student.track, student.goal), thmStudyPlan?.substitutions) === null;
   return {
     student,
     thmStudyPlan,
@@ -175,7 +177,7 @@ async function loadState(env, id) {
     // completion of the course it held before the test was activated
     // (worker/awards.js exemptBefore). The browser keeps them so its pages say
     // what the record says (cts-sync.js). Never a pass: passes are above.
-    exemptions: exemptionsFor(done, testContext(env, done)),
+    exemptions: exemptionsFor(counted, testContext(env, counted)),
     // The highest level each unit was passed at live, Associate and above
     // (#298): a new device, or one from before the pages stored it, would
     // otherwise take the course's level for every unit and reopen units the
@@ -195,7 +197,8 @@ function unitLevelsOf(rows) {
     const rank = UNIT_RANK[level];
     if (!course || !rank) continue;
     const key = `${course}/${m[2]}`;
-    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
+    // a JTS pass is named over a Th.M. or M.Div. one: only it counts toward JTS credit beside a held course (27 Dec 2026)
+    if (!best.has(key) || UNIT_RANK[best.get(key).track] < rank || (level === 'jts' && UNIT_RANK[best.get(key).track] === rank)) best.set(key, { course, unit: Number(m[2]), track: level === 'mdiv' ? 'thm' : level });
   }
   return [...best.values()];
 }
@@ -283,6 +286,7 @@ function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
     let track = declared === 'thm' || declared === 'mdiv' || declared === 'assoc' || (declared === 'jts' && jtsAllowed) ? declared : fallback;
     const named = certificateLevel(code);      // CTSOTSTHMCERTIFICATE was earned on the Th.M.
     if (named && RANK[named] > RANK[track]) track = named;
+    if (onlyTrack(up) && onlyTrack(up) !== track) continue;   // a course of one track is recorded on that track only
     const had = out.get(up);                   // an old and a new code for one course: keep the higher level
     if (had && (RANK[had[2]] > RANK[track] || (RANK[had[2]] === RANK[track] && had[2] !== 'jts'))) continue;
     out.set(up, [id, up, track, now()]);
@@ -294,7 +298,7 @@ function completionRows(id, raw, tracks, studentTrack, jtsAllowed = true) {
 
 async function register(request, env, ctx) {
   const b = await body(request);
-  const name = str(b.name, MAX.name, { required: true, field: 'name' });
+  const name = oneLine(str(b.name, MAX.name, { required: true, field: 'name' }));
   const track = trackName((str(b.track, MAX.track, { required: true, field: 'track' }) || '').toLowerCase());
   if (!TRACKS.has(track)) throw new HttpError(400, 'track must be one of: ' + [...TRACKS].join(', '));
   if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
@@ -337,13 +341,22 @@ async function register(request, env, ctx) {
          after the response, so registering never waits on the mail service
          or fails because of it. No address, no note. */
       if (email) {
-        const welcome = sendWelcome(env, id);
+        const welcome = welcomeWithinLimits(request, env, id, email);
         if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(welcome); else await welcome;
       }
       return json({ code: id, student: (await loadState(env, id)).student }, 201);
     }
   }
   throw new HttpError(503, 'could not allocate a student code, please try again');
+}
+
+/* Registering always works; only the note is limited (EMAIL_SENDS). Never throws. */
+async function welcomeWithinLimits(request, env, id, email) {
+  if (env.WELCOME_MODE !== 'send') return;
+  try {
+    if (await reserveEmail(request, env, 'welcome', email)) await sendWelcome(env, id);
+    else console.log('welcome note not sent: limit reached');
+  } catch (e) { console.error('welcome note error', e && e.stack || e); }
 }
 
 async function sync(request, env) {
@@ -367,7 +380,7 @@ async function sync(request, env) {
     // is not. The one exception is a VERIFIED email: only /api/email/confirm
     // changes it, so a stale device cannot swap it for an address nobody
     // confirmed.
-    const name = str(s.name, MAX.name, { field: 'name' });
+    const name = oneLine(str(s.name, MAX.name, { field: 'name' }));
     const track = trackName((str(s.track, MAX.track, { field: 'track' }) || '').toLowerCase()) || null;
     if (track && !TRACKS.has(track)) throw new HttpError(400, 'unknown track: ' + track);
     if (track === 'jts' && !jtsOpen(env)) throw new HttpError(400, 'the JTS track is not open yet');
@@ -447,7 +460,9 @@ async function sync(request, env) {
   // work). A stale device reporting a lower level changes nothing.
   // A JTS completion is a different track, not a higher level (Dr. Cook,
   // 2 Dec 2026): 'jts' is written only for a course the record does not hold,
-  // never over an existing row, and a 'jts' row is never changed.
+  // never over an existing row, and a 'jts' row is never changed. JTS credit beside
+  // a Certificate or Associate row (jts_at, 27 Dec 2026) comes only from exams
+  // graded here (worker/grading/attempts.js), never from a browser's report.
   // An old device's track is not the student's (#298): only a chosen change counts.
   const trackNow = (s && typeof s === 'object' && s.trackChange === true && String(s.track || '').toLowerCase()) || exists.track;
   let completions = imports && !legacy ? completionRows(id, b.doneCodes, b.completionTracks, trackNow, jtsOpen(env)) : [];
@@ -464,7 +479,7 @@ async function sync(request, env) {
   {
     const passed = new Set(textbookRowsNow.map(([, slug]) => slug));
     for (const r of (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? []) passed.add(r.textbook);
-    const recorded = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
+    const recorded = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(id).all()).results);
     const ctx = testContext(env, recorded);
     completions = completions.filter(([, code, track]) => !textbookShortfall(code, track, [...passed], ctx));
   }
@@ -484,7 +499,7 @@ async function sync(request, env) {
          WHEN course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv') THEN excluded.track
          WHEN course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv') THEN excluded.track
          ELSE course_completions.track END
-       WHERE excluded.track IS NOT 'jts' AND (
+       WHERE excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
              (course_completions.track IS NULL AND excluded.track IS NOT NULL)
           OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
           OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`).bind(...row));
@@ -538,6 +553,76 @@ async function hydrate(env, rawCode) {
   return state ? json(state) : fail(404, 'no record for that student code');
 }
 
+/* Whether the record supports a certificate for this course, and at what level
+ * it was earned: { course, awardLevel }, { why } when it does not, or
+ * { unknown }. The one rule for every course certificate -- a student's own
+ * claim (issueCertificate) and a study group's (worker/coord.js). */
+export async function courseAward(env, student, name) {
+  const c = resolveCourse(name);
+  if (!c) return { unknown: true };
+  const id = student.id;
+  const own = studentLevel(student.track, student.goal);
+  let awardLevel = own;
+  // One stored name per course, so "ots" and "CTSOTS" are the same award.
+  const course = c.slug || c.code;
+  const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
+  const readDone = async () => withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(id).all()).results);
+  const held = (list) => list.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
+  let done = await readDone(), completion = held(done);
+  /* Units graded on paper but no completion: recording the course was cut short
+     (worker/offline-papers.js). Record it now, at the level the work was done at,
+     never at the student's present track: paper exams are Certificate work
+     (Dr. Cook, 26 Dec 2026). The same for any JTS student: a certificate names
+     JTS only when the record holds the course for JTS (27 Dec 2026). */
+  if (!completion && c.units && (own === 'jts' || await env.DB.prepare(
+    "SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND source = 'offline' LIMIT 1").bind(id, c.slug).first())) {
+    const r = await completeCourseIfDone(env, student, c.slug, own);
+    if (!r.done) await completeCourseIfDone(env, student, c.slug, 'cert');
+    done = await readDone(); completion = held(done);
+  }
+  if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
+  if (completion?.jts_at && own === 'jts') awardLevel = 'jts';     // earned at both levels: a JTS student's names JTS
+  if (c.units) {
+    const rows = await env.DB.prepare(
+      'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
+    const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
+    if (why) return { why };
+    if (!completion && own === 'jts') return { why: 'course completion not recorded: ' + c.code };
+  } else {
+    // A single-page course keeps no units; its completion code is the record.
+    if (!completion) return { why: 'course completion not recorded: ' + c.code };
+    const why = textbookShortfall(c.code, awardLevel, tb, testContext(env, done));
+    if (why) return { why };
+  }
+  return { course, awardLevel, completedAt: completion?.completed_at || null };
+}
+
+/* Put an award on the register: { verifyCode, reissued, notice }. The caller has
+ * already checked that the record supports it.
+ * Re-issuing the same award returns the same code rather than a second one,
+ * so a student who prints their certificate twice does not end up with two
+ * verification codes for one achievement. */
+export async function registerAward(env, student, { level, course, title }) {
+  const existing = await env.DB.prepare(
+    `SELECT verify_code FROM certificates
+     WHERE student_id = ? AND level = ? AND COALESCE(course, '') = COALESCE(?, '') AND revoked_at IS NULL`)
+    .bind(student.id, level, course).first();
+  if (existing) return { verifyCode: existing.verify_code, reissued: true };
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const vc = verifyCode();
+    const res = await env.DB.prepare(
+      `INSERT INTO certificates (verify_code, student_id, student_name, level, course, title, issued_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(verify_code) DO NOTHING`)
+      .bind(vc, student.id, student.name, level, course, title, now()).run();
+    if (!res.meta?.changes) continue;
+    // The seminary hears of every award it issues, once (worker/notify.js).
+    const notice = await notify(env, student, { kind: 'certificate', code: vc, level, course, title });
+    return { verifyCode: vc, reissued: false, notice };
+  }
+  throw new HttpError(503, 'could not allocate a verification code, please try again');
+}
+
+const NO_EMAIL_LEVELS = new Set(['course', 'certificate']);
 async function issueCertificate(request, env) {
   const b = await body(request);
   const id = await resolveCode(env, b.code);
@@ -547,10 +632,15 @@ async function issueCertificate(request, env) {
   if (!student) return fail(404, 'no record for that student code');
   // Students start with only a code; a certificate needs a confirmed email,
   // so the seminary can reach the person it certified and send them a copy.
-  if (!student.email_verified_at)
-    return json({ error: 'a verified email is required for a certificate', needs: 'email' }, 403);
-
+  // A student for whom an email is unsafe, or who has none, may register a
+  // course certificate or the Certificate of Ministry without one (Wayne Cook,
+  // 25 Dec 2026), but only by asking for it: the page first says that anyone
+  // with the code can look up their name. Degrees still need the address.
   const level = (str(b.level, 24, { required: true, field: 'level' }) || '').toLowerCase();
+  const withoutEmail = !student.email_verified_at && b.withoutEmail === true && NO_EMAIL_LEVELS.has(level);
+  if (!student.email_verified_at && !withoutEmail)
+    return json({ error: 'a verified email is required for a certificate', needs: 'email', withoutEmail: NO_EMAIL_LEVELS.has(level) }, 403);
+
   if (!LEVELS.has(level)) throw new HttpError(400, 'level must be one of: ' + [...LEVELS].join(', '));
   let course = str(b.course, MAX.course, { required: level === 'course', field: 'course' });
   // The page may still send a title (older pages do); it is checked for size
@@ -580,30 +670,15 @@ async function issueCertificate(request, env) {
   const own = studentLevel(student.track, student.goal);
   let awardLevel = own;
   if (level === 'course') {
-    const c = resolveCourse(course);
-    if (!c) throw new HttpError(400, 'unknown course: ' + course);
-    // One stored name per course, so "ots" and "CTSOTS" are the same award.
-    course = c.slug || c.code;
-    const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
-    const done = (await env.DB.prepare('SELECT code, track, completed_at FROM course_completions WHERE student_id = ?').bind(id).all()).results ?? [];
-    const completion = done.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
-    if (completion) awardLevel = studentLevel(completion.track || own, completion.track ? null : student.goal);
-    if (c.units) {
-      const rows = await env.DB.prepare(
-        'SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(id, c.slug).all();
-      const why = courseShortfall(c.slug, (rows.results ?? []).map((r) => r.unit), awardLevel, tb, testContext(env, done));
-      if (why) return fail(409, why);
-    } else {
-      // A single-page course keeps no units; its completion code is the record.
-      if (!completion) return fail(409, 'course completion not recorded: ' + c.code);
-      const why = textbookShortfall(c.code, awardLevel, tb, testContext(env, done));
-      if (why) return fail(409, why);
-    }
+    const r = await courseAward(env, student, course);
+    if (r.unknown) throw new HttpError(400, 'unknown course: ' + course);
+    if (r.why) return fail(409, r.why);
+    ({ course, awardLevel } = r);
   } else {
     const rows = await env.DB.prepare(
-      'SELECT code, track FROM course_completions WHERE student_id = ?').bind(id).all();
+      'SELECT code, track, jts_at FROM course_completions WHERE student_id = ?').bind(id).all();
     const plan = level === 'thm' ? await loadThmStudyPlan(env, id) : null;
-    const why = degreeShortfall(level, rows.results ?? [], own, plan?.substitutions);
+    const why = degreeShortfall(level, withJts(rows.results), own, plan?.substitutions);
     if (why) return fail(409, why);
     // The degree oral (Dr. Cook, 5 Dec 2026: before anyone graduates). It applies when the degree is
     // awarded, whenever the courses were finished; a watched student's diploma also waits for staff
@@ -621,40 +696,23 @@ async function issueCertificate(request, env) {
   const title = officialTitle(level, course, awardLevel);
   if (!title) throw new HttpError(400, 'cannot name this award');
 
-  // Re-issuing the same award returns the same code rather than a second one,
-  // so a student who prints their certificate twice does not end up with two
-  // verification codes for one achievement.
-  const existing = await env.DB.prepare(
-    `SELECT verify_code FROM certificates
-     WHERE student_id = ? AND level = ? AND COALESCE(course, '') = COALESCE(?, '') AND revoked_at IS NULL`)
-    .bind(id, level, course).first();
-  if (existing) return json({ verifyCode: existing.verify_code, reissued: true });
-
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const vc = verifyCode();
-    const res = await env.DB.prepare(
-      `INSERT INTO certificates (verify_code, student_id, student_name, level, course, title, issued_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(verify_code) DO NOTHING`)
-      .bind(vc, id, student.name, level, course, title, now()).run();
-    if (res.meta?.changes) {
-      // The seminary hears of every award it issues, once (worker/notify.js).
-      const n = await notify(env, student, { kind: 'certificate', code: vc, level, course, title });
-      // And the student gets their own copy: the award, the code, where to
-      // print it. Their address is verified (checked above). A failed send
-      // does not undo the award -- the certificate exists and the page shows
-      // the code either way -- so the answer says only whether it went.
-      let emailed = false;
-      try {
-        await sendEmail(env, { to: student.email, ...certificateEmail({
-          name: student.name, award: awardTitle({ level, course, title }, lang(b.lang) || student.lang), code: vc, page,
-          origin: new URL(request.url).origin, lang: lang(b.lang) || student.lang }) });
-        emailed = true;
-      } catch (e) { console.error('certificate email failed', e && e.message); }
-      return json({ verifyCode: vc, reissued: false, emailed,
-        ...(emailLogOnly(env) && n ? { notification: n } : {}) }, 201);
-    }
-  }
-  throw new HttpError(503, 'could not allocate a verification code, please try again');
+  const { verifyCode: vc, reissued, notice: n } = await registerAward(env, student, { level, course, title });
+  if (reissued) return json({ verifyCode: vc, reissued: true });
+  // And the student gets their own copy: the award, the code, where to
+  // print it. Their address is verified (checked above). A failed send
+  // does not undo the award -- the certificate exists and the page shows
+  // the code either way -- so the answer says only whether it went.
+  // With no confirmed address, nothing is sent: an unconfirmed one may be
+  // somebody else's, or one the student does not want used.
+  let emailed = false;
+  if (!withoutEmail) try {
+    await sendEmail(env, { to: student.email, ...certificateEmail({
+      name: student.name, award: awardTitle({ level, course, title }, lang(b.lang) || student.lang), code: vc, page,
+      origin: new URL(request.url).origin, lang: lang(b.lang) || student.lang }) });
+    emailed = true;
+  } catch (e) { console.error('certificate email failed', e && e.message); }
+  return json({ verifyCode: vc, reissued: false, emailed,
+    ...(emailLogOnly(env) && n ? { notification: n } : {}) }, 201);
 }
 
 /* ---- email verification (needed to claim a certificate) ------------------
@@ -694,6 +752,37 @@ async function hashed(text) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(d).slice(0, 16)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
+/* Notes sent because of something typed into a page: the welcome after
+ * registering, and the confirmation code. Emails are limited, never
+ * registrations: a classroom on one connection signs up and studies as before.
+ * Counted per address and day (UTC) and per connection and hour, hashed, apart
+ * for each kind. Five confirmations a day is what one student could always
+ * ask for (CHALLENGE.perDay). */
+export const EMAIL_SENDS = {
+  welcome: { perAddressPerDay: 3, perConnectionPerHour: 40 },
+  confirm: { perAddressPerDay: 5, perConnectionPerHour: 40 },
+};
+/* Takes one send, counted and checked in a single statement so requests at the
+   same moment cannot pass together. Null when a limit is reached; otherwise a
+   function that gives the send back, for an email that could not go out. */
+async function reserveEmail(request, env, kind, email) {
+  const limit = EMAIL_SENDS[kind], t = unix();
+  // the test suite registers a whole seminary from one address
+  const perConnection = Number(env.TEST_EMAILS_PER_CONNECTION) || limit.perConnectionPerHour;
+  const byAddress = await hashed(`${kind}-email\u0000${email.toLowerCase().trim()}`);
+  const byConnection = await bucketOf(request, `${kind}-email`);
+  await env.DB.prepare('DELETE FROM code_email_requests WHERE at < ?').bind(t - 86400).run();
+  const taken = await env.DB.prepare(
+    `INSERT INTO code_email_requests (bucket, at)
+     SELECT b.bucket, ?1 FROM (SELECT ?2 AS bucket UNION ALL SELECT ?3) b
+     WHERE (SELECT COUNT(*) FROM code_email_requests WHERE bucket = ?2 AND at >= ?4) < ?5
+       AND (SELECT COUNT(*) FROM code_email_requests WHERE bucket = ?3 AND at >= ?6) < ?7`)
+    .bind(t, byAddress, byConnection, t - (t % 86400), limit.perAddressPerDay, t - 3600, perConnection).run();
+  if (!taken.meta?.changes) return null;
+  return () => env.DB.batch([byAddress, byConnection].map((bucket) => env.DB.prepare(
+    'DELETE FROM code_email_requests WHERE rowid = (SELECT rowid FROM code_email_requests WHERE bucket = ? AND at = ? LIMIT 1)').bind(bucket, t)));
+}
+
 async function emailMyCode(request, env) {
   const b = await body(request);
   const email = (str(b.email, MAX.email, { required: true, field: 'email' }) || '').toLowerCase();
@@ -740,6 +829,8 @@ async function emailStart(request, env) {
     if (prev.sends_day === today && prev.sends_today >= CHALLENGE.perDay)
       return json({ error: 'too many codes today. Try again tomorrow.' }, 429);
   }
+  const release = await reserveEmail(request, env, 'confirm', email);
+  if (!release) return json({ error: 'too many codes for now. Try again later.' }, 429);
   const sendsToday = prev && prev.sends_day === today ? prev.sends_today + 1 : 1;
 
   const code = sixDigits();
@@ -769,6 +860,7 @@ async function emailStart(request, env) {
   } catch (e) {
     await env.DB.prepare('DELETE FROM email_challenges WHERE student_id = ? AND code_hash = ?')
       .bind(id, await hashCode(id, code)).run();
+    await release();
     throw new HttpError(e.status || 502, e.message || 'the email could not be sent');
   }
 }
@@ -839,6 +931,9 @@ async function deleteStudent(env, rawCode) {
   // The foreign keys cascade, but D1 does not enable them by default, so the
   // dependent rows are removed explicitly rather than on trust.
   const gone = [id, ...merged];
+  // the staff re-grade's log (migration 0023) knows a student only through the attempt, so it goes before the attempts do
+  try { await env.DB.batch(gone.map((g) => env.DB.prepare('DELETE FROM regrade_log WHERE attempt_id IN (SELECT id FROM attempts WHERE student_id = ?)').bind(g))); }
+  catch (e) { console.error('re-grade log not deleted', e?.message || e); }
   await env.DB.batch([
     ...merged.map((m) => env.DB.prepare('DELETE FROM students WHERE id = ?').bind(m)),
     ...gone.flatMap((g) => [
@@ -1087,6 +1182,9 @@ async function guarded(request, env, kind, run) {
   return res;
 }
 
+/* The student code a page sends in a header, or null when it sends none. */
+const headerCode = (request) => request.headers.get('x-cts-code') || null;
+
 export async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -1116,16 +1214,20 @@ export async function handle(request, env, ctx) {
       return await guarded(request, env, 'student', () => sync(request, env));
 
     let m;
-    if ((m = /^\/api\/student\/([^/]+)$/.exec(path))) {
+    /* The code comes in the x-cts-code header. The older form, with the code
+       in the address, still answers: a page opened before an update uses it. */
+    if ((m = /^\/api\/student(?:\/([^/]+))?$/.exec(path))) {
+      const code = headerCode(request) ?? (m[1] === undefined ? null : decodeURIComponent(m[1]));
       if (method === 'GET')
-        return await guarded(request, env, 'student', () => hydrate(env, decodeURIComponent(m[1])));
+        return await guarded(request, env, 'student', () => hydrate(env, code));
       /* Throttled too, and for a sharper reason than the others: a guessed
          code here does not read somebody's record, it destroys it. */
       if (method === 'DELETE')
-        return await guarded(request, env, 'student', () => deleteStudent(env, decodeURIComponent(m[1])));
+        return await guarded(request, env, 'student', () => deleteStudent(env, code));
       return fail(405, 'method not allowed');
     }
-    if (path === '/api/certificate' && method === 'POST') return await issueCertificate(request, env);
+    if (path === '/api/certificate' && method === 'POST')
+      return await guarded(request, env, 'student', () => issueCertificate(request, env));
     if (path === '/api/code/email' && method === 'POST') return await emailMyCode(request, env);
     if (path === '/api/email/start' && method === 'POST')
       return await guarded(request, env, 'student', () => emailStart(request, env));
@@ -1162,13 +1264,13 @@ export async function handle(request, env, ctx) {
     // AI grading: attempts, multiple choice, written answers, appeals, the shadow trial.
     if (path === '/api/attempt' || path.startsWith('/api/attempt/') || path === '/api/mc' || path === '/api/grade'
         || path === '/api/appeal' || path === '/api/shadow' || path.startsWith('/api/oral/')) {
-      const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
+      const res = await gradingRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded, headerCode });
       if (res) return res;
       return fail(405, 'method not allowed');
     }
     // Ministry papers: submit, and the result (worker/assignments.js).
     if (path === '/api/assignment') {
-      const res = await assignmentRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded });
+      const res = await assignmentRoute(path, method, request, env, ctx, { json, fail, HttpError, body, str, resolveCode, guarded, headerCode });
       if (res) return res;
       return fail(405, 'method not allowed');
     }

@@ -1,0 +1,72 @@
+---
+/* The page every unknown address gets (worker/index.js serves /404.html with
+ * status 404). English only for now; the other languages and the language
+ * choice come in part 2. Masthead and footer markup is copied from
+ * src/layouts/Room.astro (which is not changed). No nav bar and no cts-lang.js:
+ * both would save or redirect a language. tools/language-pages.mjs and
+ * tools/inject-lang.mjs skip this file.
+ */
+import { version } from '../lib/version';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Chapala Theological Seminary</title>
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content="This address is not a page at Chapala Theological Seminary." />
+    <link rel="canonical" href="https://chapalaseminary.org/404.html" />
+    <link rel="stylesheet" href={version('/assets/css/cts.css')} />
+    <style>
+      body.nf-page { --accent: #6d2233; }
+      main.nf { max-width: 46rem; }
+      .nf-lead { font-size: 1.14rem; line-height: 1.65; max-width: 60ch; }
+      .nf-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s4) 0 0; }
+      .nf-actions .btn { min-height: 48px; padding: 11px 20px; font-size: 1rem; line-height: 1.25; text-align: center; }
+      .nf-help { font-size: 1rem; margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid var(--rule); }
+      .nf-help a { font-weight: 600; overflow-wrap: anywhere; }
+      @media (max-width: 560px) {
+        .nf-actions .btn { flex: 1 1 100%; }
+      }
+    </style>
+  </head>
+  <body class="nf-page">
+    <a class="btn skip" href="#content" style="position:absolute;left:-9999px">
+      <span data-nf-lang="en">Skip to the content</span>
+    </a>
+
+    <header class="cts-masthead">
+      <div class="wrap">
+        <div class="eyebrow"><span data-nf-lang="en">Chapala Theological Seminary</span></div>
+        <h1><span data-nf-lang="en">This page is not here</span></h1>
+      </div>
+    </header>
+
+    <main class="wrap nf" id="content">
+      <div class="nf-top">
+        <section class="card nf-lang" lang="en" data-role="first">
+          <p class="nf-lead">The address may come from an old course link or a printed handout, or it may have a small typing mistake. Your lessons are still here, and nothing in your student record has changed.</p>
+          <div class="nf-actions">
+            <a class="btn solid" href="/index.html#catalog">Course catalog</a>
+            <a class="btn" href="/index.html">Home page</a>
+          </div>
+          <p class="nf-help">Still can’t find your course? Write to <a href="mailto:info@chapalaseminary.org">info@chapalaseminary.org</a> and include the address you tried.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="cts-foot">
+      <div class="wrap">
+        <span><span data-nf-lang="en">Free theological training in six languages.</span></span>
+        <span>
+          <a href="/index.html#catalog"><span data-nf-lang="en">All courses</span></a>
+          &nbsp;·&nbsp;
+          <a href="/CTSPrivacy.html"><span data-nf-lang="en">Your information</span></a>
+          &nbsp;·&nbsp;
+          <a href="/CTSSupport.html"><span data-nf-lang="en">Support our ministry</span></a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

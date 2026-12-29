@@ -5,7 +5,7 @@
  * until the paper pledge is ticked. The seminary's server scores it with the AI
  * against the rubric (worker/assignments.js):
  *   POST /api/assignment { code, slug, format, topic, lang, body, notes }
- *   GET  /api/assignment?code=&slug=
+ *   GET  /api/assignment?slug=   (the student code in the x-cts-code header)
  * Both go through cts-grading.js (the student code, registration, errors).
  *
  * Kept in this browser (new keys): cts_paper_<slug>_draft { format, topic, body,
@@ -171,7 +171,7 @@
     polling = null;
     if (!G) return;
     G.ensureCode().then(function (code) {
-      return G.call("GET", "/assignment?code=" + encodeURIComponent(code) + "&slug=" + encodeURIComponent(P.slug));
+      return G.call("GET", "/assignment?slug=" + encodeURIComponent(P.slug), undefined, code);
     }, function () { return { ok: false, unregistered: true }; }).then(function (r) {
       if (r.unregistered) { statusEl.innerHTML = G.registerHtml(t, true); return; }
       if (!r.ok || !r.data) return;

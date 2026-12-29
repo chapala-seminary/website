@@ -16,7 +16,7 @@ A reproduced timing defect affects the first three pages: they inspect local pro
 
 1. Sign in at `https://chapalaseminary.org/staff/students` and confirm the intended student. The roster gives a summary; it does not offer full unit editing or certificate reissue controls.
 2. In the separate browser window, open `https://chapalaseminary.org/cts-backup.html` and restore the supplied student code. Use an empty staff window so another student's progress cannot be merged into this record. The student's own study browser can restore safely because restoration adds progress rather than deleting it.
-3. Inspect the student record returned by `GET /api/student/<code>` in the browser's Network panel. Treat the full request URL as private. Check `student.email_verified_at`, `student.track`, `progress`, `completions`, `textbooks`, and `certificates`.
+3. Inspect the student record returned by `GET /api/student` in the browser's Network panel. Its `x-cts-code` header is the student code: treat it as private. Check `student.email_verified_at`, `student.track`, `progress`, `completions`, `textbooks`, and `certificates`.
 4. Compare the **exact unit numbers**, not just the count or last-unit notice, with `GET /api/catalog` → `courses[slug].units`. Counseling Situations includes unit **0**. For courses that keep no units, check the canonical completion code. Confirm the course's recorded completion level separately from the student's current program.
 5. Check `certificates` for an unrevoked entry with `level: "course"` and the correct course. Its `verify_code`, `title` and `issued_at` are the issued record. An absent email notice alone does not prove an absent award.
 
@@ -41,7 +41,7 @@ If the page itself prevents issuance, a technical administrator can use the same
 const code = prompt('Student code (private)');
 const course = 'hermeneutics'; // change to the exact inspected catalog slug
 const catalog = await (await fetch('/api/catalog')).json();
-const record = await (await fetch('/api/student/' + encodeURIComponent(code))).json();
+const record = await (await fetch('/api/student', { headers: { 'x-cts-code': code.trim() } })).json();
 const c = catalog.courses[course];
 const missing = c.units.filter(u => !record.progress.some(p => p.course === course && p.unit === u));
 if (missing.length) throw new Error('Missing units: ' + missing.join(', '));

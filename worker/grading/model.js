@@ -262,7 +262,10 @@ function lcsMatched(hay, q, eq = (a, b) => a === b) {
   return hit;
 }
 /** The best in-order share of the quote's words inside any stretch of `hay` no longer than the
- *  rule-4 span, with that stretch: { share, hit, first, last }. */
+ *  rule-4 span, with that stretch: { share, hit, first, last }. Between stretches that hold as many of
+ *  the quote's words, the shortest: a first word the student also used earlier ("the", "God") must not
+ *  stretch it back over an earlier clause, whose "not" would then refuse a true quote. A "not" inside
+ *  the words quoted is still inside the shortest stretch, and still refuses it. */
 function bestStretch(hay, q) {
   const span = Math.ceil(q.length * QUOTE_SPAN) + 3;
   let best = { share: 0, hit: null, first: -1, last: -1 };
@@ -271,8 +274,9 @@ function bestStretch(hay, q) {
     const win = hay.slice(i, i + span);
     const hit = lcsMatched(win, q, sameWord);
     const share = hit.filter(Boolean).length / q.length;
-    if (share > best.share) best = { share, hit, first: i + hit.first, last: i + hit.last };
-    if (share === 1) break;
+    if (share > best.share || (share > 0 && share === best.share && hit.last - hit.first < best.last - best.first))
+      best = { share, hit, first: i + hit.first, last: i + hit.last };
+    if (share === 1 && best.last - best.first < q.length) break;   // nothing shorter can hold every word
   }
   return best;
 }

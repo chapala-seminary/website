@@ -33,6 +33,8 @@
  * pretending a message went out.
  */
 
+import { mailName, withoutAddresses } from './email-address.js';
+
 const hasCloudflare = (env) => !!(env && env.EMAIL && typeof env.EMAIL.send === 'function');
 
 export function emailConfigured(env) {
@@ -87,10 +89,25 @@ async function viaResend(env, msg) {
   if (!res.ok) {
     // Resend's error body names the problem (unverified domain, bad key,
     // quota). Log it; the student is told only that sending failed.
-    console.error('resend error', res.status, (await res.text()).slice(0, 500));
-    const e = new Error('the email could not be sent'); e.status = 502; throw e;
+    console.error('resend error', res.status, withoutAddresses(await res.text()).slice(0, 500));
+    throw notSent(`resend ${res.status}`);
   }
   return { ...(await res.json()), via: 'resend' };
+}
+
+/* The error a caller gets. Its message is safe to show a student; `reason` is
+ * for the seminary's own records: which service refused, and its code. Never
+ * the service's free text, which can repeat an address. */
+function notSent(reason) {
+  const e = new Error('the email could not be sent');
+  e.status = 502; e.reason = reason;
+  return e;
+}
+
+/** What to keep in the record of a failed send: "the email could not be sent (cloudflare E_...)". */
+export function failureText(e) {
+  const message = String((e && e.message) || e);
+  return (e && e.reason ? `${message} (${e.reason})` : message).slice(0, 300);
 }
 
 /** { to, subject, text, html? } -> { id, via } | { logged: true }; throws on failure. */
@@ -107,9 +124,9 @@ export async function sendEmail(env, msg) {
       return await viaCloudflare(env, msg);
     } catch (err) {
       const code = err && err.code;
-      console.error('cloudflare email error', code || '', String((err && err.message) || err).slice(0, 300));
+      console.error('cloudflare email error', code || '', withoutAddresses((err && err.message) || err).slice(0, 300));
       if (!(env.RESEND_API_KEY && FALL_BACK_ON.has(code))) {
-        const e = new Error('the email could not be sent'); e.status = 502; throw e;
+        throw notSent(`cloudflare ${/^[A-Z0-9_]{1,60}$/.test(code) ? code : 'no code'}`);
       }
     }
   }
@@ -149,7 +166,7 @@ export function verificationEmail(code, link, language) {
 export function codeEmail({ students, origin, lang }) {
   lang = emailLanguage(lang);
   const page = languageLink(origin || 'https://chapalaseminary.org', 'cts-backup.html', lang);
-  const list = students.map(s => `  ${s.name}: ${s.id}`).join('\n');
+  const list = students.map(s => { const n = mailName(s.name); return `  ${n ? n + ': ' : ''}${s.id}`; }).join('\n');
   return {
     ht: { subject: 'Kòd etidyan ou', text: `Ou te mande kòd etidyan ou (oswa kòd etidyan ou yo) nan Seminè Teyolojik Chapala:\n\n${list}\n\nPou retabli pwogrè ou, louvri ${page} epi antre kòd ou anba "Retabli apati yon kòd". Kenbe l sekrè, tankou yon modpas.\n\nSi se pa ou ki te mande sa, pa okipe mesaj sa a.` },
     pt: { subject: 'Seu código de estudante', text: `Você solicitou seu(s) código(s) de estudante do Seminário Teológico de Chapala:\n\n${list}\n\nPara restaurar seu progresso, abra ${page} e digite seu código em "Restaurar a partir de um código". Mantenha-o em segredo, como uma senha.\n\nSe você não fez esta solicitação, ignore esta mensagem.` },

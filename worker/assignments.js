@@ -6,7 +6,7 @@
  *        -> 201 { assignment }   graded at once when the model answers in time,
  *                                else status "pending" (the 15-minute cron and
  *                                the next GET try again)
- *   GET  /api/assignment?code=&slug=
+ *   GET  /api/assignment?slug=  (the code in the x-cts-code header, or &code= from an older page)
  *        -> { slug, pass, latest: assignment | null, history: [{ version, status, total, submittedAt }] }
  *
  * assignment = { id, slug, version, format, topic, lang, status, wordCount,
@@ -38,6 +38,8 @@
  *   - the student is emailed the result only if their email is confirmed.
  */
 import catalog from './catalog.json';
+import { onlyTrack } from './awards.js';
+import { jtsOpen } from './jts-gate.js';
 import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
 import { wordCount } from './grading/text.js';
 import { paperInstruction } from './grading/rules.js';
@@ -96,6 +98,9 @@ async function submit(request, env, h) {
   if (!student) return h.fail(404, 'no record for that student code');
   const def = paperDef(b.slug);
   if (!def) throw new h.HttpError(400, 'unknown paper');
+  const only = onlyTrack(def.code);   // a course of one track: its paper too
+  if (only && (trackOf(student) !== only || !jtsOpen(env)))
+    return h.json({ error: 'this course is for students on the JTS Transfer Associate track' }, 403);
   const refused = checkSubmission(def, b);
   if (refused) { const { status: st, ...rest } = refused; return h.json(rest, st); }
   const lang = SITE_LANGUAGES.includes(b.lang) ? b.lang : SITE_LANGUAGES.includes(student.lang) ? student.lang : 'en';
@@ -124,7 +129,7 @@ async function submit(request, env, h) {
 
 async function status(request, env, h) {
   const url = new URL(request.url);
-  const student = await studentFor(env, h, url.searchParams.get('code'));
+  const student = await studentFor(env, h, h.headerCode(request) ?? url.searchParams.get('code'));
   if (!student) return h.fail(404, 'no record for that student code');
   const slug = url.searchParams.get('slug');
   const def = paperDef(slug);
@@ -197,7 +202,7 @@ export async function gradeRow(env, row, { deadline } = {}) {
 async function creditPaper(env, student, def, slug) {
   await env.DB.prepare(
     `INSERT INTO textbook_results (student_id, textbook, passed_at, source) VALUES (?, ?, ?, 'server')
-     ON CONFLICT(student_id, textbook) DO NOTHING`).bind(student.id, slug, nowIso()).run();
+     ON CONFLICT(student_id, textbook) DO UPDATE SET source = 'server' WHERE textbook_results.source = 'legacy'`).bind(student.id, slug, nowIso()).run();
   try { await completeCourseIfDone(env, student, def.code, trackOf(student)); }
   catch (e) { console.error('paper course check failed', e && e.message); }
 }

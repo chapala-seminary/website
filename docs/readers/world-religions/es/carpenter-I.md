@@ -12,8 +12,8 @@ Desenrolle usted un papiro de una tumba egipcia de la Dinastía XVIII, anterior 
 
 Las escenas y las personas difieren; pero la concepción fundamental del juicio es la misma, y se lleva a cabo por el mismo método. ¿Es esto una coincidencia accidental de metáforas? {9} La figura de la balanza sugería naturalmente la estimación del valor, y el salmista clamó con amargura de corazón:
 
-> Por cierto, vanidad son los hijos de los hombres, mentira los hijos de varón;
-> pesándolos a todos igualmente en la balanza, serán menos que nada.
+> Por cierto, vanidad son los hijos de los hombres, mentira los hombres de renombre;
+> pesándolos a todos juntos en la balanza, pesarán menos que la vanidad.
 
 La misteriosa mano escribió en la pared del palacio de Belsasar la extraña palabra Tekel, que contenía la terrible sentencia: «Pesado has sido en balanza, y fuiste hallado falto». Para la imaginación india primitiva, antes de los días de Buda (500 a. C.), la prueba de la balanza formaba parte de la visión del mundo del más allá. En la antigua enseñanza persa, Rashnu, el ángel de la justicia, ante el resplandeciente «Amigo», el mediador Mitra, presidía el pesaje de los espíritus en el puente del destino, por el cual pasarían al cielo o al infierno.
 

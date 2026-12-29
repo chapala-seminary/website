@@ -21,7 +21,7 @@ passes a unit  →  localStorage           (instant, offline, unchanged)
 
 opens the site on a new phone
                →  enters their student code
-               →  GET /api/student/<code>  →  localStorage is rehydrated
+               →  GET /api/student  →  localStorage is rehydrated
 ```
 
 If the API is down, slow, or absent, the site behaves exactly as it does today.
@@ -64,9 +64,9 @@ losing a passed unit is not.
 | `POST` | `/api/register` | issues a student code — **409 `{existing:true}` when a live record has the same email and name** (no record made; `separate:true` registers anyway) |
 | `POST` | `/api/code/email` | emails the code of every live record with that address, to that address; the same answer whether or not there is one (three a day per address, twenty an hour per sender) |
 | `POST` | `/api/sync` | merges a device's state, returns the merged result |
-| `GET` | `/api/student/<code>` | rehydrates a device |
-| `DELETE` | `/api/student/<code>` | deletes the student and everything attached |
-| `POST` | `/api/email/start` | emails a six-digit code to the address given (one a minute, five a day) |
+| `GET` | `/api/student` | rehydrates a device; the code goes in the `x-cts-code` header (`/api/student/<code>` still answers older pages) |
+| `DELETE` | `/api/student` | deletes the student and everything attached |
+| `POST` | `/api/email/start` | emails a six-digit code to the address given (one a minute, five a day; forty an hour per connection) |
 | `POST` | `/api/email/confirm` | stores the address as verified once the code matches (five guesses per code) |
 | `POST` | `/api/email/link` | confirms the same challenge with its one-use link token; no student code or sign-in; never confirms on GET |
 | `POST` | `/api/certificate` | records an award, returns a verification code — **403 `{needs:'email'}` until the student's email is verified** |
@@ -150,11 +150,11 @@ Seminary", because that is how those pages' titles parse).
    first time next month will show twenty completions dated next month. Dates
    are true for anything completed after a student's first sync.
 2. Nothing arrives until a student opens the site with the new records live.
-   Ken's twenty-two master's courses and Ignacio's twenty-five will appear the
-   first time each of them opens any unit page in the browser that holds their
-   progress — the sync client registers them and pushes everything up without
-   asking. A student whose progress is on a phone they no longer have is not
-   recoverable from here; the inbox is the only record of them.
+   A student's earlier courses appear the first time that student opens any
+   unit page in the browser that holds that progress — the sync client
+   registers them and pushes everything up without asking. A student whose
+   progress is on a phone they no longer have is not recoverable from here;
+   the inbox is the only record of them.
 
 **Since 28 Sept** the tracker has its own pages: `/staff/students`, the same
 as CSV and JSON, behind Cloudflare Access, plus a daily note to students who
@@ -233,6 +233,12 @@ email it was for) and sends nothing while it holds -- no retry each poll --
 until the student restores a code or registers separately. Pages without
 the choice show one line pointing to Save & Restore, which also has
 **Lost your code?** for anyone. `test/dup-register.test.mjs` drives it.
+
+Registration itself is never limited: a classroom on one connection can sign
+up together. The welcome note is (`EMAIL_SENDS` in `worker/api.js`): three a
+day to one address and forty an hour from one connection. Past that the
+student is registered as usual and only the note is not sent.
+`test/email-limits.test.mjs` covers it.
 
 ## The client is dormant until the API exists
 
@@ -331,8 +337,8 @@ nothing.
    retried on the student's next sync (up to five attempts). A notice never
    fails the request that records the event. The notice says what is true:
    the student's browser reported the course complete; grading is still in
-   the browser. The Google Apps Script post in `cts-record.js` still keeps
-   the old sheet updated and can be retired once the tracker reads D1.
+   the browser. The old completion sheet is no longer the record: the tracker
+   reads D1.
 
    Before deploying: `npx wrangler d1 migrations apply chapala-students-beta
    --env beta --remote` and `npx wrangler d1 migrations apply chapala-students

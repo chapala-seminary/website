@@ -20,7 +20,7 @@ try {
     const path = new URL(route.request().url()).pathname;
     if(path==='/api/health')return route.fulfill({json:{ok:true}});
     if(path==='/api/sync'){await pending;return route.fulfill({json:state(initiallyComplete)});}
-    if(path.startsWith('/api/student/'))return route.fulfill({json:state(true)});
+    if(path==='/api/student')return route.fulfill({json:state(true)});
     if(path==='/api/certificate')return route.fulfill({json:{verifyCode:'TESTVERIFY',reissued:true}});
     return route.fulfill({status:503,json:{error:'offline test'}});
    });
@@ -99,7 +99,7 @@ try {
    await page.route('**/api/**',route=>{
      const api=new URL(route.request().url()).pathname;
      if(api==='/api/health')return route.fulfill({json:{ok:true}});
-     if(api==='/api/sync'||api.startsWith('/api/student/'))
+     if(api==='/api/sync'||api==='/api/student')
        return route.fulfill({json:state});
      return route.fulfill({status:503,json:{error:'test offline'}});
    });

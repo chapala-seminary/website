@@ -152,6 +152,32 @@ s = await panelState(two.page);
 ok(s.verifyCode === VC, 'another device holding the code gets the same certificate, no email asked', s.text.slice(0, 120));
 ok(s.stamped && s.stamped.includes(VC), 'and its diploma is stamped too');
 
+/* ---- a student who gives no email, and registers the course without one ---- */
+const priv = await device();
+const withEmail = seed.email; delete seed.email;
+await finishedStudent(priv);
+seed.email = withEmail;
+let mailAsked = false;
+priv.page.on('request', (r) => { if (/\/api\/email\//.test(r.url())) mailAsked = true; });
+await priv.page.goto(`${BASE}/CTS1PeterCertificate.html`, { waitUntil: 'load' });
+await waitFor(priv.page, () => document.querySelector('[data-act="private"]'));
+await priv.page.click('[data-act="private"]');
+s = await panelState(priv.page);
+ok(/can see your name/.test(s.text) && /in danger/.test(s.text) && !s.verifyCode, 'before registering without an email, the page says who can see the name', s.text);
+await priv.page.click('[data-act="change"]');
+ok((await panelState(priv.page)).email, 'the student can go back without registering');
+await priv.page.click('[data-act="private"]');
+await priv.page.click('[data-act="private-go"]');
+await waitFor(priv.page, () => document.querySelector('#cts-cert-panel .cc-ok code'));
+s = await panelState(priv.page);
+const PVC = s.verifyCode;
+ok(PVC && s.stamped && s.stamped.includes(PVC) && !/emailed to/.test(s.text) && !mailAsked, 'it registers, prints the code, and no email is asked for or sent', s.text);
+await priv.page.reload({ waitUntil: 'load' });
+await waitFor(priv.page, () => document.querySelector('#cts-cert-panel .cc-ok code'));
+s = await panelState(priv.page);
+ok(s.verifyCode === PVC && s.stamped?.includes(PVC), 'a second visit shows the same code', s.text);
+ok(priv.errors.length === 0, `no page errors without an email: ${priv.errors[0] || ''}`);
+
 /* ---- a degree page, built differently from the course pages -------------- */
 // Not eligible: the panel must not appear on a diploma that is not shown.
 await two.page.goto(`${BASE}/CTSCertificateOfMinistry.html`, { waitUntil: 'load' });

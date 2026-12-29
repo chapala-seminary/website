@@ -61,6 +61,10 @@ blank; a part that does not pair stays in English. Bible quotations follow
 Bib La where the translator was confident and are otherwise faithful
 translations: they still need a check against a printed Bib La.
 
+**PDFs** (22 Dec 2026): the nine older textbooks also have a Creole PDF, with
+the draft-translation notice on its cover, printed from `body.ht` by
+`tools/textbook-pdfs.mjs --lang ht --write`. Print it again when `body.ht` changes.
+
 **Master's pages and Part II readings** (same day): each course's master's
 page and its five Part II readings, 312 pages, in
 `src/data/interface/static/ht/<Course>Masters.json`, made with

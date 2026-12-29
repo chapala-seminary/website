@@ -10,16 +10,17 @@
  * -- is marked right by the shipped grader on the French page, and a wrong
  * answer is not; every stored passage carries machine-or-reviewed provenance
  * and the same tags as its English. Built: each French page with French
- * reading content is noindex with the draft notice, shows the French with the
+ * reading content carries the draft notice and shows the French with the
  * English as its source, and the English and Spanish pages carry none of it.
  * Stale French (its English changed) is reported, not failed: lessons work
  * the same way, and `node tools/french-readings.mjs check` lists it. */
+import { writtenIn } from '../tools/written-in.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { parse } from 'node-html-parser';
-import { bodyLeaves, translatable, tagProblem, loadStore, DIGEST, roomKey, chromeRoomKeys } from '../tools/french-readings-lib.mjs';
+import { bodyLeaves, translatable, tagProblem, loadStore, DIGEST, roomKey, chromeRoomKeys, markupSegments, frenchCopy, leafKey, leaves } from '../tools/french-readings-lib.mjs';
 import { status } from '../tools/french-readings.mjs';
 import { textbookQuestions, readingQuestions } from '../tools/grading-keys-lib.mjs';
 
@@ -53,7 +54,9 @@ if (!BASE) {
     if (r.body?.fr) {
       const en = bodyLeaves(r.body.en).list, fr = bodyLeaves(r.body.fr).list;
       ok(en.length === fr.length, `${r.slug}: the French body has ${fr.length} passages, the English ${en.length}`);
-      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(l.innerHTML, fr[i].innerHTML) || !translatable(l),
+      // the link to a book's whole chapters (tools/whole-chapter-books.mjs) goes to the French file in French
+      const own = (html) => html.replace(/(href="\/textbooks\/[^"]+)_English(\.html" data-cts-whole-chapters)/g, '$1_French$2');
+      en.forEach((l, i) => ok(l.tagName === fr[i]?.tagName && !tagProblem(own(l.innerHTML), fr[i].innerHTML) || !translatable(l),
         `${r.slug}: French passage ${i + 1} does not keep its English markup`));
       ok(['human', 'machine', 'machine-edited'].includes(r.tr?.body?.fr?.status), `${r.slug}: the French body has no provenance`);
     }
@@ -75,6 +78,25 @@ if (!BASE) {
     ok(['human', 'machine', 'machine-edited'].includes(e.tr?.fr?.status) && e.tr.fr.from === key, `${file} ${key}: no provenance`);
     ok(!tagProblem(e.en, e.fr), `${file} ${key}: the French does not keep the English tags`);
   }
+  /* One passage without French turns its whole digest English on the French page
+     (frenchCopy is null), so every digest passage of every room needs French. */
+  const { memory } = loadStore();
+  let digests = 0, sampleDigest = null;
+  for (const [page, r] of Object.entries(json('src/data/rooms.json').rooms)) {
+    if (r.kind === 'honors' || !writtenIn(r.course, 'fr')) continue;   // (a course in English only)
+    const html = fs.readFileSync(`src/body/rooms/${page}.html`, 'utf8');
+    for (const el of parse(html, { comment: true, parseNoneClosedTags: true }).querySelectorAll('.lang-en.dg-block')) {
+      const without = markupSegments(el.toString()).filter((s) => !memory.has(s.key));
+      ok(!without.length, `${page}: a whole digest falls back to English on the French page; no French for: ${without.slice(0, 3).map((s) => `${s.key} "${parse(s.en).text.trim().slice(0, 80)}"`).join('; ')}`);
+      ok(frenchCopy(el, memory), `${page}: a digest's French cannot be fitted to its markup`);
+      digests++; sampleDigest ??= el;
+    }
+  }
+  ok(digests > 300, `only ${digests} reading-room digests were found: has their markup changed?`);
+  // the check itself: one passage taken away loses the digest
+  const less = new Map(memory);
+  less.delete(leafKey(leaves(sampleDigest).find(translatable).innerHTML));
+  ok(!frenchCopy(sampleDigest, less), 'a digest with a passage missing must not count as French');
   const { rows, orphans } = status();
   const stale = rows.filter((r) => r.stale);
   if (stale.length || orphans.length) console.log(`  note: ${stale.length} item(s) with stale French, ${orphans.length} unused stored passage(s): node tools/french-readings.mjs check`);
@@ -113,7 +135,9 @@ if (!BASE) {
     for (const [page, sample] of pages) {
       const fr = fs.readFileSync(path.join('dist/fr', page), 'utf8');
       const root = parse(fr);
-      ok(/<meta name="robots" content="noindex/.test(fr), `fr/${page}: a draft French page must be noindex`);
+      // French is open to search engines (Dr. Cook, 27 Dec 2026), unless the English page is closed or no French text is shown.
+      const closed = /<meta name="robots"[^>]*noindex/.test(fs.readFileSync(path.join('dist', page), 'utf8'));
+      ok(/<meta name="robots"[^>]*noindex/.test(fr) === (closed || !root.querySelector('.cts-reading[lang="fr"]')), `fr/${page}: French pages are found by search engines`);
       ok(root.querySelectorAll('.cts-translation-pending[lang="fr"]').some((n) => n.text.startsWith('Traduction provisoire')), `fr/${page}: no draft notice`);
       ok(!root.querySelectorAll('.cts-translation-pending').some((n) => !n.text.startsWith('Traduction provisoire') && /not available|pas encore disponible/.test(n.text)), `fr/${page}: still says its French is not available`);
       const shown = root.querySelectorAll('.cts-reading[lang="fr"]').map((n) => n.text).join('\n');

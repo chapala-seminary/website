@@ -286,6 +286,11 @@ eq([v.ok.get('q1')?.verdict, v.ok.get('q1')?.record?.quote_dropped], ['partly', 
   ok(qf("huwalisha kondoo na ng’ombe wake", SW), "Swahili: ng’ombe with a curly apostrophe is the same word");
   ok(qf('தேவன் தம்முடைய வாக்குத்தத்தங்களுக்கு உண்மையுள்ளவர்', TA), 'Tamil: an exact quote is accepted');
   eq(quoteFound('the results belong to God and are in his hands alone', hayOf(EN)).ok, false, 'loose: a quote that goes on past what the student wrote is refused');
+  // a first word also used earlier must not stretch the quote back over an earlier clause and its "not"
+  const TWICE = 'The law does not save anyone. The gospel of grace saves every person who truly believes in Christ.';
+  eq(quoteFound('The gospel of grace saves every person who believes in Christ', hayOf(TWICE)).how, 'loose', 'loose: an earlier clause\'s "not", outside the words quoted, does not refuse a true quote');
+  ok(!qf('The law does save anyone', TWICE) && !qf('The law does save anyone the gospel of grace saves', TWICE), 'adversarial: ...but a "not" inside the words quoted still does');
+  ok(!qf('God leaves his people when trouble comes to them', 'God loves us. God never leaves his people when trouble comes to them.'), 'adversarial: ...also when the first word is used twice');
   // still refused: inserted negations, limiting words, a dropped negation, scattered words, other words
   ok(!qf('Bondye abandone pèp li a', HT), 'adversarial: Creole, a quote that leaves out the student\'s "pa janm" (never) is refused');
   ok(!qf('fear must be overcome only through the Holy Spirit who gives us boldness', EN), 'adversarial: an added "only" is refused');

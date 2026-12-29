@@ -26,6 +26,7 @@ jobs:
           ref: main
           path: .assessment-keys
           token: ${{ secrets.ASSESSMENT_KEYS_TOKEN }}
+          persist-credentials: false
           fetch-depth: 1
       - name: Use private assessment keys when the checkout is present
         run: |

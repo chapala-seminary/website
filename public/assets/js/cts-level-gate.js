@@ -25,16 +25,16 @@
  *      cts_record_levels) holds the course, its level wins over the degree
  *      lists: those lists only ever grow in the browser, so a stale or
  *      mistaken master's entry there would keep a Certificate-level course
- *      closed (Cristian's case, 22 Nov 2026). Nothing is removed from them.
+ *      closed (a student's case, 22 Nov 2026). Nothing is removed from them.
  *   3. otherwise unknown, and the pass is honoured as before. A student part
  *      way through a course is never sent back over units already passed.
  *
  * The JTS Transfer Associate ('jts', 2 Dec 2026) ranks with the master's levels:
- * it is held to the same standard. But it is a track of its own, and the
- * server never turns a course the record already holds into a JTS completion
- * (worker/api.js, worker/grading/attempts.js). So a JTS student is not sent
- * back over a course already held at any level: a fresh attempt could not
- * change the record.
+ * it is held to the same standard. A course held at the Certificate or Associate
+ * level can be passed again in full on the JTS track and then counts for both
+ * (Dr. Cook, 27 Dec 2026; worker/grading/attempts.js), so its units open again,
+ * each until it is passed on the JTS track itself: a Th.M. or M.Div. pass is not enough.
+ * A course held at a master's level is not sent back: it cannot count for JTS too.
  */
 (function (root) {
   "use strict";
@@ -94,7 +94,8 @@
     o = o || {};
     var now = currentLevel(o.track, o.goal);
     var held = recordLevel(o.code, o.record) || courseLevel(o.code, o.lists);
-    if (now === "jts" && held) return true;     // a course already held: JTS never replaces it
+    if (now === "jts" && held && RANK[held] >= RANK.jts) return true;   // held for JTS already, or at a master's level
+    if (now === "jts") return norm(o.stored) === "jts";                 // otherwise each unit on the JTS track itself
     var at = norm(o.stored) || held;
     if (!at) return true;                       // unknown: honoured, as before
     return RANK[at] >= RANK[now];

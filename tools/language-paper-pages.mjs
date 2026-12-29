@@ -18,6 +18,7 @@
  * every passage has one with the same tags, and writes
  * src/data/interface/static/<lang>/Papers.json for all 66 pages. A passage
  * without a translation stays English and is listed. */
+import { writtenIn } from './written-in.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -48,12 +49,13 @@ export function fixedPassages(pass = 80) {
 export function paperSources() {
   return fs.readdirSync(PAPERS).filter((f) => f.endsWith('.json')).sort().map((f) => {
     const p = JSON.parse(fs.readFileSync(path.join(PAPERS, f), 'utf8'));
+    if (!writtenIn(p.course, 'pt')) return null;   // a course in English only
     return {
       page: `${p.page}.html`, pass: p.pass, title: p.title.en,
       topics: p.topics.map((t) => t.en),
       criteria: p.criteria.flatMap((c) => [c.name.en, c.look.en]),
     };
-  });
+  }).filter(Boolean);
 }
 /* Every English passage, plain, once. */
 export function allPassages() {

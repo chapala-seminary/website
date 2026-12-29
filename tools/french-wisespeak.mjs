@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {parse} from 'node-html-parser';
 import {markedLanguage} from '../src/lib/language-content.ts';
+import {frenchPacket, wiseSpeakFrench} from './private-singles.mjs';
 import {frenchRuntimeSpans, replaceLiterals, replaceOnce, pageChrome} from './french-static-runtime.mjs';
 const norm=s=>parse(String(s).replaceAll('\\xa0',' ')).text.replace(/\s+/g,' ').trim();
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -32,13 +33,12 @@ export function insertChrome(root, label){
 }
 export function frenchWiseSpeak(root){
  const source=[];const units={};
- const vocabulary=json('tools/data/french-wisespeak-keywords.json');
- const labels=json('tools/data/french-wisespeak-labels.json');
+ const {vocabulary,labels}=wiseSpeakFrench();
  const ui=json('tools/data/french-wisespeak-ui.json');
  const originals=new Function(root.querySelectorAll('script').find(s=>s.innerHTML.includes('const UNITS = {}')).innerHTML.split('const UNITS = {}')[1].split('// ============= STATE =============')[0].replace(/^/, 'const UNITS = {};')+'return UNITS;')();
  for(let n=0;n<=10;n++){
   const base=`_review/french/WiseSpeak/WiseSpeak-unit${n}`;
-  const s=json(base+'-source.json'),f=json(base+'-fr.json');
+  const s=json(base+'-source.json'),f=frenchPacket('.','WiseSpeak',n);
   const blocks=Array.isArray(f.blocks)?Object.fromEntries(f.blocks.map(b=>[b.id,b.fr])):f.blocks;
   for(const b of s.blocks)source.push([norm(b.en),blocks[b.id],b.id]);
   if(n){
@@ -50,7 +50,8 @@ export function frenchWiseSpeak(root){
  insertFrenchBlocks(root,Object.entries(ui.extraBlocks).map(([en,fr],i)=>[norm(en),fr,'ws-extra-'+i]),'WiseSpeak extra');
  insertChrome(root,'WiseSpeak');
  // Registration bar: placeholders and track names (values and saved data unchanged).
- for(const [id,text] of Object.entries(ui.registration.placeholders)){const el=root.querySelector('#'+id);if(!el)throw Error('WiseSpeak registration field '+id);el.setAttribute('placeholder',text);el.setAttribute('aria-label',text);}
+ for(const [id,text] of Object.entries(ui.registration.placeholders)){const el=root.querySelector('#'+id);if(!el)throw Error('WiseSpeak registration field '+id);el.setAttribute('placeholder',text);el.setAttribute('data-fr',text);el.setAttribute('aria-label',text);}
+ for(const el of root.querySelectorAll('.practice-input[data-en="method"]')){el.setAttribute('placeholder','méthode');el.setAttribute('data-fr','méthode');el.setAttribute('aria-label','méthode');}
  // The program is shown by cts-track.js in the page's language (no track choice here since 21 Dec 2026).
  // Outline figure: French first, English second (the Spanish lines become English).
  const figure=root.querySelector('figure.cts-figure');

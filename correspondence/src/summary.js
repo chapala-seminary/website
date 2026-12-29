@@ -7,6 +7,7 @@
  * thrown away (falling back to the deterministic text) if it does not fit.
  */
 import { CATEGORIES } from './triage.js';
+import { diagnosisLine } from './diagnose.js';
 
 const MAX_SENTENCES = 5;
 const MAX_ITEMS = 8;
@@ -38,7 +39,7 @@ function sentence(event) {
 
 /** Next step for a case in plain words, from its state. */
 export function nextAction(c) {
-  if (c.status === 'escalated') return 'Technical fix needed; verify it works before closing (acknowledging is not resolving).';
+  if (c.status === 'escalated') return `Technical fix needed${c.diagnosis ? ` (${diagnosisLine(c.diagnosis)})` : ''}; verify it works before closing (acknowledging is not resolving).`;
   if (c.status === 'resolved') return '';
   if (c.duplicate) return `Already answered on ${c.answered_on}: point to that reply rather than answering again.`;
   if (c.promise) return `Keep the promise CTS made: "${clip(c.promise, 120)}".`;
