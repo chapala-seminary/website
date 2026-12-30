@@ -38,6 +38,7 @@ const EXCLUDE = new Set([
 const STANDALONE: Record<string, number> = {
   'CTSAbout.html': 0.7,
   'FreeOnlineSeminary.html': 0.8, // bilingual guide for prospective students
+  'FreeTheologyCoursesWithCertificate.html': 0.8, // for searches for free courses with a certificate
   'CTSBeforeYouBegin.html': 0.7,
   'CTSCatalog.html': 0.7,
   'CTSResources.html': 0.7,
