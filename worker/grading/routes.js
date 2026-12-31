@@ -91,6 +91,26 @@ async function readingFamilyLock(env, studentId, scope) {
 const familyLockReply=(h,lock)=>h.json({error:'locked after a failed attempt',
   lock:{until:lock.locked_until,kind:lock.lock_kind},track:lock.track},423);
 
+/* An oral that was opened, left without a single answer, and is now past its
+   time. The clock runs from started_at, so the page used to submit it, blank and
+   failed, the moment the student came back (28 Dec 2026). Coming back starts a
+   new oral instead: a new id, so new questions, and a new clock. An oral with
+   any recording or answer keeps its clock and its questions. */
+async function freshOral(env, attempt, scope) {
+  if (!oralTimeUp(attempt)) return attempt;
+  const id = crypto.randomUUID();
+  const draw = scope.type === 'od' ? await degreeDraw(env, attempt.student_id, id, (await watchStatus(env, attempt.student_id)).watched) : null;
+  if (draw && !draw.qids.length) return attempt;
+  await env.DB.prepare(
+    `UPDATE attempts SET id = ?, started_at = ?, draw_json = ? WHERE id = ? AND status = 'open'
+       AND NOT EXISTS (SELECT 1 FROM oral_takes WHERE attempt_id = attempts.id)
+       AND NOT EXISTS (SELECT 1 FROM oral_followups WHERE attempt_id = attempts.id)
+       AND NOT EXISTS (SELECT 1 FROM answer_grades WHERE attempt_id = attempts.id)`)
+    .bind(id, nowIso(), draw ? JSON.stringify(draw) : null, attempt.id).run();
+  // not changed: it holds an answer, or another tab got here first
+  return (await loadAttempt(env, id)) || (await loadAttempt(env, attempt.id)) || attempt;
+}
+
 async function startAttempt(request, env, h) {
   const b = await h.body(request);
   const student = await studentFor(env, h, b.code);
@@ -125,6 +145,7 @@ async function startAttempt(request, env, h) {
   const pending = recent.find((a) => a.status === 'pending');
   const locked = recent.find((a) => a.locked_until && Date.parse(a.locked_until) > Date.now());
   let attempt = open || pending;
+  if (attempt && attempt === open && isOralScope(scope)) attempt = await freshOral(env, attempt, scope);
   if (!attempt && locked)
     return h.json({ error: 'locked after a failed attempt', lock: { until: locked.locked_until, kind: locked.lock_kind }, track: locked.track }, 423);
   // An open sitting follows a deliberate profile change. Submitted/pending

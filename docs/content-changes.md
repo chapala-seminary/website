@@ -1486,3 +1486,12 @@ Approved by Dr. Hennis on 28 November 2026 ("I'm all good with your decision on 
 - **Translations:** Spanish, French, Swahili, Portuguese and Tamil of the changed passages were drafted by DeepSeek (aiba-tasks `ht-jobs`, jobs `pc1-es` … `pc1-ta`); the corrections were then applied in each language by Claude. All are marked `machine`.
 - **Credit:** every unit now reads "Contributing author and primary reviewer: Dr. Alex Hennis, Global University", and the "Interim edition" note becomes "Revised edition". Unit 1 carries his own 196-word biography.
 - **Exams:** the 44 exam edits from Part 3 of the review draft (10 MC stems, 6 MC option sets, 6 fill-in prompts, 16 model answers, 6 keyword sets), applied with `tools/fix-questions.mjs`; answer positions unchanged. Translations by DeepSeek (jobs `pc1x-*`). Keys are in assessment-keys `d072720`.
+
+## 27 December 2026 — Old Testament Survey, units 1–3: seven Scripture corrections
+
+Approved by Dr. Cook on 27 December 2026. Found in ChatGPT's review of the Indonesian draft and checked against the text. All seven languages.
+
+- **Unit 1:** Babel: "so that the building stopped" (Genesis 11:8), not "the tower could not stand". Abraham names "the place" (Genesis 22:14), not "the mountain". Abraham "became a type of God the Father", no longer "the only man in Scripture". Jacob "walked away limping" (Genesis 32:31), not "limped for the rest of his life". Fill-ins 8 and 9 follow.
+- **Unit 2:** Moses was "the adopted son of Pharaoh's daughter" (Exodus 2:10). The sun is darkened "for three days" (Exodus 10:22), not "at noon".
+- **Unit 3:** Israel was brought out of Egypt "by the blood of the lamb" (Exodus 12), not "by His blood".
+- **Exams:** no answer or accepted answer changes. One explanation and two model answers change in the private assessment-keys repository.
