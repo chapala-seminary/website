@@ -118,3 +118,35 @@ ${table(['Program', 'Students'], d.program.map((l) => `<tr><td>${esc(l.label)}</
 <script>document.getElementById('copy').onclick=async()=>{const t=document.getElementById('church').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNode(document.getElementById('church'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}document.getElementById('copied').textContent='Copied'}</script>
 </body></html>`);
 }
+
+/* GET /numbers/<key>: the same counts as plain text, for an assistant that
+ * writes the enrollment reports (Dr. Cook, 29 and 31 Dec 2026). The address is
+ * the password: only the key's SHA-256 is kept here, because this repository
+ * is public. To change the key, replace the hash. It reads counts only: no
+ * names, emails, student codes or single records. A wrong key is a plain 404. */
+const NUMBERS_KEY_SHA256 = 'a157234ae248238aa7e1f9fbbba1d609a6bc0ac36505dc3938bbf0d9b90bd6cc';
+const PLAIN = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' };
+
+export function numbersText(d) {
+  const block = (title, lines) => `\n${title}\n${lines.map((l) => '- ' + l).join('\n') || '- none yet'}\n`;
+  return `Chapala Theological Seminary: student numbers\nAs of ${mexicoTime(d.asOf)} (Mexico City time). Live counts, no personal data.\n`
+    + block('Students', [`Registered: ${d.total}`, `Countries: ${d.countries}`, `New in 24 hours: ${d.new24h}`, `New in 7 days: ${d.new7}`, `New in 30 days: ${d.new30}`,
+      `Finished at least one unit: ${d.finishedUnit} (${d.finishedUnitPct}% of all students)`, `Finished at least one course: ${d.finishedCourse}`,
+      `Passed a unit in the last 30 days: ${d.active30}`, `Course completions: ${d.completions7} in 7 days, ${d.completions30} in 30 days`, `Certificates issued: ${d.certificates}`])
+    + block("Master's students", d.masters.map((m) => `${m.name}: ${m.registered} registered, ${m.new7} new in 7 days, ${m.started} finished a unit, ${m.finishedCourse} finished a course, ${m.active30} active in 30 days`))
+    + block('Program', d.program.map((x) => `${x.label}: ${x.students}`))
+    + block('How students found CTS', d.heard.map((x) => `${x.label}: ${x.students} (${x.share}%)`))
+    + block('Study language', d.lang.map((x) => `${x.label}: ${x.students}`))
+    + block('Countries (two-letter codes)', d.countryList.map((c) => `${c.code}: ${c.students} (${c.new7} new in 7 days)`))
+    + "\nMerged records and the tester account are left out. Country is the student's own answer.\n";
+}
+
+export async function handleNumbers(request, env) {
+  const no = () => new Response('Not found', { status: 404, headers: PLAIN });
+  const key = /^\/numbers\/([0-9a-f]{32})$/.exec(new URL(request.url).pathname)?.[1];
+  if (!key || !env.DB || !['GET', 'HEAD'].includes(request.method)) return no();
+  const sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+  const hex = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== (env.NUMBERS_KEY_SHA256 || NUMBERS_KEY_SHA256)) return no();
+  return new Response(numbersText(await overviewData(env)), { headers: PLAIN });
+}

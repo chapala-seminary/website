@@ -21,6 +21,7 @@
 import { handle } from './api.js';
 import { handleStaff } from './staff.js';
 import { handleCoord } from './coord.js';
+import { handleNumbers } from './staff-overview.js';
 import { scheduled, stopNotes } from './outreach.js';
 import { runQueue } from './grading/queue.js';
 import { runPaperQueue } from './assignments.js';
@@ -150,6 +151,8 @@ async function route(request, env, ctx) {
   if (path === '/staff' || path.startsWith('/staff/')) return await handleStaff(request, env);
   // Coordinator-led paper study (worker/coord.js): its own Access sign-in.
   if (path === '/coord' || path.startsWith('/coord/')) return await handleCoord(request, env);
+  // Counts only, for the assistant that writes the enrollment reports (worker/staff-overview.js).
+  if (path.startsWith('/numbers/')) return await handleNumbers(request, env);
   // The teaching passages a live build keeps for the review after a passed
   // attempt (tools/exam-review.mjs): each was chosen because it holds a
   // question's answer, so only the grading API reads them (env.ASSETS, which

@@ -157,6 +157,15 @@ await reg({ name: SHOUT, email: `shout-${tag}@example.test`, track: 'thm' });
   ok(/\d+ completions in the last 7 days · \d+ in the last 30 days · \d+% of the \d+ students who started/.test(page) && /Students who have finished at least one course: \d+/.test(page), 'with recent completions, the share of starters, and the church text');
   ok(!page.includes('Course Tester') && !page.includes(QUIET) && !page.includes(quietCode) && !page.includes('@example.test'), 'the overview has no names, emails or codes');
   ok(/<td>MX<\/td><td>\d+<\/td><td>\d+<\/td>/.test(page), 'the countries table lists Mexico with its counts');
+
+  // The same counts as plain text at a private address (GET /numbers/<key>).
+  const n = await fetch(BASE + '/numbers/' + '0123456789abcdef'.repeat(2)), text = await n.text();
+  ok(n.status === 200 && n.headers.get('cache-control') === 'no-store' && /noindex/.test(n.headers.get('x-robots-tag') || ''), `the numbers link opens with its key and is kept out of search (${n.status})`);
+  ok(text.includes(`Registered: ${roster.length}\n`) && /Finished at least one unit: \d+ \(\d+% of all students\)/.test(text) && /How students found CTS/.test(text) && /- MX: \d+/.test(text), 'and gives the same student count as the roster', text.slice(0, 300));
+  ok(!text.includes('@') && !text.includes('Course Tester') && !text.includes(QUIET) && !text.includes(quietCode), 'with no names, emails or codes');
+  for (const p of ['/numbers/', '/numbers/' + 'f'.repeat(32), '/numbers/0123456789abcdef'])
+    ok((await fetch(BASE + p)).status === 404, `${p} without the right key is not found`);
+  ok((await fetch(BASE + '/numbers/' + '0123456789abcdef'.repeat(2), { method: 'POST' })).status === 404, 'and nothing can be sent to it');
 }
 
 /* ---- who gets a note, and when ------------------------------------------------ */
