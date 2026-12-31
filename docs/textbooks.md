@@ -83,7 +83,13 @@ has read them yet; each page says so.
 
 John (Dods) follows the same way: ten chapters from his two volumes, in
 `docs/readers/textbooks/john/<lang>/`, named by volume (`1-VII`, `2-IX`). Its
-English page has the ten chapters, not both volumes. Acts is to follow.
+English page has the ten chapters, not both volumes.
+
+Acts (Stokes, `actsstokes/`) and Ruth and Esther (Watson and Adeney,
+`ruthesther/`: Ruth `1-`, Esther `2-`) follow with eight chapters each
+(29 Dec 2026). Adeney's introduction to Esther is not assigned, and the
+passages where he condemns the Jews' defence, or doubts the origin of Purim,
+are left out and marked in brackets.
 
 Three more (11 Oct, ChatGPT's "complete course packages", reviewed by
 Claude): Acts (Stokes, five excerpts, Spanish newly translated in full where
