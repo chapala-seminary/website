@@ -13,6 +13,11 @@ What it does:
 - The course counts toward the student's program, at the program's level, right
   away. The Th.M. and M.Div. pages say how many of the total were accepted from
   another school.
+- At most half of a program's courses may be transfers, rounded down (Dr. Cook,
+  31 December 2026): 6 of 12 for the Certificate, 12 of 25 for the Associate,
+  7 of 15 for the Th.M., 15 of 30 for the M.Div. The page refuses more. (The
+  Certificate has only five places outside the foundation, so five is the most
+  that can help there.)
 - The seven foundation courses are not offered: every student completes them at
   CTS. Nor is the JTS Transfer Associate, whose courses are fixed.
 - No CTS course certificate is issued, no email is sent, and the course is not

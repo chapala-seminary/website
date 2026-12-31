@@ -7,10 +7,15 @@
  * program at the level given. It never earns a CTS course certificate, never
  * counts as a course finished at CTS, and gives way to the same course finished
  * here (worker/grading/attempts.js writeCompletion). */
-import { FOUNDATION, onlyTrack, studentLevel } from './awards.js';
+import { DEGREES, FOUNDATION, onlyTrack, studentLevel } from './awards.js';
 import catalog from './catalog.json';
 
 const LEVEL_NAMES = { cert: 'Certificate of Ministry', assoc: 'Associate of Divinity', thm: 'Th.M.', mdiv: 'M.Div.' };
+const PROGRAM = { cert: 'certificate', assoc: 'associate', thm: 'thm', mdiv: 'mdiv' };
+/** At most half of a program's courses may be transfers (Dr. Cook, 31 Dec 2026),
+ *  rounded down: 7 of the Th.M.'s 15, 15 of the M.Div.'s 30. */
+export const transferLimit = (level) => (PROGRAM[level] ? Math.floor(DEGREES[PROGRAM[level]].courses / 2) : 0);
+const activeTransfers = async (env, id) => (await env.DB.prepare("SELECT COUNT(*) AS n FROM course_completions WHERE student_id = ? AND source = 'transfer'").bind(id).first())?.n ?? 0;
 const MAX = { school: 200, coursework: 1000 };
 
 /** The CTS courses a transfer may stand for: never one of the seven foundation
@@ -44,6 +49,8 @@ export async function handleTransfers(request, env, n, staff, { esc, html, STYLE
     if (!LEVEL_NAMES[level]) return html('<p>Transfers are not accepted on the JTS Transfer Associate.</p>' + back, 400);
     if (!school || !coursework || school.length > MAX.school || coursework.length > MAX.coursework)
       return html('<p>Give the school, and the courses or certificates accepted.</p>' + back, 400);
+    if (await activeTransfers(env, student.id) >= transferLimit(level))
+      return html(`<p>This student already has ${transferLimit(level)} transfer courses, the most allowed for the ${esc(LEVEL_NAMES[level])}: half of its courses.</p>` + back, 409);
     // The approval is written only if the course row beside it is this one: a
     // course already on the record, from here or elsewhere, is left alone.
     const [added] = await env.DB.batch([
@@ -59,6 +66,7 @@ export async function handleTransfers(request, env, n, staff, { esc, html, STYLE
   const rows = (await env.DB.prepare('SELECT * FROM transfer_credits WHERE student_id = ? ORDER BY id').bind(student.id).all()).results ?? [];
   const done = (await env.DB.prepare('SELECT code, source FROM course_completions WHERE student_id = ?').bind(student.id).all()).results ?? [];
   const source = new Map(done.map((r) => [r.code, r.source]));
+  const used = done.filter((r) => r.source === 'transfer').length, limit = transferLimit(level);
   const title = (code) => catalog.completions[code]?.name ?? code;
   const options = Object.keys(catalog.completions).filter((c) => transferable(c) && !source.has(c)).sort((a, b) => title(a).localeCompare(title(b)));
   const state = (r) => r.withdrawn_at ? `Withdrawn ${r.withdrawn_at.slice(0, 10)}`
@@ -72,13 +80,14 @@ export async function handleTransfers(request, env, n, staff, { esc, html, STYLE
 <p><a href="/staff/students">← Students</a></p><h1>Transfer courses</h1>
 <p><b>${esc(student.name)}</b>, ${esc(LEVEL_NAMES[level] || 'JTS Transfer Associate')}</p>
 ${rows.length ? rows.map((r) => `<div class="card"><b>${esc(title(r.code))}</b> (${esc(LEVEL_NAMES[r.level] || r.level)})<br>${esc(r.school)}: ${esc(r.coursework)}<br><small>Accepted ${esc(r.approved_at.slice(0, 10))} by ${esc(r.approved_by)}</small><br>${state(r)}</div>`).join('\n') : '<p>No transfer courses yet.</p>'}
-${LEVEL_NAMES[level] ? `<h2>Accept a course</h2><form method="post" class="accept">
+${LEVEL_NAMES[level] ? `<p><b>${used} of ${limit}</b> transfer courses used. At most half of a program may be transferred.</p>` : ''}
+${LEVEL_NAMES[level] && used < limit ? `<h2>Accept a course</h2><form method="post" class="accept">
 <label>Counts as this CTS course<select name="code" required><option value="">Choose a course</option>${options.map((c) => `<option value="${esc(c)}">${esc(title(c))}</option>`).join('')}</select></label>
 <label>School<input type="text" name="school" maxlength="${MAX.school}" required></label>
 <label>Courses or certificates accepted<textarea name="coursework" rows="3" maxlength="${MAX.coursework}" required></textarea></label>
 <label><input type="checkbox" name="approved" value="yes" required> CTS has approved this transfer.</label>
 <button name="action" value="accept">Accept course</button></form>
-<p><small>It counts toward the ${esc(LEVEL_NAMES[level])} right away. The seven foundation courses are not listed: every student completes them at CTS. No CTS course certificate is issued for a transfer, and no email is sent. If the student later moves to a higher program, withdraw the transfer and accept it again there.</small></p>` : '<p>Transfers are not accepted on the JTS Transfer Associate.</p>'}
+<p><small>It counts toward the ${esc(LEVEL_NAMES[level])} right away. The seven foundation courses are not listed: every student completes them at CTS. No CTS course certificate is issued for a transfer, and no email is sent. If the student later moves to a higher program, withdraw the transfer and accept it again there.</small></p>` : LEVEL_NAMES[level] ? '' : '<p>Transfers are not accepted on the JTS Transfer Associate.</p>'}
 </body></html>`);
 }
 

@@ -70,10 +70,17 @@ try {
   state = (await sync(done)).body;
   check(state.degrees.thm, 'three transfers and twelve courses are');
 
+  // At most half the program: seven of the Th.M.'s fifteen.
+  const spare = Object.keys(catalog.completions).filter((c) => !catalog.completions[c].track && !state.doneCodes.includes(c));
+  for (const c of spare.slice(0, 4)) check((await send({ code: c })).status === 303, 'up to seven transfers are accepted');
+  check((await send({ code: spare[4] })).status === 409, 'an eighth is refused on the Th.M.');
+  const full = await (await staff(path)).text();
+  check(full.includes('7 of 7') && !full.includes('Accept course</button>'), 'the page shows the limit and offers no more');
+
   const id = /name="id" value="(\d+)"/.exec(await (await staff(path)).text())[1];
   check((await staff(path, { method: 'POST', body: new URLSearchParams({ approved: 'yes', action: 'withdraw', id }) })).status === 303, 'a transfer can be withdrawn');
   state = await get('/api/student/' + code);
-  check(state.completions.length === 14 && !state.degrees.thm, 'withdrawal removes that course only');
+  check(state.completions.length === 18 && !state.completions.some((c) => c.code === 'CTSHERMENEUTICS'), 'withdrawal removes that course only');
   check((await (await staff(path)).text()).includes('Withdrawn '), 'the withdrawn approval stays on file');
   check((await staff(path, { method: 'POST', body: new URLSearchParams({ approved: 'yes', action: 'withdraw', id }) })).status === 409, 'it cannot be withdrawn twice');
   check((await send({ code: 'CTSHERMENEUTICS' })).status === 303, 'and can be accepted again');
