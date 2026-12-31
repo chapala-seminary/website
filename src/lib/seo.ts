@@ -186,7 +186,7 @@ export const PAGE_META: Record<string, Record<Lang, Copy>> = {
       description: '72 cours de Bible et de théologie gratuits en français, en anglais et en espagnol. Fondements et cours à option.',
     },
   },
-  'FreeTheologyCoursesWithCertificate.html': {
+  'FreeTheologyCourses.html': {
     en: pageCopy('Free Theology Courses with Certificate | CTS', 'Free online Bible and theology courses with a certificate for each course you complete. No tuition, no certificate fee. Study on your phone at your own pace.'),
     es: pageCopy('Cursos de teología gratis con certificado | STC', 'Cursos de Biblia y teología gratis en línea, con certificado por cada curso completado. Sin colegiatura. Estudie en su teléfono, a su ritmo.'),
     fr: pageCopy('Cours de théologie gratuits avec certificat | STC', 'Cours de Bible et de théologie gratuits en ligne, avec un certificat pour chaque cours terminé. Sans frais. Étudiez à votre rythme.'),
