@@ -110,6 +110,14 @@ never changes (`/api/sync`, `writeCompletion`, the merge SQL). JTS work counts
 only toward the JTS award; a completion with no level never counts toward it,
 and for a JTS student counts as Certificate work.
 
+### Numbers for an assistant: GET /numbers/<key>
+
+Plain-text counts for the assistant that writes the enrollment reports: the same
+figures as `/staff/overview`, with no names, emails, codes or records. The key in
+the address is the password. Only its SHA-256 is in `worker/staff-overview.js`;
+never put the key itself in this repository. To replace a leaked key, make a new
+one and change the hash.
+
 ## For the student tracker
 
 Wayne keeps a private tracker of every student — courses, track, degree
