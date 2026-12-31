@@ -200,7 +200,8 @@ for (const b of BOOKS) {
     if (key) for (const [i, q] of key.entries()) {
       const answers = [q.answer[lang], ...(q.accept?.[lang] || [])].filter(Boolean).map(fold);
       /* the chapter may have the word in another form: "exterior" for "exteriores", a Tamil case ending */
-      const stem = (a) => (lang === 'ta' ? a.replace(/[\u0BC1\u0BCD]$/u, '') : a.length > 7 ? a.replace(/e?s$/, '') : a);
+      /* Tamil: a noun in -ம் takes -த்த- before a case ending (மாய்மாலம் -> மாய்மாலத்தின்), so its stem drops the -ம் */
+      const stem = (a) => (lang === 'ta' ? a.replace(/ம்$/u, '').replace(/[\u0BC1\u0BCD]$/u, '') : a.length > 7 ? a.replace(/e?s$/, '') : a);
       if (!answers.some((a) => text.includes(` ${stem(a)}`))) bad(`${b.key} ${lang}: the answer to question ${i + 1} is not in the assigned chapters`);
     }
     const out = `textbooks/${b.file}_${SUFFIX[lang]}.html`;
