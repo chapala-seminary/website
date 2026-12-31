@@ -563,7 +563,7 @@ export async function digest(env, asOf = new Date()) {
     new Date(asOf.getTime() - (FOLLOW_UP_DAYS - QUIET_DAYS) * DAY).toISOString());
   const joined = await q(`SELECT name, email, country, track, goal, lang FROM students WHERE created_at >= ? AND merged_into IS NULL AND lower(COALESCE(email, '')) <> ? ORDER BY created_at`, since, TESTER_EMAIL);
   const finished = await q(`SELECT s.name, c.code FROM course_completions c JOIN students s ON s.id = c.student_id
-    WHERE c.completed_at >= ? ORDER BY s.name, c.code`, since);
+    WHERE c.completed_at >= ? AND c.source <> 'transfer' ORDER BY s.name, c.code`, since);
   const failedNotices = await q(`SELECT n.kind, n.code, n.error, s.name FROM notifications n JOIN students s ON s.id = n.student_id
     WHERE n.status = 'failed'`);
   const [{ n: total } = { n: 0 }] = await q(`SELECT COUNT(*) AS n FROM students WHERE merged_into IS NULL AND lower(COALESCE(email, '')) <> ?`, TESTER_EMAIL);

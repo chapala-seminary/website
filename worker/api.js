@@ -138,7 +138,7 @@ async function loadState(env, id) {
   if (!student) return null;
   const [progress, completions, certs, textbooks, honors, unitPasses] = await Promise.all([
     env.DB.prepare('SELECT course, unit, completed_at FROM unit_progress WHERE student_id = ? ORDER BY course, unit').bind(id).all(),
-    env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
+    env.DB.prepare('SELECT code, track, completed_at, jts_at, source FROM course_completions WHERE student_id = ? ORDER BY code').bind(id).all(),
     env.DB.prepare('SELECT verify_code, level, course, title, issued_at, revoked_at FROM certificates WHERE student_id = ? ORDER BY issued_at').bind(id).all(),
     env.DB.prepare('SELECT textbook, passed_at FROM textbook_results WHERE student_id = ? ORDER BY textbook').bind(id).all(),
     // before migration 0020 is applied there is no table: no honors, not a failed load
@@ -152,6 +152,7 @@ async function loadState(env, id) {
   // same rules that issue them, for the privacy page and the tracker.
   const done = (completions.results ?? []).map(r => ({
     code: r.code, track: r.track ?? null, name: catalog.completions[r.code]?.name ?? null, completed_at: r.completed_at,
+    ...(r.source === 'transfer' ? { transfer: true } : {}),   // accepted from another school (worker/transfers.js)
     ...(r.jts_at ? { jts: true } : {}),       // also passed in full on the JTS track (migration 0025)
   }));
   const counted = withJts(completions.results ?? []);
@@ -566,7 +567,8 @@ export async function courseAward(env, student, name) {
   // One stored name per course, so "ots" and "CTSOTS" are the same award.
   const course = c.slug || c.code;
   const tb = (await env.DB.prepare('SELECT textbook FROM textbook_results WHERE student_id = ?').bind(id).all()).results ?? [];
-  const readDone = async () => withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(id).all()).results);
+  // A course accepted from another school counts toward a program but is not a CTS course finished: no course certificate.
+  const readDone = async () => withJts((await env.DB.prepare("SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? AND source <> 'transfer'").bind(id).all()).results);
   const held = (list) => list.find((r) => (canonicalCode(r.code) || String(r.code).toUpperCase()) === c.code);
   let done = await readDone(), completion = held(done);
   /* Units graded on paper but no completion: recording the course was cut short
@@ -938,6 +940,7 @@ async function deleteStudent(env, rawCode) {
     ...merged.map((m) => env.DB.prepare('DELETE FROM students WHERE id = ?').bind(m)),
     ...gone.flatMap((g) => [
       env.DB.prepare('DELETE FROM thm_study_plans WHERE student_id = ?').bind(g),
+      env.DB.prepare('DELETE FROM transfer_credits WHERE student_id = ?').bind(g),
       env.DB.prepare('DELETE FROM unit_progress WHERE student_id = ?').bind(g),
       env.DB.prepare('DELETE FROM course_completions WHERE student_id = ?').bind(g),
       env.DB.prepare('DELETE FROM textbook_results WHERE student_id = ?').bind(g),
