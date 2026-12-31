@@ -268,6 +268,7 @@ slug, page name, the course's catalog card, the bank file, the two titles).
 
 ## Known limits and open decisions
 
+- **Christian Worship, enlarged English edition** (Dr. Cook, 31 Dec 2026: "if it was not long enough, use it"). The English book grew from about 1,830 words to about 13,900: Dr. Cook's 51 paragraphs and 17 chapter titles word for word and in order, with new teaching sections and study questions under each chapter, a "Before You Begin" with a word list, and four older public-domain selections (Broadus 1870, the Westminster Directory 1645, Coke and Asbury 1798, Seymour 1907) copied from the elective textbooks. New parts are credited "Compiled by AI under the supervision of Chapala Theological Seminary." The Word master and the English PDF were made from the same text (the PDF printed the way `textbook-pdfs.mjs` prints the later languages). The test is unchanged: its forty questions are on Dr. Cook's own paragraphs, which are all still there. Spanish and the other five languages still carry the 2026.1 text until they are translated.
 - **A textbook pass** is kept in the browser (`cts_textbook_<slug>_passed`
   and the list `cts_textbooks_passed`) and in the student record
   (`textbook_results`, carried by the sync). Dr. Cook's rule (4 Oct 2026):
