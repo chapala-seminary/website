@@ -43,7 +43,7 @@ export async function handleThmStudyPlan(request, env, n, staff) {
   const options = Object.entries(catalog.completions).filter(([c]) => !FOUNDATION.includes(c) && !onlyTrack(c)).sort((a,b) => a[1].name.localeCompare(b[1].name));
   return respond(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Th.M. course plan</title>
   <style>body{font:17px/1.5 system-ui;max-width:760px;margin:24px auto;padding:0 16px;color:#30222b}label{display:block;margin:18px 0}select{display:block;font:inherit;max-width:100%;width:100%;padding:8px}button{font:inherit;padding:10px;margin:6px 8px 6px 0}input[type=checkbox]{width:20px;height:20px}</style></head><body>
-  <a href="/staff/students">← Students</a><h1>Th.M. course plan</h1><p>${esc(student.name)}</p>
+  <a href="/staff/students">← Students</a> · <a href="/staff/students/${n}/transfers">Transfer courses</a><h1>Th.M. course plan</h1><p>${esc(student.name)}</p>
   <p>${plan ? 'An approved plan is active.' : 'The standard seven foundation courses apply.'} ${plan ? 'Approved '+esc(plan.approvedAt) : ''}</p>
   <p>Record an individual faculty-approved arrangement here. Replace five foundation courses with five distinct other CTS courses. <strong>Systematic Theology, Preaching and 15 actual completed CTS courses at master’s level remain required, with their textbook and required-reading exams.</strong> No completions or exam exemptions are created.</p>
   <form method="post"><input type="hidden" name="revision" value="${latest?.id || 0}">

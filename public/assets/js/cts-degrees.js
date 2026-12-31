@@ -201,6 +201,24 @@
     };
   }
 
+  /* "Includes 3 courses accepted from another school", under the total on the
+     Th.M. and M.Div. pages. The list is the seminary's record (cts-sync.js). */
+  function transferNote() {
+    var total = document.getElementById("totalNum"), grid = document.getElementById("reqGrid");
+    if (!total || !grid) return;
+    var n = list("cts_transfer_codes").length, note = document.getElementById("cts-transfer-note");
+    if (!n) { if (note) note.remove(); return; }
+    if (!note) { note = document.createElement("p"); note.id = "cts-transfer-note"; grid.parentNode.insertBefore(note, grid); }
+    var say = { en: "Includes " + n + (n === 1 ? " course" : " courses") + " accepted from another school.",
+      es: "Incluye " + n + (n === 1 ? " curso reconocido" : " cursos reconocidos") + " de otra institución.",
+      fr: "Comprend " + n + (n === 1 ? " cours reconnu" : " cours reconnus") + " d’un autre établissement." };
+    note.innerHTML = window.CTSLanguage ? window.CTSLanguage.bi(say) : '<span class="lang-en">' + say.en + '</span><span class="lang-es">' + say.es + '</span>';
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", transferNote);
+    document.addEventListener("cts-sync-applied", transferNote);
+  }
+
   window.CTSDegrees = {
     FOUNDATION: FOUNDATION, MDIV_CORE: MDIV_CORE, DEGREES: DEGREES,
     JTS_REQUIRED: JTS_REQUIRED, JTS_BRIDGING: JTS_BRIDGING, JTS_EITHER: JTS_EITHER, JTS_ONLY: JTS_ONLY, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
