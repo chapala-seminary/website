@@ -98,11 +98,13 @@ INSERT INTO honors_readings (student_id, course, data, recorded_at)
   ON CONFLICT(student_id, course) DO NOTHING;
 DELETE FROM honors_readings WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
-INSERT INTO course_completions (student_id, code, track, completed_at, jts_at)
-  SELECT m.merged_into, c.code, c.track, c.completed_at, c.jts_at
+INSERT INTO course_completions (student_id, code, track, completed_at, jts_at, source)
+  SELECT m.merged_into, c.code, c.track, c.completed_at, c.jts_at, c.source
   FROM course_completions c JOIN students m ON m.id = c.student_id WHERE m.merged_into IS NOT NULL
   ON CONFLICT(student_id, code) DO UPDATE SET
     completed_at = MIN(course_completions.completed_at, excluded.completed_at),
+    -- a course finished at CTS is never turned into a transfer by a merge
+    source = CASE WHEN course_completions.source = 'transfer' THEN excluded.source ELSE course_completions.source END,
     track = CASE
       -- a JTS completion never replaces another row (Dr. Cook, 2 Dec 2026), and
       -- a course with JTS credit does not rise to a master's level (27 Dec 2026)
@@ -117,6 +119,10 @@ INSERT INTO course_completions (student_id, code, track, completed_at, jts_at)
       THEN COALESCE(course_completions.jts_at, excluded.jts_at, CASE WHEN excluded.track = 'jts' THEN excluded.completed_at END)
       ELSE course_completions.jts_at END;
 DELETE FROM course_completions WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
+
+-- Transfer approvals follow the student; one already active on the record that stays is the one kept.
+UPDATE OR IGNORE transfer_credits SET student_id = (SELECT m.merged_into FROM students m WHERE m.id = transfer_credits.student_id)
+  WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
 UPDATE certificates SET student_id = (SELECT m.merged_into FROM students m WHERE m.id = certificates.student_id)
   WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);

@@ -320,6 +320,8 @@
     // sent it: the unit pages' re-assessment gate (cts-level-gate.js, #351)
     // trusts it over the browser's own lists, which only ever grow.
     if (Array.isArray(state.completions)) {
+      // Courses accepted from another school: the degree pages say how many of the total they are (cts-degrees.js).
+      set('cts_transfer_codes', JSON.stringify(state.completions.filter(function (c) { return c && c.transfer; }).map(function (c) { return c.code; })));
       var recordLevels = {};
       state.completions.forEach(function (c) { if (c && c.code && c.track) recordLevels[String(c.code).toUpperCase()] = c.jts ? 'jts' : String(c.track).toLowerCase(); });
       set('cts_record_levels', JSON.stringify(recordLevels));

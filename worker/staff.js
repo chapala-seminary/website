@@ -1,4 +1,5 @@
 import { loadThmStudyPlan, handleThmStudyPlan } from './study-plans.js';
+import { handleTransfers } from './transfers.js';
 import { thmFoundation, withEither, JTS_REQUIRED, JTS_ELECTIVE_POOL, JTS_ELECTIVES } from './awards.js';
 import { canonicalCountry } from '../src/lib/countries.mjs';
 /* The seminary's own view of its students: /staff/...
@@ -241,7 +242,7 @@ ${heardSummary(rows).map((h) => `<tr><td>${esc(h.label)}</td><td>${h.students}</
 ${list.map((r) => `<tr class="${r.status.replace(' ', '-')}">${COLUMNS.map(([k]) => k === 'notes'
     ? `<td><form method="post" action="/staff/students/${r.n}/notes" style="margin:0">${r.notes === 'on' ? 'on' : 'stopped'}
        <input type="hidden" name="stop" value="${r.notes === 'on' ? 1 : 0}"><button>${r.notes === 'on' ? 'stop' : 'resume'}</button></form></td>`
-    : k === 'name' ? `<td><a href="/staff/students/${r.n}/thm-plan">${esc(r[k])}</a></td>`
+    : k === 'name' ? `<td><a href="/staff/students/${r.n}/thm-plan">${esc(r[k])}</a> <a href="/staff/students/${r.n}/transfers"><small>transfers</small></a></td>`
     : k === 'heard' ? `<td>${esc(heardLabel(r[k]))}</td>` : `<td>${esc(r[k])}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div></body></html>`);
 }
@@ -314,6 +315,8 @@ export async function handleStaff(request, env) {
     return await handleGrading(request, env, user, url, path, { esc, html, json, STYLE });
   if ((method === 'GET' || method === 'POST') && (m = /^\/staff\/students\/(\d+)\/thm-plan$/.exec(path)))
     return handleThmStudyPlan(request, env, +m[1], user);
+  if ((method === 'GET' || method === 'POST') && (m = /^\/staff\/students\/(\d+)\/transfers$/.exec(path)))
+    return handleTransfers(request, env, +m[1], user, { esc, html, STYLE });
   if (method === 'POST' && (m = /^\/staff\/students\/(\d+)\/notes$/.exec(path))) {
     const form = await request.formData().catch(() => null);
     const stop = String(form?.get('stop') ?? url.searchParams.get('stop') ?? '1') === '1';
