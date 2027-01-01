@@ -98,7 +98,7 @@ function main() {
   if (missing.length) console.log(`  no translation (stays English):\n    ${missing.slice(0, 20).map((s) => s.slice(0, 90)).join('\n    ')}${missing.length > 20 ? `\n    … ${missing.length - 20} more` : ''}`);
   if (bad.length) console.log(`  tags differ (stays English):\n    ${bad.join('\n    ')}`);
   if (WRITE && pairs.length) {
-    const NAMES = { sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole' };
+    const NAMES = { sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole', id: 'Indonesian' };
     const out = `src/data/interface/static/${LANG}/Papers.json`;
     fs.mkdirSync(path.dirname(out), { recursive: true });
     const date = new Date().toISOString().slice(0, 10);

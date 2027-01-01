@@ -142,12 +142,13 @@ const VIDEO_LABEL: Record<string, string> = {
   sw: 'Video ya kujifunza zaidi (si lazima, bure):',
   ta: 'மேலதிகப் படிப்புக்கான காணொளி (விருப்பத்தேர்வு, இலவசம்):',
   ht: 'Videyo pou etidye plis (si ou vle, gratis):',
+  id: 'Video studi lanjutan (opsional, gratis):',
 };
 const VIDEO_LESSON: Record<string, string> = {
-  en: 'lesson', es: 'lección', fr: 'leçon', pt: 'lição', sw: 'somo', ta: 'பாடம்', ht: 'leson',
+  en: 'lesson', es: 'lección', fr: 'leçon', pt: 'lição', sw: 'somo', ta: 'பாடம்', ht: 'leson', id: 'pelajaran',
 };
 const VIDEO_IN_ENGLISH: Record<string, string> = {
-  es: '(en inglés)', fr: '(en anglais)', pt: '(em inglês)', sw: '(kwa Kiingereza)', ta: '(ஆங்கிலத்தில்)', ht: '(an angle)',
+  es: '(en inglés)', fr: '(en anglais)', pt: '(em inglês)', sw: '(kwa Kiingereza)', ta: '(ஆங்கிலத்தில்)', ht: '(an angle)', id: '(dalam bahasa Inggris)',
 };
 const VIDEO_NOTE: Record<string, string> = {
   en: 'Thirdmill teaches from a Reformed perspective, one of several held by faithful Christians. Weigh it, like every teacher, against Scripture.',
@@ -157,6 +158,7 @@ const VIDEO_NOTE: Record<string, string> = {
   sw: 'Thirdmill hufundisha kwa mtazamo wa Kireformed, mmoja kati ya mitazamo kadhaa ya Wakristo waaminifu. Upime, kama kila mwalimu, kwa Maandiko.',
   ta: 'Thirdmill சீர்திருத்த (Reformed) கண்ணோட்டத்தில் கற்பிக்கிறது; உண்மையுள்ள கிறிஸ்தவர்கள் கொண்டுள்ள பல கண்ணோட்டங்களில் இதுவும் ஒன்று. எந்த ஆசிரியரையும் போல, இதையும் வேதவசனத்தின் வெளிச்சத்தில் சோதித்துப் பாருங்கள்.',
   ht: 'Thirdmill anseye nan yon pèspektiv refòme, youn nan plizyè pèspektiv kretyen fidèl genyen. Peze l, tankou tout pwofesè, ak Ekriti a.',
+  id: 'Thirdmill mengajar dari perspektif Reformed, salah satu dari beberapa pandangan yang dipegang oleh orang Kristen yang setia. Timbanglah itu, seperti setiap guru, terhadap Kitab Suci.',
 };
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

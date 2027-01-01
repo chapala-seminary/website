@@ -234,7 +234,8 @@
       pt: "Nos programas de mestrado, um teste de unidade pode ser enviado 15 minutos depois de começar (um teste do livro-texto ou das leituras, 10 minutos). Suas respostas estão salvas. Aproveite o tempo para revisá-las e depois pressione o botão novamente.",
       sw: "Katika programu za uzamili, mtihani wa sehemu unaweza kuwasilishwa dakika 15 baada ya kuanza (mtihani wa kitabu cha kiada au wa masomo, dakika 10). Majibu yako yamehifadhiwa. Tumia muda huu kuyapitia, kisha ubonyeze kitufe tena.",
       ta: "முதுநிலைப் படிப்புகளில், ஒரு அலகுத் தேர்வைத் தொடங்கி 15 நிமிடங்களுக்குப் பிறகு சமர்ப்பிக்கலாம் (பாடநூல் அல்லது வாசிப்புத் தேர்வு என்றால் 10 நிமிடங்கள்). உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன. அந்த நேரத்தில் அவற்றைச் சரிபாருங்கள்; பிறகு பொத்தானை மீண்டும் அழுத்துங்கள்.",
-      ht: "Nan pwogram metriz yo, ou ka voye yon egzamen inite 15 minit apre li kòmanse (yon egzamen liv kou oswa lekti, 10 minit). Repons ou yo anrejistre. Pwofite tan an pou revize yo, epi peze bouton an ankò."
+      ht: "Nan pwogram metriz yo, ou ka voye yon egzamen inite 15 minit apre li kòmanse (yon egzamen liv kou oswa lekti, 10 minit). Repons ou yo anrejistre. Pwofite tan an pou revize yo, epi peze bouton an ankò.",
+      id: "Pada jalur master, ujian unit dapat dikirim 15 menit setelah dimulai (ujian buku teks atau bacaan, 10 menit). Jawaban Anda sudah tersimpan. Gunakan waktu ini untuk memeriksanya, lalu tekan tombol itu lagi."
     },
     tooSoonRule: {
       en: "On the master's tracks a unit test opens for submission 15 minutes after your first answer (a textbook or readings test, 10 minutes after you open it). Your answers are saved.",
@@ -246,7 +247,8 @@
       pt: "Você poderá enviar este teste às {time} (daqui a {min} min).",
       sw: "Utaweza kuwasilisha mtihani huu saa {time} (baada ya dakika {min}).",
       ta: "இந்தத் தேர்வை {time} மணிக்குச் சமர்ப்பிக்கலாம் (இன்னும் {min} நிமிடத்தில்).",
-      ht: "Ou ka voye egzamen sa a a {time} (nan {min} minit)."
+      ht: "Ou ka voye egzamen sa a a {time} (nan {min} minit).",
+      id: "Anda dapat mengirim tes ini pada {time} (dalam {min} menit)."
     },
     tooSoonMinute: { en: ["minute", "minutes"], es: ["minuto", "minutos"], fr: ["minute", "minutes"] },
     otherOpen: {
@@ -313,7 +315,8 @@
       pt: "Antes de enviar, verifique se cada resposta está abaixo da sua própria pergunta, sobretudo se você a colou.",
       sw: "Kabla ya kuwasilisha, hakikisha kwamba kila jibu liko chini ya swali lake, hasa kama ulilibandika.",
       ta: "சமர்ப்பிக்கும் முன், ஒவ்வொரு பதிலும் அதற்குரிய கேள்வியின் கீழ் இருக்கிறதா என்று சரிபாருங்கள், குறிப்பாக நீங்கள் அதை ஒட்டியிருந்தால்.",
-      ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li."
+      ht: "Anvan ou voye, verifye ke chak repons anba pwòp kesyon pa li, sitou si ou te kole li.",
+      id: "Sebelum mengirim, pastikan setiap jawaban berada di bawah pertanyaannya sendiri, terutama jika Anda menempelkannya."
     },
     /* A written answer kept from the last try, unchanged, after it was not
        accepted (Dec 2026): it used to be sent again without a word. en, es and
@@ -326,7 +329,8 @@
       pt: "Esta é a sua resposta da tentativa anterior e ela não foi aceita. Verifique se ela responde a esta pergunta e reescreva-a antes de enviar.",
       sw: "Hili ni jibu lako la jaribio lililopita, na halikukubaliwa. Hakikisha linajibu swali hili, kisha uliandike upya kabla ya kuwasilisha.",
       ta: "இது உங்கள் முந்தைய முயற்சியின் பதில்; அது ஏற்கப்படவில்லை. இது இந்தக் கேள்விக்குப் பதிலளிக்கிறதா என்று சரிபார்த்து, சமர்ப்பிக்கும் முன் மீண்டும் எழுதுங்கள்.",
-      ht: "Sa a se repons ou te bay nan dènye esè a, epi yo pa t aksepte li. Verifye ke li reponn kesyon sa a, epi reekri li anvan ou voye."
+      ht: "Sa a se repons ou te bay nan dènye esè a, epi yo pa t aksepte li. Verifye ke li reponn kesyon sa a, epi reekri li anvan ou voye.",
+      id: "Ini adalah jawaban Anda dari percobaan terakhir, dan jawaban itu tidak diterima. Periksa apakah jawaban itu menjawab pertanyaan ini, lalu tulis ulang sebelum Anda mengirimnya."
     },
     staleAsk: {
       en: "Nothing has been sent yet. One or more written answers are the same as in your last try, when they were not accepted. They are marked above. Rewrite them, or press Submit again to send them as they are.",
@@ -335,7 +339,8 @@
       pt: "Nada foi enviado ainda. Uma ou mais respostas escritas são iguais às da tentativa anterior, quando não foram aceitas. Elas estão assinaladas acima. Reescreva-as ou pressione Enviar novamente para enviá-las como estão.",
       sw: "Bado hakuna kilichotumwa. Jibu moja au zaidi ni sawa na la jaribio lililopita, ambalo halikukubaliwa. Yamewekwa alama hapo juu. Yaandike upya, au bonyeza Wasilisha tena kuyatuma jinsi yalivyo.",
       ta: "இன்னும் எதுவும் அனுப்பப்படவில்லை. ஒன்று அல்லது அதற்கு மேற்பட்ட பதில்கள் ஏற்கப்படாத முந்தைய முயற்சியின் பதில்களாகவே உள்ளன. அவை மேலே குறிக்கப்பட்டுள்ளன. அவற்றை மீண்டும் எழுதுங்கள், அல்லது அப்படியே அனுப்ப மீண்டும் சமர்ப்பி என்பதை அழுத்துங்கள்.",
-      ht: "Anyen poko voye. Youn oswa plizyè repons ekri menm jan ak dènye esè a, lè yo pa t aksepte yo. Yo make anwo a. Reekri yo, oswa peze Soumèt ankò pou voye yo jan yo ye a."
+      ht: "Anyen poko voye. Youn oswa plizyè repons ekri menm jan ak dènye esè a, lè yo pa t aksepte yo. Yo make anwo a. Reekri yo, oswa peze Soumèt ankò pou voye yo jan yo ye a.",
+      id: "Belum ada yang dikirim. Satu atau lebih jawaban tertulis sama dengan jawaban pada percobaan terakhir Anda, ketika jawaban itu tidak diterima. Jawaban tersebut ditandai di atas. Tulis ulang jawaban itu, atau tekan Kirim lagi untuk mengirimnya apa adanya."
     },
     // under the "too soon" notice when the answers already pass
     autoWait: {
@@ -345,7 +350,8 @@
       pt: "Suas respostas são suficientes para passar. Deixe esta página aberta e o resultado será registrado automaticamente nesse horário. Se a fechar, abra este teste novamente mais tarde para registrá-lo.",
       sw: "Majibu yako yanatosha kufaulu. Acha ukurasa huu wazi na matokeo yako yatarekodiwa yenyewe wakati huo. Ukiufunga, fungua mtihani huu tena baadaye ili kuyarekodi.",
       ta: "தேர்ச்சி பெற உங்கள் பதில்கள் போதும். இந்தப் பக்கத்தைத் திறந்தே வைத்திருங்கள்; அந்த நேரத்தில் உங்கள் முடிவு தானாகப் பதிவாகும். மூடினால், பதிவு செய்ய இந்தத் தேர்வைப் பின்னர் மீண்டும் திறங்கள்.",
-      ht: "Repons ou yo ase pou pase. Kite paj sa a louvri epi rezilta ou ap anrejistre poukont li lè sa a. Si ou fèmen li, louvri egzamen sa a ankò pita pou anrejistre li."
+      ht: "Repons ou yo ase pou pase. Kite paj sa a louvri epi rezilta ou ap anrejistre poukont li lè sa a. Si ou fèmen li, louvri egzamen sa a ankò pita pou anrejistre li.",
+      id: "Jawaban Anda sudah cukup untuk lulus. Biarkan halaman ini tetap terbuka dan hasil Anda akan tercatat dengan sendirinya pada saat itu. Jika Anda menutupnya, buka tes ini lagi nanti untuk mencatat hasilnya."
     },
     recording: {
       en: "Every required answer is in and passing. Recording your result now…",

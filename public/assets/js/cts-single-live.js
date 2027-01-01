@@ -42,7 +42,7 @@
     l = String(l).toLowerCase().split("-")[0];
     // Every site language: the attempt is opened in it, so the server accepts
     // fill-in answers in it (beside English) and writes its feedback in it.
-    return ["es", "fr", "sw", "pt", "ta", "ht"].indexOf(l) !== -1 ? l : "en";
+    return ["es", "fr", "sw", "pt", "ta", "ht", "id"].indexOf(l) !== -1 ? l : "en";
   }
   function word(map) { return map[lang()] || map.en; }
   /* A question's wording: English, Spanish, French, and the translation into a

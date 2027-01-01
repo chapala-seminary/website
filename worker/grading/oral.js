@@ -247,6 +247,7 @@ const FALLBACK = {
   pt: 'Explique com suas próprias palavras por que isso importa e dê um exemplo de uma igreja ou de uma vida que você conhece.',
   ta: 'இது ஏன் முக்கியம் என்பதை உங்கள் சொந்த வார்த்தைகளில் விளக்கி, உங்களுக்குத் தெரிந்த ஒரு சபை அல்லது வாழ்க்கையிலிருந்து ஒரு உதாரணம் கொடுங்கள்.',
   ht: 'Eksplike ak pwòp mo pa w poukisa sa enpòtan, epi bay yon egzanp nan yon legliz oswa yon lavi ou konnen.',
+  id: 'Jelaskan dengan kata-kata Anda sendiri mengapa hal ini penting, dan berikan satu contoh dari gereja atau kehidupan yang Anda kenal.',
 };
 const FALLBACK2 = {
   en: 'Take another part of your answer and explain how you would teach it to a new believer.',
@@ -256,6 +257,7 @@ const FALLBACK2 = {
   pt: 'Pegue outra parte da sua resposta e explique como a ensinaria a um novo crente.',
   ta: 'உங்கள் பதிலின் வேறொரு பகுதியை எடுத்து, அதை ஒரு புதிய விசுவாசிக்கு எப்படிக் கற்பிப்பீர்கள் என்று விளக்குங்கள்.',
   ht: 'Pran yon lòt pati nan repons ou epi eksplike kijan ou ta anseye l bay yon nouvo kwayan.',
+  id: 'Ambil bagian lain dari jawaban Anda dan jelaskan bagaimana Anda akan mengajarkannya kepada seorang percaya baru.',
 };
 export const FOLLOWUP_ASK = `You are an oral examiner for Chapala Theological Seminary, a Christian seminary. A master's student has just answered an exam question aloud; you have the question, the faculty's notes on a good answer, and what the student said (written down by speech recognition, so expect small errors).
 Ask ONE short follow-up question (at most 30 words) that shows whether the student truly understands what they said: ask why, ask for an example or an application, or ask them to connect a point THEY made to Scripture or to the course. Build on their own words. Never reveal or hint at the faculty's notes. Never take a side on a doctrine Christians debate; if the topic is debated, ask them to explain a view fairly. Write the question in the language named in the request.

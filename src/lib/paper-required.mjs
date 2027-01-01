@@ -6,7 +6,7 @@
  * record already held keeps the level it was recorded at.
  * test/paper-required.test.mjs checks these words against that rule. */
 const HT_MONTHS = ['janvye', 'fevriye', 'mas', 'avril', 'me', 'jen', 'jiyè', 'out', 'septanm', 'oktòb', 'novanm', 'desanm'];
-const LOCALES = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR', sw: 'sw-KE', ta: 'ta-IN' };
+const LOCALES = { en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-BR', sw: 'sw-KE', ta: 'ta-IN', id: 'id-ID' };
 // The dates are set as midnight in Mexico City.
 const ZONE = { timeZone: 'America/Mexico_City' };
 
@@ -29,6 +29,7 @@ const REQUIRED = {
   sw: (d) => `Kuanzia ${d}, wanafunzi wa M.Div. na Th.M. lazima wafaulu kazi hii ili kukamilisha kozi. Wanafunzi wa Cheti na wa Shahada ya Mshiriki hawaihitaji. Kozi iliyokuwa tayari imekamilika kwenye rekodi yako kabla ya tarehe hiyo inabaki imekamilika, katika kiwango kilichorekodiwa.`,
   ta: (d) => `${d} முதல், M.Div., Th.M. மாணவர்கள் பாடநெறியை நிறைவு செய்ய இந்த ஒப்படைப்பில் தேர்ச்சி பெற வேண்டும். சான்றிதழ், இணைப் பட்டயம் (Associate) மாணவர்களுக்கு இது தேவையில்லை. அந்தத் தேதிக்கு முன்பே உங்கள் பதிவில் நிறைவு பெற்றிருந்த பாடநெறி, பதிவான நிலையிலேயே நிறைவு பெற்றதாக இருக்கும்.`,
   ht: (d) => `Apati ${d}, etidyan M.Div. ak Th.M. dwe reyisi travay sa a pou yo fini kou a. Etidyan Sètifika ak Asosye pa bezwen li. Yon kou ki te deja fini nan dosye ou anvan dat sa a rete fini, nan nivo ki anrejistre a.`,
+  id: (d) => `Mulai ${d}, mahasiswa M.Div. dan Th.M. harus lulus makalah ini untuk menyelesaikan kursus. Mahasiswa Sertifikat dan Associate tidak memerlukannya. Kursus yang sudah selesai dalam catatan Anda sebelum tanggal itu tetap selesai, pada tingkat yang dicatat.`,
 };
 const UNDATED = {
   en: 'This paper is not required on any track yet.',
@@ -38,8 +39,9 @@ const UNDATED = {
   sw: 'Kazi hii bado si ya lazima katika programu yoyote.',
   ta: 'இந்த ஒப்படைப்பு இன்னும் எந்தப் பாதையிலும் கட்டாயம் அல்ல.',
   ht: 'Travay sa a poko obligatwa nan okenn pwogram.',
+  id: 'Makalah ini belum diwajibkan pada jalur mana pun.',
 };
-/** The sentence for a paper's `requiredFrom`, in all seven languages. */
+/** The sentence for a paper's `requiredFrom`, in every language. */
 export const paperRequirement = (requiredFrom) => Object.fromEntries(Object.keys(UNDATED).map((lang) =>
   [lang, requiredFrom == null ? UNDATED[lang] : REQUIRED[lang](paperDate(requiredFrom, lang))]));
 
@@ -52,4 +54,5 @@ export const PAPER_JTS = {
   sw: 'Wanafunzi wa Shahada ya Mshiriki ya Uhamisho ya JTS lazima waifaulu pia.',
   ta: 'JTS மாற்று இணைப் பட்டய (JTS Transfer Associate) மாணவர்களும் இதில் தேர்ச்சி பெற வேண்டும்.',
   ht: 'Etidyan Asosye Transfè JTS yo dwe reyisi l tou.',
+  id: 'Mahasiswa JTS Transfer Associate juga harus lulus makalah ini.',
 };

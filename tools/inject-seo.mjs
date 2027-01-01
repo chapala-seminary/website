@@ -54,7 +54,7 @@ export function pageHeading(root, lang) {
   const copy = parse(h1.outerHTML);
   for (const el of copy.querySelectorAll('.cts-source')) el.remove();
   const own = copy.querySelectorAll(`.lang-${lang}`).length > 0;
-  for (const code of ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht']) {
+  for (const code of ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht', 'id']) {
     if (code === lang || (code === 'en' && !own)) continue;
     for (const el of copy.querySelectorAll(`.lang-${code}`)) el.remove();
   }
@@ -205,7 +205,7 @@ export function injectSeo(dir) {
  */
 const STUDENT_NAME_SCRIPTS = 'script[src*="cts-certify"], script[src*="cts-completion"], script[src*="cts-genesis-completion"], script[src*="cts-cert-pdf"]';
 const STUDENT_NAME_SCRIPT_RE = /<script[^>]+src="[^"]*(?:cts-certify|cts-completion|cts-genesis-completion|cts-cert-pdf)/i;
-const ALL_LANGUAGES = ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht'];
+const ALL_LANGUAGES = ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht', 'id'];
 const escapeText = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 export const isNoindex = (root) => /noindex/i.test(root.querySelector('meta[name="robots"]')?.getAttribute('content') || '');
 

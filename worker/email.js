@@ -134,8 +134,8 @@ export async function sendEmail(env, msg) {
 }
 
 /** One language per student message. Legacy records default to English. */
-export const emailLanguage = value => ['en', 'es', 'fr', 'pt', 'ht'].includes(value) ? value : 'en';
-const localePage = (page, lang) => (lang === 'en' ? '' : lang + '/') + String(page || '').replace(/^(?:en|es|fr|pt|ht)\//, '');
+export const emailLanguage = value => ['en', 'es', 'fr', 'pt', 'ht', 'id'].includes(value) ? value : 'en';
+const localePage = (page, lang) => (lang === 'en' ? '' : lang + '/') + String(page || '').replace(/^(?:en|es|fr|pt|ht|id)\//, '');
 /* A page link in the student's language. Spanish and French links also name
  * the choice (?cts_lang=), so a device that remembers another language still
  * opens the page in the language of the email (public/cts-lang.js). */
@@ -156,6 +156,7 @@ export function languageLink(site, page, lang) {
 export function verificationEmail(code, link, language) {
   const messages = {
     ht: { subject: `Kòd verifikasyon ${code}`, text: `Kòd verifikasyon ou nan Seminè Teyolojik Chapala se ${code}\nAntre l sou paj konfimasyon imèl la oswa sou paj sètifika a. Li ekspire nan 15 minit.\n${link ? "Oswa louvri lyen sa a epi peze Konfime imèl la:\n" + link + "\n\n" : "\n"}Si se pa ou ki te mande sa, pa okipe mesaj sa a.` },
+    id: { subject: `Kode verifikasi ${code}`, text: `Kode verifikasi Chapala Theological Seminary Anda adalah ${code}\nMasukkan kode itu di halaman konfirmasi email atau halaman sertifikat. Kode ini kedaluwarsa dalam 15 menit.\n${link ? "Atau buka tautan ini dan tekan Konfirmasi email:\n" + link + "\n\n" : "\n"}Jika Anda tidak meminta ini, abaikan pesan ini.` },
     pt: { subject: `Código de verificação ${code}`, text: `Seu código de verificação do Seminário Teológico de Chapala é ${code}\nDigite-o na página de confirmação de e-mail ou do certificado. Ele expira em 15 minutos.\n${link ? "Ou abra este link e pressione Confirmar e-mail:\n" + link + "\n\n" : "\n"}Se você não solicitou este código, ignore esta mensagem.` },
     en: { subject: `Verification code ${code}`, text: `Your Chapala Theological Seminary verification code is ${code}\nEnter it on the email confirmation or certificate page. It expires in 15 minutes.\n${link ? "Or open this link and press Confirm email:\n" + link + "\n\n" : "\n"}If you did not ask for this, ignore this message.` },
     es: { subject: `Código de verificación ${code}`, text: `Su código de verificación del Seminario Teológico de Chapala es ${code}\nEscríbalo en la página de confirmación del correo o del certificado. Vence en 15 minutos.\n${link ? "O abra este enlace y pulse Confirmar correo:\n" + link + "\n\n" : "\n"}Si no lo solicitó, ignore este mensaje.` },
@@ -169,6 +170,7 @@ export function codeEmail({ students, origin, lang }) {
   const list = students.map(s => { const n = mailName(s.name); return `  ${n ? n + ': ' : ''}${s.id}`; }).join('\n');
   return {
     ht: { subject: 'Kòd etidyan ou', text: `Ou te mande kòd etidyan ou (oswa kòd etidyan ou yo) nan Seminè Teyolojik Chapala:\n\n${list}\n\nPou retabli pwogrè ou, louvri ${page} epi antre kòd ou anba "Retabli apati yon kòd". Kenbe l sekrè, tankou yon modpas.\n\nSi se pa ou ki te mande sa, pa okipe mesaj sa a.` },
+    id: { subject: 'Kode mahasiswa Anda', text: `Anda meminta kode mahasiswa Chapala Theological Seminary Anda:\n\n${list}\n\nUntuk memulihkan kemajuan Anda, buka ${page} dan masukkan kode Anda di bagian “Pulihkan dari kode”. Jaga kerahasiaannya, seperti kata sandi.\n\nJika Anda tidak meminta ini, abaikan pesan ini.` },
     pt: { subject: 'Seu código de estudante', text: `Você solicitou seu(s) código(s) de estudante do Seminário Teológico de Chapala:\n\n${list}\n\nPara restaurar seu progresso, abra ${page} e digite seu código em "Restaurar a partir de um código". Mantenha-o em segredo, como uma senha.\n\nSe você não fez esta solicitação, ignore esta mensagem.` },
     en: { subject: 'Your student code', text: `You asked for your Chapala Theological Seminary student code(s):\n\n${list}\n\nTo restore your progress, open ${page} and enter your code under "Restore from a code". Keep it private, like a password.\n\nIf you did not ask for this, ignore this message.` },
     es: { subject: 'Su código de estudiante', text: `Usted solicitó su(s) código(s) de estudiante del Seminario Teológico de Chapala:\n\n${list}\n\nPara restaurar su progreso, abra ${page} e ingrese su código en "Restaurar desde un código". Manténgalo privado, como una contraseña.\n\nSi no lo solicitó, ignore este mensaje.` },
@@ -183,6 +185,7 @@ export function certificateEmail({ name, award, code, page, origin, lang }) {
   const print = page ? languageLink(site, page, lang) : site;
   return {
     ht: { subject: `Sètifika ou: ${award}`, text: `Bonjou ${name},\n\nSètifika ou nan Seminè Teyolojik Chapala anrejistre:\n\n  ${award}\n  Kòd verifikasyon: ${code}\n  Nenpòt moun ka verifye l nan ${verify}\n\nPou enprime l oswa anrejistre l an PDF, louvri ${print} sou aparèy kote w ap etidye a.\n\nSeminè Teyolojik Chapala` },
+    id: { subject: `Sertifikat Anda: ${award}`, text: `Kepada ${name},\n\nSertifikat Anda dari Chapala Theological Seminary telah terdaftar:\n\n  ${award}\n  Kode verifikasi: ${code}\n  Siapa pun dapat memeriksanya di ${verify}\n\nUntuk mencetak atau menyimpannya sebagai PDF, buka ${print} di perangkat tempat Anda belajar.\n\nChapala Theological Seminary` },
     pt: { subject: `Seu certificado: ${award}`, text: `Olá, ${name},\n\nSeu certificado do Seminário Teológico de Chapala foi registrado:\n\n  ${award}\n  Código de verificação: ${code}\n  Qualquer pessoa pode verificá-lo em ${verify}\n\nPara imprimi-lo ou salvá-lo em PDF, abra ${print} no dispositivo em que você estuda.\n\nSeminário Teológico de Chapala` },
     en: { subject: `Your certificate: ${award}`, text: `Dear ${name},\n\nYour certificate from Chapala Theological Seminary is registered:\n\n  ${award}\n  Verification code: ${code}\n  Anyone can check it at ${verify}\n\nTo print it or save it as a PDF, open ${print} on the device where you study.\n\nChapala Theological Seminary` },
     es: { subject: `Su certificado: ${award}`, text: `Estimado/a ${name}:\n\nSu certificado del Seminario Teológico de Chapala está registrado:\n\n  ${award}\n  Código de verificación: ${code}\n  Cualquiera puede comprobarlo en ${verify}\n\nPara imprimirlo o guardarlo como PDF, abra ${print} en el dispositivo donde estudia.\n\nSeminario Teológico de Chapala` },

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
 import { testPageLanguage, coverage } from '../tools/test-page-language.mjs';
-import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
+import { SITE_LANGUAGES, DICTIONARY_LANGUAGES, STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const json = (p) => JSON.parse(read(p));
@@ -45,7 +45,7 @@ test('a test page counts as translated when its questions are', () => {
       if (!writtenIn(json(f).course, 'es')) continue;   // a course in English only
       const slug = json(f).slug, root = page(`data-textbook-page="${kind}" data-textbook="${slug}"`);
       assert.equal(testPageLanguage(root, 'es'), 'all', `${slug} in Spanish`);
-      if (kind === 'reading-test') for (const l of ['fr', ...DICTIONARY_LANGUAGES])
+      if (kind === 'reading-test') for (const l of ['fr', ...DICTIONARY_LANGUAGES.filter((x) => !STARTING_LANGUAGES.includes(x))])
         assert.notEqual(testPageLanguage(root, l), 'none', `${slug} in ${l}`);
     }
   for (const l of SITE_LANGUAGES) assert.equal(testPageLanguage(page('data-oral-exam'), l), 'all');

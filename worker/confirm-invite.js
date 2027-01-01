@@ -79,6 +79,18 @@ export function inviteEmail({ name, lang }, { link, stopUrl, site }) {
         '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Si se pa ou ki te enskri, pa okipe mesaj sa a. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`,
       ],
     },
+    id: {
+      subject: 'Mohon konfirmasi pendaftaran Anda — Chapala Theological Seminary',
+      lines: [
+        `Halo${n ? ' ' + n : ''},`, '',
+        'Terima kasih telah mendaftar di Chapala Theological Seminary. Mohon konfirmasi pendaftaran Anda dengan membuka tautan di bawah ini dan menekan “Konfirmasi email”. Ini mengonfirmasi alamat email Anda, yang kami gunakan untuk mengirim sertifikat Anda dan yang memungkinkan Anda memulihkan kode mahasiswa Anda jika suatu saat Anda kehilangannya.', '',
+        'Konfirmasi pendaftaran saya:', `  ${link}`, '',
+        `Tautan ini berlaku selama ${INVITE_DAYS} hari.`, '',
+        `Jika Anda belum mulai, mulailah dengan salah satu dari tujuh kursus dasar di halaman utama (${home}). Kursus-kursus itu gratis, dan Anda dapat mengambilnya dalam urutan apa pun.`, '',
+        'Semoga Tuhan memberkati studi Anda,', 'Chapala Theological Seminary', '',
+        '--', `Anda menerima pesan ini karena Anda mendaftar di ${host}. Jika Anda tidak mendaftar, abaikan pesan ini. Untuk berhenti menerima catatan tentang kemajuan Anda: ${stopUrl}`,
+      ],
+    },
     // French typography: a no-break space before « : », a narrow one before « ? ».
     fr: {
       subject: 'Veuillez confirmer votre inscription — Séminaire théologique de Chapala',

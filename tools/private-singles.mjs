@@ -61,7 +61,7 @@ export const COURSES = {
     ...S('ETHICS'), page: (n) => `ethics_unit${String(n).padStart(2, '0')}`,
   },
 };
-const LATER = ['sw', 'pt', 'ta', 'ht'];
+const LATER = ['sw', 'pt', 'ta', 'ht', 'id'];
 const VOCABULARY = ['french-keywords', 'french-labels'];
 const filesOf = (c) => c.files || [c.file];
 /** The course whose page `file` is, or undefined. */

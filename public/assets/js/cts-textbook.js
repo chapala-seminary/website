@@ -64,7 +64,7 @@
      take the reader's and English; old pages keep English and Spanish. */
   function readerCodes() {
     var l = window.CTSLanguage && window.CTSLanguage.lang;
-    return l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" ? [l, "en"] : ["en", "es"];
+    return l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" || l === "id" ? [l, "en"] : ["en", "es"];
   }
   function bi(o) { if (window.CTSLanguage) return window.CTSLanguage.bi(o); return '<span class="lang-en">' + o.en + '</span><span class="lang-es">' + o.es + "</span>"; }
   function esc(v) { return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
@@ -273,8 +273,8 @@
         var t = left[0], rd = t.kind === "reading";
         if (t.kind === "oral") {   // the course oral exam (from 1 Jan 2027; Dr. Cook, 12 Dec 2026)
           return " " + bi({ en: "The course also needs its oral exam: ", es: "El curso también necesita su examen oral: ", fr: "Le cours exige aussi son examen oral\u00a0: ",
-                            sw: "Kozi pia inahitaji mtihani wake wa mdomo: ", pt: "O curso também precisa do seu exame oral: ", ta: "இந்தப் பாடநெறிக்கு அதன் வாய்மொழித் தேர்வும் தேவை: ", ht: "Kou a bezwen egzamen oral li tou: " })
-            + '<a href="/CTSOralExam.html?course=' + esc(encodeURIComponent(t.course || "")) + '">' + bi({ en: "take it", es: "preséntelo", fr: "passez-le", sw: "ufanye", pt: "faça-o", ta: "எழுதுங்கள்", ht: "pase l" }) + "</a>.";
+                            sw: "Kozi pia inahitaji mtihani wake wa mdomo: ", pt: "O curso também precisa do seu exame oral: ", ta: "இந்தப் பாடநெறிக்கு அதன் வாய்மொழித் தேர்வும் தேவை: ", ht: "Kou a bezwen egzamen oral li tou: ", id: "Kursus ini juga memerlukan ujian lisannya: " })
+            + '<a href="/CTSOralExam.html?course=' + esc(encodeURIComponent(t.course || "")) + '">' + bi({ en: "take it", es: "preséntelo", fr: "passez-le", sw: "ufanye", pt: "faça-o", ta: "எழுதுங்கள்", ht: "pase l", id: "ikuti ujiannya" }) + "</a>.";
         }
         if (t.kind === "final" || t.kind === "paper") {   // #318: a dated final or paper, after the tests
           var fin = t.kind === "final";
@@ -553,7 +553,7 @@
         });
       });
     }
-    function serverLang() { var l = document.documentElement.lang; return l === "es" || l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" ? l : (document.body.classList.contains("lang-es") ? "es" : window.CTSLanguage && (window.CTSLanguage.lang === "fr" || window.CTSLanguage.lang === "sw") ? window.CTSLanguage.lang : "en"); }
+    function serverLang() { var l = document.documentElement.lang; return l === "es" || l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" || l === "id" ? l : (document.body.classList.contains("lang-es") ? "es" : window.CTSLanguage && (window.CTSLanguage.lang === "fr" || window.CTSLanguage.lang === "sw") ? window.CTSLanguage.lang : "en"); }
 
     function liveSubmit() {
       if (lockRemaining()) { renderStatus(); return; }

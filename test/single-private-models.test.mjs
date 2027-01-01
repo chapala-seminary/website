@@ -18,6 +18,7 @@ import { singleSections, COURSES } from '../tools/single-pages-lib.mjs';
 import { singlesKeysRoot } from '../tools/private-singles.mjs';
 import { examLanguagePage } from '../tools/static-exam-languages.mjs';
 import { livePage, liveFillFile } from '../tools/single-pages.mjs';
+import { STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 import { pickText } from '../worker/grading/prompt.js';
 
 const sections = singleSections();
@@ -46,7 +47,7 @@ const model = (rows, sec, i) => JSON.parse(rows.get(`${sec.scope}/sa/${i}`).data
 const seen = (sec, rows, i, lang) => pickText(model(rows, sec, i), lang);
 
 test('each language gets its own model answer; English, Spanish and French are the page\'s', () => {
-  assert.deepEqual([...SINGLE_MODEL_LANGS].sort(), ['ht', 'pt', 'sw', 'ta']);
+  assert.deepEqual([...SINGLE_MODEL_LANGS].sort(), ['ht', 'id', 'pt', 'sw', 'ta']);
   assert.equal(sections.reduce((n, s) => n + s.sa.length, 0), 390);
   const dir = checkout(), bare = checkout(undefined, []);
   try {
@@ -54,7 +55,7 @@ test('each language gets its own model answer; English, Spanish and French are t
     assert.deepEqual(notes, []);
     for (const sec of sections) sec.sa.forEach((q, i) => {
       for (const l of SINGLE_MODEL_LANGS) assert.deepEqual(seen(sec, rows, i, l), { text: text(sec, i, l), lang: l });
-      const { sw, pt, ta, ht, ...rest } = model(rows, sec, i);
+      const { sw, pt, ta, ht, id, ...rest } = model(rows, sec, i);
       assert.deepEqual(rest, model(plain, sec, i));
     });
     // nothing else in the rows moves: questions, keywords, rubrics, accepted answers, ids
@@ -78,7 +79,7 @@ test('without a usable private text the reader gets the English one', () => {
     const lang = (i, l) => seen(one, rows, i, l).lang;
     assert.deepEqual([lang(0, 'ta'), lang(0, 'pt'), lang(1, 'pt'), lang(2, 'sw'), lang(2, 'ht'), lang(3, 'ht')], ['en', 'pt', 'en', 'en', 'ht', 'en']);
     assert.equal(seen(one, rows, 0, 'ta').text, one.sa[0].model.en.trim());
-    assert.ok(notes.length === 5 && notes.every((m) => !m.includes('FIXTURE')), 'a warning never holds an answer');
+    assert.ok(notes.length === 6 && notes.every((m) => !m.includes('FIXTURE')), 'a warning never holds an answer');
   } finally { gone(dir); }
 });
 
@@ -93,6 +94,7 @@ test('the pages built from the source carry none of it, and one that did is caug
         const source = fs.readFileSync(`public/${file}`, 'utf8');
         write(file, livePage(source, c.key, file));
         for (const l of SINGLE_MODEL_LANGS) {
+          if (STARTING_LANGUAGES.includes(l) && c.key !== 'wisespeak') continue;   // no translated exam yet
           const page = parse(source, { comment: true });
           examLanguagePage(page, file, l);
           const html = page.toString();

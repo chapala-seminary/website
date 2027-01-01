@@ -28,7 +28,7 @@ import { COURSES, singleSections } from './single-pages-lib.mjs';
 import { EXAM_LANGUAGES, EXAM_DIR, srcOf, unitTranslation, examFile } from './static-exams-lib.mjs';
 import { writeLanguage } from './private-singles.mjs';
 
-const SCENARIO = { sw: 'Hali', pt: 'Cenário', ta: 'சூழ்நிலை', ht: 'Senaryo' };
+const SCENARIO = { sw: 'Hali', pt: 'Cenário', ta: 'சூழ்நிலை', ht: 'Senaryo', id: 'Situasi' };
 
 /* English sections, read once per course (no translations merged: these are the source). */
 const english = new Map();

@@ -14,6 +14,7 @@ import { unitTranslation, srcOf, EXAM_LANGUAGES } from '../tools/static-exams-li
 import { examLanguagePage } from '../tools/static-exam-languages.mjs';
 import { livePage, stripFrench } from '../tools/single-pages.mjs';
 import { languageExam } from '../tools/private-singles.mjs';
+import { STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 import { exactFill } from '../worker/grading/text.js';
 
 const english = (s) => JSON.parse(JSON.stringify(s, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) && 'en' in v ? { en: v.en, es: v.es } : v)));
@@ -35,7 +36,7 @@ test('a translation is used only while its English is unchanged', () => {
 });
 
 test('the server keys accept the translated fill-in answers, and English', () => {
-  for (const sec of narrative) for (const q of sec.fill) for (const l of EXAM_LANGUAGES) {
+  for (const sec of narrative) for (const q of sec.fill) for (const l of EXAM_LANGUAGES.filter((x) => !STARTING_LANGUAGES.includes(x))) {
     assert.ok(q.answer[l], `${sec.scope} has a ${l} answer`);
     assert.ok(exactFill(q, q.answer[l], l), `${sec.scope} ${l} answer accepted`);
     assert.ok(exactFill(q, q.answer.en, l), `${sec.scope} English answer accepted on the ${l} page`);
