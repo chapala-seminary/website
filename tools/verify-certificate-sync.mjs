@@ -95,6 +95,8 @@ try {
      localStorage.setItem('cts_textbook_hermeneuticsreadings_passed','true');
      // ...and, from 1 Dec 2026, the course's ministry paper (src/data/required-from.json)
      localStorage.setItem('cts_textbook_hermeneuticspaper_passed','true');
+     // ...and, from 1 Jan 2027, its oral exam
+     localStorage.setItem('cts_textbook_oral-ctshermeneutics_passed','true');
    },{s:student});
    await page.route('**/api/**',route=>{
      const api=new URL(route.request().url()).pathname;

@@ -189,7 +189,9 @@ async function certFor(seed, active = true) {
 const passBook = { cts_textbook_pentecostal_passed: '2026-10-09' }, passRead = { cts_textbook_pentecostalreadings_passed: '2026-10-09' };
 // From 1 Dec 2026 a master's completion also needs the course's ministry paper
 // (src/data/required-from.json); the cases below that expect the diploma pass it.
-const passPaper = { cts_textbook_pentecostalpaper_passed: '2026-12-01' };
+// ...and from 1 Jan 2027 its oral exam. The page's own date counts until the server's
+// dates arrive, so without the oral the completion is held whatever this server says.
+const passPaper = { cts_textbook_pentecostalpaper_passed: '2026-12-01', 'cts_textbook_oral-ctspentecostal_passed': '2026-12-31' };
 {
   const r = await certFor({ ...who('mdiv'), ...allUnits(), ...passBook });
   ok(!r.diploma && /required-reading test/i.test(r.note), 'in force: textbook passed, reading test not -- the M.Div. diploma waits and says for what', r);
