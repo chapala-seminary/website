@@ -18,6 +18,8 @@
   // for the old behaviour per request (worker/grading/mode.js).
   "triggers": { "crons": ["0 15 * * *", "* * * * *"] },
   "vars": {
+    // SHA-256 of the test key in test/staff.test.mjs (/numbers/<key>).
+    "NUMBERS_KEY_SHA256": "3eb1bd439947eb762998e566ccc2e099c791118b2f40579cc4f7da2b5061b7f9",
     "AI_FAKE": "1", "JTS_TRACK": "open", "GRADING_MODE": "live", "MASTERS_PACE": "off",
     "GRADER_MODEL": "@cf/test/primary", "GRADER_MODEL_FALLBACK": "@cf/test/fallback", "GRADER_PROMPT_VERSION": "test.1",
     // TEST_EMAILS_PER_CONNECTION: every suite registers from this one address, so

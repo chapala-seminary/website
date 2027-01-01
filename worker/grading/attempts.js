@@ -146,7 +146,7 @@ export function drawFor(scope, attemptId) {
    level, one per course. A watched student (worker/grading/oral.js) gets more
    questions, from the courses finished fastest. */
 export async function degreeDraw(env, studentId, attemptId, watched) {
-  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track IN ('thm', 'mdiv', 'jts') OR jts_at IS NOT NULL)").bind(studentId).all()).results ?? [];
+  const done = (await env.DB.prepare("SELECT code FROM course_completions WHERE student_id = ? AND (track IN ('thm', 'mdiv', 'jts') OR jts_at IS NOT NULL) AND source <> 'transfer'").bind(studentId).all()).results ?? [];
   const codes = new Set(done.map((r) => String(r.code).toUpperCase()));
   const courses = Object.entries(catalog.courses).filter(([, c]) => codes.has(c.code) && c.units && c.units.length);
   let pick = courses;
@@ -327,7 +327,7 @@ export async function completeCourseIfDone(env, student, code, level, current) {
   const credit = (await env.DB.prepare('SELECT unit, source FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, c.slug).all()).results ?? [];
   const units = credit.map((r) => r.unit);
   const tbs = await testsPassed(env, student.id, level);
-  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
+  const held = withJts((await env.DB.prepare("SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? AND source <> 'transfer'").bind(student.id).all()).results);
   if (courseShortfall(c.slug, units, level, tbs, testContext(env, held))) {
     return { done: held.some((r) => r.code === c.code), newly: false };
   }
@@ -403,7 +403,7 @@ async function unitEvidence(env, studentId, course, prefix, unitOf, meta, curren
 export async function completeSingleIfDone(env, student, code, level, current) {
   const s = SINGLES[code];
   const units = ((await env.DB.prepare('SELECT unit FROM unit_progress WHERE student_id = ? AND course = ?').bind(student.id, s.course).all()).results ?? []).map((r) => r.unit);
-  const held = withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
+  const held = withJts((await env.DB.prepare("SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? AND source <> 'transfer'").bind(student.id).all()).results);
   const have = new Set(units.map(Number));
   if (s.units.some((u) => !have.has(u))) return { done: held.some((r) => r.code === code), newly: false };
   const tbs = await testsPassed(env, student.id, level);
@@ -415,8 +415,10 @@ export async function completeSingleIfDone(env, student, code, level, current) {
 }
 
 export async function writeCompletion(env, student, code, level, held, source = 'server') {
-  held = held || withJts((await env.DB.prepare('SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ?').bind(student.id).all()).results);
+  held = held || withJts((await env.DB.prepare("SELECT code, track, completed_at, jts_at FROM course_completions WHERE student_id = ? AND source <> 'transfer'").bind(student.id).all()).results);
   const had = held.some((r) => r.code === code);
+  // A course accepted from another school (source 'transfer', worker/transfers.js) gives way to the
+  // same course finished here, unless that was at a lower level.
   // A completion's level only rises (the same rule as /api/sync). 'jts' never
   // replaces an existing row, and a 'jts' row is never changed (Dr. Cook, 2 Dec
   // 2026). Beside a Certificate or Associate completion it is recorded as
@@ -431,8 +433,11 @@ export async function writeCompletion(env, student, code, level, held, source = 
   }
   await env.DB.prepare(
     `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = excluded.source
-     WHERE excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
+     ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = excluded.source,
+       completed_at = CASE WHEN course_completions.source = 'transfer' THEN excluded.completed_at ELSE course_completions.completed_at END
+     WHERE (course_completions.source = 'transfer' AND (excluded.track IN ('thm', 'mdiv', 'jts') OR course_completions.track = 'cert'
+         OR (course_completions.track = 'assoc' AND excluded.track = 'assoc')))
+       OR excluded.track IS NOT 'jts' AND (course_completions.jts_at IS NULL OR excluded.track = 'assoc') AND (
            (course_completions.track IS NULL AND excluded.track IS NOT NULL)
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
         OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)
@@ -510,7 +515,7 @@ async function alreadyCredited(env, attempt, scope) {
   if (scope.type === 'sp' && scope.meta && scope.meta.course && scope.meta.unit != null)
     return !!(await env.DB.prepare('SELECT 1 FROM unit_progress WHERE student_id = ? AND course = ? AND unit = ?').bind(attempt.student_id, scope.meta.course, scope.meta.unit).first());
   if (scope.type === 'sp' && scope.meta && scope.meta.code)
-    return !!(await env.DB.prepare('SELECT 1 FROM course_completions WHERE student_id = ? AND code = ?').bind(attempt.student_id, scope.meta.code).first());
+    return !!(await env.DB.prepare("SELECT 1 FROM course_completions WHERE student_id = ? AND code = ? AND source <> 'transfer'").bind(attempt.student_id, scope.meta.code).first());
   return false;
 }
 
@@ -739,7 +744,7 @@ export async function resultOf(env, attempt, scope, st, { written = null } = {})
   const unitDone = attempt.status === 'passed' || await alreadyCredited(env, attempt, scope);
   let courseDone = false;
   const code = scope.type === 'unit' ? resolveCourse(scope.slug)?.code : scope.type === 'sp' ? scope.meta?.code : scope.code;
-  if (code) courseDone = !!(await env.DB.prepare('SELECT 1 FROM course_completions WHERE student_id = ? AND code = ?').bind(attempt.student_id, code).first());
+  if (code) courseDone = !!(await env.DB.prepare("SELECT 1 FROM course_completions WHERE student_id = ? AND code = ? AND source <> 'transfer'").bind(attempt.student_id, code).first());
   const models = await modelAnswersOf(env, attempt, scope, st, written);
   const reviews = await reviewPassagesOf(env, attempt, scope, st);
   const prompts = await promptsFor(env, scope, isOralScope(scope) ? st.items.sa : st.items.fill);

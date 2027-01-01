@@ -146,7 +146,7 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
     const page = load(file); if (!page) return [];
     const root = page.copy;
     const book = root.querySelector('.tb-book'), region = book || root.querySelector('main') || root.querySelector('body') || root;
-    let heading = '', chapter = 0, result = [];
+    let heading = '', chapter = 0, intro = false, result = [];
     const allParagraphs = page.root.querySelectorAll('p, li, blockquote, pre, .locus');
     const originals = new Map();
     for(const n of allParagraphs) {
@@ -160,9 +160,12 @@ export function makeReview(dist, { write = true, refresh = false } = {}) {
       const value = text(node);
       if (/^H[123]$/.test(node.tagName)) {
         heading = value || heading;
-        if (node.tagName === 'H2') chapter++;
+        /* the link to a book's whole chapters (tools/whole-chapter-books.mjs) opens
+           the page under its own h2: not an assigned passage, and not counted */
+        if (node.tagName === 'H2') { intro = /-chapters$/.test(node.getAttribute('id') || ''); if (!intro) chapter++; }
         continue;
       }
+      if (intro) continue;
       if (node.querySelector('p, li, blockquote')) continue;
       if (value.length < 35 || value.split(/\s+/).length < 5) continue;
       const entry = node.closest('[data-id]');

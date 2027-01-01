@@ -83,7 +83,13 @@ has read them yet; each page says so.
 
 John (Dods) follows the same way: ten chapters from his two volumes, in
 `docs/readers/textbooks/john/<lang>/`, named by volume (`1-VII`, `2-IX`). Its
-English page has the ten chapters, not both volumes. Acts is to follow.
+English page has the ten chapters, not both volumes.
+
+Acts (Stokes, `actsstokes/`) and Ruth and Esther (Watson and Adeney,
+`ruthesther/`: Ruth `1-`, Esther `2-`) follow with eight chapters each
+(29 Dec 2026). Adeney's introduction to Esther is not assigned, and the
+passages where he condemns the Jews' defence, or doubts the origin of Purim,
+are left out and marked in brackets.
 
 Three more (11 Oct, ChatGPT's "complete course packages", reviewed by
 Claude): Acts (Stokes, five excerpts, Spanish newly translated in full where
@@ -268,6 +274,7 @@ slug, page name, the course's catalog card, the bank file, the two titles).
 
 ## Known limits and open decisions
 
+- **Christian Worship, enlarged English edition** (Dr. Cook, 31 Dec 2026: "if it was not long enough, use it"). The English book grew from about 1,830 words to about 13,900: Dr. Cook's 51 paragraphs and 17 chapter titles word for word and in order, with new teaching sections and study questions under each chapter, a "Before You Begin" with a word list, and four older public-domain selections (Broadus 1870, the Westminster Directory 1645, Coke and Asbury 1798, Seymour 1907) copied from the elective textbooks. New parts are credited "Compiled by AI under the supervision of Chapala Theological Seminary." The Word master and the English PDF were made from the same text (the PDF printed the way `textbook-pdfs.mjs` prints the later languages). The test is unchanged: its forty questions are on Dr. Cook's own paragraphs, which are all still there. The new parts were translated the same day into Spanish (RVG), French (Louis Segond 1910), Portuguese (ARC), Swahili (SUV), Tamil (Union Version) and Haitian Creole (Bib La), machine drafts, each body passage for passage with the English; Dr. Cook's paragraphs keep their existing translations. Bible quotations in the new parts were given from memory and want a check against the printed Bibles (French Psalm 19 uses Segond's verse numbers). The Spanish Word master and all seven PDFs were remade from the site text.
 - **A textbook pass** is kept in the browser (`cts_textbook_<slug>_passed`
   and the list `cts_textbooks_passed`) and in the student record
   (`textbook_results`, carried by the sync). Dr. Cook's rule (4 Oct 2026):
