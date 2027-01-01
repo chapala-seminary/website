@@ -128,10 +128,7 @@ function browser(store, { withMap = true, now = DEC } = {}) {
 }
 const course = { slug: 'ce', code: CODE, name: 'Christian Education', page: 'CTSCECertificate.html', units: catalog.courses.ce.units };
 const base = () => ({ cts_track: 'mdiv', cts_required_from: JSON.stringify({ [NEW]: R, [OLD]: R, [READ]: R }), ...(PAPER ? { [`cts_textbook_${PAPER}_passed`]: '2026-12-02' } : {}) });
-/* The course's oral exam (oral-<course>) is required from 1 Jan 2027 (requiredFrom) and is
-   pending for these students too once that date has passed; it is not the subject here, and
-   leaving it in made these checks fail on the calendar. Only the textbook and reading tests count. */
-const pendingSlugs = (store, c = course, opts) => JSON.stringify(Array.from(browser(store, opts).CTSRecord.pendingTests(c), (t) => t.slug).filter((s) => !s.startsWith('oral-')));
+const pendingSlugs = (store, c = course, opts) => JSON.stringify(Array.from(browser(store, opts).CTSRecord.pendingTests(c), (t) => t.slug));
 ok(pendingSlugs({ ...base() }) === JSON.stringify([NEW, READ]), 'browser, M.Div.: nothing passed, both tests pending', pendingSlugs({ ...base() }));
 ok(pendingSlugs({ ...base(), cts_textbook_teaching_passed: '2026-10-05' }) === JSON.stringify([READ]), 'browser: a Trumbull pass clears the textbook test', pendingSlugs({ ...base(), cts_textbook_teaching_passed: '2026-10-05' }));
 ok(pendingSlugs({ ...base(), cts_textbook_curriculumjones_passed: '2026-12-12' }) === JSON.stringify([READ]), 'browser: a Jones pass clears the textbook test');
