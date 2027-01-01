@@ -36,8 +36,8 @@ export async function overviewData(env, asOf = new Date()) {
   const countries = new Map();
   for (const r of rows) { const c = country(r); if (!c) continue; const e = countries.get(c) || { code: c, students: 0, new7: 0 }; e.students++; if (r.created_at >= recent) e.new7++; countries.set(c, e); }
   const countryList = [...countries.values()].sort((a, b) => b.students - a.students || a.code.localeCompare(b.code));
-  const heardKey = (v) => { const s = String(v ?? '').trim(); return !s || s === '—' || s === '-' ? '' : s; };
-  const heard = sorted(tally(rows.map((r) => heardKey(r.heard)))).map(([k, n]) => ({ label: k ? HEARD_LABELS[k] || k : 'Not answered', students: n, share: pct(n, total) }));
+  const heardKey = (v) => { const s = String(v ?? '').trim(); return !s || s === '—' || s === '-' ? '' : Object.hasOwn(HEARD_LABELS, s) ? s : 'other'; };   // never a student's own words: /numbers sends these out
+  const heard = sorted(tally(rows.map((r) => heardKey(r.heard)))).map(([k, n]) => ({ label: k ? HEARD_LABELS[k] || 'Other' : 'Not answered', students: n, share: pct(n, total) }));
   const started = rows.filter((r) => r.units_passed > 0).length;
   const lang = sorted(tally(rows.map((r) => r.lang || ''))).map(([k, n]) => ({ label: k ? LANGS[k] || k : 'Not given', students: n }));
   const program = sorted(tally(rows.map((r) => PROGRAM_NAMES[programLevel(r.track, r.goal)].en))).map(([k, n]) => ({ label: k, students: n }));

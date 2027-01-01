@@ -50,6 +50,15 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
   db.prepare("INSERT INTO outreach (student_id, kind, status, sent_at) VALUES ('A2', 'quiet', 'sent', ?)").run(T('4-06'));
   db.prepare("INSERT INTO contact_tokens VALUES ('tok-a2', 'A2')").run();
 
+  // The same course accepted from another school on one record and finished at
+  // CTS on the other: one whole row stays, whichever record it was on.
+  const moved = (id, code, track, at) => { done(id, code, track, at); db.prepare("UPDATE course_completions SET source = 'transfer' WHERE student_id = ? AND code = ?").run(id, code); };
+  student('X1', 'Xan', 'xan@example.org', 'cert', T('1-01')); student('X2', 'Xan', 'xan@example.org', 'thm', T('2-01'));
+  moved('X2', 'CTSAPOL', 'thm', T('4-01')); done('X1', 'CTSAPOL', 'cert', T('4-09'));
+  moved('X1', 'CTSLA', 'thm', T('4-01')); done('X2', 'CTSLA', 'cert', T('4-09'));
+  moved('X1', 'CTSACTS', 'cert', T('4-01')); done('X2', 'CTSACTS', 'thm', T('4-09'));
+  moved('X2', 'CTSJOSH', 'thm', T('4-01')); done('X1', 'CTSJOSH', 'mdiv', T('4-09'));
+
   // Three times, the last asking for no more notes, one an Associate.
   student('B1', 'Ben', 'ben@example.org', 'cert', T('1-01'));
   student('B2', 'Ben', 'ben@example.org', 'cert', T('1-02'), { goal: 'assoc' });
@@ -90,6 +99,11 @@ const PREVIEW = fs.readFileSync('tools/merge-duplicate-students-preview.sql', 'u
   ok(db.prepare('SELECT COUNT(*) AS n FROM students WHERE merged_into IS NOT NULL').get().n === 0, 'preview changes nothing');
 
   db.exec(MERGE);
+  {
+    const x = Object.fromEntries(db.prepare("SELECT c.code, c.source || '/' || c.track || '/' || substr(c.completed_at, 6, 5) v FROM course_completions c JOIN students s ON s.id = c.student_id WHERE s.name = 'Xan' AND s.merged_into IS NULL").all().map((r) => [r.code, r.v]));
+    const want = { CTSAPOL: 'transfer/thm/04-01', CTSLA: 'transfer/thm/04-01', CTSACTS: 'legacy/thm/04-09', CTSJOSH: 'legacy/mdiv/04-09' };
+    for (const [c, v] of Object.entries(want)) ok(x[c] === v, `transfer and CTS work on one course (${c}): one whole row stays`, `${x[c]} instead of ${v}`);
+  }
   {
     const joy = db.prepare("SELECT id FROM students WHERE name = 'Joy' AND merged_into IS NULL").get().id;
     const u = db.prepare("SELECT unit, source FROM unit_progress WHERE student_id = ? AND course = 'nt' ORDER BY unit").all(joy).map((r) => r.source).join();

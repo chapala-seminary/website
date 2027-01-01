@@ -98,13 +98,26 @@ INSERT INTO honors_readings (student_id, course, data, recorded_at)
   ON CONFLICT(student_id, course) DO NOTHING;
 DELETE FROM honors_readings WHERE student_id IN (SELECT id FROM students WHERE merged_into IS NOT NULL);
 
+-- One person's records hold the same course twice, once finished at CTS and once
+-- accepted from another school: one whole row stays, never a mix of the two. The
+-- CTS work stays at the same level or higher; otherwise the transfer does (the
+-- rule of writeCompletion, worker/grading/attempts.js). Units stay either way.
+DELETE FROM course_completions AS c WHERE c.source = 'transfer' AND EXISTS (
+  SELECT 1 FROM course_completions o JOIN students os ON os.id = o.student_id
+  WHERE o.code = c.code AND o.student_id <> c.student_id AND o.source <> 'transfer'
+    AND COALESCE(os.merged_into, os.id) = (SELECT COALESCE(cs.merged_into, cs.id) FROM students cs WHERE cs.id = c.student_id)
+    AND CASE WHEN o.jts_at IS NOT NULL THEN 3 ELSE CASE o.track WHEN 'cert' THEN 1 WHEN 'assoc' THEN 2 WHEN 'thm' THEN 3 WHEN 'mdiv' THEN 3 WHEN 'jts' THEN 3 ELSE 0 END END >= CASE WHEN c.jts_at IS NOT NULL THEN 3 ELSE CASE c.track WHEN 'cert' THEN 1 WHEN 'assoc' THEN 2 WHEN 'thm' THEN 3 WHEN 'mdiv' THEN 3 WHEN 'jts' THEN 3 ELSE 0 END END);
+DELETE FROM course_completions AS c WHERE c.source <> 'transfer' AND EXISTS (
+  SELECT 1 FROM course_completions o JOIN students os ON os.id = o.student_id
+  WHERE o.code = c.code AND o.student_id <> c.student_id AND o.source = 'transfer'
+    AND COALESCE(os.merged_into, os.id) = (SELECT COALESCE(cs.merged_into, cs.id) FROM students cs WHERE cs.id = c.student_id)
+    AND CASE WHEN o.jts_at IS NOT NULL THEN 3 ELSE CASE o.track WHEN 'cert' THEN 1 WHEN 'assoc' THEN 2 WHEN 'thm' THEN 3 WHEN 'mdiv' THEN 3 WHEN 'jts' THEN 3 ELSE 0 END END > CASE WHEN c.jts_at IS NOT NULL THEN 3 ELSE CASE c.track WHEN 'cert' THEN 1 WHEN 'assoc' THEN 2 WHEN 'thm' THEN 3 WHEN 'mdiv' THEN 3 WHEN 'jts' THEN 3 ELSE 0 END END);
+
 INSERT INTO course_completions (student_id, code, track, completed_at, jts_at, source)
   SELECT m.merged_into, c.code, c.track, c.completed_at, c.jts_at, c.source
   FROM course_completions c JOIN students m ON m.id = c.student_id WHERE m.merged_into IS NOT NULL
   ON CONFLICT(student_id, code) DO UPDATE SET
     completed_at = MIN(course_completions.completed_at, excluded.completed_at),
-    -- a course finished at CTS is never turned into a transfer by a merge
-    source = CASE WHEN course_completions.source = 'transfer' THEN excluded.source ELSE course_completions.source END,
     track = CASE
       -- a JTS completion never replaces another row (Dr. Cook, 2 Dec 2026), and
       -- a course with JTS credit does not rise to a master's level (27 Dec 2026)

@@ -206,7 +206,9 @@
   function transferNote() {
     var total = document.getElementById("totalNum"), grid = document.getElementById("reqGrid");
     if (!total || !grid) return;
-    var n = list("cts_transfer_codes").length, note = document.getElementById("cts-transfer-note");
+    // Only those counted in this total: one accepted at a lower level is not.
+    var counted = list(/MDiv/i.test(location.pathname) ? "cts_mdiv_done_codes" : "cts_thm_done_codes").map(function (c) { return String(c).toUpperCase(); });
+    var n = list("cts_transfer_codes").filter(function (c) { return counted.indexOf(String(c).toUpperCase()) !== -1; }).length, note = document.getElementById("cts-transfer-note");
     if (!n) { if (note) note.remove(); return; }
     if (!note) { note = document.createElement("p"); note.id = "cts-transfer-note"; grid.parentNode.insertBefore(note, grid); }
     var say = { en: "Includes " + n + (n === 1 ? " course" : " courses") + " accepted from another school.",

@@ -431,7 +431,7 @@ export async function writeCompletion(env, student, code, level, held, source = 
       .bind(nowIso(), student.id, code).run();
     return { done: true, newly: false };
   }
-  await env.DB.prepare(
+  const wrote = await env.DB.prepare(
     `INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT(student_id, code) DO UPDATE SET track = excluded.track, source = excluded.source,
        completed_at = CASE WHEN course_completions.source = 'transfer' THEN excluded.completed_at ELSE course_completions.completed_at END
@@ -442,6 +442,8 @@ export async function writeCompletion(env, student, code, level, held, source = 
         OR (course_completions.track = 'cert' AND excluded.track IN ('assoc', 'thm', 'mdiv'))
         OR (course_completions.track = 'assoc' AND excluded.track IN ('thm', 'mdiv')))`)
     .bind(student.id, code, level, nowIso(), source).run();
+  // Nothing written on a first completion: a transfer at a higher level stands, so no CTS completion is announced.
+  if (!had && wrote?.meta?.changes === 0) return { done: false, newly: false };
   if (!had) await notifyBatch(env, student, [{ kind: 'course', code, track: level }]);
   return { done: true, newly: !had };
 }
