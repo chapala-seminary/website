@@ -104,11 +104,15 @@ ok(A.textbookShortfall(CODE, 'mdiv', [], ctx([{ code: CODE, track: 'mdiv', compl
 
 const requiredJs = fs.readFileSync('public/assets/js/cts-required-tests.js', 'utf8');
 const recordJs = fs.readFileSync('public/assets/js/cts-record.js', 'utf8');
-function browser(store, { withMap = true } = {}) {
+// The course oral is required of master's completions from 1 Jan 2027 (Dr. Cook, 12 Dec 2026).
+// These checks are about the textbook: the clock is set before that date, and once after it.
+const DEC = Date.parse('2026-12-15T15:00:00Z'), JAN = Date.parse('2027-01-10T15:00:00Z');
+const clock = (at) => class extends Date { constructor(...a) { super(...(a.length ? a : [at])); } static now() { return at; } };
+function browser(store, { withMap = true, now = DEC } = {}) {
   const ls = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
   const window = {};
   const sandbox = { window, localStorage: ls, document: { addEventListener() {}, dispatchEvent() {}, querySelector: () => null, body: null }, location: { pathname: '/x.html' },
-    Date, JSON, console, setTimeout, clearTimeout, navigator: {}, CustomEvent: function () {} };
+    Date: clock(now), JSON, console, setTimeout, clearTimeout, navigator: {}, CustomEvent: function () {} };
   window.localStorage = ls; window.document = sandbox.document; window.location = sandbox.location;
   vm.createContext(sandbox);
   if (withMap) vm.runInContext(requiredJs, sandbox);
@@ -131,6 +135,11 @@ ok(pendingSlugs({ ...base(), cts_textbook_curriculumjones_passed: '2026-12-12' }
 ok(pendingSlugs({ ...base(), cts_textbook_teaching_passed: '2026-10-05', cts_textbook_cereadings_passed: '2026-10-06' }) === '[]', 'browser: old textbook pass and reading pass: nothing pending');
 ok(pendingSlugs({ ...base(), cts_textbook_cereadings_passed: '2026-10-06' }) === JSON.stringify([NEW]), 'browser: the reading pass alone leaves the textbook test');
 ok(pendingSlugs({ ...base(), cts_track: 'cert' }) === '[]', 'browser: the Certificate track is not held');
+{ // from 1 Jan 2027 the course oral stands beside them, and a textbook pass does not clear it
+  const jan = (store) => JSON.parse(pendingSlugs({ ...base(), ...store }, course, { now: JAN }));
+  ok(JSON.stringify(jan({})) === JSON.stringify([NEW, READ, 'oral-ctsce']), 'browser, January: both tests and the oral pending', jan({}));
+  ok(JSON.stringify(jan({ cts_textbook_teaching_passed: '2026-10-05', cts_textbook_cereadings_passed: '2026-10-06' })) === '["oral-ctsce"]', 'browser, January: with both passed, the oral alone', jan({ cts_textbook_teaching_passed: '2026-10-05', cts_textbook_cereadings_passed: '2026-10-06' }));
+}
 // a unit page hands the tests over on the course object (src/layouts/Unit.astro), with `accepts`
 const onPage = { ...course, tests: [{ slug: NEW, page: 'CTSTextbookCurriculumJones', kind: 'textbook', requiredFrom: null, accepts: [OLD] }, { slug: READ, page: 'CTSCEReadings', kind: 'reading', requiredFrom: null }] };
 ok(pendingSlugs({ ...base(), cts_textbook_teaching_passed: '2026-10-05' }, onPage, { withMap: false }) === JSON.stringify([READ]), 'browser, tests from the course object: a Trumbull pass clears the textbook test');
