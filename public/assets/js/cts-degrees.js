@@ -250,7 +250,7 @@
     document.body.classList.toggle("cts-not-awarded", !ok);
     if (!document.getElementById("cts-not-awarded-css")) {
       var css = document.createElement("style"); css.id = "cts-not-awarded-css";
-      css.textContent = "@media print{body.cts-not-awarded main{display:none!important}}";
+      css.textContent = "@media print{body.cts-not-awarded main,#cts-email-optional,#cts-email-confirm{display:none!important}}";
       document.head.appendChild(css);
     }
     if (ok && d && a) d.innerHTML = words(longDate(a.date));

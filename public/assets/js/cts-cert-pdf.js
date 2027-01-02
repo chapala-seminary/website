@@ -218,8 +218,9 @@
       ready = Promise.all([
         window.jspdf ? null : script('/assets/vendor/jspdf.umd.min.js'),
         window.CTS_CERT_NAMES ? null : script('/assets/js/cts-cert-names.js'),
-        image('/assets/img/sig-cook.png'), image('/assets/img/sig-rogers.png')
-      ]).then(function (r) { return { cook: r[2], rogers: r[3] }; });
+        image('/assets/img/sig-cook.png'), image('/assets/img/sig-rogers.png'),
+        DEGREE[file] ? image('/assets/img/cts-seal-320.png') : null
+      ]).then(function (r) { return { cook: r[2], rogers: r[3], seal: r[4] }; });
       ready.catch(function () { ready = null; });
     }
     return ready;
@@ -267,7 +268,9 @@
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, BLUE);
     doc.text(W[lang].school, cx, y + 40, { align: 'center' });
   }
-  function seal(doc, cx, cy) {
+  function seal(doc, cx, cy, img) {
+    // a degree carries the seminary's official seal (Dr. Cook, 2 Jan 2027)
+    if (img) { doc.addImage(img, 'PNG', cx - 42, cy - 46, 84, 84); return; }
     doc.setFillColor(255, 255, 255); doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(2.4);
     doc.circle(cx, cy, 30, 'FD');
     doc.setLineWidth(0.6); doc.circle(cx, cy, 25.5, 'S');
@@ -301,7 +304,7 @@
   }
   function footer(doc, lang, sig, y, dateLine, vc, signed) {
     signature(doc, sig[signed[0].who], 206, y, PEOPLE[signed[0].who] || signed[0].who, signed[0].role, lang);
-    seal(doc, doc.internal.pageSize.getWidth() / 2, y - 6);
+    seal(doc, doc.internal.pageSize.getWidth() / 2, y - 6, sig.seal);
     signature(doc, sig[signed[1].who], 586, y, PEOPLE[signed[1].who] || signed[1].who, signed[1].role, lang);
     doc.setFont('times', 'normal'); doc.setFontSize(10.5); doc.setTextColor.apply(doc, INK);
     centre(doc, dateLine, y + 62);

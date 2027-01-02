@@ -56,6 +56,9 @@ async function look(file, level, done, certificates, textbooks = []) {
   await ctx.close();
   return r;
 }
+// every degree carries the official seal (Dr. Cook, 2 Jan 2027)
+for (const f of ['CTSThMCertificate', 'CTSMDivCertificate', 'CTSJTSCertificate', 'CTSAssociateCertificate', 'CTSCertificateOfMinistry'])
+  ok(/class="cts-official-seal" src="assets\/img\/cts-seal-320\.png"/.test(fs.readFileSync(`public/${f}.html`, 'utf8')), `${f}: the official seal`);
 try {
   for (const [file, level] of [['CTSThMCertificate.html', 'thm'], ['CTSMDivCertificate.html', 'mdiv']]) {
     let r = await look(file, level, false, []);
