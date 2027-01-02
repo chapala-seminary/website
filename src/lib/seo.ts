@@ -149,6 +149,7 @@ export const HOME_DESCRIPTION_MORE: Record<'sw' | 'pt' | 'ta' | 'ht', string> = 
   sw: 'Kozi za bure za Biblia na theolojia kwa Kiingereza na Kihispania, zenye tafsiri za Kifaransa, Kiswahili, Kireno na Kitamil. Soma kwa simu yako.',
   pt: 'Cursos gratuitos de Bíblia e teologia em inglês e espanhol, com traduções em francês, suaíli, português e tâmil. Estude no celular e ganhe um certificado.',
   ht: 'Kou Bib ak teyoloji gratis an anglè ak an panyòl, ak tradiksyon an franse, swahili, pòtigè, tamoul ak kreyòl. Etidye sou telefòn ou epi resevwa yon sètifika.',
+  id: 'Kursus Alkitab dan teologi gratis dalam bahasa Inggris dan Spanyol, dengan terjemahan bahasa Prancis, Swahili, Portugis, Tamil, Kreol Haiti dan Indonesia. Belajar lewat ponsel dan raih sertifikat.',
   ta: 'ஆங்கிலம், ஸ்பானிய மொழிகளில் இலவச வேதாகம, இறையியல் பாடநெறிகள்; பிரெஞ்சு, சுவாஹிலி, போர்த்துகீசியம், தமிழ் மொழிபெயர்ப்புகளுடன். கைபேசியில் படியுங்கள்.',
 };
 
@@ -265,7 +266,7 @@ export function unitMeta(courseTitle: string, unit: number, heading: string, lan
 }
 
 export const UNIT_WORD: Record<string, string> = {
-  en: 'Unit', es: 'Unidad', fr: 'Unité', pt: 'Unidade', sw: 'Sehemu', ta: 'அலகு', ht: 'Inite',
+  en: 'Unit', es: 'Unidad', fr: 'Unité', pt: 'Unidade', sw: 'Sehemu', ta: 'அலகு', ht: 'Inite', id: 'Unit',
 };
 
 /* What every page is, in each language the site is built in: the second
@@ -278,6 +279,7 @@ export const LESSON_TAGLINE: Record<string, string> = {
   sw: 'Somo la bure la kujisomea kutoka Seminari ya Kitheolojia ya Chapala, seminari ya mtandaoni unayoweza kusoma kwenye simu yako.',
   ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவச சுயகல்விப் பாடம்; உங்கள் கைபேசியிலேயே படிக்கக்கூடிய இணைய இறையியல் கல்லூரி.',
   ht: 'Yon leson gratis pou etidye poukont ou nan Seminè Teyolojik Chapala, yon seminè sou entènèt ou ka etidye sou telefòn ou.',
+  id: 'Pelajaran mandiri gratis dari Chapala Theological Seminary, seminari daring dwibahasa yang dapat Anda pelajari melalui ponsel.',
 };
 export const PAGE_TAGLINE: Record<string, string> = {
   en: 'Free study material from Chapala Theological Seminary, a bilingual online seminary you can study on your phone.',
@@ -287,6 +289,7 @@ export const PAGE_TAGLINE: Record<string, string> = {
   sw: 'Masomo ya bure kutoka Seminari ya Kitheolojia ya Chapala, seminari ya mtandaoni unayoweza kusoma kwenye simu yako.',
   ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவசப் பாடப்பொருள்; உங்கள் கைபேசியிலேயே படிக்கக்கூடிய இணைய இறையியல் கல்லூரி.',
   ht: 'Materyèl etid gratis nan Seminè Teyolojik Chapala, yon seminè sou entènèt ou ka etidye sou telefòn ou.',
+  id: 'Materi studi gratis dari Chapala Theological Seminary, seminari daring dwibahasa yang dapat Anda pelajari melalui ponsel.',
 };
 const LESSON_SHORT: Record<string, string> = {
   en: 'A free self-study lesson from Chapala Theological Seminary.',
@@ -296,6 +299,7 @@ const LESSON_SHORT: Record<string, string> = {
   sw: 'Somo la bure kutoka Seminari ya Kitheolojia ya Chapala.',
   ta: 'சப்பாலா இறையியல் கல்லூரியின் இலவசப் பாடம்.',
   ht: 'Yon leson gratis nan Seminè Teyolojik Chapala.',
+  id: 'Pelajaran mandiri gratis dari Chapala Theological Seminary.',
 };
 const PAGE_SHORT: Record<string, string> = {
   en: 'Free from Chapala Theological Seminary.',
@@ -305,6 +309,7 @@ const PAGE_SHORT: Record<string, string> = {
   sw: 'Bure, kutoka Seminari ya Kitheolojia ya Chapala.',
   ta: 'சப்பாலா இறையியல் கல்லூரியிலிருந்து இலவசமாக.',
   ht: 'Gratis, nan Seminè Teyolojik Chapala.',
+  id: 'Gratis dari Chapala Theological Seminary.',
 };
 /* A description from what the page is (its heading) and what the seminary
    is, in the page's language: the long sentence about the seminary when it
@@ -329,15 +334,15 @@ export function describe(lead: string, lang: string, kind: 'lesson' | 'page') {
    DESCRIPTION_MIN characters. */
 const DESCRIPTION_MORE: Record<string, string> = {
   en: 'Study at your own pace.', es: 'Estudie a su propio ritmo.', fr: 'Étudiez à votre rythme.',
-  pt: 'Estude no seu ritmo.', sw: 'Soma kwa kasi yako mwenyewe.', ta: 'உங்கள் வேகத்தில் படியுங்கள்.', ht: 'Etidye nan pwòp ritm ou.',
+  pt: 'Estude no seu ritmo.', sw: 'Soma kwa kasi yako mwenyewe.', ta: 'உங்கள் வேகத்தில் படியுங்கள்.', ht: 'Etidye nan pwòp ritm ou.', id: 'Belajarlah dengan kecepatan Anda sendiri.',
 };
 /* The language a page is in, added to a title only when another page in a
    different language would otherwise have exactly the same title. */
 export const LANGUAGE_LABEL: Record<string, string> = {
-  en: 'English', es: 'Español', fr: 'Français', pt: 'Português', sw: 'Kiswahili', ta: 'தமிழ்', ht: 'Kreyòl',
+  en: 'English', es: 'Español', fr: 'Français', pt: 'Português', sw: 'Kiswahili', ta: 'தமிழ்', ht: 'Kreyòl', id: 'Bahasa Indonesia',
 };
 export const VERSION_WORD: Record<string, string> = {
-  en: 'Version', es: 'Versión', fr: 'Version', pt: 'Versão', sw: 'Toleo', ta: 'பதிப்பு', ht: 'Vèsyon',
+  en: 'Version', es: 'Versión', fr: 'Version', pt: 'Versão', sw: 'Toleo', ta: 'பதிப்பு', ht: 'Vèsyon', id: 'Versi',
 };
 /* Bing asks for descriptions of about 110 to 160 characters; the seo check
    (tools/verify-seo-meta.mjs) holds every indexable page to this range. */
@@ -362,7 +367,7 @@ export function organizationJsonLd(lang: Lang) {
     email: 'info@chapalaseminary.org',
     description: PAGE_META['index.html'][lang].description,
     areaServed: 'Worldwide',
-    inLanguage: ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht'],
+    inLanguage: ['en', 'es', 'fr', 'pt', 'sw', 'ta', 'ht', 'id'],
     foundingDate: '2026',
     isAccessibleForFree: true,
     parentOrganization: PARENT_ORG,

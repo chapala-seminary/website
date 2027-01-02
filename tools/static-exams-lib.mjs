@@ -32,7 +32,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { languageExam } from './private-singles.mjs';
 
-export const EXAM_LANGUAGES = ['sw', 'pt', 'ta', 'ht'];
+export const EXAM_LANGUAGES = ['sw', 'pt', 'ta', 'ht', 'id'];
 export const EXAM_DIR = 'src/data/static-exams';
 
 const h = (v) => crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 12);

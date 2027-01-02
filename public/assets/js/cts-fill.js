@@ -92,7 +92,7 @@
     return normalise(fold(s)).trim().replace(/^(?:a|an|the|el|la|los|las|lo|un|una|unos|unas|le|les|l|une|des) (?=\S)/, "");
   }
 
-  function fillCodes() { var l = window.CTSLanguage?.lang; return l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" ? [l, "en"] : ["en", "es"]; }
+  function fillCodes() { var l = window.CTSLanguage?.lang; return l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" || l === "id" ? [l, "en"] : ["en", "es"]; }
   /* The reader's language when it is neither English nor Spanish (French, and
      the later languages whose wording a page adds under their own code). */
   /* The answer shown after a wrong fill-in, in a later language (the

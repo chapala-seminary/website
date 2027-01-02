@@ -8,7 +8,7 @@ import { programLevel, PROGRAM_NAMES } from './outreach.js';
 const DAY = 86400000;
 const TESTER_EMAIL = 'tester@chapalaseminary.org';
 const HEARD_LABELS = { ai: 'AI assistant', search: 'Web search', referral: 'Pastor or friend', church: 'Church or study group', social: 'Social media', other: 'Other' };
-const LANGS = { en: 'English', es: 'Spanish', fr: 'French', pt: 'Portuguese', sw: 'Swahili', ta: 'Tamil', ht: 'Haitian Creole' };
+const LANGS = { en: 'English', es: 'Spanish', fr: 'French', pt: 'Portuguese', sw: 'Swahili', ta: 'Tamil', ht: 'Haitian Creole', id: 'Indonesian' };
 
 const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 const tally = (list) => { const m = new Map(); for (const k of list) m.set(k, (m.get(k) || 0) + 1); return m; };

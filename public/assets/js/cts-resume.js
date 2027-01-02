@@ -18,9 +18,9 @@
 
   var WORDS = {
     en: "Continue where you left off", es: "Continúe donde se quedó", fr: "Reprenez là où vous en étiez",
-    pt: "Continue de onde parou", sw: "Endelea ulipoishia", ta: "விட்ட இடத்திலிருந்து தொடருங்கள்", ht: "Kontinye kote ou te rive a"
+    pt: "Continue de onde parou", sw: "Endelea ulipoishia", ta: "விட்ட இடத்திலிருந்து தொடருங்கள்", ht: "Kontinye kote ou te rive a", id: "Lanjutkan dari tempat Anda berhenti"
   };
-  var UNIT = { en: "Unit", es: "Unidad", fr: "Unité", pt: "Unidade", sw: "Sehemu ya", ta: "அலகு", ht: "Inite" };
+  var UNIT = { en: "Unit", es: "Unidad", fr: "Unité", pt: "Unidade", sw: "Sehemu ya", ta: "அலகு", ht: "Inite", id: "Unit" };
 
   /* Where to go on: { page, n } or null. */
   function target() {

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { parse } from 'node-html-parser';
-import { DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
+import { DICTIONARY_LANGUAGES, STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 import { localizeMarkup } from '../src/lib/language-content.ts';
 import { applyDictionary } from '../tools/language-dictionary.mjs';
 import { certificateCourse, certificateText, scriptUnitNames, unitNames } from '../tools/certificate-languages.mjs';
@@ -37,6 +37,8 @@ for (const lang of DICTIONARY_LANGUAGES) test(`${lang}: course certificates carr
   const problems = [];
   for (const file of files) {
     const course = certificateCourse(file), names = unitNames(course, lang), english = unitNames(course, 'en');
+    // a starting language has no lessons for some courses yet: their certificates keep the English names
+    if (STARTING_LANGUAGES.includes(lang) && !Object.keys(names).length) continue;
     const { root, done } = build(file, lang);
     if (!done) problems.push(`${file}: not translated`);
     for (const node of root.querySelectorAll('[data-cts-fallback]'))

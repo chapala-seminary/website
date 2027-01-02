@@ -7,7 +7,7 @@ import { emailLanguage, languageLink } from '../email.js';
 
 export function appealEmail({ name, upheld, passed, courseDone, feedback, site, lang }) {
   lang = emailLanguage(lang);
-  const fb = feedback ? { ht: `\n\nKòmantè revizyon an: ${feedback}`, pt: `\n\nComentário da revisão: ${feedback}`, en: `\n\nComment from the review: ${feedback}`, es: `\n\nComentario de la revisión: ${feedback}`, fr: `\n\nCommentaire de la révision : ${feedback}` }[lang] : '';
+  const fb = feedback ? { ht: `\n\nKòmantè revizyon an: ${feedback}`, id: `\n\nKomentar dari peninjauan: ${feedback}`, pt: `\n\nComentário da revisão: ${feedback}`, en: `\n\nComment from the review: ${feedback}`, es: `\n\nComentario de la revisión: ${feedback}`, fr: `\n\nCommentaire de la révision : ${feedback}` }[lang] : '';
   const ptSite = languageLink(site || 'https://chapalaseminary.org', 'index.html', 'pt');
   const htSite = languageLink(site || 'https://chapalaseminary.org', 'index.html', 'ht');
   const T = {
@@ -16,6 +16,12 @@ export function appealEmail({ name, upheld, passed, courseDone, feedback, site, 
       text: `Bonjou ${name},\n\nOu te mande Seminè Teyolojik Chapala revize yon repons ekri ankò. ` +
         (upheld ? 'Yo revize l, epi premye rezilta a rete.' : `Yo revize l, epi kounye a repons ou konte kòm kòrèk.${passed ? ' Kounye a ou reyisi egzamen sa a.' : ''}${courseDone ? ' Kounye a ou fini kou a.' : ''}`) +
         `${fb}\n\nLouvri ${htSite} epi ale sou paj kote ou te ye a pou wè l.\n\nSeminè Teyolojik Chapala`,
+    },
+    id: {
+      subject: upheld ? 'Kami telah meninjau ulang jawaban Anda' : 'Jawaban Anda telah diubah',
+      text: `Kepada ${name},\n\nAnda meminta Chapala Theological Seminary untuk meninjau ulang sebuah jawaban tertulis. ` +
+        (upheld ? 'Jawaban itu telah ditinjau, dan hasil pertama tetap berlaku.' : `Jawaban itu telah ditinjau, dan jawaban Anda sekarang dihitung benar.${passed ? ' Anda sekarang telah lulus ujian ini.' : ''}${courseDone ? ' Anda sekarang telah menyelesaikan kursus ini.' : ''}`) +
+        `${fb}\n\nBuka ${site} dan pergi ke halaman tempat Anda tadi untuk melihatnya.\n\nChapala Theological Seminary`,
     },
     pt: {
       subject: upheld ? 'Revisamos sua resposta novamente' : 'Sua resposta foi alterada',

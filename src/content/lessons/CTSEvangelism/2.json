@@ -9,7 +9,8 @@
   "sw",
   "pt",
   "ta",
-  "ht"
+  "ht",
+  "id"
  ],
  "template": "\n\n\n<div class=\"container\">\n\n\n\n\n\n<div class=\"card\">\n    <h1>\n        <span class=\"lang-en\"><!--cts:b005:en--></span>\n        <span class=\"lang-es\"><!--cts:b005:es--></span>\n    </h1>\n    <p class=\"attribution\">\n        <span class=\"lang-en\"><!--cts:b006:en--></span>\n        <span class=\"lang-es\"><!--cts:b006:es--></span>\n    </p>\n    <div id=\"trackBanner\" class=\"track-banner\" style=\"display:none;\"></div>\n</div>\n\n<!-- CTS audit 2026-05-23: registration panel removed. Registration happens once on Unit 1.\n     Later units read the saved student/track from localStorage (cts_student / cts_track).\n     If none is saved, the student silently defaults to the Certificate track (per Wayne). -->\n\n<div class=\"card\" id=\"teachingContent\">\n    <div class=\"lang-en\">\n        <h2><!--cts:b007:en--></h2>\n        <p><!--cts:b008:en--></p>\n        <p><!--cts:b009:en--></p>\n\n        <h3><!--cts:b010:en--></h3>\n        <p><!--cts:b011:en--></p>\n        <p><!--cts:b012:en--></p>\n        <blockquote><!--cts:b013:en--></blockquote>\n        <p><!--cts:b014:en--></p>\n\n        <h3><!--cts:b015:en--></h3>\n        <p><!--cts:b016:en--></p>\n        <blockquote><!--cts:b017:en--></blockquote>\n        <p><!--cts:b018:en--></p>\n\n        <h3><!--cts:b019:en--></h3>\n        <p><!--cts:b020:en--></p>\n        <p><!--cts:b021:en--></p>\n        <p><!--cts:b022:en--></p>\n\n        <h3><!--cts:b023:en--></h3>\n        <p><!--cts:b024:en--></p>\n        <p><!--cts:b025:en--></p>\n        <p><!--cts:b026:en--></p>\n\n        <h3><!--cts:b027:en--></h3>\n        <p><!--cts:b028:en--></p>\n        <blockquote><!--cts:b029:en--></blockquote>\n        <p><!--cts:b030:en--></p>\n\n        <h3><!--cts:b031:en--></h3>\n        <p><!--cts:b032:en--></p>\n\n        <h3><!--cts:b033:en--></h3>\n        <p><!--cts:b034:en--></p>\n        <blockquote><!--cts:b035:en--></blockquote>\n        <p><!--cts:b036:en--></p>\n\n        <h3><!--cts:b037:en--></h3>\n        <p><!--cts:b038:en--></p>\n\n        <h3><!--cts:b039:en--></h3>\n        <p><!--cts:b040:en--></p>\n    </div>\n\n    <div class=\"lang-es\">\n        <h2><!--cts:b007:es--></h2>\n        <p><!--cts:b008:es--></p>\n        <p><!--cts:b009:es--></p>\n\n        <h3><!--cts:b010:es--></h3>\n        <p><!--cts:b011:es--></p>\n        <p><!--cts:b012:es--></p>\n        <blockquote><!--cts:b013:es--></blockquote>\n        <p><!--cts:b014:es--></p>\n\n        <h3><!--cts:b015:es--></h3>\n        <p><!--cts:b016:es--></p>\n        <blockquote><!--cts:b017:es--></blockquote>\n        <p><!--cts:b018:es--></p>\n\n        <h3><!--cts:b019:es--></h3>\n        <p><!--cts:b020:es--></p>\n        <p><!--cts:b021:es--></p>\n        <p><!--cts:b022:es--></p>\n\n        <h3><!--cts:b023:es--></h3>\n        <p><!--cts:b024:es--></p>\n        <p><!--cts:b025:es--></p>\n        <p><!--cts:b026:es--></p>\n\n        <h3><!--cts:b027:es--></h3>\n        <p><!--cts:b028:es--></p>\n        <blockquote><!--cts:b029:es--></blockquote>\n        <p><!--cts:b030:es--></p>\n\n        <h3><!--cts:b031:es--></h3>\n        <p><!--cts:b032:es--></p>\n\n        <h3><!--cts:b033:es--></h3>\n        <p><!--cts:b034:es--></p>\n        <blockquote><!--cts:b035:es--></blockquote>\n        <p><!--cts:b036:es--></p>\n\n        <h3><!--cts:b037:es--></h3>\n        <p><!--cts:b038:es--></p>\n\n        <h3><!--cts:b039:es--></h3>\n        <p><!--cts:b040:es--></p>\n    </div>\n</div>\n\n<div class=\"card\">\n    <h2><span class=\"lang-en\"><!--cts:b041:en--></span><span class=\"lang-es\"><!--cts:b041:es--></span></h2>\n    <p>\n        <span class=\"lang-en\"><!--cts:b042:en--></span>\n        <span class=\"lang-es\"><!--cts:b042:es--></span>\n    </p>\n    <p>\n        <span class=\"lang-en\"><!--cts:b043:en--></span>\n        <span class=\"lang-es\"><!--cts:b043:es--></span>\n    </p>\n    <div id=\"questionsContainer\"></div>\n    <div style=\"margin-top: 20px;\">\n        <button id=\"submitExamBtn\" class=\"small\"><span class=\"lang-en\"><!--cts:b044:en--></span><span class=\"lang-es\"><!--cts:b044:es--></span></button>\n        \n        <div id=\"examResult\" style=\"margin-top: 15px; font-weight: bold;\" aria-live=\"polite\"></div>\n    </div>\n</div>\n</div>\n\n\n\n  \n  \n\n\n<!--cts-part:honours-->\n",
  "blocks": [
@@ -23,7 +24,8 @@
     "sw": "📖 Uinjilisti — Sehemu ya 2: Asili ya Uinjilisti",
     "pt": "📖 Evangelismo — Unidade 2: A Natureza do Evangelismo",
     "ta": "📖 சுவிசேஷப் பணி — அலகு 2: சுவிசேஷப் பணியின் தன்மை",
-    "ht": "📖 Evangelizasyon — Inite 2: Lanati Evangelizasyon an"
+    "ht": "📖 Evangelizasyon — Inite 2: Lanati Evangelizasyon an",
+    "id": "📖 Penginjilan — Unit 2: Sifat Penginjilan"
    },
    "tr": {
     "es": {
@@ -47,6 +49,10 @@
      "from": "cef3fc6ee8a7"
     },
     "ht": {
+     "status": "machine",
+     "from": "cef3fc6ee8a7"
+    },
+    "id": {
      "status": "machine",
      "from": "cef3fc6ee8a7"
     }
@@ -62,7 +68,8 @@
     "sw": "Chapala Theological Seminary (Seminari ya Teolojia ya Chapala) · Dkt. Wayne Cook, Mwandishi na Profesa · Dkt. Ted Rogers, Mkurugenzi wa Seminari",
     "pt": "Seminário Teológico de Chapala · Dr. Wayne Cook, Autor e Professor · Dr. Ted Rogers, Diretor do Seminário",
     "ta": "சப்பாலா இறையியல் கல்லூரி · Dr. Wayne Cook, ஆசிரியர் மற்றும் பேராசிரியர் · Dr. Ted Rogers, இறையியல் கல்லூரி இயக்குநர்",
-    "ht": "Chapala Theological Seminary · Dr. Wayne Cook, Otè ak Pwofesè · Dr. Ted Rogers, Direktè Seminè a"
+    "ht": "Chapala Theological Seminary · Dr. Wayne Cook, Otè ak Pwofesè · Dr. Ted Rogers, Direktè Seminè a",
+    "id": "Chapala Theological Seminary · Dr. Wayne Cook, Penulis dan Profesor · Dr. Ted Rogers, Direktur Seminari"
    },
    "tr": {
     "es": {
@@ -86,6 +93,10 @@
      "from": "09f5030da034"
     },
     "ht": {
+     "status": "machine",
+     "from": "09f5030da034"
+    },
+    "id": {
      "status": "machine",
      "from": "09f5030da034"
     }
@@ -101,7 +112,8 @@
     "sw": "Utangulizi: Kwa Nini Maana Halisi za Maneno Ni Muhimu",
     "pt": "Orientação: Por Que as Definições São Importantes",
     "ta": "அறிமுகம்: வரையறைகள் ஏன் முக்கியம்",
-    "ht": "Oryantasyon: Poukisa Definisyon yo Gen Enpòtans"
+    "ht": "Oryantasyon: Poukisa Definisyon yo Gen Enpòtans",
+    "id": "Orientasi: Mengapa Definisi Itu Penting"
    },
    "tr": {
     "es": {
@@ -125,6 +137,10 @@
      "from": "f036e7f56ca3"
     },
     "ht": {
+     "status": "machine",
+     "from": "f036e7f56ca3"
+    },
+    "id": {
      "status": "machine",
      "from": "f036e7f56ca3"
     }
@@ -140,7 +156,8 @@
     "sw": "Baada ya kuweka msingi wa kibiblia wa uinjilisti katika Sehemu ya 1, sehemu hii inageukia swali ambalo mara nyingi huwasumbua waamini wa dhati: <em>Uinjilisti ni nini hasa?</em> Wakristo wengi ni hodari, wana shauku, na wanampenda Bwana, lakini wanapata shida kushiriki imani yao kwa sababu hawajawahi kufundishwa maana iliyo wazi. Wanaweza kusimulia habari ya maisha yao au kumkaribisha mtu kanisani—yote mawili ni mambo mazuri—lakini hakuna kati ya hayo lililo sawa na uinjilisti. Mpaka mwamini aweze kutaja uinjilisti ni nini, hawezi kuufanya vizuri, wala hawezi kujua ni lini amemaliza.",
     "pt": "Tendo estabelecido o fundamento bíblico do evangelismo na Unidade 1, esta unidade se volta para uma pergunta que muitas vezes inquieta crentes sinceros: <em>O que exatamente é evangelismo?</em> Muitos cristãos são ativos, apaixonados e amam o Senhor, mas têm dificuldade em compartilhar a sua fé porque nunca lhes ensinaram uma definição clara. Podem contar uma história pessoal ou convidar alguém para a igreja — ambas coisas boas —, mas nenhuma delas é o mesmo que evangelismo. Enquanto o crente não souber dizer o que é evangelismo, não poderá fazê-lo bem, nem saberá quando terminou.",
     "ta": "அலகு 1-ல் சுவிசேஷப் பணியின் வேதாகம அடித்தளத்தை நிலைநாட்டிய பின், உண்மையுள்ள விசுவாசிகளை அடிக்கடி கலங்கச் செய்யும் ஒரு கேள்விக்கு இந்த அலகு திரும்புகிறது: <em>சுவிசேஷப் பணி என்பது சரியாக என்ன?</em> பல கிறிஸ்தவர்கள் சுறுசுறுப்பாகவும், ஆர்வத்தோடும், கர்த்தரை நேசிக்கிறவர்களாகவும் இருக்கிறார்கள்; ஆயினும் தெளிவான ஒரு வரையறை அவர்களுக்கு ஒருபோதும் கற்பிக்கப்படாததால், தங்கள் விசுவாசத்தைப் பகிர்ந்துகொள்ளத் தடுமாறுகிறார்கள். அவர்கள் ஒரு தனிப்பட்ட அனுபவத்தைச் சொல்லலாம், அல்லது ஒருவரைச் சபைக்கு அழைக்கலாம்—இரண்டும் நல்லவையே—ஆனால் இவற்றில் எதுவும் சுவிசேஷப் பணிக்குச் சமம் அல்ல. சுவிசேஷப் பணி என்னவென்று பெயரிட்டுச் சொல்ல முடியும்வரை, விசுவாசியால் அதை நன்றாகச் செய்ய முடியாது; தான் அதை எப்போது முடித்திருக்கிறான் என்றும் அறிய முடியாது.",
-    "ht": "Apre nou fin etabli fondasyon biblik evangelizasyon an nan Inite 1, inite sa a vire sou yon kesyon ki souvan trakase kwayan sensè yo: <em>Ki sa evangelizasyon ye egzakteman?</em> Anpil kretyen aktif, pasyone, e yo renmen Seyè a, men yo goumen pou yo pataje lafwa yo paske yo pa janm anseye yo yon definisyon klè. Yo ka pataje yon istwa pèsonèl oswa envite yon moun legliz—tou de bon bagay—men ni youn ni lòt se pa menm bagay ak evangelizasyon. Jiskaske kwayan an ka nonmen sa evangelizasyon ye, li pa ka fè l byen, ni li pa ka konnen kilè li fini."
+    "ht": "Apre nou fin etabli fondasyon biblik evangelizasyon an nan Inite 1, inite sa a vire sou yon kesyon ki souvan trakase kwayan sensè yo: <em>Ki sa evangelizasyon ye egzakteman?</em> Anpil kretyen aktif, pasyone, e yo renmen Seyè a, men yo goumen pou yo pataje lafwa yo paske yo pa janm anseye yo yon definisyon klè. Yo ka pataje yon istwa pèsonèl oswa envite yon moun legliz—tou de bon bagay—men ni youn ni lòt se pa menm bagay ak evangelizasyon. Jiskaske kwayan an ka nonmen sa evangelizasyon ye, li pa ka fè l byen, ni li pa ka konnen kilè li fini.",
+    "id": "Setelah meletakkan dasar alkitabiah bagi penginjilan dalam Unit 1, unit ini beralih kepada sebuah pertanyaan yang sering menggelisahkan orang percaya yang tulus: <em>Apa sebenarnya penginjilan itu?</em> Banyak orang Kristen aktif, bersemangat, dan mengasihi Tuhan, namun mereka bergumul untuk membagikan iman mereka karena mereka tidak pernah diajari definisi yang jelas. Mereka mungkin membagikan kisah pribadi atau mengundang seseorang ke gereja—keduanya hal yang baik—tetapi tidak satu pun sama dengan penginjilan. Sampai orang percaya dapat menyebutkan apa itu penginjilan, ia tidak dapat melakukannya dengan baik, dan ia juga tidak dapat mengetahui kapan ia telah menyelesaikannya."
    },
    "tr": {
     "es": {
@@ -164,6 +181,10 @@
      "from": "9c5be720f48c"
     },
     "ht": {
+     "status": "machine",
+     "from": "9c5be720f48c"
+    },
+    "id": {
      "status": "machine",
      "from": "9c5be720f48c"
     }
@@ -179,7 +200,8 @@
     "sw": "Uinjilisti wa kweli ni jambo ambalo huambukizwa zaidi kuliko kufundishwa. Ni shauku kuliko kuwa mpango. Lakini shauku isiyo na maana iliyo wazi hupoteza mwelekeo; mpango usio na maana iliyo wazi huwa shughuli kwa ajili ya shughuli tu. Kwa hiyo sehemu hii inaweka picha sita za maneno kutoka katika familia ya maneno ya <em>evangel</em> katika Agano Jipya, inauwekea uinjilisti nanga katika maana tatu za kale zinazoheshimika, na kuutofautisha na kulazimisha kwa hila, na kazi za kijamii peke yake, na ushuhuda wa kimya. Msingi unapokuwa wa kibiblia, utendaji unakuwa wa ujasiri na wa unyenyekevu pia.",
     "pt": "O verdadeiro evangelismo é algo que se pega mais do que se ensina. É uma paixão, e não um programa. Mas uma paixão sem definição fica à deriva; um programa sem definição torna-se atividade por si mesma. Por isso, esta unidade apresenta seis imagens verbais da família de palavras <em>evangel</em> do Novo Testamento, ancora o evangelismo em três definições clássicas e o distingue da manipulação, da mera ação social e do testemunho silencioso. Quando o fundamento é bíblico, a prática se torna ao mesmo tempo ousada e humilde.",
     "ta": "உண்மையான சுவிசேஷப் பணி கற்பிக்கப்படுவதைவிட தொற்றிக்கொள்ளப்படுவதே அதிகம். அது ஒரு திட்டம் அல்ல, ஓர் உள்ளார்ந்த வாஞ்சை. ஆனால் வரையறை இல்லாத வாஞ்சை திசைமாறிப்போகிறது; வரையறை இல்லாத திட்டம் செயல்பாட்டுக்காகவே செயல்பாடாகிவிடுகிறது. ஆகவே இந்த அலகு, புதிய ஏற்பாட்டின் <em>evangel</em> (சுவிசேஷம்) சொற்குடும்பத்திலிருந்து ஆறு சொல்லோவியங்களை முன்வைக்கிறது; மூன்று உன்னதமான வரையறைகளில் சுவிசேஷப் பணியை நங்கூரமிடுகிறது; சூழ்ச்சி, வெறும் சமூகப் பணி, மௌன சாட்சி ஆகியவற்றிலிருந்து அதை வேறுபடுத்துகிறது. அடித்தளம் வேதாகமத்துக்கு ஏற்றதாக இருக்கும்போது, நடைமுறை தைரியமானதாகவும் தாழ்மையானதாகவும் ஆகிறது.",
-    "ht": "Vrè evangelizasyon se yon bagay ou atrap pi plis pase ou anseye. Li se yon pasyon olye de yon pwogram. Men yon pasyon san definisyon derive; yon pwogram san definisyon vin tounen aktivite pou plezi aktivite a. Se poutèt sa inite sa a etabli sis imaj mo ki soti nan fanmi <em>evangel</em> nan Nouvo Testaman an, anchre evangelizasyon an nan twa definisyon klasik, epi li fè diferans ant li ak manipilasyon, senp aksyon sosyal, ak temwayaj an silans. Lè fondasyon an biblik, pratik la vin tou de odasye ak enb."
+    "ht": "Vrè evangelizasyon se yon bagay ou atrap pi plis pase ou anseye. Li se yon pasyon olye de yon pwogram. Men yon pasyon san definisyon derive; yon pwogram san definisyon vin tounen aktivite pou plezi aktivite a. Se poutèt sa inite sa a etabli sis imaj mo ki soti nan fanmi <em>evangel</em> nan Nouvo Testaman an, anchre evangelizasyon an nan twa definisyon klasik, epi li fè diferans ant li ak manipilasyon, senp aksyon sosyal, ak temwayaj an silans. Lè fondasyon an biblik, pratik la vin tou de odasye ak enb.",
+    "id": "Penginjilan sejati adalah sesuatu yang lebih banyak ditangkap daripada diajarkan. Penginjilan adalah gairah, bukan program. Namun gairah tanpa definisi akan hanyut; program tanpa definisi menjadi kegiatan demi kegiatan itu sendiri. Karena itu, unit ini meletakkan enam gambaran kata dari rumpun kata <em>evangel</em> dalam Perjanjian Baru, menambatkan penginjilan pada tiga definisi klasik, dan membedakannya dari manipulasi, sekadar tindakan sosial, dan kesaksian yang diam. Ketika dasarnya alkitabiah, praktiknya menjadi berani sekaligus rendah hati."
    },
    "tr": {
     "es": {
@@ -203,6 +225,10 @@
      "from": "a508904ed04b"
     },
     "ht": {
+     "status": "machine",
+     "from": "a508904ed04b"
+    },
+    "id": {
      "status": "machine",
      "from": "a508904ed04b"
     }
@@ -218,7 +244,8 @@
     "sw": "I. Familia ya Neno \"Evangel\": Maana Sita",
     "pt": "I. A Família de “Evangel”: Seis Definições",
     "ta": "I. “Evangel” சொற்குடும்பம்: ஆறு வரையறைகள்",
-    "ht": "I. Fanmi \"Evangel\" la: Sis Definisyon"
+    "ht": "I. Fanmi \"Evangel\" la: Sis Definisyon",
+    "id": "I. Rumpun Kata \"Evangel\": Enam Definisi"
    },
    "tr": {
     "es": {
@@ -242,6 +269,10 @@
      "from": "235836efd5f2"
     },
     "ht": {
+     "status": "machine",
+     "from": "235836efd5f2"
+    },
+    "id": {
      "status": "machine",
      "from": "235836efd5f2"
     }
@@ -257,7 +288,8 @@
     "sw": "Nyuma ya Agano Jipya kuna shina moja la Kigiriki—<em>euangelion</em>, \"habari njema.\" Kutoka katika shina hili moja yanachipuka maneno sita yanayohusiana, na mwinjilisti makini atashika kila moja kwa tofauti yake.",
     "pt": "Por trás do Novo Testamento está uma única raiz grega — <em>euangelion</em>, “boas-novas”. Dessa única raiz brotam seis termos relacionados, e um evangelista cuidadoso manterá cada um deles distinto.",
     "ta": "புதிய ஏற்பாட்டின் பின்னணியில் ஒரே ஒரு கிரேக்க வேர்ச்சொல் நிற்கிறது—<em>euangelion</em>, “நற்செய்தி.” இந்த ஒரே வேரிலிருந்து தொடர்புடைய ஆறு சொற்கள் வளர்கின்றன; கவனமுள்ள சுவிசேஷகன் ஒவ்வொன்றையும் தனித்தனியாகப் பிரித்தறிவான்.",
-    "ht": "Dèyè Nouvo Testaman an gen yon sèl rasin grèk—<em>euangelion</em>, \"bon nouvèl.\" Soti nan sèl rasin sa a, sis tèm ki gen rapò grandi, e yon evangelis ki pran prekosyon ap kenbe chak youn distenk."
+    "ht": "Dèyè Nouvo Testaman an gen yon sèl rasin grèk—<em>euangelion</em>, \"bon nouvèl.\" Soti nan sèl rasin sa a, sis tèm ki gen rapò grandi, e yon evangelis ki pran prekosyon ap kenbe chak youn distenk.",
+    "id": "Di belakang Perjanjian Baru berdiri satu akar kata Yunani—<em>euangelion</em>, \"kabar baik.\" Dari akar yang satu ini tumbuh enam istilah yang berkaitan, dan seorang penginjil yang cermat akan membedakan masing-masing."
    },
    "tr": {
     "es": {
@@ -281,6 +313,10 @@
      "from": "f066f2587945"
     },
     "ht": {
+     "status": "machine",
+     "from": "f066f2587945"
+    },
+    "id": {
      "status": "machine",
      "from": "f066f2587945"
     }
@@ -296,7 +332,8 @@
     "sw": "<strong>Injili (Evangel).</strong> Injili ni habari njema yenyewe. Kimsingi haihusu kwanza kifo, jehanamu, au dhambi—hayo yanaweza kuwa njia za kuifikia habari njema, lakini Injili yenyewe ni habari za furaha: kwamba Kristo amekufa kwa ajili ya wenye dhambi na amefufuka tena.",
     "pt": "<strong>Evangelho (evangel).</strong> O evangelho é a própria boa-nova. Não trata, em primeiro lugar, da morte, do inferno ou do pecado — estes podem ser caminhos que levam à boa-nova, mas o evangelho propriamente dito são boas notícias alegres: que Cristo morreu pelos pecadores e ressuscitou.",
     "ta": "<strong>சுவிசேஷம் (Evangel).</strong> சுவிசேஷம் என்பது நற்செய்தியே. முதன்மையாக அது மரணம், நரகம், பாவம் பற்றியது அல்ல—இவை நற்செய்திக்குச் செல்லும் வழிகளாக இருக்கலாம்; ஆனால் சுவிசேஷம் என்பது சரியாகச் சொன்னால் மகிழ்ச்சியான செய்தி: கிறிஸ்து பாவிகளுக்காக மரித்து மீண்டும் உயிர்த்தெழுந்தார் என்பதே.",
-    "ht": "<strong>Evangel.</strong> Evangel la se bon nouvèl la menm. Li pa sou lanmò, lanfè, oswa peche an premye lye—bagay sa yo ka wout ki mennen nan bon nouvèl la, men evangel la menm se yon bon nouvèl: Kris la te mouri pou pechè yo epi li te leve soti vivan ankò."
+    "ht": "<strong>Evangel.</strong> Evangel la se bon nouvèl la menm. Li pa sou lanmò, lanfè, oswa peche an premye lye—bagay sa yo ka wout ki mennen nan bon nouvèl la, men evangel la menm se yon bon nouvèl: Kris la te mouri pou pechè yo epi li te leve soti vivan ankò.",
+    "id": "<strong>Evangel.</strong> Evangel adalah kabar baik itu sendiri. Pada dasarnya evangel bukan tentang kematian, neraka, atau dosa—hal-hal itu boleh jadi menjadi jalan menuju kabar baik, tetapi evangel yang sesungguhnya adalah berita sukacita: bahwa Kristus telah mati bagi orang berdosa dan bangkit kembali."
    },
    "tr": {
     "es": {
@@ -320,6 +357,10 @@
      "from": "bc6f1fa070a9"
     },
     "ht": {
+     "status": "machine",
+     "from": "bc6f1fa070a9"
+    },
+    "id": {
      "status": "machine",
      "from": "bc6f1fa070a9"
     }
@@ -335,7 +376,8 @@
     "sw": "\"Maana naliwatolea ninyi hapo kwanza yale niliyoyapokea mimi mwenyewe, ya kuwa Kristo alikufa kwa ajili ya dhambi zetu, kama yanenavyo maandiko; na ya kuwa alizikwa; na ya kuwa alifufuka siku ya tatu, kama yanenavyo maandiko\" (1 Wakorintho 15:3–4, SUV)",
     "pt": "“Porque primeiramente vos entreguei o que também recebi: que Cristo morreu por nossos pecados, segundo as Escrituras, e que foi sepultado, e que ressuscitou ao terceiro dia, segundo as Escrituras” (1 Coríntios 15:3–4, ARC)",
     "ta": "“நான் அடைந்ததும் உங்களுக்கு முதலாவது ஒப்புவித்ததும் என்னவென்றால், கிறிஸ்து வேதவாக்கியங்களின்படி நம்முடைய பாவங்களுக்காக மரித்து, அடக்கம்பண்ணப்பட்டு, வேதவாக்கியங்களின்படி மூன்றாம் நாளில் உயிர்த்தெழுந்தார்” (1 கொரிந்தியர் 15:3–4)",
-    "ht": "\"Mwen te pase nou an premye sa mwen te resevwa tou: Kris la te mouri pou peche nou yo, dapre Ekriti yo, e yo te antere L, e Li te leve soti vivan twazyèm jou a, dapre Ekriti yo\" (1 Korentyen 15:3–4, NKJV)"
+    "ht": "\"Mwen te pase nou an premye sa mwen te resevwa tou: Kris la te mouri pou peche nou yo, dapre Ekriti yo, e yo te antere L, e Li te leve soti vivan twazyèm jou a, dapre Ekriti yo\" (1 Korentyen 15:3–4, NKJV)",
+    "id": "\"Sebab yang sangat penting telah kusampaikan kepadamu, yaitu apa yang telah kuterima sendiri, ialah bahwa Kristus telah mati karena dosa-dosa kita, sesuai dengan Kitab Suci, bahwa Ia telah dikuburkan, dan bahwa Ia telah dibangkitkan, pada hari yang ketiga, sesuai dengan Kitab Suci\" (1 Korintus 15:3–4, TB)"
    },
    "tr": {
     "es": {
@@ -359,6 +401,10 @@
      "from": "8f5007f05a87"
     },
     "ht": {
+     "status": "machine",
+     "from": "8f5007f05a87"
+    },
+    "id": {
      "status": "machine",
      "from": "8f5007f05a87"
     }
@@ -374,7 +420,8 @@
     "sw": "<strong>Uinjilisti (Evangelism).</strong> Uinjilisti ni tendo la kuiwasilisha habari njema kwa nia kwamba watu waipokee. <strong>Mwinjilisti (Evangelist).</strong> Mwinjilisti ni mtu anayebeba habari njema. Kwa namna fulani, kila mchungaji ni mwinjilisti, na kazi hii inaweza kufanywa hadharani au kwa mtu binafsi. <strong>-a Kiinjilisti (Evangelistic).</strong> Jambo ni la kiinjilisti linapokuwa na sifa ya kuiwasilisha habari njema kwa haraka na kwa bidii. <strong>Mwevanjelika (Evangelical).</strong> Mwevanjelika ni mtu anayesisitiza <em>kupokelewa</em> kwa habari njema—mtu anayeiunga mkono kazi ya uinjilisti. Mwalimu mwenye hekima anaona kwamba inawezekana kuwa Mwevanjelika bila kuwa mwinjilishaji. <strong>Mahubiri ya kiinjilisti (Evangelistic preaching).</strong> Faris Whitesell aliyaeleza hivi: \"Mahubiri ya kiinjilisti ni mahubiri katika ubora wake wa juu kabisa. Ni mahubiri yaliyoelekezwa kwenye malengo ya juu kabisa ya Injili—kuwageuza watu kutoka dhambini na gizani kuelekea wokovu na nuru. Mahubiri ya kiinjilisti ni mahubiri yenye utume—utume wa sasa hivi na ulio muhimu kuliko yote—wa kupata hukumu (uamuzi) inayomwelekea Bwana Yesu Kristo.\"",
     "pt": "<strong>Evangelismo.</strong> Evangelismo é o ato de apresentar a boa-nova com a intenção de que as pessoas a recebam. <strong>Evangelista.</strong> O evangelista é aquele que leva a boa-nova. Em certo sentido, todo pastor é um evangelista, e o trabalho pode ser feito tanto publicamente quanto pessoalmente. <strong>Evangelístico.</strong> Algo é evangelístico quando se caracteriza pela apresentação urgente e ativa da boa-nova. <strong>Evangélico.</strong> Evangélico é aquele que enfatiza a <em>recepção</em> da boa-nova — aquele que apoia a obra do evangelismo. É possível, observa o mestre sábio, ser evangélico sem ser evangelístico. <strong>Pregação evangelística.</strong> Faris Whitesell a definiu assim: “A pregação evangelística é a pregação no seu melhor. É a pregação adaptada aos fins mais elevados do evangelho — converter os homens do pecado e das trevas para a salvação e a luz. A pregação evangelística é pregação com uma missão — uma missão imediata e de suprema importância —: obter um veredicto a favor do Senhor Jesus Cristo.”",
     "ta": "<strong>சுவிசேஷப் பணி (Evangelism).</strong> ஜனங்கள் நற்செய்தியை ஏற்றுக்கொள்ள வேண்டும் என்ற நோக்கத்தோடு அதை முன்வைக்கும் செயலே சுவிசேஷப் பணி. <strong>சுவிசேஷகன் (Evangelist).</strong> நற்செய்தியைச் சுமந்துசெல்கிறவனே சுவிசேஷகன். ஒரு விதத்தில், ஒவ்வொரு போதகரும் ஒரு சுவிசேஷகனே; இந்தப் பணியைப் பகிரங்கமாகவோ தனிப்பட்ட முறையிலோ செய்யலாம். <strong>சுவிசேஷ நோக்குடைய (Evangelistic).</strong> நற்செய்தியை அவசர உணர்வோடும் சுறுசுறுப்போடும் முன்வைப்பதே ஒன்றின் தன்மையாக இருக்கும்போது, அது சுவிசேஷ நோக்குடையது. <strong>சுவிசேஷ சார்புடையவர் (Evangelical).</strong> நற்செய்தியை <em>ஏற்றுக்கொள்ளுதலை</em> வலியுறுத்துகிறவர்—சுவிசேஷப் பணியை ஆதரிக்கிறவர்—சுவிசேஷ சார்புடையவர். சுவிசேஷ நோக்கில்லாமலேயே சுவிசேஷ சார்புடையவராக இருக்க முடியும் என்று ஞானமுள்ள ஆசிரியர் கவனிக்கிறார். <strong>சுவிசேஷப் பிரசங்கம் (Evangelistic preaching).</strong> ஃபாரிஸ் வைட்செல் இதை இவ்வாறு வரையறுத்தார்: “சுவிசேஷப் பிரசங்கமே பிரசங்கத்தின் மிகச் சிறந்த வடிவம். சுவிசேஷத்தின் உன்னதமான நோக்கங்களுக்கு—மனிதரைப் பாவத்திலிருந்தும் இருளிலிருந்தும் இரட்சிப்புக்கும் வெளிச்சத்துக்கும் திருப்புவதற்கு—ஏற்றவாறு அமைந்த பிரசங்கம் அது. சுவிசேஷப் பிரசங்கம் ஒரு பணியைக் கொண்ட பிரசங்கம்—உடனடியான, எல்லாவற்றிலும் முக்கியமான ஒரு பணி—கர்த்தராகிய இயேசு கிறிஸ்துவுக்குச் சாதகமான ஒரு தீர்ப்பைப் பெறுவதே அது.”",
-    "ht": "<strong>Evangelizasyon.</strong> Evangelizasyon se zak prezante bon nouvèl la avèk entansyon pou moun resevwa l. <strong>Evangelis.</strong> Evangelis la se moun ki pote bon nouvèl la. Nan yon sans, chak pastè se yon evangelis, e travay la ka fèt swa an piblik swa an pèsonèl. <strong>Evangelistik.</strong> Yon bagay se evangelistik lè li karakterize pa prezantasyon ijans ak aktif bon nouvèl la. <strong>Evangelikal.</strong> Yon evangelikal se yon moun ki mete aksan sou <em>resepsyon</em> bon nouvèl la—yon moun ki apwouve travay evangelizasyon an. Se posib, pwofesè ki gen sajès la obsève, pou yon moun evangelikal san li pa evangelistik. <strong>Preche evangelistik.</strong> Faris Whitesell te defini l: \"Preche evangelistik se preche nan pi bon fòm li. Se preche ki adapte nan objektif ki pi wo Levanjil la—vire moun soti nan peche ak fènwa pou ale nan delivrans ak limyè. Preche evangelistik se preche ak yon misyon—yon misyon imedyat e ki enpòtan anpil—genyen yon vèdik an favè Seyè Jezikri a.\""
+    "ht": "<strong>Evangelizasyon.</strong> Evangelizasyon se zak prezante bon nouvèl la avèk entansyon pou moun resevwa l. <strong>Evangelis.</strong> Evangelis la se moun ki pote bon nouvèl la. Nan yon sans, chak pastè se yon evangelis, e travay la ka fèt swa an piblik swa an pèsonèl. <strong>Evangelistik.</strong> Yon bagay se evangelistik lè li karakterize pa prezantasyon ijans ak aktif bon nouvèl la. <strong>Evangelikal.</strong> Yon evangelikal se yon moun ki mete aksan sou <em>resepsyon</em> bon nouvèl la—yon moun ki apwouve travay evangelizasyon an. Se posib, pwofesè ki gen sajès la obsève, pou yon moun evangelikal san li pa evangelistik. <strong>Preche evangelistik.</strong> Faris Whitesell te defini l: \"Preche evangelistik se preche nan pi bon fòm li. Se preche ki adapte nan objektif ki pi wo Levanjil la—vire moun soti nan peche ak fènwa pou ale nan delivrans ak limyè. Preche evangelistik se preche ak yon misyon—yon misyon imedyat e ki enpòtan anpil—genyen yon vèdik an favè Seyè Jezikri a.\"",
+    "id": "<strong>Penginjilan (evangelism).</strong> Penginjilan adalah tindakan menyampaikan kabar baik dengan maksud agar orang menerimanya. <strong>Penginjil (evangelist).</strong> Penginjil adalah orang yang membawa kabar baik. Dalam satu pengertian, setiap pendeta adalah seorang penginjil, dan pekerjaan itu dapat dilakukan baik di depan umum maupun secara pribadi. <strong>Evangelistis (evangelistic).</strong> Sesuatu bersifat evangelistis apabila ditandai oleh penyampaian kabar baik yang mendesak dan aktif. <strong>Injili (evangelical).</strong> Orang injili adalah orang yang menekankan <em>penerimaan</em> kabar baik—orang yang mendukung pekerjaan penginjilan. Guru yang bijak itu mengamati bahwa seseorang dapat menjadi injili tanpa bersifat evangelistis. <strong>Khotbah penginjilan (evangelistic preaching).</strong> Faris Whitesell mendefinisikannya: \"Khotbah penginjilan adalah khotbah dalam bentuknya yang terbaik. Khotbah penginjilan adalah khotbah yang disesuaikan dengan tujuan tertinggi Injil—memalingkan manusia dari dosa dan kegelapan kepada keselamatan dan terang. Khotbah penginjilan adalah khotbah dengan suatu misi—sebuah misi yang segera dan yang paling penting—memenangkan suatu putusan yang berpihak kepada Tuhan Yesus Kristus.\""
    },
    "tr": {
     "es": {
@@ -398,6 +445,10 @@
      "from": "7b689d5ac028"
     },
     "ht": {
+     "status": "machine",
+     "from": "7b689d5ac028"
+    },
+    "id": {
      "status": "machine",
      "from": "7b689d5ac028"
     }
@@ -413,7 +464,8 @@
     "sw": "II. Maana Tatu za Kale Zinazoheshimika",
     "pt": "II. Três Definições Clássicas",
     "ta": "II. மூன்று உன்னதமான வரையறைகள்",
-    "ht": "II. Twa Definisyon Klasik"
+    "ht": "II. Twa Definisyon Klasik",
+    "id": "II. Tiga Definisi Klasik"
    },
    "tr": {
     "es": {
@@ -437,6 +489,10 @@
      "from": "855cf3adb569"
     },
     "ht": {
+     "status": "machine",
+     "from": "855cf3adb569"
+    },
+    "id": {
      "status": "machine",
      "from": "855cf3adb569"
     }
@@ -452,7 +508,8 @@
     "sw": "Maana tatu, zikiwekwa pamoja, zinatoa mfumo wa kazi wa kozi hii. Ya kwanza inatoka kwa Kamati ya Askofu Mkuu kuhusu Uinjilisti (1918):",
     "pt": "Três definições, colocadas lado a lado, fornecem a estrutura de trabalho deste curso. A primeira vem do Comitê do Arcebispo sobre Evangelismo (1918):",
     "ta": "அருகருகே வைக்கப்படும் மூன்று வரையறைகள் இந்தப் பாடநெறிக்கான செயல்முறைச் சட்டகத்தைத் தருகின்றன. முதலாவது, பேராயரின் சுவிசேஷப் பணிக் குழுவிடமிருந்து (1918) வருகிறது:",
-    "ht": "Twa definisyon, mete kòtakòt, bay kad travay pou kou sa a. Premye a soti nan Komite Achevèk la sou Evangelizasyon (1918):"
+    "ht": "Twa definisyon, mete kòtakòt, bay kad travay pou kou sa a. Premye a soti nan Komite Achevèk la sou Evangelizasyon (1918):",
+    "id": "Tiga definisi, diletakkan berdampingan, memberikan kerangka kerja bagi kursus ini. Yang pertama berasal dari Komite Penginjilan Uskup Agung (1918):"
    },
    "tr": {
     "es": {
@@ -476,6 +533,10 @@
      "from": "87f8d8e84aa6"
     },
     "ht": {
+     "status": "machine",
+     "from": "87f8d8e84aa6"
+    },
+    "id": {
      "status": "machine",
      "from": "87f8d8e84aa6"
     }
@@ -491,7 +552,8 @@
     "sw": "\"Kuinjilisha ni kumwasilisha Yesu Kristo katika nguvu za Roho Mtakatifu kwa namna ambayo watu watakuja kuweka tumaini lao kwa Mungu kupitia Yeye, kumpokea kama Mwokozi wao, na kumtumikia kama Mfalme wao katika ushirika wa Kanisa.\"",
     "pt": "“Evangelizar é apresentar Jesus Cristo no poder do Espírito Santo de tal maneira que os homens venham a pôr a sua confiança em Deus por meio d’Ele, a aceitá-Lo como seu Salvador e a servi-Lo como seu Rei na comunhão da Igreja.”",
     "ta": "“சுவிசேஷம் அறிவிப்பது என்பது, மனிதர் இயேசு கிறிஸ்து மூலம் தேவன்மேல் நம்பிக்கை வைக்கவும், அவரைத் தங்கள் இரட்சகராக ஏற்றுக்கொள்ளவும், சபையின் ஐக்கியத்தில் அவரைத் தங்கள் ராஜாவாகச் சேவிக்கவும் வழிநடத்தும் விதத்தில், பரிசுத்த ஆவியானவரின் வல்லமையில் இயேசு கிறிஸ்துவை முன்வைப்பதாகும்.”",
-    "ht": "\"Evangelize se prezante Jezikri nan pouvwa Sentespri a yon fason ke moun va rive mete konfyans yo nan Bondye atravè Li, aksepte L kòm Sovè yo, epi sèvi L kòm Wa yo nan kominyon Legliz la.\""
+    "ht": "\"Evangelize se prezante Jezikri nan pouvwa Sentespri a yon fason ke moun va rive mete konfyans yo nan Bondye atravè Li, aksepte L kòm Sovè yo, epi sèvi L kòm Wa yo nan kominyon Legliz la.\"",
+    "id": "\"Menginjili berarti menyampaikan Yesus Kristus dalam kuasa Roh Kudus sedemikian rupa sehingga orang-orang datang untuk menaruh kepercayaan mereka kepada Allah melalui Dia, menerima Dia sebagai Juruselamat mereka, dan melayani Dia sebagai Raja mereka dalam persekutuan Gereja.\""
    },
    "tr": {
     "es": {
@@ -515,6 +577,10 @@
      "from": "acb603f5f798"
     },
     "ht": {
+     "status": "machine",
+     "from": "acb603f5f798"
+    },
+    "id": {
      "status": "machine",
      "from": "acb603f5f798"
     }
@@ -530,7 +596,8 @@
     "sw": "Angalia uwiano wake makini: kumwasilisha Kristo, katika nguvu za Roho, kwa lengo lenye sehemu tatu, yaani kutumaini, kupokea, na kutumikia—ndani ya kanisa. Ya pili inatoka kwa V. L. Stanfield: \"Mahubiri ya kiinjilisti ni kutangaza habari njema kuhusu matendo ya ukombozi ya Mungu katika Kristo, kunakofanywa na mtu anayemjua Yesu Kristo kwa uzoefu wake mwenyewe, ili kuwaongoza wengine kumpokea Yesu Kristo kama Mwokozi wao na Bwana wao.\" Ya tatu inatoka kwa D. T. Niles, nayo ndiyo rahisi kuliko zote: <em>\"Uinjilisti ni ombaomba mmoja akimwambia ombaomba mwingine mahali pa kupata chakula.\"</em> Picha ya Niles haisahauliki. Mwinjilisti si mfadhili tajiri anayegawa fadhila; yeye ni mtu mwenye njaa aliyepata mkate, akimgeukia mtu mwingine mwenye njaa na kumwonyesha njia. Hili linamlinda shahidi dhidi ya kujiona bora kuliko wengine, na linailinda Injili isidhaniwe kuwa ni ubora wa kimaadili.",
     "pt": "Observe o equilíbrio cuidadoso: apresentar Cristo, no poder do Espírito, com o tríplice objetivo de confiança, aceitação e serviço — dentro da igreja. A segunda vem de V. L. Stanfield: “A pregação evangelística é a proclamação das boas-novas a respeito dos atos redentores de Deus em Cristo, feita por alguém que conhece Jesus Cristo por experiência, a fim de levar outros a receberem Jesus Cristo como seu Salvador e seu Senhor.” A terceira vem de D. T. Niles e é a mais simples de todas: <em>“Evangelismo é um mendigo dizendo a outro mendigo onde encontrar comida.”</em> A imagem de Niles é inesquecível. O evangelista não é um benfeitor rico distribuindo favores; é um homem faminto que encontrou o pão e se volta para outro homem faminto, mostrando-lhe o caminho. Isso guarda a testemunha da condescendência e o evangelho de ser confundido com superioridade moral.",
     "ta": "இதிலுள்ள கவனமான சமநிலையைக் கவனியுங்கள்: கிறிஸ்துவை முன்வைத்தல், ஆவியானவரின் வல்லமையில், நம்பிக்கை வைத்தல், ஏற்றுக்கொள்ளுதல், சேவித்தல் என்ற மூன்று இலக்குகளோடு—சபைக்குள். இரண்டாவது வரையறை வி. எல். ஸ்டான்ஃபீல்டிடமிருந்து வருகிறது: “சுவிசேஷப் பிரசங்கம் என்பது, இயேசு கிறிஸ்துவை அனுபவப்பூர்வமாக அறிந்த ஒருவர், மற்றவர்கள் இயேசு கிறிஸ்துவைத் தங்கள் இரட்சகராகவும் கர்த்தராகவும் ஏற்றுக்கொள்ளும்படி வழிநடத்துவதற்காக, கிறிஸ்துவில் தேவன் செய்த மீட்பின் செயல்களைக் குறித்த நற்செய்தியைப் பிரகடனம் செய்வதாகும்.” மூன்றாவது டி. டி. நைல்ஸிடமிருந்து வருகிறது; அது எல்லாவற்றிலும் எளிமையானது: <em>“சுவிசேஷப் பணி என்பது, ஒரு பிச்சைக்காரன் இன்னொரு பிச்சைக்காரனுக்கு உணவு எங்கே கிடைக்கும் என்று சொல்வதே.”</em> நைல்ஸின் இந்தச் சித்திரம் மறக்க முடியாதது. சுவிசேஷகன், தயவுகளை வாரி வழங்கும் ஒரு செல்வந்தக் கொடையாளி அல்ல; அப்பத்தைக் கண்டுபிடித்த பசியுள்ள ஒரு மனிதன், இன்னொரு பசியுள்ள மனிதனிடம் திரும்பி வழியைக் காட்டுகிறான். இது சாட்சியை இறுமாப்பிலிருந்தும், சுவிசேஷத்தை ஒழுக்க மேன்மை என்று தவறாக எண்ணப்படுவதிலிருந்தும் காக்கிறது.",
-    "ht": "Remake ekilib ki byen mezire a: prezante Kris la, nan pouvwa Sentespri a, avèk objektif twa aspè a ki se konfyans, akseptasyon, ak sèvis—andedan legliz la. Dezyèm nan soti nan V. L. Stanfield: \"Preche evangelistik se pwoklamasyon bon nouvèl konsènan zak redanmsyon Bondye yo nan Kris la, pa yon moun ki konnen Jezikri pa eksperyans, pou l mennen lòt moun resevwa Jezikri kòm Sovè yo ak Seyè yo.\" Twazyèm nan soti nan D. T. Niles, e se pi senp nan tout: <em>\"Evangelizasyon se yon mandyan k ap di yon lòt mandyan ki kote pou l jwenn manje.\"</em> Imaj Niles la pa bliye. Evangelis la se pa yon byenfetè rich k ap distribye favè; li se yon moun ki grangou ki jwenn pen an, k ap vire sou yon lòt moun ki grangou epi k ap montre chemen an. Sa pwoteje temwen an kont mepri, e li pwoteje Levanjil la kont yo konfonn li ak siperyorite moral."
+    "ht": "Remake ekilib ki byen mezire a: prezante Kris la, nan pouvwa Sentespri a, avèk objektif twa aspè a ki se konfyans, akseptasyon, ak sèvis—andedan legliz la. Dezyèm nan soti nan V. L. Stanfield: \"Preche evangelistik se pwoklamasyon bon nouvèl konsènan zak redanmsyon Bondye yo nan Kris la, pa yon moun ki konnen Jezikri pa eksperyans, pou l mennen lòt moun resevwa Jezikri kòm Sovè yo ak Seyè yo.\" Twazyèm nan soti nan D. T. Niles, e se pi senp nan tout: <em>\"Evangelizasyon se yon mandyan k ap di yon lòt mandyan ki kote pou l jwenn manje.\"</em> Imaj Niles la pa bliye. Evangelis la se pa yon byenfetè rich k ap distribye favè; li se yon moun ki grangou ki jwenn pen an, k ap vire sou yon lòt moun ki grangou epi k ap montre chemen an. Sa pwoteje temwen an kont mepri, e li pwoteje Levanjil la kont yo konfonn li ak siperyorite moral.",
+    "id": "Perhatikan keseimbangan yang cermat: menyampaikan Kristus, dalam kuasa Roh, dengan tujuan rangkap tiga berupa kepercayaan, penerimaan, dan pelayanan—di dalam gereja. Yang kedua berasal dari V. L. Stanfield: \"Khotbah penginjilan adalah pemberitaan kabar baik tentang tindakan-tindakan penebusan Allah di dalam Kristus, oleh seseorang yang mengenal Yesus Kristus secara pengalaman, untuk memimpin orang lain menerima Yesus Kristus sebagai Juruselamat dan Tuhan mereka.\" Yang ketiga berasal dari D. T. Niles, dan merupakan yang paling sederhana dari semuanya: <em>\"Penginjilan adalah seorang pengemis memberi tahu pengemis lain di mana mendapatkan makanan.\"</em> Gambaran Niles tidak terlupakan. Penginjil bukanlah seorang dermawan kaya yang membagikan bantuan; ia adalah orang lapar yang telah menemukan roti, berpaling kepada orang lapar lainnya dan menunjukkan jalan. Hal ini menjaga saksi dari sikap merendahkan dan menjaga Injil agar tidak disalahartikan sebagai keunggulan moral."
    },
    "tr": {
     "es": {
@@ -554,6 +621,10 @@
      "from": "2eb70dc4ac46"
     },
     "ht": {
+     "status": "machine",
+     "from": "2eb70dc4ac46"
+    },
+    "id": {
      "status": "machine",
      "from": "2eb70dc4ac46"
     }
@@ -569,7 +640,8 @@
     "sw": "III. Kauli Saba za Msingi",
     "pt": "III. As Sete Proposições",
     "ta": "III. ஏழு கூற்றுகள்",
-    "ht": "III. Sèt Pwopozisyon yo"
+    "ht": "III. Sèt Pwopozisyon yo",
+    "id": "III. Tujuh Proposisi"
    },
    "tr": {
     "es": {
@@ -593,6 +665,10 @@
      "from": "d474e64db0e0"
     },
     "ht": {
+     "status": "machine",
+     "from": "d474e64db0e0"
+    },
+    "id": {
      "status": "machine",
      "from": "d474e64db0e0"
     }
@@ -608,7 +684,8 @@
     "sw": "Kutokana na miaka mingi ya huduma ya kichungaji, kauli saba za msingi kuhusu uinjilisti zinastahili kutafakariwa na kila mwanafunzi:",
     "pt": "De anos de ministério pastoral, sete proposições sobre o evangelismo merecem a reflexão de todo aluno:",
     "ta": "பல ஆண்டுகால போதக ஊழியத்திலிருந்து, சுவிசேஷப் பணியைப் பற்றிய ஏழு கூற்றுகள் ஒவ்வொரு மாணவரின் சிந்தனைக்கும் தகுதியானவை:",
-    "ht": "Apre plizyè ane ministè pastè, sèt pwopozisyon sou evangelizasyon merite refleksyon chak etidyan:"
+    "ht": "Apre plizyè ane ministè pastè, sèt pwopozisyon sou evangelizasyon merite refleksyon chak etidyan:",
+    "id": "Dari bertahun-tahun pelayanan penggembalaan, tujuh proposisi tentang penginjilan layak direnungkan oleh setiap mahasiswa:"
    },
    "tr": {
     "es": {
@@ -632,6 +709,10 @@
      "from": "ec6b07bcd7a0"
     },
     "ht": {
+     "status": "machine",
+     "from": "ec6b07bcd7a0"
+    },
+    "id": {
      "status": "machine",
      "from": "ec6b07bcd7a0"
     }
@@ -647,7 +728,8 @@
     "sw": "Kwanza, uinjilisti wa kweli ni jambo ambalo huambukizwa zaidi kuliko kufundishwa. Pili, uinjilisti wa kweli ni shauku kuliko kuwa mpango. Tatu, kama George Sweazey alivyoona, kanisa daima huelekea kuteleza mbali na uinjilisti, kamwe si kuuelekea. Nne, katika kila watu mia moja wanaookoka, ni karibu kumi na watano tu wanaookoka katika tukio kama ibada ya kiinjilisti au mkutano mkubwa wa injili. Tano, kwa wastani mtu husikia Injili karibu mara saba kabla ya kumwitikia Kristo. Sita, karibu asilimia themanini na tano ya walioongoka wameisikia Injili katika mazingira ya mtu mmoja kwa mmoja. Saba, sehemu kubwa ya wale wanaojiita kwa jina la Kristo wameionea Injili yenyewe aibu kimyakimya.",
     "pt": "Primeira, o verdadeiro evangelismo é algo que se pega mais do que se ensina. Segunda, o verdadeiro evangelismo é uma paixão, e não um programa. Terceira, como observou George Sweazey, a igreja sempre tende a se afastar do evangelismo, nunca a se aproximar dele. Quarta, de cada cem conversões, apenas cerca de quinze acontecem num evento, como um culto evangelístico ou uma cruzada. Quinta, a pessoa comum ouve o evangelho cerca de sete vezes antes de responder a Cristo. Sexta, aproximadamente oitenta e cinco por cento dos convertidos ouviram o evangelho num encontro pessoal, de um para um. Sétima, grande parte dos que levam o nome de Cristo passou a envergonhar-se, silenciosamente, do próprio evangelho.",
     "ta": "முதலாவது, உண்மையான சுவிசேஷப் பணி கற்பிக்கப்படுவதைவிட தொற்றிக்கொள்ளப்படுவதே அதிகம். இரண்டாவது, உண்மையான சுவிசேஷப் பணி ஒரு திட்டம் அல்ல, ஓர் உள்ளார்ந்த வாஞ்சை. மூன்றாவது, ஜார்ஜ் ஸ்வீஸி கவனித்தபடி, ஒரு சபை எப்போதும் சுவிசேஷப் பணியிலிருந்து விலகிச் செல்லவே சாய்கிறது; அதை நோக்கி ஒருபோதும் சாய்வதில்லை. நான்காவது, ஒவ்வொரு நூறு மனந்திரும்புதல்களில், ஏறக்குறைய பதினைந்து மட்டுமே சுவிசேஷக் கூட்டம் அல்லது பெருந்திரள் எழுப்புதல் கூட்டம் போன்ற ஒரு நிகழ்ச்சியில் நடைபெறுகின்றன. ஐந்தாவது, சராசரியாக ஒருவர் கிறிஸ்துவுக்குப் பதிலளிப்பதற்கு முன் ஏறக்குறைய ஏழு தடவை சுவிசேஷத்தைக் கேட்கிறார். ஆறாவது, மனந்திரும்பியவர்களில் ஏறக்குறைய எண்பத்தைந்து சதவீதத்தினர் ஒருவருக்கொருவர் நேரடியாகச் சந்திக்கும் சூழலில் சுவிசேஷத்தைக் கேட்டிருக்கிறார்கள். ஏழாவது, கிறிஸ்துவின் நாமத்தைத் தரித்துக்கொள்கிறவர்களில் பெரும்பகுதியினர் சுவிசேஷத்தைக் குறித்தே அமைதியாக வெட்கப்படுகிறவர்களாகிவிட்டார்கள்.",
-    "ht": "Premyèman, vrè evangelizasyon se yon bagay ou atrap pi plis pase ou anseye. Dezyèmman, vrè evangelizasyon se yon pasyon olye de yon pwogram. Twazyèmman, jan George Sweazey te obsève, yon legliz toujou gen tandans derive lwen evangelizasyon, pa janm nan direksyon li. Katriyèmman, sou chak san konvèsyon, se sèlman anviwon kenz ki fèt nan yon evènman tankou yon sèvis evangelistik oswa yon kwazad. Senkyèmman, moun mwayèn nan tande Levanjil la anviwon sèt fwa anvan li reponn Kris la. Sizyèmman, anviwon katrevensenk pousan nan konvèti yo te tande Levanjil la nan yon kad youn-ak-yon. Setyèmman, yon gwo pati nan moun ki reklame non Kris la vin wont an silans de Levanjil la menm."
+    "ht": "Premyèman, vrè evangelizasyon se yon bagay ou atrap pi plis pase ou anseye. Dezyèmman, vrè evangelizasyon se yon pasyon olye de yon pwogram. Twazyèmman, jan George Sweazey te obsève, yon legliz toujou gen tandans derive lwen evangelizasyon, pa janm nan direksyon li. Katriyèmman, sou chak san konvèsyon, se sèlman anviwon kenz ki fèt nan yon evènman tankou yon sèvis evangelistik oswa yon kwazad. Senkyèmman, moun mwayèn nan tande Levanjil la anviwon sèt fwa anvan li reponn Kris la. Sizyèmman, anviwon katrevensenk pousan nan konvèti yo te tande Levanjil la nan yon kad youn-ak-yon. Setyèmman, yon gwo pati nan moun ki reklame non Kris la vin wont an silans de Levanjil la menm.",
+    "id": "Pertama, penginjilan sejati adalah sesuatu yang lebih banyak ditangkap daripada diajarkan. Kedua, penginjilan sejati adalah gairah, bukan program. Ketiga, sebagaimana diamati George Sweazey, sebuah gereja selalu cenderung menjauh dari penginjilan, tidak pernah mendekatinya. Keempat, dari setiap seratus pertobatan kepada Kristus, hanya sekitar lima belas yang terjadi pada suatu acara seperti kebaktian penginjilan atau kebaktian kebangunan rohani. Kelima, rata-rata orang mendengar Injil sekitar tujuh kali sebelum merespons Kristus. Keenam, kira-kira delapan puluh lima persen orang yang bertobat telah mendengar Injil dalam suasana satu lawan satu. Ketujuh, sebagian besar dari mereka yang menyebut nama Kristus telah menjadi malu secara diam-diam terhadap Injil itu sendiri."
    },
    "tr": {
     "es": {
@@ -671,6 +753,10 @@
      "from": "06e23bd36135"
     },
     "ht": {
+     "status": "machine",
+     "from": "06e23bd36135"
+    },
+    "id": {
      "status": "machine",
      "from": "06e23bd36135"
     }
@@ -686,7 +772,8 @@
     "sw": "Kauli hizi saba zinaunda sehemu iliyobaki ya kozi. Zinamwambia mwanafunzi: usiyadharau mazungumzo madogo; usiipime kazi kwa wingi wa umati; usiridhike kwa kueleza mara moja tu; na usipoteze ujasiri wa kumtaja Kristo pale ambapo amesahauliwa.",
     "pt": "Essas sete moldam o restante do curso. Elas dizem ao aluno: não despreze a pequena conversa; não meça a obra pela multidão; não se contente em contar uma só vez; e não perca a coragem de nomear Cristo onde Ele foi esquecido.",
     "ta": "இந்த ஏழும் பாடநெறியின் மற்றப் பகுதியை வடிவமைக்கின்றன. அவை மாணவரிடம் சொல்லுகின்றன: சிறிய உரையாடலை அற்பமாக எண்ணாதே; பணியை ஜனக்கூட்டத்தைக் கொண்டு அளக்காதே; ஒருமுறை சொல்வதோடு திருப்தியடையாதே; கிறிஸ்து மறக்கப்பட்ட இடத்தில் அவருடைய நாமத்தைச் சொல்லும் தைரியத்தை இழக்காதே.",
-    "ht": "Sèt pwopozisyon sa yo fòme rès kou a. Yo di etidyan an: pa meprize ti konvèsasyon an; pa mezire travay la dapre foul la; pa kontante w ak yon sèl fwa ou pale; epi pa pèdi kouraj pou nonmen Kris la kote yo te bliye L."
+    "ht": "Sèt pwopozisyon sa yo fòme rès kou a. Yo di etidyan an: pa meprize ti konvèsasyon an; pa mezire travay la dapre foul la; pa kontante w ak yon sèl fwa ou pale; epi pa pèdi kouraj pou nonmen Kris la kote yo te bliye L.",
+    "id": "Tujuh hal ini membentuk sisa kursus ini. Semuanya berkata kepada mahasiswa: jangan meremehkan percakapan kecil; jangan mengukur pekerjaan itu berdasarkan banyaknya orang; jangan merasa cukup dengan satu kali pemberitaan; dan jangan kehilangan keberanian untuk menyebut nama Kristus di tempat Ia telah dilupakan."
    },
    "tr": {
     "es": {
@@ -710,6 +797,10 @@
      "from": "0df89d94117a"
     },
     "ht": {
+     "status": "machine",
+     "from": "0df89d94117a"
+    },
+    "id": {
      "status": "machine",
      "from": "0df89d94117a"
     }
@@ -725,7 +816,8 @@
     "sw": "IV. Aina Tatu za Agano Jipya",
     "pt": "IV. Três Tipos do Novo Testamento",
     "ta": "IV. புதிய ஏற்பாட்டின் மூன்று வகைகள்",
-    "ht": "IV. Twa Tip nan Nouvo Testaman an"
+    "ht": "IV. Twa Tip nan Nouvo Testaman an",
+    "id": "IV. Tiga Tipe Perjanjian Baru"
    },
    "tr": {
     "es": {
@@ -749,6 +841,10 @@
      "from": "96878fe405a2"
     },
     "ht": {
+     "status": "machine",
+     "from": "96878fe405a2"
+    },
+    "id": {
      "status": "machine",
      "from": "96878fe405a2"
     }
@@ -764,7 +860,8 @@
     "sw": "Agano Jipya linaonyesha angalau mitindo mitatu ya uinjilisti. Wa kwanza ni <em>uinjilisti wa mtu binafsi</em>—yaani \"nenda ukaeleze\" wa ushuhuda wa kwanza wa nyumba kwa nyumba (Matendo 5:42; 20:20). Ukifanywa na waumini wa kawaida pamoja na mchungaji, umerejeshwa kwa kiasi kikubwa kanisani katika vizazi vichache vilivyopita tu.",
     "pt": "O Novo Testamento mostra pelo menos três padrões de evangelismo. O primeiro é o <em>evangelismo pessoal</em> — o “vá e conte” do antigo testemunho de casa em casa (Atos 5:42; 20:20). Feito tanto por leigos quanto pelo pastor, ele só foi amplamente restaurado à igreja nas últimas gerações.",
     "ta": "புதிய ஏற்பாடு சுவிசேஷப் பணியின் குறைந்தது மூன்று மாதிரிகளைக் காட்டுகிறது. முதலாவது <em>தனிநபர் சுவிசேஷப் பணி</em>—ஆதிசபையின் வீடுவீடாகச் சென்ற சாட்சியில் காணப்படும் “போய்ச் சொல்லுங்கள்” (அப்போஸ்தலர் 5:42; 20:20). சபை அங்கத்தினர்களும் போதகரும் செய்யும் இந்தப் பணி, கடந்த சில தலைமுறைகளில்தான் பெருமளவில் சபைக்கு மீண்டும் கொண்டுவரப்பட்டிருக்கிறது.",
-    "ht": "Nouvo Testaman an montre omwen twa modèl evangelizasyon. Premye a se <em>evangelizasyon pèsonèl</em>—\"ale epi di\" nan temwayaj kay-pa-kay premye legliz la (Travay 5:42; 20:20). Fèt pa tou de laik yo ak pastè a, li te lajman retabli nan legliz la sèlman nan dènye kèk jenerasyon yo."
+    "ht": "Nouvo Testaman an montre omwen twa modèl evangelizasyon. Premye a se <em>evangelizasyon pèsonèl</em>—\"ale epi di\" nan temwayaj kay-pa-kay premye legliz la (Travay 5:42; 20:20). Fèt pa tou de laik yo ak pastè a, li te lajman retabli nan legliz la sèlman nan dènye kèk jenerasyon yo.",
+    "id": "Perjanjian Baru menunjukkan setidaknya tiga pola penginjilan. Yang pertama adalah <em>penginjilan pribadi</em>—kesaksian \"pergi dan beritakanlah\" dari rumah ke rumah pada masa gereja mula-mula (Kisah Para Rasul 5:42; 20:20). Dilakukan baik oleh kaum awam maupun oleh pendeta, pola ini sebagian besar baru dipulihkan kepada gereja dalam beberapa generasi terakhir."
    },
    "tr": {
     "es": {
@@ -788,6 +885,10 @@
      "from": "858f53695b69"
     },
     "ht": {
+     "status": "machine",
+     "from": "858f53695b69"
+    },
+    "id": {
      "status": "machine",
      "from": "858f53695b69"
     }
@@ -803,7 +904,8 @@
     "sw": "Wa pili ni <em>uinjilisti wa umati</em>—yaani \"njoo uone\" wa Pentekoste na wa mapokeo ya Whitefield, Wesley na Finney. Watu wa wakati wake waliripoti kwamba Whitefield alisikika waziwazi na umati wa hadi watu elfu thelathini; Wesley alihubiri, inakadiriwa, mahubiri elfu arobaini katika maisha yake, akijifunza njia yake ya kuhubiri nje kutoka kwa Whitefield. Tatizo la zama hizi si njia yenyewe bali wasikilizaji: leo ni watu wachache zaidi walio tayari kuja.",
     "pt": "O segundo é o <em>evangelismo de massa</em> — o “venha e veja” do Pentecostes e da tradição de Whitefield, Wesley e Finney. Segundo relatos de contemporâneos, Whitefield era ouvido com clareza por multidões de até trinta mil pessoas; Wesley pregou cerca de quarenta mil sermões ao longo da vida, tendo aprendido de Whitefield o seu método de pregação ao ar livre. O problema na época atual não é o método, mas o público: hoje, menos pessoas estão dispostas a vir.",
     "ta": "இரண்டாவது <em>பெருந்திரள் சுவிசேஷப் பணி</em>—பெந்தெகொஸ்தேயிலும், வைட்ஃபீல்ட்-வெஸ்லி-ஃபின்னி மரபிலும் காணப்படும் “வந்து பாருங்கள்.” முப்பதாயிரம் பேர் வரையிலான ஜனக்கூட்டங்கள் வைட்ஃபீல்டின் குரலைத் தெளிவாகக் கேட்டதாக அவர் காலத்தவர்கள் அறிவித்தார்கள்; வெஸ்லி தம் வாழ்நாளில் ஏறக்குறைய நாற்பதாயிரம் பிரசங்கங்கள் செய்ததாகக் கணக்கிடப்படுகிறது; திறந்தவெளிப் பிரசங்க முறையை அவர் வைட்ஃபீல்டிடமிருந்து கற்றுக்கொண்டார். இன்றைய காலத்தின் பிரச்சினை முறையில் அல்ல, கேட்போரில் இருக்கிறது: இன்று வர விரும்புகிறவர்கள் குறைவு.",
-    "ht": "Dezyèm nan se <em>evangelizasyon an mas</em>—\"vin epi wè\" nan Pentekòt la ak tradisyon Whitefield-Wesley-Finney. Kontanporen yo te rapòte ke foul moun ki rive trant mil te tande Whitefield klè; Wesley te preche anviwon karant mil prèch pandan tout lavi l, e li te aprann metòd deyò-lari l la nan men Whitefield. Pwoblèm nan nan epòk aktyèl la se pa metòd la men odyans lan: mwens moun jodi a dispoze vin."
+    "ht": "Dezyèm nan se <em>evangelizasyon an mas</em>—\"vin epi wè\" nan Pentekòt la ak tradisyon Whitefield-Wesley-Finney. Kontanporen yo te rapòte ke foul moun ki rive trant mil te tande Whitefield klè; Wesley te preche anviwon karant mil prèch pandan tout lavi l, e li te aprann metòd deyò-lari l la nan men Whitefield. Pwoblèm nan nan epòk aktyèl la se pa metòd la men odyans lan: mwens moun jodi a dispoze vin.",
+    "id": "Yang kedua adalah <em>penginjilan massal</em>—pola \"datang dan lihatlah\" dari Pentakosta dan dari tradisi Whitefield-Wesley-Finney. Menurut laporan orang-orang sezaman, Whitefield terdengar dengan jelas oleh kumpulan orang sebanyak tiga puluh ribu; Wesley berkhotbah kira-kira empat puluh ribu khotbah sepanjang hidupnya, dan ia mempelajari metode khotbah di udara terbuka dari Whitefield. Masalah pada zaman sekarang bukanlah metodenya melainkan pendengarnya: semakin sedikit orang saat ini yang bersedia datang."
    },
    "tr": {
     "es": {
@@ -827,6 +929,10 @@
      "from": "b345ea49e76e"
     },
     "ht": {
+     "status": "machine",
+     "from": "b345ea49e76e"
+    },
+    "id": {
      "status": "machine",
      "from": "b345ea49e76e"
     }
@@ -842,7 +948,8 @@
     "sw": "Wa tatu ni <em>uinjilisti wa mtindo wa maisha</em>—yaani njia ya \"nenda ukaishi\" aliyoieleza Joseph Aldrich. Ni Mkristo wa kawaida akishuhudia kila siku katika mahusiano ya asili. Maisha yaliyobadilishwa huzua swali, \"Nawezaje kupata kile ulicho nacho?\"—na mwamini anajibu kwa Injili. Hakuna kati ya hii mitatu unaochukua nafasi ya mingine; kanisa lenye hekima hutumia yote mitatu.",
     "pt": "O terceiro é o <em>evangelismo como estilo de vida</em> — a abordagem “vá e viva” que Joseph Aldrich descreveu. É o cristão comum testemunhando todos os dias em relacionamentos naturais. Uma vida transformada provoca a pergunta: “Como posso ter o que você tem?” — e o crente responde com o evangelho. Nenhum dos três substitui os outros; a igreja sábia pratica os três.",
     "ta": "மூன்றாவது <em>வாழ்க்கைமுறைச் சுவிசேஷப் பணி</em>—ஜோசப் ஆல்ட்ரிச் விவரித்த “போய் வாழுங்கள்” என்ற அணுகுமுறை. சாதாரணக் கிறிஸ்தவர்கள் இயல்பான உறவுகளில் தினமும் சாட்சி கொடுப்பதே இது. மறுரூபமான வாழ்க்கை, “உங்களிடம் இருப்பதை நான் எப்படிப் பெறுவது?” என்ற கேள்வியை எழுப்புகிறது—விசுவாசி சுவிசேஷத்தைக் கொண்டு பதிலளிக்கிறான். இந்த மூன்றில் எதுவும் மற்றவற்றின் இடத்தைப் பிடிப்பதில்லை; ஞானமுள்ள சபை மூன்றையும் கடைப்பிடிக்கிறது.",
-    "ht": "Twazyèm nan se <em>evangelizasyon pa fason lavi</em>—apwòch \"ale epi viv\" Joseph Aldrich te dekri a. Se kretyen òdinè a k ap bay temwayaj chak jou nan relasyon natirèl. Yon lavi transfòme pwovoke kesyon an, \"Kijan m ka jwenn sa ou genyen an?\"—e kwayan an reponn ak Levanjil la. Okenn nan twa a pa ranplase lòt yo; legliz ki gen sajès la pratike tout twa yo."
+    "ht": "Twazyèm nan se <em>evangelizasyon pa fason lavi</em>—apwòch \"ale epi viv\" Joseph Aldrich te dekri a. Se kretyen òdinè a k ap bay temwayaj chak jou nan relasyon natirèl. Yon lavi transfòme pwovoke kesyon an, \"Kijan m ka jwenn sa ou genyen an?\"—e kwayan an reponn ak Levanjil la. Okenn nan twa a pa ranplase lòt yo; legliz ki gen sajès la pratike tout twa yo.",
+    "id": "Yang ketiga adalah <em>penginjilan gaya hidup</em>—pendekatan \"pergi dan hiduplah\" yang digambarkan Joseph Aldrich. Ini adalah orang Kristen biasa yang bersaksi setiap hari dalam hubungan-hubungan yang alamiah. Hidup yang diubahkan memunculkan pertanyaan, \"Bagaimana saya bisa memperoleh apa yang Anda miliki?\"—dan orang percaya menjawabnya dengan Injil. Tidak satu pun dari ketiganya menggantikan yang lain; gereja yang bijak mempraktikkan ketiganya."
    },
    "tr": {
     "es": {
@@ -866,6 +973,10 @@
      "from": "ff0fd1534b7a"
     },
     "ht": {
+     "status": "machine",
+     "from": "ff0fd1534b7a"
+    },
+    "id": {
      "status": "machine",
      "from": "ff0fd1534b7a"
     }
@@ -881,7 +992,8 @@
     "sw": "V. Uinjilisti Ni Kutangaza, Si Kulazimisha kwa Hila",
     "pt": "V. Evangelismo É Proclamação, Não Manipulação",
     "ta": "V. சுவிசேஷப் பணி பிரகடனம், சூழ்ச்சி அல்ல",
-    "ht": "V. Evangelizasyon se Pwoklamasyon, pa Manipilasyon"
+    "ht": "V. Evangelizasyon se Pwoklamasyon, pa Manipilasyon",
+    "id": "V. Penginjilan Adalah Pemberitaan, Bukan Manipulasi"
    },
    "tr": {
     "es": {
@@ -905,6 +1017,10 @@
      "from": "d9791d5aaa22"
     },
     "ht": {
+     "status": "machine",
+     "from": "d9791d5aaa22"
+    },
+    "id": {
      "status": "machine",
      "from": "d9791d5aaa22"
     }
@@ -920,7 +1036,8 @@
     "sw": "Tofauti hii ni ya muhimu sana. Baadhi ya mbinu za kiinjilisti hushinikiza uamuzi kupitia muziki unaochochea hisia, hatia, hofu, au ahadi za uongo za afya na utajiri. Njia kama hizo si uinjilisti; ni kulazimisha kwa hila. Paulo alizikataa mbinu hizi:",
     "pt": "Essa distinção é crucial. Alguns métodos evangelísticos pressionam por uma decisão por meio de música emotiva, culpa, medo ou falsas promessas de saúde e riqueza. Essas abordagens não são evangelismo; são manipulação. Paulo rejeitou essas técnicas:",
     "ta": "இந்த வேறுபாடு மிக முக்கியமானது. சில சுவிசேஷ முறைகள், உணர்ச்சியைத் தூண்டும் இசை, குற்ற உணர்வு, பயம், அல்லது சுகம் செல்வம் பற்றிய பொய்யான வாக்குறுதிகள் மூலம் ஒரு தீர்மானத்துக்காக நெருக்குகின்றன. இத்தகைய அணுகுமுறைகள் சுவிசேஷப் பணி அல்ல; அவை சூழ்ச்சி. பவுல் இந்த உத்திகளை மறுத்தான்:",
-    "ht": "Distenksyon sa a enpòtan anpil. Kèk metòd evangelistik fòse yon desizyon atravè mizik emosyonèl, koupab, laperèz, oswa fo pwomès sante ak richès. Apwòch konsa se pa evangelizasyon; se manipilasyon. Pòl te rejte teknik sa yo:"
+    "ht": "Distenksyon sa a enpòtan anpil. Kèk metòd evangelistik fòse yon desizyon atravè mizik emosyonèl, koupab, laperèz, oswa fo pwomès sante ak richès. Apwòch konsa se pa evangelizasyon; se manipilasyon. Pòl te rejte teknik sa yo:",
+    "id": "Pembedaan ini sangat penting. Beberapa metode penginjilan menekan orang untuk mengambil keputusan melalui musik yang emosional, rasa bersalah, ketakutan, atau janji-janji palsu tentang kesehatan dan kekayaan. Pendekatan semacam itu bukanlah penginjilan; itu adalah manipulasi. Paulus menolak teknik-teknik ini:"
    },
    "tr": {
     "es": {
@@ -944,6 +1061,10 @@
      "from": "6c475f5e51b1"
     },
     "ht": {
+     "status": "machine",
+     "from": "6c475f5e51b1"
+    },
+    "id": {
      "status": "machine",
      "from": "6c475f5e51b1"
     }
@@ -959,7 +1080,8 @@
     "sw": "\"Na neno langu na kuhubiri kwangu hakukuwa kwa maneno ya hekima yenye kushawishi akili za watu, bali kwa dalili za Roho na za nguvu\" (1 Wakorintho 2:4, SUV)",
     "pt": "“A minha palavra e a minha pregação não consistiram em palavras persuasivas de sabedoria humana, mas em demonstração do Espírito e de poder.” (1 Coríntios 2:4, ARC)",
     "ta": "“என் பேச்சும் என் பிரசங்கமும், மனுஷ ஞானத்திற்குரிய நயவசனமுள்ளதாயிராமல், ஆவியினாலும் பெலத்தினாலும் உறுதிப்படுத்தப்பட்டதாயிருந்தது.” (1 கொரிந்தியர் 2:4)",
-    "ht": "\"Pawòl mwen ak preche mwen pa t ak mo konvenkan ki soti nan sajès imen, men nan demonstrasyon Sentespri a ak pouvwa.\" (1 Korentyen 2:4, NKJV)"
+    "ht": "\"Pawòl mwen ak preche mwen pa t ak mo konvenkan ki soti nan sajès imen, men nan demonstrasyon Sentespri a ak pouvwa.\" (1 Korentyen 2:4, NKJV)",
+    "id": "\"Baik perkataanku maupun pemberitaanku tidak kusampaikan dengan kata-kata hikmat yang meyakinkan, tetapi dengan keyakinan akan kekuatan Roh.\" (1 Korintus 2:4, TB)"
    },
    "tr": {
     "es": {
@@ -983,6 +1105,10 @@
      "from": "467f7d3e6539"
     },
     "ht": {
+     "status": "machine",
+     "from": "467f7d3e6539"
+    },
+    "id": {
      "status": "machine",
      "from": "467f7d3e6539"
     }
@@ -998,7 +1124,8 @@
     "sw": "Hakutegemea mbinu za ujanja bali Roho. Tofauti ni kile kinachotumainiwa: mmoja anatumaini mbinu, mwingine anamtumaini Mungu. Mwinjilisti anayelazimisha kwa hila anaweza kupata mwitikio, lakini mwitikio huo ni kwa shinikizo, si kwa Kristo. Mwinjilisti mwaminifu huiwasilisha kweli waziwazi na kumwacha Roho wa Mungu afanye kazi yake. Kulazimisha kwa hila kunapotumika, Injili yenyewe inapotoshwa—habari njema inageuka kuwa ushawishi wa mchuuzi. Kwa hiyo mashahidi waaminifu hukataa mbinu yoyote inayoshinikiza, inayodanganya, au inayolazimisha.",
     "pt": "Ele não confiava em métodos engenhosos, mas no Espírito. A diferença é a confiança: um confia na técnica, o outro em Deus. Um evangelista manipulador pode produzir uma resposta, mas a resposta é à pressão, não a Cristo. Um evangelista fiel apresenta a verdade com clareza e permite que o Espírito de Deus faça a Sua obra. Quando se usa a manipulação, o próprio evangelho é distorcido — a boa-nova se torna uma conversa de vendedor. As testemunhas fiéis, portanto, rejeitam qualquer método que pressione, engane ou coaja.",
     "ta": "அவன் சாமர்த்தியமான முறைகளை அல்ல, ஆவியானவரையே சார்ந்திருந்தான். வேறுபாடு நம்பிக்கையில் இருக்கிறது: ஒருவன் உத்தியை நம்புகிறான், மற்றவன் தேவனை நம்புகிறான். சூழ்ச்சி செய்யும் சுவிசேஷகன் ஒரு பதிலை உண்டாக்கலாம்; ஆனால் அந்தப் பதில் கிறிஸ்துவுக்கு அல்ல, அழுத்தத்துக்கே. உண்மையுள்ள சுவிசேஷகன் சத்தியத்தைத் தெளிவாக முன்வைத்து, தேவ ஆவியானவர் தம் கிரியையைச் செய்ய இடமளிக்கிறான். சூழ்ச்சி பயன்படுத்தப்படும்போது, சுவிசேஷமே திரிக்கப்படுகிறது—நற்செய்தி ஒரு விற்பனைப் பேச்சாகிவிடுகிறது. ஆகவே உண்மையுள்ள சாட்சிகள், அழுத்தம் கொடுக்கும், ஏமாற்றும், அல்லது கட்டாயப்படுத்தும் எந்த முறையையும் மறுக்கிறார்கள்.",
-    "ht": "Li pa t konte sou metòd malen men sou Sentespri a. Diferans lan se konfyans: youn mete konfyans nan teknik, lòt la nan Bondye. Yon evangelis manipilatè ka pwodui yon repons, men repons lan se pou presyon, pa pou Kris la. Yon evangelis fidèl prezante laverite klèman epi li kite Lespri Bondye a fè travay Li. Lè yo sèvi ak manipilasyon, Levanjil la menm defòme—bon nouvèl la vin tounen yon diskou lavant. Se poutèt sa temwen fidèl yo rejte nenpòt metòd ki fè presyon, ki twonpe, oswa ki fòse."
+    "ht": "Li pa t konte sou metòd malen men sou Sentespri a. Diferans lan se konfyans: youn mete konfyans nan teknik, lòt la nan Bondye. Yon evangelis manipilatè ka pwodui yon repons, men repons lan se pou presyon, pa pou Kris la. Yon evangelis fidèl prezante laverite klèman epi li kite Lespri Bondye a fè travay Li. Lè yo sèvi ak manipilasyon, Levanjil la menm defòme—bon nouvèl la vin tounen yon diskou lavant. Se poutèt sa temwen fidèl yo rejte nenpòt metòd ki fè presyon, ki twonpe, oswa ki fòse.",
+    "id": "Ia tidak mengandalkan metode-metode yang cerdik melainkan pada Roh. Perbedaannya adalah kepercayaan: yang satu percaya pada teknik, yang lain percaya pada Allah. Seorang penginjil yang manipulatif mungkin menghasilkan respons, tetapi respons itu terhadap tekanan, bukan terhadap Kristus. Seorang penginjil yang setia menyampaikan kebenaran dengan jelas dan membiarkan Roh Allah melakukan pekerjaan-Nya. Ketika manipulasi dipakai, Injil itu sendiri diputarbalikkan—kabar baik menjadi sebuah tawaran jualan. Karena itu, saksi-saksi yang setia menolak metode apa pun yang menekan, menipu, atau memaksa."
    },
    "tr": {
     "es": {
@@ -1022,6 +1149,10 @@
      "from": "69f9f7a87c6c"
     },
     "ht": {
+     "status": "machine",
+     "from": "69f9f7a87c6c"
+    },
+    "id": {
      "status": "machine",
      "from": "69f9f7a87c6c"
     }
@@ -1037,7 +1168,8 @@
     "sw": "VI. Uwazi Si Jambo la Hiari",
     "pt": "VI. A Clareza Não É Opcional",
     "ta": "VI. தெளிவு விருப்பத்துக்குரியது அல்ல",
-    "ht": "VI. Klète pa Opsyonèl"
+    "ht": "VI. Klète pa Opsyonèl",
+    "id": "VI. Kejelasan Itu Wajib"
    },
    "tr": {
     "es": {
@@ -1061,6 +1193,10 @@
      "from": "d11ed784a7b1"
     },
     "ht": {
+     "status": "machine",
+     "from": "d11ed784a7b1"
+    },
+    "id": {
      "status": "machine",
      "from": "d11ed784a7b1"
     }
@@ -1076,7 +1212,8 @@
     "sw": "Ujumbe usio wazi huzaa uelewa usio wazi. Ikiwa msikilizaji haelewi Mungu ni nani (mtakatifu, mwenye haki, mwenye upendo), dhambi ni nini (uasi dhidi ya Mungu mtakatifu), Kristo amefanya nini (alikufa mahali petu na akafufuka tena), na ni mwitikio gani unaohitajika (toba na imani), basi msikilizaji huyo hawezi kuokolewa. Wokovu si hisia; ni mwitikio kwa kweli iliyoeleweka. Kwa hiyo, anaposhiriki Injili, mwamini asidhani kwamba msikilizaji tayari ana ujuzi. Maneno ya kidini ya Kikristo kama \"kuzaliwa mara ya pili\" au \"kuokolewa kwa neema\" lazima yaelezwe. Yesu Mwenyewe alichukua muda kuwaeleza Maandiko wale wanafunzi wa Emau (Luka 24:27). Hakuharakisha. Wala mwinjilisti wa leo asiharakishe. Uwazi ni tendo la upendo na la utii.",
     "pt": "Uma mensagem vaga produz um entendimento vago. Se o ouvinte não entende quem Deus é (santo, justo, amoroso), o que é o pecado (rebelião contra um Deus santo), o que Cristo fez (morreu como substituto e ressuscitou) e que resposta é exigida (arrependimento e fé), então esse ouvinte não pode ser salvo. A salvação não é um sentimento; é uma resposta à verdade compreendida. Portanto, ao compartilhar o evangelho, o crente não deve pressupor conhecimento prévio. Expressões do jargão cristão, como “nascer de novo” ou “salvo pela graça”, precisam ser explicadas. O próprio Jesus dedicou tempo para explicar as Escrituras aos discípulos de Emaús (Lucas 24:27). Ele não se apressou. Nem o evangelista de hoje deve se apressar. A clareza é um ato de amor e de obediência.",
     "ta": "தெளிவற்ற செய்தி தெளிவற்ற புரிதலையே உண்டாக்குகிறது. தேவன் யார் (பரிசுத்தர், நீதியுள்ளவர், அன்புள்ளவர்), பாவம் என்ன (பரிசுத்த தேவனுக்கு விரோதமான கலகம்), கிறிஸ்து என்ன செய்தார் (பதிலாளாக மரித்து மீண்டும் உயிர்த்தெழுந்தார்), எத்தகைய பதில் தேவை (மனந்திரும்புதலும் விசுவாசமும்) என்பவற்றைக் கேட்பவர் புரிந்துகொள்ளாவிட்டால், அவர் இரட்சிக்கப்பட முடியாது. இரட்சிப்பு ஓர் உணர்ச்சி அல்ல; புரிந்துகொள்ளப்பட்ட சத்தியத்துக்குக் கொடுக்கும் பதிலே அது. ஆகவே சுவிசேஷத்தைப் பகிர்ந்துகொள்ளும்போது, கேட்பவருக்கு ஏற்கெனவே அறிவு இருக்கிறது என்று விசுவாசி எண்ணிக்கொள்ளக் கூடாது. “மறுபடியும் பிறத்தல்” அல்லது “கிருபையினால் இரட்சிக்கப்படுதல்” போன்ற கிறிஸ்தவக் குழுச்சொற்கள் விளக்கப்பட வேண்டும். எம்மாவுக்குச் சென்ற சீஷர்களுக்கு வேதவாக்கியங்களை விளக்க இயேசுவே நேரம் எடுத்துக்கொண்டார் (லூக்கா 24:27). அவர் அவசரப்படவில்லை. இன்றைய சுவிசேஷகனும் அவசரப்படக் கூடாது. தெளிவு என்பது அன்பின் செயலும் கீழ்ப்படிதலின் செயலுமாகும்.",
-    "ht": "Yon mesaj vag pwodui yon konpreyansyon vag. Si yon moun k ap koute pa konprann kilès Bondye ye (sen, jis, renmen), ki sa peche ye (rebelyon kont yon Bondye sen), ki sa Kris la fè (li mouri kòm yon ranplasan epi li leve soti vivan ankò), ak ki repons ki egzije (repantans ak lafwa), lè sa a moun sa a pa ka sove. Delivrans se pa yon santiman; se yon repons a laverite yo konprann. Se poutèt sa, lè n ap pataje Levanjil la, kwayan an pa dwe sipoze moun gen konesans davans. Jagon kretyen tankou \"fèt ankò\" oswa \"sove pa gras\" dwe eksplike. Jezi menm te pran tan pou l eksplike Ekriti yo bay disip Emayis yo (Lik 24:27). Li pa t prese. Evangelis modèn nan pa dwe prese non plis. Klète se yon zak lanmou ak obeyisans."
+    "ht": "Yon mesaj vag pwodui yon konpreyansyon vag. Si yon moun k ap koute pa konprann kilès Bondye ye (sen, jis, renmen), ki sa peche ye (rebelyon kont yon Bondye sen), ki sa Kris la fè (li mouri kòm yon ranplasan epi li leve soti vivan ankò), ak ki repons ki egzije (repantans ak lafwa), lè sa a moun sa a pa ka sove. Delivrans se pa yon santiman; se yon repons a laverite yo konprann. Se poutèt sa, lè n ap pataje Levanjil la, kwayan an pa dwe sipoze moun gen konesans davans. Jagon kretyen tankou \"fèt ankò\" oswa \"sove pa gras\" dwe eksplike. Jezi menm te pran tan pou l eksplike Ekriti yo bay disip Emayis yo (Lik 24:27). Li pa t prese. Evangelis modèn nan pa dwe prese non plis. Klète se yon zak lanmou ak obeyisans.",
+    "id": "Pesan yang kabur menghasilkan pemahaman yang kabur. Jika seorang pendengar tidak memahami siapa Allah itu (kudus, adil, penuh kasih), apa dosa itu (pemberontakan terhadap Allah yang kudus), apa yang telah Kristus lakukan (mati sebagai pengganti dan bangkit kembali), dan respons apa yang dituntut (pertobatan dan iman), maka pendengar itu tidak dapat diselamatkan. Keselamatan bukanlah sebuah perasaan; keselamatan adalah respons terhadap kebenaran yang dipahami. Karena itu, ketika membagikan Injil, orang percaya tidak boleh menganggap orang sudah memiliki pengetahuan sebelumnya. Jargon Kristen seperti \"lahir baru\" atau \"diselamatkan oleh kasih karunia\" harus dijelaskan. Yesus sendiri meluangkan waktu untuk menjelaskan Kitab Suci kepada murid-murid di Emaus (Lukas 24:27). Ia tidak terburu-buru. Demikian pula seharusnya penginjil modern tidak terburu-buru. Kejelasan adalah tindakan kasih dan ketaatan."
    },
    "tr": {
     "es": {
@@ -1100,6 +1237,10 @@
      "from": "1cb43bc9f6b3"
     },
     "ht": {
+     "status": "machine",
+     "from": "1cb43bc9f6b3"
+    },
+    "id": {
      "status": "machine",
      "from": "1cb43bc9f6b3"
     }
@@ -1115,7 +1256,8 @@
     "sw": "VII. Uaminifu, Si Matokeo",
     "pt": "VII. Fidelidade, Não Resultados",
     "ta": "VII. விளைவுகள் அல்ல, உண்மைத்தன்மை",
-    "ht": "VII. Fidelite, pa Rezilta"
+    "ht": "VII. Fidelite, pa Rezilta",
+    "id": "VII. Kesetiaan, Bukan Hasil"
    },
    "tr": {
     "es": {
@@ -1139,6 +1281,10 @@
      "from": "4494880808b8"
     },
     "ht": {
+     "status": "machine",
+     "from": "4494880808b8"
+    },
+    "id": {
      "status": "machine",
      "from": "4494880808b8"
     }
@@ -1154,7 +1300,8 @@
     "sw": "Mojawapo ya mambo yasiyoeleweka zaidi katika uinjilisti ni dhana kwamba mafanikio hupimwa kwa matokeo yanayoonekana. Paulo aliandika:",
     "pt": "Um dos maiores equívocos no evangelismo é pensar que o sucesso se mede por resultados visíveis. Paulo escreveu:",
     "ta": "சுவிசேஷப் பணியில் உள்ள மிகப்பெரிய தவறான புரிதல்களில் ஒன்று, வெற்றி காணக்கூடிய விளைவுகளால் அளக்கப்படுகிறது என்பதே. பவுல் எழுதினான்:",
-    "ht": "Youn nan pi gwo move konpreyansyon nan evangelizasyon se ke siksè mezire dapre rezilta vizib. Pòl te ekri:"
+    "ht": "Youn nan pi gwo move konpreyansyon nan evangelizasyon se ke siksè mezire dapre rezilta vizib. Pòl te ekri:",
+    "id": "Salah satu kesalahpahaman terbesar dalam penginjilan adalah bahwa keberhasilan diukur berdasarkan hasil yang terlihat. Paulus menulis:"
    },
    "tr": {
     "es": {
@@ -1178,6 +1325,10 @@
      "from": "aa7bad3da842"
     },
     "ht": {
+     "status": "machine",
+     "from": "aa7bad3da842"
+    },
+    "id": {
      "status": "machine",
      "from": "aa7bad3da842"
     }
@@ -1193,7 +1344,8 @@
     "sw": "\"Mimi nilipanda, Apolo akatia maji; bali Mungu akakuza.\" (1 Wakorintho 3:6, SUV)",
     "pt": "“Eu plantei, Apolo regou; mas Deus deu o crescimento.” (1 Coríntios 3:6, ARC)",
     "ta": "“நான் நட்டேன், அப்பொல்லோ நீர் பாய்ச்சினான், தேவனே விளையச்செய்தார்.” (1 கொரிந்தியர் 3:6)",
-    "ht": "\"Mwen plante, Apolòs wouze, men Bondye te fè l grandi.\" (1 Korentyen 3:6, NKJV)"
+    "ht": "\"Mwen plante, Apolòs wouze, men Bondye te fè l grandi.\" (1 Korentyen 3:6, NKJV)",
+    "id": "\"Aku menanam, Apolos menyiram, tetapi Allah yang memberi pertumbuhan.\" (1 Korintus 3:6, TB)"
    },
    "tr": {
     "es": {
@@ -1217,6 +1369,10 @@
      "from": "9a351bb9bfc0"
     },
     "ht": {
+     "status": "machine",
+     "from": "9a351bb9bfc0"
+    },
+    "id": {
      "status": "machine",
      "from": "9a351bb9bfc0"
     }
@@ -1232,7 +1388,8 @@
     "sw": "Paulo alipanda, Apolo akatia maji—wote wawili walikuwa waaminifu. Lakini ukuaji ulitoka kwa Mungu. Hili linaweka huru. Waamini wengi wamepooza kwa hofu ya kushindwa: \"Je, nikishiriki na hakuna anayeokoka?\" Kauli zile saba zinaijibu hofu hiyo. Ikiwa kwa wastani mtu husikia Injili mara saba kabla ya kuitikia, mwamini anayeshiriki mara moja anaweza kuwa anapanda mbegu ya saba, mbegu ambayo Mungu ataitumia—au anaweza kuwa anapanda ya kwanza, ambayo mwingine ataitia maji na mwingine atavuna. Hakuna hata mmoja kati ya hao watatu aliyeshindwa.",
     "pt": "Paulo plantou, Apolo regou — ambos foram fiéis. Mas o crescimento veio de Deus. Isso é libertador. Muitos crentes ficam paralisados pelo medo do fracasso: “E se eu compartilhar e ninguém for salvo?” As sete proposições respondem a esse medo. Se a pessoa comum ouve o evangelho sete vezes antes de responder, o crente que compartilha uma vez pode estar plantando a sétima semente, a semente que Deus usará — ou pode estar plantando a primeira, que outro regará e outro colherá. Nenhum dos três fracassou.",
     "ta": "பவுல் நட்டான், அப்பொல்லோ நீர் பாய்ச்சினான்—இருவரும் உண்மையுள்ளவர்களாக இருந்தார்கள். ஆனால் வளர்ச்சி தேவனிடமிருந்து வந்தது. இது விடுதலை தருகிறது. தோல்வி பற்றிய பயத்தால் பல விசுவாசிகள் செயலிழந்து நிற்கிறார்கள்: “நான் பகிர்ந்துகொண்டும் யாரும் இரட்சிக்கப்படாவிட்டால் என்ன செய்வது?” ஏழு கூற்றுகள் அந்தப் பயத்துக்குப் பதிலளிக்கின்றன. சராசரியாக ஒருவர் பதிலளிப்பதற்கு முன் ஏழு தடவை சுவிசேஷத்தைக் கேட்கிறார் என்றால், ஒருமுறை பகிர்ந்துகொள்ளும் விசுவாசி ஏழாவது விதையை—தேவன் பயன்படுத்தப்போகும் விதையை—நட்டுக்கொண்டிருக்கலாம்; அல்லது முதல் விதையை நட்டுக்கொண்டிருக்கலாம்; அதற்கு இன்னொருவர் நீர் பாய்ச்சுவார், வேறொருவர் அறுவடை செய்வார். இந்த மூவரில் யாரும் தோற்றுப்போகவில்லை.",
-    "ht": "Pòl te plante, Apolòs te wouze—tou de te fidèl. Men kwasans lan te soti nan Bondye. Sa libere. Anpil kwayan paralize pa laperèz echèk: \"E si mwen pataje epi pèsonn pa sove?\" Sèt pwopozisyon yo reponn laperèz sa a. Si moun mwayèn nan tande Levanjil la sèt fwa anvan li reponn, kwayan ki pataje yon fwa ka ap plante setyèm grenn nan, grenn Bondye pral sèvi a—oswa li ka ap plante premye a, ke yon lòt ap wouze e yon lòt ap rekòlte. Okenn nan twa a pa echwe."
+    "ht": "Pòl te plante, Apolòs te wouze—tou de te fidèl. Men kwasans lan te soti nan Bondye. Sa libere. Anpil kwayan paralize pa laperèz echèk: \"E si mwen pataje epi pèsonn pa sove?\" Sèt pwopozisyon yo reponn laperèz sa a. Si moun mwayèn nan tande Levanjil la sèt fwa anvan li reponn, kwayan ki pataje yon fwa ka ap plante setyèm grenn nan, grenn Bondye pral sèvi a—oswa li ka ap plante premye a, ke yon lòt ap wouze e yon lòt ap rekòlte. Okenn nan twa a pa echwe.",
+    "id": "Paulus menanam, Apolos menyiram—keduanya setia. Tetapi pertumbuhan itu berasal dari Allah. Hal ini membebaskan. Banyak orang percaya lumpuh oleh ketakutan akan kegagalan: \"Bagaimana jika saya membagikan Injil dan tidak seorang pun diselamatkan?\" Tujuh proposisi itu menjawab ketakutan itu. Jika rata-rata orang mendengar Injil tujuh kali sebelum merespons, maka orang percaya yang membagikannya satu kali mungkin sedang menanam benih yang ketujuh, benih yang akan dipakai Allah—atau ia mungkin sedang menanam benih yang pertama, yang akan disiram oleh orang lain dan dituai oleh orang lain lagi. Tidak satu pun dari ketiganya yang gagal."
    },
    "tr": {
     "es": {
@@ -1256,6 +1413,10 @@
      "from": "deb68f4ff52c"
     },
     "ht": {
+     "status": "machine",
+     "from": "deb68f4ff52c"
+    },
+    "id": {
      "status": "machine",
      "from": "deb68f4ff52c"
     }
@@ -1271,7 +1432,8 @@
     "sw": "VIII. Hatari ya Kuupa Uinjilisti Maana Mpya",
     "pt": "VIII. O Perigo de Redefinir o Evangelismo",
     "ta": "VIII. சுவிசேஷப் பணியை மறுவரையறை செய்வதன் ஆபத்து",
-    "ht": "VIII. Danje pou Redefini Evangelizasyon an"
+    "ht": "VIII. Danje pou Redefini Evangelizasyon an",
+    "id": "VIII. Bahaya Mendefinisikan Ulang Penginjilan"
    },
    "tr": {
     "es": {
@@ -1295,6 +1457,10 @@
      "from": "b4abb32d9689"
     },
     "ht": {
+     "status": "machine",
+     "from": "b4abb32d9689"
+    },
+    "id": {
      "status": "machine",
      "from": "b4abb32d9689"
     }
@@ -1310,7 +1476,8 @@
     "sw": "Katika mazingira ya leo, mara nyingi uinjilisti hupewa maana mpya ya karibu shughuli yoyote njema. Wengine husema kuwalisha wenye njaa ni uinjilisti. Wengine husema haki ya kijamii ni uinjilisti. Na wengine tena husema kuwepo kwa urafiki ni uinjilisti. Haya ni mambo mazuri, lakini si Injili. Uinjilisti ni <em>kuiwasilisha Injili</em>. Mtu anaweza kuwalisha watu elfu moja na kamwe asitaje kwa nini Kristo alikufa. Mtu anaweza kupigania haki na kamwe asiseme habari za msalaba. Mtu anaweza kuwa mtu mwema kuliko wote mtaani na kamwe asieleze kwamba \"wote wamefanya dhambi\" na kwamba \"Kristo alikufa kwa ajili ya dhambi zetu.\" Ujumbe ukiondolewa, uinjilisti wenyewe umeondolewa. Matendo ya huruma ni muhimu sana, lakini lazima yaambatane na kweli inayotamkwa kwa maneno. Tendo kuu kuliko yote la upendo ni kumweleza mwenye dhambi jinsi ya kupatanishwa na Mungu.",
     "pt": "Nos contextos contemporâneos, o evangelismo é muitas vezes redefinido para significar quase qualquer atividade boa. Alguns dizem que alimentar os famintos é evangelismo. Outros dizem que a justiça social é evangelismo. Outros ainda dizem que uma presença amigável é evangelismo. Essas são coisas boas, mas não são o evangelho. Evangelismo é a <em>comunicação do evangelho</em>. Pode-se alimentar mil pessoas e nunca mencionar por que Cristo morreu. Pode-se lutar pela justiça e nunca falar da cruz. Pode-se ser a pessoa mais bondosa do bairro e nunca explicar que “todos pecaram” e que “Cristo morreu por nossos pecados”. Se a mensagem é removida, o próprio evangelismo é removido. Os atos de misericórdia são vitais, mas devem ser acompanhados pela verdade falada. O maior ato de amor é dizer a um pecador como ser reconciliado com Deus.",
     "ta": "இன்றைய சூழல்களில், சுவிசேஷப் பணி ஏறக்குறைய எந்த நல்ல செயலையும் குறிப்பதாக அடிக்கடி மறுவரையறை செய்யப்படுகிறது. பசியுள்ளவர்களுக்கு உணவளிப்பதே சுவிசேஷப் பணி என்று சிலர் சொல்லுகிறார்கள். சமூக நீதியே சுவிசேஷப் பணி என்று வேறு சிலர் சொல்லுகிறார்கள். நட்பான உடனிருப்பே சுவிசேஷப் பணி என்று இன்னும் சிலர் சொல்லுகிறார்கள். இவை நல்லவையே; ஆனால் இவை சுவிசேஷம் அல்ல. சுவிசேஷப் பணி என்பது <em>சுவிசேஷத்தைத் தெரிவிப்பதாகும்</em>. ஒருவர் ஆயிரம் பேருக்கு உணவளித்தும், கிறிஸ்து ஏன் மரித்தார் என்பதை ஒருபோதும் குறிப்பிடாமல் இருக்கலாம். ஒருவர் நீதிக்காகப் போராடியும், சிலுவையைப் பற்றி ஒருபோதும் பேசாமல் இருக்கலாம். ஒருவர் அக்கம்பக்கத்திலேயே மிகவும் அன்பானவராக இருந்தும், “எல்லாரும் பாவஞ்செய்தார்கள்” என்பதையும் “கிறிஸ்து நம்முடைய பாவங்களுக்காக மரித்தார்” என்பதையும் ஒருபோதும் விளக்காமல் இருக்கலாம். செய்தி நீக்கப்பட்டால், சுவிசேஷப் பணியே நீக்கப்படுகிறது. இரக்கச் செயல்கள் இன்றியமையாதவை; ஆனால் அவற்றோடு பேசப்படும் சத்தியமும் சேர்ந்திருக்க வேண்டும். ஒரு பாவி தேவனோடு எவ்வாறு ஒப்புரவாக முடியும் என்று அவனுக்குச் சொல்வதே மிகப்பெரிய அன்பின் செயல்.",
-    "ht": "Nan kontèks kontanporen, yo souvan redefini evangelizasyon pou l vle di prèske nenpòt bon aktivite. Gen moun ki di bay moun ki grangou manje se evangelizasyon. Gen lòt ki di jistis sosyal se evangelizasyon. Gen lòt ankò ki di yon prezans amikal se evangelizasyon. Bagay sa yo bon, men yo pa Levanjil la. Evangelizasyon se <em>kominikasyon Levanjil la</em>. Yon moun ka bay mil moun manje san li pa janm mansyone poukisa Kris la te mouri. Yon moun ka goumen pou jistis san li pa janm pale de lakwa a. Yon moun ka moun ki pi janti nan katye a san li pa janm eksplike ke \"tout moun peche\" e ke \"Kris la te mouri pou peche nou yo.\" Si yo retire mesaj la, yo retire evangelizasyon menm. Zak mizerikòd yo vital, men yo dwe akonpaye ak laverite pale a. Pi gwo zak lanmou se di yon pechè kijan pou l rekonsilye ak Bondye."
+    "ht": "Nan kontèks kontanporen, yo souvan redefini evangelizasyon pou l vle di prèske nenpòt bon aktivite. Gen moun ki di bay moun ki grangou manje se evangelizasyon. Gen lòt ki di jistis sosyal se evangelizasyon. Gen lòt ankò ki di yon prezans amikal se evangelizasyon. Bagay sa yo bon, men yo pa Levanjil la. Evangelizasyon se <em>kominikasyon Levanjil la</em>. Yon moun ka bay mil moun manje san li pa janm mansyone poukisa Kris la te mouri. Yon moun ka goumen pou jistis san li pa janm pale de lakwa a. Yon moun ka moun ki pi janti nan katye a san li pa janm eksplike ke \"tout moun peche\" e ke \"Kris la te mouri pou peche nou yo.\" Si yo retire mesaj la, yo retire evangelizasyon menm. Zak mizerikòd yo vital, men yo dwe akonpaye ak laverite pale a. Pi gwo zak lanmou se di yon pechè kijan pou l rekonsilye ak Bondye.",
+    "id": "Dalam konteks kontemporer, penginjilan sering didefinisikan ulang menjadi hampir semua kegiatan yang baik. Ada yang berkata memberi makan orang lapar adalah penginjilan. Ada pula yang berkata keadilan sosial adalah penginjilan. Yang lain lagi berkata kehadiran yang ramah adalah penginjilan. Semua itu adalah hal-hal yang baik, tetapi semuanya bukan Injil. Penginjilan adalah <em>penyampaian Injil</em>. Seseorang dapat memberi makan seribu orang dan tidak pernah menyebutkan mengapa Kristus mati. Seseorang dapat memperjuangkan keadilan dan tidak pernah berbicara tentang salib. Seseorang dapat menjadi orang yang paling baik hati di lingkungannya dan tidak pernah menjelaskan bahwa \"semua orang telah berbuat dosa\" dan bahwa \"Kristus telah mati karena dosa-dosa kita.\" Jika pesannya dihilangkan, penginjilan itu sendiri dihilangkan. Tindakan-tindakan belas kasihan sangat penting, tetapi semuanya harus disertai dengan kebenaran yang diucapkan. Tindakan kasih yang terbesar adalah memberi tahu seorang pendosa bagaimana didamaikan dengan Allah."
    },
    "tr": {
     "es": {
@@ -1334,6 +1501,10 @@
      "from": "80d251d12be7"
     },
     "ht": {
+     "status": "machine",
+     "from": "80d251d12be7"
+    },
+    "id": {
      "status": "machine",
      "from": "80d251d12be7"
     }
@@ -1349,7 +1520,8 @@
     "sw": "Hitimisho: Maana ya Kufanyia Kazi",
     "pt": "Conclusão: Uma Definição de Trabalho",
     "ta": "முடிவுரை: ஒரு செயல்முறை வரையறை",
-    "ht": "Konklizyon: Yon Definisyon Travay"
+    "ht": "Konklizyon: Yon Definisyon Travay",
+    "id": "Kesimpulan: Sebuah Definisi Kerja"
    },
    "tr": {
     "es": {
@@ -1373,6 +1545,10 @@
      "from": "53a1dfc9900b"
     },
     "ht": {
+     "status": "machine",
+     "from": "53a1dfc9900b"
+    },
+    "id": {
      "status": "machine",
      "from": "53a1dfc9900b"
     }
@@ -1388,7 +1564,8 @@
     "sw": "Tukiunganisha nyuzi hizi pamoja, kozi hii inachukua maana hii ya kufanyia kazi: <strong>Uinjilisti ni kuiwasilisha Injili kwa uwazi na kwa uaminifu, katika nguvu za Roho Mtakatifu, kwa nia kwamba msikilizaji aelewe, aamini, na amfuate Kristo katika ushirika wa kanisa.</strong> Maana hii inaunganisha urahisi wa Niles, uwiano wa Kamati ya Askofu Mkuu, na usahihi wa Stanfield. Inakataa kulazimisha kwa hila. Inakataa kuwepo kimya kuwa mbadala unaotosha. Inakataa kuupa uinjilisti maana mpya ya kazi za kijamii peke yake. Na inaiweka kazi hii pale ambapo Maandiko yanaiweka: katika kutangaza kwa ombaomba mmoja kwa mwingine, ambao kwa pamoja wanainama mbele ya Mfalme.",
     "pt": "Juntando os fios, este curso adota uma definição de trabalho: <strong>Evangelismo é a comunicação clara e fiel do evangelho, no poder do Espírito Santo, com a intenção de que o ouvinte compreenda, creia e siga a Cristo na comunhão da igreja.</strong> A definição une a simplicidade de Niles, o equilíbrio do Comitê do Arcebispo e a precisão de Stanfield. Ela exclui a manipulação. Exclui a presença silenciosa como substituto suficiente. Exclui a redefinição como mera ação social. E coloca a obra onde as Escrituras a colocam: na proclamação de um mendigo a outro, que juntos se curvam diante do Rei.",
     "ta": "இழைகளை ஒன்றாகச் சேர்த்து, இந்தப் பாடநெறி ஒரு செயல்முறை வரையறையை ஏற்றுக்கொள்கிறது: <strong>சுவிசேஷப் பணி என்பது, கேட்பவர் புரிந்துகொண்டு, விசுவாசித்து, சபையின் ஐக்கியத்தில் கிறிஸ்துவைப் பின்பற்ற வேண்டும் என்ற நோக்கத்தோடு, பரிசுத்த ஆவியானவரின் வல்லமையில் சுவிசேஷத்தைத் தெளிவாகவும் உண்மையோடும் தெரிவிப்பதாகும்.</strong> இந்த வரையறை நைல்ஸின் எளிமையையும், பேராயரின் குழுவின் சமநிலையையும், ஸ்டான்ஃபீல்டின் துல்லியத்தையும் ஒன்றிணைக்கிறது. இது சூழ்ச்சியை விலக்குகிறது. மௌனமான உடனிருப்பைப் போதுமான மாற்றாக ஏற்பதை விலக்குகிறது. சமூகப் பணியாக மட்டும் மறுவரையறை செய்வதை விலக்குகிறது. வேதாகமம் இந்தப் பணியை எங்கே வைக்கிறதோ அங்கேயே இதுவும் வைக்கிறது: ஒரு பிச்சைக்காரன் இன்னொருவனுக்குச் செய்யும் பிரகடனத்தில்; அவர்கள் இருவரும் சேர்ந்து ராஜாவின் முன் பணிகிறார்கள்.",
-    "ht": "Lè nou rasanble tout fil yo, kou sa a adopte yon definisyon travay: <strong>Evangelizasyon se kominikasyon klè ak fidèl Levanjil la, nan pouvwa Sentespri a, avèk entansyon pou moun k ap koute a konprann, kwè, epi swiv Kris la nan kominyon legliz la.</strong> Definisyon an ini senplisite Niles la, ekilib Komite Achevèk la, ak presizyon Stanfield la. Li eskli manipilasyon. Li eskli prezans an silans kòm yon ranplasan sifizan. Li eskli redefinisyon kòm aksyon sosyal sèlman. Epi li mete travay la kote Ekriti yo mete l: nan pwoklamasyon yon mandyan bay yon lòt mandyan, ki ansanm bese devan Wa a."
+    "ht": "Lè nou rasanble tout fil yo, kou sa a adopte yon definisyon travay: <strong>Evangelizasyon se kominikasyon klè ak fidèl Levanjil la, nan pouvwa Sentespri a, avèk entansyon pou moun k ap koute a konprann, kwè, epi swiv Kris la nan kominyon legliz la.</strong> Definisyon an ini senplisite Niles la, ekilib Komite Achevèk la, ak presizyon Stanfield la. Li eskli manipilasyon. Li eskli prezans an silans kòm yon ranplasan sifizan. Li eskli redefinisyon kòm aksyon sosyal sèlman. Epi li mete travay la kote Ekriti yo mete l: nan pwoklamasyon yon mandyan bay yon lòt mandyan, ki ansanm bese devan Wa a.",
+    "id": "Dengan menyatukan semua benang itu, kursus ini mengadopsi sebuah definisi kerja: <strong>Penginjilan adalah penyampaian Injil yang jelas dan setia, dalam kuasa Roh Kudus, dengan maksud agar pendengar memahami, percaya, dan mengikuti Kristus dalam persekutuan gereja.</strong> Definisi ini menyatukan kesederhanaan Niles, keseimbangan Komite Uskup Agung, dan ketepatan Stanfield. Definisi ini menyingkirkan manipulasi. Definisi ini menyingkirkan kehadiran yang diam sebagai pengganti yang memadai. Definisi ini menyingkirkan pendefinisian ulang sebagai tindakan sosial semata. Dan definisi ini menempatkan pekerjaan itu di tempat Kitab Suci menempatkannya: dalam pemberitaan dari seorang pengemis kepada pengemis yang lain, yang bersama-sama sujud di hadapan Raja."
    },
    "tr": {
     "es": {
@@ -1412,6 +1589,10 @@
      "from": "a55dbb78ad3d"
     },
     "ht": {
+     "status": "machine",
+     "from": "a55dbb78ad3d"
+    },
+    "id": {
      "status": "machine",
      "from": "a55dbb78ad3d"
     }
@@ -1427,7 +1608,8 @@
     "sw": "Mtihani wa Mwisho wa Sehemu ya 2",
     "pt": "Exame Final da Unidade 2",
     "ta": "அலகு 2 இறுதித் தேர்வு",
-    "ht": "Egzamen Final Inite 2"
+    "ht": "Egzamen Final Inite 2",
+    "id": "Ujian Akhir Unit 2"
    },
    "tr": {
     "es": {
@@ -1451,6 +1633,10 @@
      "from": "a03415893223"
     },
     "ht": {
+     "status": "machine",
+     "from": "a03415893223"
+    },
+    "id": {
      "status": "machine",
      "from": "a03415893223"
     }
@@ -1466,7 +1652,8 @@
     "sw": "<strong>Njia ya Cheti:</strong> Sehemu A (maswali ya kuchagua jibu) inahitajika kwa asilimia 90; Sehemu B (majibu mafupi) ni ya hiari. <strong>Shahada ya Mshiriki (Associate):</strong> Sehemu A na maswali 10 ya kujaza nafasi, kila moja kwa asilimia 90.",
     "pt": "<strong>Certificado de Ministério:</strong> Seção A (múltipla escolha) obrigatória com 90%; Seção B (resposta curta) opcional. <strong>Associado:</strong> Seção A e as 10 questões de completar lacunas, cada uma com 90%.",
     "ta": "<strong>சான்றிதழ் பாடநெறி:</strong> பிரிவு A (பல தேர்வு வினா) கட்டாயம், 90% தேவை; பிரிவு B (சுருக்கமான விடை) விருப்பத்துக்குரியது. <strong>அசோசியேட் பட்டம்:</strong> பிரிவு A மற்றும் 10 கோடிட்ட இடத்தை நிரப்புக வினாக்கள், ஒவ்வொன்றிலும் 90%.",
-    "ht": "<strong>Pwogram Sètifika:</strong> Seksyon A (chwa miltip) egzije a 90%; Seksyon B (repons kout) opsyonèl. <strong>Asosye:</strong> Seksyon A ak 10 kesyon ranpli vid yo, chak a 90%."
+    "ht": "<strong>Pwogram Sètifika:</strong> Seksyon A (chwa miltip) egzije a 90%; Seksyon B (repons kout) opsyonèl. <strong>Asosye:</strong> Seksyon A ak 10 kesyon ranpli vid yo, chak a 90%.",
+    "id": "<strong>Jalur Sertifikat:</strong> Bagian A (pilihan ganda) wajib dengan nilai 90%; Bagian B (jawaban singkat) opsional. <strong>Associate:</strong> Bagian A dan 10 soal isian, masing-masing dengan nilai 90%."
    },
    "tr": {
     "es": {
@@ -1490,6 +1677,10 @@
      "from": "1edb304df5c8"
     },
     "ht": {
+     "status": "machine",
+     "from": "1edb304df5c8"
+    },
+    "id": {
      "status": "machine",
      "from": "1edb304df5c8"
     }
@@ -1505,7 +1696,8 @@
     "sw": "<strong>Njia ya M.Div./Th.M.:</strong> Sehemu A na maswali ya kujaza nafasi kwa asilimia 90, na Sehemu B ikiwa na majibu mafupi 8 kati ya 10 yanayofikia kiwango, kila moja kivyake.",
     "pt": "<strong>Mestrado em Divindade (M.Div.)/Mestrado em Teologia (Th.M.):</strong> Seção A e as questões de completar lacunas com 90%, e a Seção B com 8 de 10 respostas curtas que atendam ao padrão, de forma independente.",
     "ta": "<strong>M.Div./Th.M. பாடநெறி:</strong> பிரிவு A, கோடிட்ட இடத்தை நிரப்புக வினாக்கள் ஆகியவற்றில் 90%; பிரிவு B-இல் 10 சுருக்கமான விடைகளில் 8 தரத்தை எட்ட வேண்டும்; ஒவ்வொன்றும் தனித்தனியாக.",
-    "ht": "<strong>Pwogram M.Div./Th.M.:</strong> Seksyon A ak kesyon ranpli vid yo a 90%, epi Seksyon B ak 8 sou 10 repons kout ki rive nan nivo a, chak poukont yo."
+    "ht": "<strong>Pwogram M.Div./Th.M.:</strong> Seksyon A ak kesyon ranpli vid yo a 90%, epi Seksyon B ak 8 sou 10 repons kout ki rive nan nivo a, chak poukont yo.",
+    "id": "<strong>Jalur M.Div./Th.M.:</strong> Bagian A dan soal-soal isian dengan nilai 90%, dan Bagian B dengan 8 dari 10 jawaban singkat yang memenuhi standar, masing-masing secara terpisah."
    },
    "tr": {
     "es": {
@@ -1531,6 +1723,10 @@
     "ht": {
      "status": "machine",
      "from": "49ed8563de12"
+    },
+    "id": {
+     "status": "machine",
+     "from": "49ed8563de12"
     }
    }
   },
@@ -1544,7 +1740,8 @@
     "sw": "Tuma Mtihani &amp; Angalia Kama Umefaulu",
     "pt": "Enviar Exame &amp; Verificar Aprovação",
     "ta": "தேர்வைச் சமர்ப்பி &amp; தேர்ச்சியைச் சரிபார்",
-    "ht": "Soumèt Egzamen an &amp; Tcheke si Ou Reyisi"
+    "ht": "Soumèt Egzamen an &amp; Tcheke si Ou Reyisi",
+    "id": "Kirim Ujian &amp; Periksa Kelulusan"
    },
    "tr": {
     "es": {
@@ -1568,6 +1765,10 @@
      "from": "bf961db09a75"
     },
     "ht": {
+     "status": "machine",
+     "from": "bf961db09a75"
+    },
+    "id": {
      "status": "machine",
      "from": "bf961db09a75"
     }

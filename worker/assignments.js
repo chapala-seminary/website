@@ -242,6 +242,7 @@ export function facultyPaperEmail({ name, note, link, lang }) {
   lang = emailLanguage(lang);
   const t = {
     ht: { subject: 'Yo revize devwa ministè ou', text: `Bonjou ${name},\n\nSeminè Teyolojik Chapala revize devwa ministè ou, epi li satisfè nòm nan.\n\n${note}\n\nPaj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
+    id: { subject: 'Makalah pelayanan Anda telah ditinjau', text: `Kepada ${name},\n\nMakalah pelayanan Anda telah ditinjau oleh Chapala Theological Seminary, dan makalah itu memenuhi standar.\n\n${note}\n\nHalaman makalah pelayanan:\n${link}\n\nChapala Theological Seminary` },
     en: { subject: 'Your ministry assignment has been reviewed', text: `Dear ${name},\n\nYour ministry assignment has been reviewed by Chapala Theological Seminary, and it meets the standard.\n\n${note}\n\nThe assignment page:\n${link}\n\nChapala Theological Seminary` },
     es: { subject: 'Su tarea ministerial ha sido revisada', text: `Estimado/a ${name}:\n\nSu tarea ministerial ha sido revisada por el Seminario Teológico de Chapala, y cumple el nivel.\n\n${note}\n\nLa página de la tarea:\n${link}\n\nSeminario Teológico de Chapala` },
     fr: { subject: 'Votre travail pastoral a été revu', text: `Bonjour ${name},\n\nVotre travail pastoral a été revu par le Séminaire théologique de Chapala : il atteint le niveau requis.\n\n${note}\n\nLa page du travail :\n${link}\n\nSéminaire théologique de Chapala` },
@@ -255,6 +256,8 @@ export function paperEmail({ name, passed, total, pass, link, lang }) {
   const t = {
     ht: { subject: passed ? 'Devwa ministè ou satisfè nòm nan' : 'Yo korije devwa ministè ou',
       text: `Bonjou ${name},\n\nYo korije devwa ministè ou nan Seminè Teyolojik Chapala: ${total} sou 100 (${pass} satisfè nòm nan). ${passed ? 'Li satisfè nòm nan.' : 'Tanpri li kòmantè yo, revize l epi soumèt li ankò.'}\n\nNòt yo ak kòmantè yo sou paj devwa a:\n${link}\n\nSeminè Teyolojik Chapala` },
+    id: { subject: passed ? 'Makalah pelayanan Anda memenuhi standar' : 'Makalah pelayanan Anda telah dinilai',
+      text: `Kepada ${name},\n\nMakalah pelayanan Anda di Chapala Theological Seminary telah dinilai: ${total} dari 100 (${pass} memenuhi standar). ${passed ? 'Makalah ini memenuhi standar.' : 'Mohon baca komentarnya, perbaiki makalah itu, lalu kirim lagi.'}\n\nNilai dan komentar ada di halaman makalah pelayanan:\n${link}\n\nChapala Theological Seminary` },
     en: { subject: passed ? 'Your ministry assignment meets the standard' : 'Your ministry assignment has been graded',
       text: `Dear ${name},\n\nYour ministry assignment at Chapala Theological Seminary has been graded: ${total} of 100 (${pass} meets the standard). ${passed ? 'It meets the standard.' : 'Please read the comments, revise it and submit it again.'}\n\nThe scores and comments are on the assignment page:\n${link}\n\nChapala Theological Seminary` },
     es: { subject: passed ? 'Su tarea ministerial cumple el nivel' : 'Su tarea ministerial ha sido calificada',

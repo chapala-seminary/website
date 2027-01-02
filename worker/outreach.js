@@ -98,14 +98,14 @@ export function whereTheyWere(lastUnit, lang) {
 }
 
 // a name that cannot be printed (mailName) is greeted as "student"
-const STUDENT = { en: 'student', es: 'estudiante', fr: 'cher étudiant', pt: 'estudante', ht: 'etidyan', sw: 'mwanafunzi', ta: 'மாணவரே' };
+const STUDENT = { en: 'student', es: 'estudiante', fr: 'cher étudiant', pt: 'estudante', ht: 'etidyan', id: 'mahasiswa', sw: 'mwanafunzi', ta: 'மாணவரே' };
 const firstName = (name, lang) => mailName(name).split(/\s+/)[0] || STUDENT[lang] || STUDENT.en;
 
 /* A link into the site in the student's language: the language route, and
  * the explicit choice (?cts_lang=) so a device that remembers another
  * language still opens it in this one (public/cts-lang.js). */
 function siteLink(site, page, lang) {
-  if (!['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(lang)) return `${site}/${page}`;
+  if (!['es', 'fr', 'pt', 'ht', 'id', 'sw', 'ta'].includes(lang)) return `${site}/${page}`;
   const [path, hash] = page.split('#');
   return `${site}/${lang}/${path}?cts_lang=${lang}${hash ? '#' + hash : ''}`;
 }
@@ -160,6 +160,13 @@ function newLetter(lang, n, first) {
       'Jodi a, annik li l. Egzamen an ka tann jiskaske ou pare, epi ou ka fè l otan fwa ou bezwen.', '',
       'Si yon bagay te anpeche w kòmanse, peze Reponn epi di m sa nan yon sèl liy. Petèt se yon bagay nou ka ranje.',
     ] },
+    id: { subject: 'Satu halaman untuk memulai', close: 'Kasih karunia dan damai sejahtera,', body: [
+      `Kepada ${n},`, '',
+      'Buka Alkitab Anda pada halaman di antara Maleakhi dan Matius. Itu adalah halaman tertipis dalam Alkitab Anda, dan mencakup sekitar empat ratus tahun. Apa yang Allah lakukan selama itu?', '',
+      'Di situlah pelajaran pertama kami dimulai. Membacanya memerlukan waktu sekitar 20 menit:', '', `  ${first}`, '',
+      'Cukup bacalah hari ini. Ujiannya dapat menunggu sampai Anda siap, dan Anda dapat mengikutinya sebanyak yang Anda perlukan.', '',
+      'Jika ada sesuatu yang menghalangi Anda untuk memulai, tekan Balas dan beri tahu saya dalam satu baris. Mungkin itu sesuatu yang dapat kami perbaiki.',
+    ] },
     sw: { subject: 'Ukurasa mmoja wa kuanzia', close: 'Neema na amani,', body: [
       `Mpendwa ${n},`, '',
       'Fungua Biblia yako kwenye ukurasa unaotenganisha Malaki na Mathayo. Ndio ukurasa mwembamba kuliko yote katika Biblia yako, nao unachukua takriban miaka mia nne. Mungu alikuwa akifanya nini wakati huo wote?', '',
@@ -182,7 +189,7 @@ function newLetter(lang, n, first) {
  * the staff preview; otherwise the student's id does. The Swahili and Tamil
  * are machine drafts. */
 export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_id) }) {
-  const lang = ['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
+  const lang = ['es', 'fr', 'pt', 'ht', 'id', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
   const where = whereTheyWere(st.last_unit, lang);
   const goPage = where && !where.finished ? where.page : 'index.html#catalog';
   const go = siteLink(site, goPage, lang);
@@ -271,6 +278,7 @@ export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
                  ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
+                 id: ['', 'Dengan salam hangat,', 'Wayne Cook', 'Chapala Theological Seminary'],
                  sw: ['', 'Kwa salamu za upendo,', 'Wayne Cook', 'Seminari ya Kitheolojia ya Chapala'],
                  ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
@@ -278,14 +286,15 @@ export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_
     sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijiandikisha kwenye ${host}. Ili kuacha kupokea jumbe kuhusu maendeleo yako: ${stopUrl}`],
     ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
+    id: ['', '--', `Anda menerima pesan ini karena Anda mendaftar di ${host}. Untuk berhenti menerima catatan tentang kemajuan Anda: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
     es: ['', '--', `Recibe este mensaje porque se inscribió en ${host}. Para no recibir más mensajes sobre su progreso: ${stopUrl}`],
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
   const subject = kind === 'quiet'
-    ? { sw: 'Masomo yako yanaendeleaje?', ta: 'உங்கள் படிப்பு எப்படிப் போகிறது?', ht: 'Kijan etid ou yo ap mache?', pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
-    : { ht: 'Kòmanse nan Seminè Teyolojik Chapala', pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
+    ? { sw: 'Masomo yako yanaendeleaje?', ta: 'உங்கள் படிப்பு எப்படிப் போகிறது?', ht: 'Kijan etid ou yo ap mache?', id: 'Bagaimana kemajuan studi Anda?', pt: 'Como vão seus estudos?', en: 'How is your study going?', es: '¿Cómo van sus estudios?', fr: 'Comment avancent vos études ?' }
+    : { ht: 'Kòmanse nan Seminè Teyolojik Chapala', id: 'Memulai di Chapala Theological Seminary', pt: 'Começando no Seminário Teológico de Chapala', en: 'Getting started at Chapala Theological Seminary', es: 'Para comenzar en el Seminario Teológico de Chapala', fr: 'Commencer vos études au Séminaire théologique de Chapala' };
   const ht = kind === 'quiet' ? [
     `Bonjou ${n},`, '',
     where ? `Kèk tan pase depi dènye inite ou (${where.course}, Inite ${where.unit}), kidonk mwen te vle konnen kijan ou ye.`
@@ -314,7 +323,19 @@ export function note(kind, st, { stopUrl, site, letter = letterGroup(st.student_
     'தளத்தில் ஏதாவது உங்களுக்குத் தடையாக இருந்திருந்தால் — திறக்காத ஒரு பக்கம், மதிப்பிடப்படாத ஒரு தேர்வு, பூட்டியே இருந்த ஒரு பாடநெறி — தயவுசெய்து இந்த மின்னஞ்சலுக்குப் பதில் அனுப்பி எனக்குத் தெரிவியுங்கள். ஒவ்வொரு பதிலையும் நாங்கள் வாசிக்கிறோம்; எல்லோருக்காகவும் தளத்தை மேம்படுத்த அது எங்களுக்கு உதவுகிறது.',
   ];
   if (fresh) return { subject: fresh.subject, text: [...fresh.body, '', fresh.close, ...sign[lang].slice(2), ...stop[lang]].join('\n') };
-  const body = { en, es, fr, pt, ht, sw, ta }[lang];
+  const id = kind === 'quiet' ? [
+    `Kepada ${n},`, '',
+    where ? `Sudah beberapa waktu sejak unit terakhir Anda (${where.course}, Unit ${where.unit}), jadi saya ingin tahu bagaimana kabar Anda.`
+      : 'Sudah beberapa waktu sejak kemajuan terakhir Anda dalam kursus, jadi saya ingin tahu bagaimana kabar Anda.',
+    'Tidak ada tenggat waktu dan tidak ada tekanan. Kapan pun Anda siap, Anda dapat melanjutkan dari tempat Anda berhenti:', '', `  ${go}`, '',
+    'Jika ada sesuatu di situs yang menghalangi Anda — halaman yang tidak terbuka, ujian yang tidak dinilai, kursus yang tetap terkunci — mohon balas email ini dan beri tahu kami. Kami membaca setiap balasan, dan itu membantu kami memperbaiki situs bagi semua orang.',
+  ] : [
+    `Kepada ${n},`, '',
+    'Terima kasih telah mendaftar di Chapala Theological Seminary. Saya ingin memastikan bahwa Anda dapat mulai belajar.',
+    'Sebagian besar mahasiswa memulai dengan Survei Perjanjian Baru, salah satu dari tujuh kursus dasar:', '', `  ${first}`, '', 'Jika Anda menyukai doktrin, Anda mungkin lebih suka memulai dengan Teologi Sistematika:', '', `  ${stLink}`, '',
+    'Jika ada sesuatu yang menghalangi Anda untuk memulai — situs tidak dapat dimuat, kursus terkunci, Anda tidak tahu harus mulai dari mana — mohon balas email ini dan beri tahu kami. Kami membaca setiap balasan.',
+  ];
+  const body = { en, es, fr, pt, ht, id, sw, ta }[lang];
   return { subject: subject[lang], text: [...body, ...sign[lang], ...stop[lang]].join('\n') };
 }
 
@@ -385,7 +406,7 @@ async function contactToken(env, studentId) {
  * Config: WELCOME_MODE "send" sends it; anything else (or unset) sends nothing.
  */
 export function welcomeNote(st, { stopUrl, site }) {
-  const lang = ['es', 'fr', 'pt', 'ht', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
+  const lang = ['es', 'fr', 'pt', 'ht', 'id', 'sw', 'ta'].includes(st.lang) ? st.lang : 'en';
   const first = siteLink(site, 'CTSNTUnit1.html', lang);
   const stLink = siteLink(site, 'CTSSTUnit1.html', lang);
   const catalogLink = siteLink(site, 'index.html#catalog', lang);
@@ -414,6 +435,21 @@ export function welcomeNote(st, { stopUrl, site }) {
       `  ${first}`, '', 'Si ou renmen doktrin, ou ka prefere kòmanse ak Teyoloji Sistematik:', '', `  ${stLink}`, '', `Tout kou yo la: ${catalogLink}`, '',
       'Lè ou te enskri, sit la te montre w yon kòd etidyan. Tanpri ekri l epi kenbe l sekrè, tankou yon modpas: se avè l ou jwenn pwogrè ou ankò sou yon lòt aparèy oswa navigatè. Si ou pèdi l, ou ka mande sit la voye l nan adrès imèl sa a.', '',
       'Si ou gen yon kesyon, oswa si yon bagay sou sit la bloke w, senpleman reponn imèl sa a. Nou li chak repons.',
+    ],
+    id: [
+      `Kepada ${n},`,
+      '',
+      'Selamat datang di Chapala Theological Seminary, dan terima kasih telah mendaftar. Kami senang Anda ada di sini.',
+      '',
+      'Setiap kursus gratis dan Anda belajar dengan kecepatan Anda sendiri: tidak ada tenggat waktu dan tidak ada biaya. Sebagian besar mahasiswa memulai dengan Survei Perjanjian Baru, salah satu dari tujuh kursus dasar:',
+      '',
+      `  ${first}`, '', 'Jika Anda menyukai doktrin, Anda mungkin lebih suka memulai dengan Teologi Sistematika:', '', `  ${stLink}`,
+      '',
+      `Semua kursus terdaftar di sini: ${catalogLink}`,
+      '',
+      'Saat Anda mendaftar, situs menampilkan kode mahasiswa kepada Anda. Mohon catat dan jaga kerahasiaannya, seperti kata sandi: dengan itulah Anda dapat memulihkan kemajuan Anda di perangkat atau browser lain. Jika Anda kehilangannya, Anda dapat meminta situs untuk mengirimkannya melalui email ke alamat ini.',
+      '',
+      'Jika Anda memiliki pertanyaan, atau ada sesuatu di situs web yang menghalangi Anda, cukup balas email ini. Kami membaca setiap balasan.',
     ],
     pt: [
       `Olá, ${n},`, '',
@@ -475,6 +511,7 @@ export function welcomeNote(st, { stopUrl, site }) {
                  es: ['', 'Con un cordial saludo,', 'Wayne Cook', 'Seminario Teológico de Chapala'],
                  pt: ['', 'Atenciosamente,', 'Wayne Cook', 'Seminário Teológico de Chapala'],
                  ht: ['', 'Avèk tout amitye,', 'Wayne Cook', 'Seminè Teyolojik Chapala'],
+                 id: ['', 'Dengan salam hangat,', 'Wayne Cook', 'Chapala Theological Seminary'],
                  sw: ['', 'Kwa salamu za upendo,', 'Wayne Cook', 'Seminari ya Kitheolojia ya Chapala'],
                  ta: ['', 'அன்பான வாழ்த்துகளுடன்,', 'Wayne Cook', 'சப்பாலா இறையியல் கல்லூரி'],
                  fr: ['', 'Bien cordialement,', 'Wayne Cook', 'Séminaire théologique de Chapala'] };
@@ -482,12 +519,13 @@ export function welcomeNote(st, { stopUrl, site }) {
     sw: ['', '--', `Unapokea ujumbe huu kwa sababu ulijiandikisha kwenye ${host}. Ili kuacha kupokea jumbe kuhusu maendeleo yako: ${stopUrl}`],
     ta: ['', '--', `${host} இல் நீங்கள் பதிவு செய்ததால் இந்தச் செய்தியைப் பெறுகிறீர்கள். உங்கள் முன்னேற்றம் பற்றிய குறிப்புகளை நிறுத்த: ${stopUrl}`],
     ht: ['', '--', `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${stopUrl}`],
+    id: ['', '--', `Anda menerima pesan ini karena Anda mendaftar di ${host}. Untuk berhenti menerima catatan tentang kemajuan Anda: ${stopUrl}`],
     pt: ['', '--', `Você recebeu esta mensagem porque se inscreveu em ${host}. Para deixar de receber mensagens sobre seu progresso: ${stopUrl}`],
     en: ['', '--', `You are receiving this because you registered at ${host}. To stop notes about your progress: ${stopUrl}`],
     es: ['', '--', `Recibe este mensaje porque se inscribió en ${host}. Para no recibir más mensajes sobre su progreso: ${stopUrl}`],
     fr: ['', '--', `Vous recevez ce message parce que vous avez créé un dossier d’étudiant sur ${host}. Pour ne plus recevoir de messages sur votre progression : ${stopUrl}`],
   };
-  const subject = { sw: 'Karibu katika Seminari ya Kitheolojia ya Chapala', ta: 'சப்பாலா இறையியல் கல்லூரிக்கு வரவேற்கிறோம்', ht: 'Byenveni nan Seminè Teyolojik Chapala', pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
+  const subject = { sw: 'Karibu katika Seminari ya Kitheolojia ya Chapala', ta: 'சப்பாலா இறையியல் கல்லூரிக்கு வரவேற்கிறோம்', ht: 'Byenveni nan Seminè Teyolojik Chapala', id: 'Selamat datang di Chapala Theological Seminary', pt: 'Boas-vindas ao Seminário Teológico de Chapala', en: 'Welcome to Chapala Theological Seminary', es: 'Bienvenido/a al Seminario Teológico de Chapala', fr: 'Bienvenue au Séminaire théologique de Chapala' };
   return { subject: subject[lang], text: [...body[lang], ...sign[lang], ...stop[lang]].join('\n') };
 }
 

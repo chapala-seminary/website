@@ -24,7 +24,7 @@ import { plain } from './language-paper-pages.mjs';
 const FINALS = 'src/content/finals';
 const TEMPLATE = 'src/pages/[final].astro';
 const CHROME = 'src/data/finals-chrome.json';
-const LANGS = { sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole' };
+const LANGS = { sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole', id: 'Indonesian' };
 /* Who drafted each language's page text (the note in its Finals.json). */
 const DRAFTED = { pt: 'Machine draft (Claude)' };
 const DEFAULT_DRAFTED = 'Machine draft (DeepSeek, reviewed by Claude)';

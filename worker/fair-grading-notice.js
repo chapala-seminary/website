@@ -58,9 +58,9 @@ export const REGRADE_GAP_HOURS = 6;
 export const DEFAULT_REGRADE_SINCE = '2026-12-21T00:00:00.000Z';
 export const BATCH = 50;
 export const DAILY_CAP = 50;
-export const LANGS = ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht'];
+export const LANGS = ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht', 'id'];
 export const MASTERS_TRACKS = ['thm', 'mth', 'mdiv', 'jts'];
-export const TRANSLATION_STATUS = { en: 'approved', es: 'machine', fr: 'machine', sw: 'machine', pt: 'machine', ta: 'machine', ht: 'machine' };
+export const TRANSLATION_STATUS = { en: 'approved', es: 'machine', fr: 'machine', sw: 'machine', pt: 'machine', ta: 'machine', ht: 'machine', id: 'machine' };
 const TESTER_EMAIL = 'tester@chapalaseminary.org';
 const HOUR = 3600000, DAY = 86400000;
 
@@ -89,8 +89,8 @@ const scopeOf = (slug, unit) => `u:${catalog.courses[slug].pages}/${unit}`;
  * (src/content/lessons/CTS|CTSNT, block b002). Any other course reads its
  * English name in those three languages. */
 const MORE_TITLES = {
-  ots: { sw: 'Utangulizi wa Agano la Kale', ta: 'பழைய ஏற்பாட்டு கண்ணோட்டம்', ht: 'Apèsi sou Ansyen Testaman' },
-  nt: { sw: 'Utangulizi wa Agano Jipya', ta: 'புதிய ஏற்பாட்டு கண்ணோட்டம்', ht: 'Apèsi sou Nouvo Testaman' },
+  ots: { sw: 'Utangulizi wa Agano la Kale', ta: 'பழைய ஏற்பாட்டு கண்ணோட்டம்', ht: 'Apèsi sou Ansyen Testaman', id: 'Survei Perjanjian Lama' },
+  nt: { sw: 'Utangulizi wa Agano Jipya', ta: 'புதிய ஏற்பாட்டு கண்ணோட்டம்', ht: 'Apèsi sou Nouvo Testaman', id: 'Survei Perjanjian Baru' },
 };
 export function courseName(slug, lang) {
   const c = catalog.courses[slug];
@@ -194,6 +194,17 @@ const T = {
     close: 'Nou kontan dèske w ap etidye avèk nou.',
     sign: 'Seminè Teyolojik Chapala',
     stop: (host, url) => `Ou resevwa mesaj sa a paske ou te enskri sou ${host}. Pou sispann resevwa nòt sou pwogrè ou: ${url}`,
+  },
+  id: {
+    subject: 'Kabar baik tentang kursus CTS Anda',
+    dear: (n) => `Kepada ${n || 'mahasiswa'},`,
+    intro: 'Kami telah meninjau cara jawaban tertulis dinilai di Chapala Theological Seminary. Beberapa pertanyaan meminta lebih daripada yang seharusnya, dan beberapa jawaban yang benar ditandai sebagai belum terpenuhi. Kami telah memperbaikinya.',
+    a: (course, unit) => `Jawaban Anda sebelumnya telah ditinjau ulang, dan ${course}, Unit ${unit} sekarang telah dinyatakan lulus. Anda dapat melanjutkan dari tempat Anda berhenti.`,
+    b: 'Mahasiswa program master sekarang lulus satu unit dengan 8 dari 10 jawaban tertulis yang sepenuhnya benar, dan penilaian menerima jawaban benar yang ditulis dengan kata-kata Anda sendiri.',
+    go: 'Kemajuan Anda telah disimpan. Lanjutkan di sini:',
+    close: 'Kami senang Anda belajar bersama kami.',
+    sign: 'Chapala Theological Seminary',
+    stop: (host, url) => `Anda menerima pesan ini karena Anda mendaftar di ${host}. Untuk berhenti menerima catatan tentang kemajuan Anda: ${url}`,
   },
 };
 
@@ -360,7 +371,7 @@ export async function sendSample(env, to, lang, version) {
 
 /* ---- the staff page ------------------------------------------------------------ */
 
-const LANG_NAMES = { en: 'English', es: 'Spanish', fr: 'French', sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole' };
+const LANG_NAMES = { en: 'English', es: 'Spanish', fr: 'French', sw: 'Swahili', pt: 'Portuguese', ta: 'Tamil', ht: 'Haitian Creole', id: 'Indonesian' };
 
 export async function fairGradingPage(env, user, { esc, html, STYLE }, flash = '') {
   const list = await recipients(env);

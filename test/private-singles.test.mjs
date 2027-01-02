@@ -18,7 +18,7 @@ import { spawnSync } from 'node:child_process';
 import { COURSES, checkSingles, publicLeaks, joinPage, joinedPage, splitPage, singlesKeysRoot, unitKeys, languageExam, splitLanguage, fillBank, fillPrompts, frenchPacket } from '../tools/private-singles.mjs';
 import { singleSections } from '../tools/single-pages-lib.mjs';
 import { livePage, shadowPage } from '../tools/single-pages.mjs';
-import { SITE_LANGUAGES } from '../src/lib/languages.mjs';
+import { SITE_LANGUAGES, STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 
 const KEYS = singlesKeysRoot('.');
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -33,6 +33,7 @@ test('every question has its data in every language', () => {
   const secs = singleSections();
   assert.deepEqual([secs.length, ...['mc', 'fill', 'sa'].map((k) => secs.reduce((n, s) => n + s[k].length, 0))], [39, 780, 390, 390]);
   for (const s of secs) for (const l of SITE_LANGUAGES) {
+    if (STARTING_LANGUAGES.includes(l) && s.course !== 'wisespeak') continue;   // not translated yet
     s.mc.forEach((q, i) => assert.ok(q.stem[l] && q.options[l]?.length === q.options.en.length && q.answer < q.options.en.length && q.why[l], `${s.scope} mc ${i + 1} ${l}`));
     s.fill.forEach((q, i) => assert.ok(q.prompt[l] && q.answer[l], `${s.scope} fill ${i + 1} ${l}`));
     s.sa.forEach((q, i) => assert.ok(q.prompt[l] && q.model.en && q.keywords.en.length, `${s.scope} sa ${i + 1} ${l}`));

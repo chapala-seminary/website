@@ -131,7 +131,8 @@
         sw: ["Mtihani wa mdomo bado haujafaulu.", "Katika programu za M.Div. na Th.M. kozi hii inakamilika, na cheti chake kutolewa, mtihani wake wa mdomo ukifaulu pia.", "Fanya mtihani wa mdomo"],
         pt: ["Falta o exame oral.", "Nos programas M.Div. e Th.M. este curso se conclui, e seu certificado é emitido, quando o exame oral também é aprovado.", "Fazer o exame oral"],
         ta: ["வாய்மொழித் தேர்வு இன்னும் தேர்ச்சி பெறவில்லை.", "M.Div., Th.M. பாதைகளில் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் இந்தப் பாடநெறி நிறைவடைந்து சான்றிதழ் வழங்கப்படும்.", "வாய்மொழித் தேர்வை எழுதுங்கள்"],
-        ht: ["Egzamen oral la poko pase.", "Nan pwogram M.Div. ak Th.M. yo, kou sa a fini, e yo bay sètifika li, lè egzamen oral li pase tou.", "Pase egzamen oral la"]
+        ht: ["Egzamen oral la poko pase.", "Nan pwogram M.Div. ak Th.M. yo, kou sa a fini, e yo bay sètifika li, lè egzamen oral li pase tou.", "Pase egzamen oral la"],
+        id: ["Ujian lisan masih harus dilalui.", "Pada jalur M.Div. dan Th.M., kursus ini selesai dan sertifikatnya diterbitkan ketika ujian lisannya juga lulus.", "Ikuti ujian lisan"]
       };
       var ol = isEs() ? "es" : String(get("cts_lang") || document.documentElement.lang || "en").slice(0, 2).toLowerCase();
       var w = ORAL_HOLD[ol] || ORAL_HOLD.en;

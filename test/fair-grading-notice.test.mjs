@@ -135,8 +135,8 @@ test('English is Dr. Cook’s approved wording, word for word', () => {
   assert.ok(b.text.endsWith(`To stop notes about your progress: ${SITE}/stop-notes/tok`));
 });
 
-test('all seven languages: both versions, the course and unit, an 8-of-10 rule, the link in that language, the stop link', () => {
-  assert.deepEqual(LANGS, ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht']);
+test('every language: both versions, the course and unit, an 8-of-10 rule, the link in that language, the stop link', () => {
+  assert.deepEqual(LANGS, ['en', 'es', 'fr', 'sw', 'pt', 'ta', 'ht', 'id']);
   const subjects = new Set();
   for (const lang of LANGS) {
     const a = fairGradingEmail({ name: 'Ana', lang, version: 'A', course: 'ots', unit: 3 }, opts(lang));
@@ -154,7 +154,7 @@ test('all seven languages: both versions, the course and unit, an 8-of-10 rule, 
     assert.ok(!/faculty|profesor|professeur|kitivo|professor|ஆசிரியர் குழு|pwofesè/i.test(a.text + b.text), `${lang}: no promise of faculty review`);
     if (lang !== 'en') assert.equal(TRANSLATION_STATUS[lang], 'machine', `${lang} is marked as a machine translation`);
   }
-  assert.equal(subjects.size, 7);
+  assert.equal(subjects.size, 8);
   // the course is named in the reader's language
   const name = (lang) => fairGradingEmail({ name: 'Ana', lang, version: 'A', course: 'ots', unit: 3 }, opts(lang)).text;
   assert.match(name('es'), /Panorama del Antiguo Testamento, Unidad 3/);
@@ -163,6 +163,7 @@ test('all seven languages: both versions, the course and unit, an 8-of-10 rule, 
   assert.match(name('sw'), /Utangulizi wa Agano la Kale, Sehemu ya 3/);
   assert.match(name('ta'), /பழைய ஏற்பாட்டு கண்ணோட்டம், அலகு 3/);
   assert.match(name('ht'), /Apèsi sou Ansyen Testaman, Inite 3/);
+  assert.match(name('id'), /Survei Perjanjian Lama, Unit 3/);
   assert.match(name('fr'), /Continuez ici\u00a0:/);
   // an unknown language reads English
   assert.equal(fairGradingEmail({ name: 'Ana', lang: 'de', version: 'B' }, opts('de')).subject, 'Good news about your CTS course');

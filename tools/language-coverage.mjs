@@ -34,7 +34,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'node-html-parser';
-import { SITE_LANGUAGES, DICTIONARY_LANGUAGES } from '../src/lib/languages.mjs';
+import { SITE_LANGUAGES, DICTIONARY_LANGUAGES, STARTING_LANGUAGES } from '../src/lib/languages.mjs';
 import { markedLanguage, runPartner } from '../src/lib/language-content.ts';
 import { hash } from '../src/lib/lesson.ts';
 import { writtenIn } from './written-in.mjs';
@@ -48,7 +48,8 @@ import { frenchWiseSpeak } from './french-wisespeak.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const GAPS_FILE = 'tools/data/language-gaps.json';
-export const LANGS = [...SITE_LANGUAGES];
+/* A language that is starting (src/lib/languages.mjs) has its own test. */
+export const LANGS = SITE_LANGUAGES.filter((l) => !STARTING_LANGUAGES.includes(l));
 /* The parts of a course, in the order of the CSV's columns. */
 export const PARTS = ['catalog', 'lessons', 'unit_exams', 'textbook_body', 'textbook_test', 'textbook_pdf', 'readings_test',
   'readings_name', 'final', 'paper', 'room_digests', 'room_text', 'masters_page', 'part2_digests', 'course_page'];

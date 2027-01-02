@@ -50,7 +50,7 @@ test('what the page says is what the server does, for each track', () => {
 
 test('the date shown is the catalog date, in every language', () => {
   assert.deepEqual(SITE_LANGUAGES.map((l) => paperDate('2026-12-01T06:00:00Z', l)),
-    ['December 1, 2026', '1 de diciembre de 2026', '1er décembre 2026', '1 Desemba 2026', '1 de dezembro de 2026', '1 டிசம்பர், 2026', '1 desanm 2026']);
+    ['December 1, 2026', '1 de diciembre de 2026', '1er décembre 2026', '1 Desemba 2026', '1 de dezembro de 2026', '1 டிசம்பர், 2026', '1 desanm 2026', '1 Desember 2026']);
   assert.equal(paperDate('2027-01-01T06:00:00Z', 'ht'), '1 janvye 2027');
   for (const from of [...new Set(papers.map(([, a]) => a.requiredFrom)), null]) {
     const text = paperRequirement(from);

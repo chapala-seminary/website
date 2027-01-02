@@ -293,7 +293,7 @@
   // need another yes/no branch in the grader. "both" remains a legacy mode.
   function sourceLang() { return U.sourceLang || "en"; }
   function languages() {
-    return Array.from(new Set(["en", "es", "fr", "sw", "pt", "ta", "ht", sourceLang()].concat(U.langs || [])));
+    return Array.from(new Set(["en", "es", "fr", "sw", "pt", "ta", "ht", "id", sourceLang()].concat(U.langs || [])));
   }
   function readerLang() {
     var b = document.body, codes = languages();
@@ -539,7 +539,8 @@
       pt: (missing.length > 1 ? "Unidades anteriores ainda não aprovadas: " : "Uma unidade anterior ainda não foi aprovada: Unidade ") + names + ". Você pode continuar estudando aqui, mas o certificado do curso exige todas as unidades aprovadas.",
       sw: (missing.length > 1 ? "Sehemu za awali ambazo bado hujafaulu: " : "Kuna sehemu ya awali ambayo bado hujafaulu: Sehemu ya ") + names + ". Unaweza kuendelea kujifunza hapa, lakini cheti cha kozi kinahitaji ufaulu sehemu zote.",
       ta: (missing.length > 1 ? "இன்னும் தேர்ச்சி பெறாத முந்தைய அலகுகள்: " : "முந்தைய அலகு ஒன்றில் இன்னும் தேர்ச்சி பெறவில்லை: அலகு ") + names + ". நீங்கள் இங்கே தொடர்ந்து படிக்கலாம்; ஆனால் பாடநெறிச் சான்றிதழ் பெற எல்லா அலகுகளிலும் தேர்ச்சி பெற வேண்டும்.",
-      ht: (missing.length > 1 ? "Inite anvan ou poko reyisi: " : "Gen yon inite anvan ou poko reyisi: Inite ") + names + ". Ou ka kontinye etidye isit la, men pou w jwenn sètifika kou a, fòk ou reyisi tout inite yo."
+      ht: (missing.length > 1 ? "Inite anvan ou poko reyisi: " : "Gen yon inite anvan ou poko reyisi: Inite ") + names + ". Ou ka kontinye etidye isit la, men pou w jwenn sètifika kou a, fòk ou reyisi tout inite yo.",
+      id: (missing.length > 1 ? "Unit sebelumnya yang belum lulus: " : "Ada unit sebelumnya yang belum lulus: Unit ") + names + ". Anda boleh terus belajar di sini, tetapi sertifikat kursus memerlukan semua unit lulus."
     });
     g.parentNode.insertBefore(p, g.nextSibling);
   }
@@ -574,7 +575,7 @@
     var oralLeft = tbAssess && pending.filter(function (t) { return t.kind === "oral"; })[0];
     var hasOral = U.completion && (U.completion.assessments || []).some(function (t) { return t.kind === "oral"; });
     var go = tbAssess && first.kind === "oral" ? { href: oralOf(first), en: "Take the oral exam", es: "Presentar el examen oral", fr: "Passer l'examen oral",
-                          sw: "Fanya mtihani wa mdomo", pt: "Fazer o exame oral", ta: "வாய்மொழித் தேர்வை எழுதுங்கள்", ht: "Pase egzamen oral la" }
+                          sw: "Fanya mtihani wa mdomo", pt: "Fazer o exame oral", ta: "வாய்மொழித் தேர்வை எழுதுங்கள்", ht: "Pase egzamen oral la", id: "Ikuti ujian lisan" }
       : tbAssess ? { href: first.page + ".html",
                           en: first.kind === "final" ? "Take the final synthesis exam" : "Write the ministry paper",
                           es: first.kind === "final" ? "Presentar el examen final de síntesis" : "Escribir la tarea ministerial",
@@ -596,15 +597,17 @@
           sw: "Katika programu za M.Div. na Th.M. kozi inakamilika mtihani wake wa mdomo ukifaulu pia.",
           pt: "Nos programas M.Div. e Th.M. o curso se conclui quando o exame oral também é aprovado.",
           ta: "M.Div., Th.M. பாதைகளில் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் பாடநெறி நிறைவடையும்.",
-          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè egzamen oral li pase tou." }
+          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè egzamen oral li pase tou.",
+          id: "Pada jalur M.Div. dan Th.M., kursus dinyatakan selesai apabila ujian lisannya juga lulus." }
       : { en: "On the M.Div. and Th.M. tracks the course is complete when its ministry paper and its oral exam are both passed as well.",
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueban la tarea ministerial y el examen oral.",
           fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir le travail ministériel et l'examen oral pour terminer le cours.",
           sw: "Katika programu za M.Div. na Th.M. kozi inakamilika kazi ya huduma na mtihani wa mdomo vikifaulu pia.",
           pt: "Nos programas M.Div. e Th.M. o curso se conclui quando o trabalho ministerial e o exame oral também são aprovados.",
           ta: "M.Div., Th.M. பாதைகளில் ஊழியக் கட்டுரையிலும் வாய்மொழித் தேர்விலும் தேர்ச்சி பெற்றால்தான் பாடநெறி நிறைவடையும்.",
-          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè travay ministè a ak egzamen oral la pase tou." })
-      + (first.kind === "oral" ? "" : ' <a href="' + attr(oralOf(oralLeft)) + '">' + bi({ en: "The oral exam", es: "El examen oral", fr: "L'examen oral", sw: "Mtihani wa mdomo", pt: "O exame oral", ta: "வாய்மொழித் தேர்வு", ht: "Egzamen oral la" }) + "</a>") + "</p>";
+          ht: "Nan pwogram M.Div. ak Th.M. yo, kou a fini lè travay ministè a ak egzamen oral la pase tou.",
+          id: "Pada jalur M.Div. dan Th.M., kursus dinyatakan selesai apabila makalah pelayanannya dan ujian lisannya keduanya juga lulus." })
+      + (first.kind === "oral" ? "" : ' <a href="' + attr(oralOf(oralLeft)) + '">' + bi({ en: "The oral exam", es: "El examen oral", fr: "L'examen oral", sw: "Mtihani wa mdomo", pt: "O exame oral", ta: "வாய்மொழித் தேர்வு", ht: "Egzamen oral la", id: "Ujian lisan" }) + "</a>") + "</p>";
     else if (tbAssess) h += "<p>" + bi(pending.length > 1
       ? { en: "On the M.Div. and Th.M. tracks the course is complete when its final synthesis exam and its ministry paper are both passed as well.",
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueban el examen final de síntesis y la tarea ministerial.",
@@ -624,7 +627,7 @@
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueba el examen de lecturas requeridas.", fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen des lectures obligatoires pour terminer le cours." }
       : { en: "On the M.Div. and Th.M. tracks the course is complete when the textbook test is passed as well.",
           es: "En los trayectos M.Div. y Th.M. el curso se completa cuando también se aprueba el examen del libro de texto.", fr: "Pour les parcours M.Div. et Th.M., il faut aussi réussir l'examen du manuel pour terminer le cours." }) + "</p>";
-    if (go) h += '<a class="btn solid" href="' + attr(go.href) + '">' + bi({ en: go.en, es: go.es, fr: go.fr, sw: go.sw, pt: go.pt, ta: go.ta, ht: go.ht }) + " &rarr;</a>";
+    if (go) h += '<a class="btn solid" href="' + attr(go.href) + '">' + bi({ en: go.en, es: go.es, fr: go.fr, sw: go.sw, pt: go.pt, ta: go.ta, ht: go.ht, id: go.id }) + " &rarr;</a>";
     if (cert && go && go.href !== cert)
       h += ' <a class="btn" href="' + attr(cert) + '">' + bi({ en: "Progress in this course", es: "Progreso en este curso", fr: "Progression dans ce cours" }) + "</a>";
     /* Every unit passed below the master's level: the course oral, as optional
@@ -632,7 +635,7 @@
     if (all && hasOral && !isMasters())
       h += '<p class="cts-oral-practice small" style="margin-top:10px"><a href="' + attr(oralOf({})) + '">' +
         bi({ en: "Try the oral exam (optional practice)", es: "Pruebe el examen oral (práctica opcional)", fr: "Essayer l'examen oral (entraînement facultatif)",
-             sw: "Jaribu mtihani wa mdomo (mazoezi ya hiari)", pt: "Experimente o exame oral (prática opcional)", ta: "வாய்மொழித் தேர்வை முயலுங்கள் (விருப்பப் பயிற்சி)", ht: "Eseye egzamen oral la (pratik opsyonèl)" }) + "</a></p>";
+             sw: "Jaribu mtihani wa mdomo (mazoezi ya hiari)", pt: "Experimente o exame oral (prática opcional)", ta: "வாய்மொழித் தேர்வை முயலுங்கள் (விருப்பப் பயிற்சி)", ht: "Eseye egzamen oral la (pratik opsyonèl)", id: "Coba ujian lisan (latihan opsional)" }) + "</a></p>";
     /* On a master's track before the oral is in force (or where the record
        exempts this course), the oral is named with its date, not held. */
     else if (all && hasOral && isMasters() && !oralLeft) {
@@ -643,7 +646,8 @@
           bi({ en: "The course oral exam: required for master's completion from 1 January 2027", es: "El examen oral del curso: obligatorio para la finalización de maestría desde el 1 de enero de 2027",
                fr: "L'examen oral du cours : obligatoire pour terminer le cours en master à partir du 1er janvier 2027", sw: "Mtihani wa mdomo wa kozi: unahitajika kukamilisha kozi ya uzamili kuanzia 1 Januari 2027",
                pt: "O exame oral do curso: obrigatório para a conclusão de mestrado a partir de 1º de janeiro de 2027", ta: "பாடநெறி வாய்மொழித் தேர்வு: 2027 ஜனவரி 1 முதல் முதுநிலை நிறைவுக்குக் கட்டாயம்",
-               ht: "Egzamen oral kou a: obligatwa pou fini kou metriz apati 1ye janvye 2027" }) + "</a></p>";
+               ht: "Egzamen oral kou a: obligatwa pou fini kou metriz apati 1ye janvye 2027",
+               id: "Ujian lisan kursus: wajib untuk penyelesaian program magister mulai 1 Januari 2027" }) + "</a></p>";
     }
     return h + "</div>";
   }
@@ -677,7 +681,8 @@
       sw: "Umesajiliwa. Hatua inayofuata: soma somo hapa chini. Mwishoni, weka alama kwenye kisanduku na ubonyeze “Fanya mtihani” ili uone maswali. Usiharakishe; unaweza kurudi kwenye ukurasa huu wakati wowote.",
       pt: "Sua inscrição está feita. Próximo passo: leia a lição abaixo. No final, marque a caixa e pressione “Fazer o exame” para ver as perguntas. Não tenha pressa; você pode voltar a esta página quando quiser.",
       ta: "நீங்கள் பதிவு செய்துவிட்டீர்கள். அடுத்து: கீழே உள்ள பாடத்தைப் படியுங்கள். அதன் இறுதியில் பெட்டியில் குறியிட்டு, வினாக்களைக் காண “தேர்வை எழுதுங்கள்” என்பதை அழுத்துங்கள். அவசரப்பட வேண்டாம்; எப்போது வேண்டுமானாலும் இந்தப் பக்கத்துக்குத் திரும்பி வரலாம்.",
-      ht: "Ou enskri. Pwochen etap: li leson ki anba a. Nan fen li, tcheke ti kare a epi peze “Pran egzamen an” pou wè kesyon yo. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè."
+      ht: "Ou enskri. Pwochen etap: li leson ki anba a. Nan fen li, tcheke ti kare a epi peze “Pran egzamen an” pou wè kesyon yo. Pran tan ou; ou ka retounen sou paj sa a nenpòt lè.",
+      id: "Anda sudah terdaftar. Berikutnya: bacalah pelajaran di bawah ini. Pada akhirnya, centang kotaknya dan tekan “Ikuti ujian” untuk melihat pertanyaan. Tenang saja; Anda dapat kembali ke halaman ini kapan pun Anda mau."
     });
     if (g.parentNode) g.parentNode.insertBefore(p, g.nextSibling);
     try { p.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { p.scrollIntoView(); }
@@ -1227,7 +1232,7 @@
   var savedAttempt = saved.attemptId || null;
 
   var C_GOOD = "#1f6b3b", C_BAD = "#8a1f1f", C_WARN = "#8a5a00", C_GREY = "#555";
-  function serverLang() { var l = readerLang(); return l === "en" || l === "es" || l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" ? l : "en"; }
+  function serverLang() { var l = readerLang(); return l === "en" || l === "es" || l === "fr" || l === "sw" || l === "pt" || l === "ta" || l === "ht" || l === "id" ? l : "en"; }
   function idxOf(a) {
     if (typeof a === "number") return a;
     if (typeof a === "string" && /^\d+$/.test(a)) return +a;
@@ -1816,18 +1821,20 @@
           pt: "Múltipla escolha: " + right + " de " + n + " corretas, e são necessárias " + need + ". Você pode refazer o exame. Pressione Enviar no final; não é preciso terminar antes as outras perguntas. O exame abre de novo, vazio, depois de " + wait + " minutos.",
           sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi, na " + need + " yanahitajika. Unaweza kurudia mtihani. Bonyeza Wasilisha mwishoni; si lazima umalize maswali mengine kwanza. Mtihani utafunguka tena, ukiwa mtupu, baada ya dakika " + wait + ".",
           ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி; " + need + " தேவை. நீங்கள் தேர்வை மீண்டும் எழுதலாம். இறுதியில் உள்ள «சமர்ப்பி» என்பதை அழுத்துங்கள்; மற்ற வினாக்களை முதலில் முடிக்க வேண்டியதில்லை. " + wait + " நிமிடங்களுக்குப் பிறகு தேர்வு வெறுமையாக மீண்டும் திறக்கும்.",
-          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk, epi fòk ou gen " + need + ". Ou ka repran egzamen an. Peze Soumèt nan fen an; ou pa oblije fini lòt kesyon yo anvan. Egzamen an ap louvri ankò, vid, apre " + wait + " minit." }
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk, epi fòk ou gen " + need + ". Ou ka repran egzamen an. Peze Soumèt nan fen an; ou pa oblije fini lòt kesyon yo anvan. Egzamen an ap louvri ankò, vid, apre " + wait + " minit.",
+          id: "Pilihan Ganda: " + right + " dari " + n + " benar, dan " + need + " diperlukan. Anda dapat mengulang ujian ini. Tekan Kirim di akhir; Anda tidak perlu menyelesaikan pertanyaan lain terlebih dahulu. Ujian dibuka kembali dalam keadaan kosong setelah " + wait + " menit." }
       : { en: "Multiple choice: " + right + " of " + n + " right. That is enough to pass this part. The other parts are below. Your checked answers are saved, so you may stop here and come back to finish.",
           es: "Opción múltiple: " + right + " de " + n + " correctas. Es suficiente para aprobar esta parte. Las demás partes están abajo. Sus respuestas ya revisadas quedan guardadas; puede detenerse aquí y volver para terminar.",
           fr: "Choix multiple : " + right + " bonnes réponses sur " + n + ". C’est suffisant pour réussir cette partie. Les autres parties sont ci-dessous. Vos réponses déjà vérifiées sont enregistrées ; vous pouvez vous arrêter ici et revenir pour terminer.",
           pt: "Múltipla escolha: " + right + " de " + n + " corretas. É o suficiente para passar nesta parte. As outras partes estão abaixo. Suas respostas já verificadas ficam salvas; você pode parar aqui e voltar para terminar.",
           sw: "Maswali ya kuchagua: " + right + " kati ya " + n + " ni sahihi. Hayo yanatosha kufaulu sehemu hii. Sehemu nyingine ziko hapa chini. Majibu yako yaliyokwisha kukaguliwa yamehifadhiwa; unaweza kusimama hapa na kurudi kumaliza.",
           ta: "பல்தேர்வு வினாக்கள்: " + n + "-இல் " + right + " சரி. இந்தப் பகுதியில் தேர்ச்சி பெற இது போதும். மற்ற பகுதிகள் கீழே உள்ளன. சரிபார்க்கப்பட்ட உங்கள் விடைகள் சேமிக்கப்பட்டுள்ளன; இங்கே நிறுத்திவிட்டு, பிறகு வந்து முடிக்கலாம்.",
-          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk. Sa ase pou pase pati sa a. Lòt pati yo anba a. Repons ou ki deja tcheke yo anrejistre; ou ka kanpe la epi retounen pou fini." };
+          ht: "Kesyon chwa miltip: " + right + " sou " + n + " kòrèk. Sa ase pou pase pati sa a. Lòt pati yo anba a. Repons ou ki deja tcheke yo anrejistre; ou ka kanpe la epi retounen pou fini.",
+          id: "Pilihan Ganda: " + right + " dari " + n + " benar. Itu sudah cukup untuk lulus bagian ini. Bagian lain ada di bawah. Jawaban Anda yang sudah dipilih telah disimpan, jadi Anda boleh berhenti di sini dan kembali untuk menyelesaikannya." };
     var c = short ? C_BAD : C_GOOD;
     return '<div class="cts-after-mc" role="status" style="margin:16px 0;padding:12px 16px;border-left:4px solid ' + c + '"><p style="margin:0">' + bi(msg) + "</p>" +
       (short ? '<p style="margin:10px 0 0"><button type="button" class="btn" data-cts-go-submit>' +
-        bi({ en: "Go to Submit", es: "Ir a Enviar", fr: "Aller à Envoyer", pt: "Ir para Enviar", sw: "Nenda kwenye Wasilisha", ta: "«சமர்ப்பி» பகுதிக்குச் செல்லுங்கள்", ht: "Ale nan Soumèt" }) + "</button></p>" : "") + "</div>";
+        bi({ en: "Go to Submit", es: "Ir a Enviar", fr: "Aller à Envoyer", pt: "Ir para Enviar", sw: "Nenda kwenye Wasilisha", ta: "«சமர்ப்பி» பகுதிக்குச் செல்லுங்கள்", ht: "Ale nan Soumèt", id: "Menuju Kirim" }) + "</button></p>" : "") + "</div>";
   }
 
   function renderLive() {
@@ -1933,7 +1940,8 @@
             pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Isso basta para a parte escrita (" + nNeed + " de " + nAll + "). Esta unidade ainda não foi aprovada: complete as outras partes do exame e pressione Enviar.",
             sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Hayo yanatosha kwa majibu ya maandishi (" + nNeed + " kati ya " + nAll + "). Sehemu hii ya kozi bado haijafaulu: kamilisha maswali mengine ya mtihani kisha ubonyeze Wasilisha.",
             ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. எழுத்துப் பகுதிக்கு இது போதும் (" + nAll + "-இல் " + nNeed + "). இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: தேர்வின் மற்றப் பகுதிகளை முடித்து «சமர்ப்பி» அழுத்துங்கள்.",
-            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Sa ase pou pati ekri a (" + nNeed + " sou " + nAll + "). Ou poko reyisi inite sa a: fini lòt pati egzamen an epi peze Soumèt."
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Sa ase pou pati ekri a (" + nNeed + " sou " + nAll + "). Ou poko reyisi inite sa a: fini lòt pati egzamen an epi peze Soumèt.",
+            id: nKept + " jawaban tertulis Anda memenuhi standar pada percobaan sebelumnya dan tetap disimpan. Itu sudah cukup untuk bagian tertulis (" + nNeed + " dari " + nAll + "). Unit ini belum lulus: selesaikan bagian lain dari ujian dan tekan Kirim."
           } : {
             en: nKept + " of your written answers met the standard on your earlier attempt and are kept. This unit is not passed yet: rewrite the other " + nLeft + " and press Submit. You need " + nNeed + " of " + nAll + " to pass.",
             es: nKept + " de sus respuestas escritas cumplieron el estándar en su intento anterior y se conservan. Esta unidad aún no está aprobada: vuelva a escribir las otras " + nLeft + " y pulse Enviar. Necesita " + nNeed + " de " + nAll + " para aprobar.",
@@ -1941,7 +1949,8 @@
             pt: nKept + " das suas respostas escritas atingiram o padrão na tentativa anterior e foram mantidas. Esta unidade ainda não foi aprovada: reescreva as outras " + nLeft + " e pressione Enviar. Você precisa de " + nNeed + " de " + nAll + " para ser aprovado.",
             sw: "Majibu yako ya maandishi " + nKept + " yalikidhi kiwango katika jaribio lako la awali na yamehifadhiwa. Sehemu hii ya kozi bado haijafaulu: andika upya majibu mengine " + nLeft + " kisha ubonyeze Wasilisha. Unahitaji " + nNeed + " kati ya " + nAll + " ili kufaulu.",
             ta: "உங்கள் எழுத்து விடைகளில் " + nKept + " முந்தைய முயற்சியில் தரத்தை எட்டின; அவை வைக்கப்பட்டுள்ளன. இந்த அலகில் நீங்கள் இன்னும் தேர்ச்சி பெறவில்லை: மீதமுள்ள " + nLeft + " விடைகளை மீண்டும் எழுதி «சமர்ப்பி» அழுத்துங்கள். தேர்ச்சி பெற " + nAll + "-இல் " + nNeed + " தேவை.",
-            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Ou poko reyisi inite sa a: reekri lòt " + nLeft + " yo epi peze Soumèt. Ou bezwen " + nNeed + " sou " + nAll + " pou w reyisi."
+            ht: nKept + " nan repons ou ekri yo te satisfè nòm nan nan tantativ anvan ou, epi yo kenbe yo. Ou poko reyisi inite sa a: reekri lòt " + nLeft + " yo epi peze Soumèt. Ou bezwen " + nNeed + " sou " + nAll + " pou w reyisi.",
+            id: nKept + " jawaban tertulis Anda memenuhi standar pada percobaan sebelumnya dan tetap disimpan. Unit ini belum lulus: tulis ulang " + nLeft + " jawaban lainnya dan tekan Kirim. Anda memerlukan " + nNeed + " dari " + nAll + " untuk lulus."
           }) + "</p>";
         }
       }

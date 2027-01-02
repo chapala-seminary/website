@@ -197,7 +197,7 @@
       doneCodes: Array.isArray(done) ? done : [],
       completionTracks: tracks,
       // the language the student reads in, for notes the seminary sends them
-      lang: (function (l) { return l === 'en' || l === 'es' || l === 'fr' || l === 'sw' || l === 'pt' || l === 'ta' || l === 'ht' ? l : null; })(get('cts_lang')),
+      lang: (function (l) { return l === 'en' || l === 'es' || l === 'fr' || l === 'sw' || l === 'pt' || l === 'ta' || l === 'ht' || l === 'id' ? l : null; })(get('cts_lang')),
       progress: progress,
       textbooks: textbooks,
       // honors readings (cts_honors_v1:<course>): the student's own attestation,
@@ -680,7 +680,8 @@
       pt: 'Se estudar em uma escola cristã puder colocar você em perigo, deixe o e-mail em branco e escolha a opção “Outro / Prefiro não dizer” no país. Você também pode se inscrever com outro nome; seus certificados de curso mostrarão esse nome, mas um diploma exige seu nome verdadeiro. Guarde seu código de estudante em lugar seguro: sem e-mail não podemos enviá-lo novamente. Não podemos esconder de outras pessoas o seu uso da internet.',
       sw: 'Ikiwa kusoma katika shule ya Kikristo kunaweza kukuhatarisha, acha barua pepe wazi na uchague “Nyingine / Sipendi kusema” kwenye nchi. Unaweza pia kujisajili kwa jina lingine; vyeti vyako vya kozi vitaonyesha jina hilo, lakini shahada inahitaji jina lako halisi. Hifadhi msimbo wako wa mwanafunzi mahali salama: bila barua pepe hatuwezi kukutumia tena. Hatuwezi kuficha matumizi yako ya intaneti kwa watu wengine.',
       ta: 'கிறிஸ்தவப் பள்ளியில் படிப்பது உங்களுக்கு ஆபத்தை ஏற்படுத்தக்கூடும் என்றால், மின்னஞ்சலைக் காலியாக விடுங்கள்; நாட்டிற்கு “மற்றவை / சொல்ல விரும்பவில்லை” என்பதைத் தேர்ந்தெடுங்கள். வேறொரு பெயரிலும் நீங்கள் பதிவு செய்யலாம்; உங்கள் பாடநெறிச் சான்றிதழ்களில் அந்தப் பெயரே இருக்கும், ஆனால் பட்டத்திற்கு உங்கள் உண்மையான பெயர் தேவை. உங்கள் மாணவர் குறியீட்டைப் பாதுகாப்பான இடத்தில் வைத்திருங்கள்: மின்னஞ்சல் இல்லாமல் அதை மீண்டும் அனுப்ப முடியாது. உங்கள் இணையப் பயன்பாட்டை மற்றவர்களிடமிருந்து எங்களால் மறைக்க முடியாது.',
-      ht: 'Si etidye nan yon lekòl kretyen ka mete ou an danje, kite imèl la vid epi chwazi “Lòt / Mwen pito pa di” pou peyi a. Ou ka enskri tou ak yon lòt non; sètifika kou ou yo ap pote non sa a, men yon diplòm mande vrè non ou. Kenbe kòd etidyan ou yon kote ki an sekirite: san imèl, nou pa ka voye l ba ou ankò. Nou pa ka kache pou lòt moun jan ou sèvi ak entènèt la.'
+      ht: 'Si etidye nan yon lekòl kretyen ka mete ou an danje, kite imèl la vid epi chwazi “Lòt / Mwen pito pa di” pou peyi a. Ou ka enskri tou ak yon lòt non; sètifika kou ou yo ap pote non sa a, men yon diplòm mande vrè non ou. Kenbe kòd etidyan ou yon kote ki an sekirite: san imèl, nou pa ka voye l ba ou ankò. Nou pa ka kache pou lòt moun jan ou sèvi ak entènèt la.',
+      id: 'Jika belajar di sekolah Kristen dapat membahayakan Anda, biarkan email kosong dan pilih “Lainnya / Tidak ingin menyebutkan” untuk negara. Anda juga dapat mendaftar dengan nama lain; sertifikat kursus Anda akan mencantumkan nama itu, tetapi gelar memerlukan nama asli Anda. Simpan kode mahasiswa Anda di tempat yang aman: tanpa email kami tidak dapat mengirimkannya lagi kepada Anda. Kami tidak dapat menyembunyikan penggunaan internet Anda dari orang lain.'
     });
     country.insertAdjacentElement('afterend', p);
   }
