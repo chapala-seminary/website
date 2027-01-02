@@ -1,0 +1,65 @@
+name: Outside links (Lychee)
+# Once a week, check every link from the site to another site (readings,
+# textbooks, partner pages) with Lychee, a free link checker. Links inside the
+# site are already checked on every change by tools/verify-internal-links.mjs.
+# When a link is dead it opens one GitHub issue labelled "dead-links" (or
+# comments on the open one). It changes nothing on the site. On a pull request
+# that touches this check it only prints the report.
+on:
+  schedule:
+    - cron: '41 13 * * 2'   # Tuesdays 13:41 UTC (07:41 in Chapala)
+  workflow_dispatch:
+  pull_request:
+    branches: [beta]
+    paths:
+      - .github/workflows/external-links.yml
+      - tools/list-external-links.mjs
+permissions:
+  contents: read
+concurrency:
+  group: external-links-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: List the outside links
+        run: node tools/list-external-links.mjs list ext-links
+      - name: Check them with Lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
+            --user-agent "Mozilla/5.0 (compatible; CTS weekly link check; +https://chapalaseminary.org)"
+            ext-links/links.txt
+          format: json
+          output: ext-links/lychee.json
+          fail: false
+          jobSummary: false
+          token: ''
+      - name: Sort dead links from refusals
+        id: report
+        run: |
+          set -o pipefail
+          node tools/list-external-links.mjs report ext-links ext-links/lychee.json | tee -a "$GITHUB_STEP_SUMMARY"
+        # On a pull request, dead links already on the site must not block the change.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+      - name: Report dead links as a GitHub issue
+        if: failure() && steps.report.outcome == 'failure' && github.event_name != 'pull_request' && hashFiles('ext-links/report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create dead-links --color D93F0B --description "Weekly check of links to other sites" 2>/dev/null || true
+          open=$(gh issue list --label dead-links --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file ext-links/report.md; else gh issue create --title "Outside links: some no longer work" --label dead-links --body-file ext-links/report.md; fi
