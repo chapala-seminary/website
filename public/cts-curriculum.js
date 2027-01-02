@@ -107,7 +107,7 @@
   // addresses, never on the real site.
   var TEST_KEY = "cts_test_mode";
   var TEST_PARAM = "ctstest";
-  var TEST_HASH = "2453cc3bb695bd64e1de77508179daece96cd5ea4fa0940810181aba769d56ab";
+  var TEST_HASH = "9d2d5b2e8c9e15b568a2ef7263b76285f196f8a455ffd78518772c684ee20a14";
   var LOCAL_HASH = "2c221c0736811fdee36db01b76655bfa1d645c51d5961843f70fb108cc87b4d3";
   function isLocal() { return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname || ""); }
   // Tester mode lasts twelve hours from the key being given (Dr. Cook's
