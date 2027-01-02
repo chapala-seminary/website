@@ -1495,3 +1495,12 @@ Approved by Dr. Cook on 27 December 2026. Found in ChatGPT's review of the Indon
 - **Unit 2:** Moses was "the adopted son of Pharaoh's daughter" (Exodus 2:10). The sun is darkened "for three days" (Exodus 10:22), not "at noon".
 - **Unit 3:** Israel was brought out of Egypt "by the blood of the lamb" (Exodus 12), not "by His blood".
 - **Exams:** no answer or accepted answer changes. One explanation and two model answers change in the private assessment-keys repository.
+
+## 2 January 2027 — Christian Worship, Lesson 8 and textbook chapter 9 (CTSWorship)
+
+Approved by Dr. Cook on 2 January 2027.
+
+- **Lesson 8 (b021), all seven languages:** "It is the most important because" became "I see it that way because", and one sentence was added: "Other faithful pastors would give that place to the preaching of the Word or to the Lord's Supper." Translations by Claude.
+- **Textbook chapter 9, all seven languages:** the Orthodox are named among the churches that baptize infants. Word masters and PDFs remade.
+- **Exams:** unchanged.
+- `test/fixtures/prose-baseline.json`: only that lesson block's two hashes (English and Spanish) replaced.
