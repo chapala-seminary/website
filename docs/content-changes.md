@@ -1504,3 +1504,12 @@ Approved by Dr. Cook on 2 January 2027.
 - **Textbook chapter 9, all seven languages:** the Orthodox are named among the churches that baptize infants. Word masters and PDFs remade.
 - **Exams:** unchanged.
 - `test/fixtures/prose-baseline.json`: only that lesson block's two hashes (English and Spanish) replaced.
+
+## 2 January 2027 — Christian Worship textbook, four new chapters (CTSWorship)
+
+Asked for by Dr. Cook on 2 January 2027; he approved summaries of the chapters and had them translated.
+
+- **New chapters 17 to 20, all seven languages, before the Conclusion:** Personal and Family Worship; Pentecostal and Charismatic Worship; Contemporary Worship; Worship for Special Occasions. English by Claude. Translations by DeepSeek from a verse sheet (RVG, Louis Segond 1910, SUV, Almeida RC, Tamil Union Version, Bib La), checked by Claude: blocks, numbers, tags and every quoted verse by script, sensitive passages by reading. No native reader has seen them.
+- Nothing already in the book changed; old heading ids are kept and the new headings are 92 to 119.
+- Word masters: two paragraph styles they named but did not define are now defined, so bullets and numbers show in every program.
+- **Exams:** unchanged.
