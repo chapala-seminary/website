@@ -647,6 +647,27 @@
     }
     return h + "</div>";
   }
+  function finishedWritten() {
+    var next = /Unit\d+\.html$/.test(U.nextHref || "") ? nextWhere() : null, n = next && next.en.replace("Unit ", "");
+    var h = '<div class="cts-passed cts-written-done"><p>' + bi({
+      en: "You have passed this unit. There is nothing more to write here: written answers are not part of your program.",
+      es: "Ya aprobó esta unidad. No tiene que escribir nada más aquí: las respuestas escritas no forman parte de su programa.",
+      fr: "Vous avez réussi cette unité. Vous n’avez plus rien à écrire ici : les réponses écrites ne font pas partie de votre programme.",
+      sw: "Umefaulu sehemu hii. Huhitaji kuandika kitu kingine hapa: majibu ya maandishi si sehemu ya programu yako.",
+      pt: "Você foi aprovado nesta unidade. Não precisa escrever mais nada aqui: as respostas escritas não fazem parte do seu programa.",
+      ta: "இந்த அலகில் நீங்கள் தேர்ச்சி பெற்றுவிட்டீர்கள். இங்கே மேலும் எதுவும் எழுத வேண்டியதில்லை: எழுத்து விடைகள் உங்கள் பாடத்திட்டத்தின் பகுதி அல்ல.",
+      ht: "Ou reyisi inite sa a. Ou pa bezwen ekri anyen ankò isit la: repons ekri yo pa fè pati pwogram ou."
+    }) + "</p>";
+    if (next) h += '<a class="btn solid" href="' + attr(U.nextHref) + '">' + bi({ en: "Go to Unit " + n, es: "Ir a la Unidad " + n, fr: "Aller à l’Unité " + n, sw: "Nenda Sehemu ya " + n, pt: "Ir para a Unidade " + n, ta: "அலகு " + n + "-க்குச் செல்லுங்கள்", ht: "Ale nan Inite " + n }) + " &rarr;</a>";
+    h += '<details style="margin-top:12px"><summary>' + bi({ en: "See the written questions, for your own study", es: "Ver las preguntas escritas, para su propio estudio", fr: "Voir les questions écrites, pour votre étude personnelle", sw: "Ona maswali ya maandishi, kwa kujisomea", pt: "Ver as perguntas escritas, para seu próprio estudo", ta: "சொந்தப் படிப்புக்காக எழுத்துக் கேள்விகளைப் பாருங்கள்", ht: "Gade kesyon ekri yo, pou pwòp etid ou" }) + "</summary>";
+    sa.forEach(function (q, i) {
+      var txt = String(saAnswers[i] || "");
+      h += '<p style="font-weight:bold">' + (i + 1) + ". " + bi(q.prompt || q.stem) + "</p>";
+      if (txt.trim()) h += '<p style="white-space:pre-wrap">' + txt.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p>";
+      if (live.models && live.models[q.qid] && attempted(txt)) h += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
+    });
+    return h + "</details></div>";
+  }
   function renderPassedBanner() {
     var g = greetEl(), b = el("cts-passed-banner");
     if (!unitPassed) { if (b) b.remove(); return; }
@@ -1959,6 +1980,11 @@
         if (live.models && live.models[q.qid] && attempted(txt)) block += '<div class="model-answer">' + bi(live.models[q.qid]) + "</div>";
         block += "</div>";
       });
+      /* Once the unit is passed on a track where written answers do not count,
+         locked empty boxes read as a fault: a Certificate student with 20 of 20
+         wrote that she "cannot type" (2 Jan 2027). Say that the unit is finished
+         and where to go; the questions stay, folded, for study. */
+      if (unitPassed && !saCounts()) block = finishedWritten();
       if (split) outSa = block; else out += block;
     }
 

@@ -58,7 +58,7 @@
   var BLOCK = "p, h1, h2, h3, h4, h5, li, blockquote, dd, dt, figcaption, td, th, summary";
   function blockEls() {
     return Array.prototype.filter.call(main.querySelectorAll(BLOCK), function (el) {
-      if (el.closest(CHROME + ", nav, .tb-toc, .tb-actions, .actions, button, #cts-listen")) return false;
+      if (el.closest(CHROME + ", nav, .tb-toc, .tb-actions, .actions, button, #cts-listen, .cts-warmup")) return false;
       if (el.querySelector(BLOCK)) return false;                       // read the innermost block once
       return !!el.textContent.trim();
     });
