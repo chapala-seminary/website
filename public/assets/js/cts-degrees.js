@@ -221,7 +221,88 @@
     document.addEventListener("cts-sync-applied", transferNote);
   }
 
+  /* A master's-level diploma (Th.M., M.Div., JTS) can be printed only once the
+     degree is on the seminary's register. Finishing the courses is not enough:
+     the degree oral comes first (Dr. Cook, 5 Dec 2026). Until 2 Jan 2027 these
+     pages said "ready to print", and offered the PDF, as soon as the courses
+     were done. The register is the Worker's; cts-sync.js and cts-certify.js
+     keep this browser's copy, bound to the student code. */
+  var ON_REGISTER = { thm: true, mdiv: true, jts: true };
+  function awarded(degree) {
+    try {
+      var c = JSON.parse(get("cts_degree_awards") || "null");
+      return c && c.studentId === get("cts_student_code") && c.awards && c.awards[degree] || null;
+    } catch (e) { return null; }
+  }
+  function printable(degree) {
+    if (!ON_REGISTER[degree]) { var st = status(degree); return !!(st && st.earned); }
+    return !!awarded(degree);
+  }
+  function longDate(iso) {
+    var d = new Date(String(iso).slice(0, 10) + "T12:00:00"), o = { year: "numeric", month: "long", day: "numeric" };
+    return { en: d.toLocaleDateString("en-US", o), es: d.toLocaleDateString("es-MX", o), fr: d.toLocaleDateString("fr-FR", o) };
+  }
+  function words(o) { return window.CTSLanguage ? window.CTSLanguage.bi(o) : '<span class="lang-en">' + o.en + '</span><span class="lang-es">' + o.es + '</span>'; }
+  function gate(degree) {
+    var ok = printable(degree), a = awarded(degree), st = status(degree);
+    var b = document.getElementById("printBtn"), s = document.getElementById("status"), d = document.getElementById("certDate");
+    if (b) b.disabled = !ok;
+    document.body.classList.toggle("cts-not-awarded", !ok);
+    if (!document.getElementById("cts-not-awarded-css")) {
+      var css = document.createElement("style"); css.id = "cts-not-awarded-css";
+      css.textContent = "@media print{body.cts-not-awarded main,#cts-email-optional,#cts-email-confirm{display:none!important}}";
+      document.head.appendChild(css);
+    }
+    if (ok && d && a) d.innerHTML = words(longDate(a.date));
+    if (s && ok && a) {
+      s.className = "status eligible";
+      s.innerHTML = words({
+        en: "This degree has been awarded. It is ready to print.",
+        es: "Este título ha sido otorgado. Está listo para imprimir.",
+        fr: "Ce diplôme a été décerné. Il est prêt à être imprimé.",
+        sw: "Shahada hii imetolewa. Iko tayari kuchapishwa.",
+        pt: "Este grau foi concedido. Está pronto para imprimir.",
+        ta: "இந்தப் பட்டம் வழங்கப்பட்டுள்ளது. அச்சிடத் தயாராக உள்ளது.",
+        ht: "Yo bay diplòm sa a. Li pare pou enprime."
+      });
+    } else if (s && st && st.earned && get("cts_textbook_oral-degree-" + degree + "_passed")) {
+      // passed, and not on the register yet: being registered, or waiting for review (cts-certify.js says which)
+      s.className = "status eligible";
+      s.innerHTML = words({
+        en: "Your courses and the degree oral exam are complete. You can print your diploma after the degree is awarded.",
+        es: "Sus cursos y el examen oral de grado están completos. Podrá imprimir su diploma cuando el título se haya otorgado.",
+        fr: "Vos cours et l’examen oral de diplôme sont terminés. Vous pourrez imprimer votre diplôme une fois qu’il aura été décerné.",
+        sw: "Kozi zako na mtihani wa mdomo wa shahada vimekamilika. Utaweza kuchapisha shahada yako baada ya kutolewa.",
+        pt: "Seus cursos e o exame oral de grau estão completos. Você poderá imprimir o diploma depois que o grau for concedido.",
+        ta: "உங்கள் பாடநெறிகளும் பட்டத்திற்கான வாய்மொழித் தேர்வும் நிறைவடைந்துள்ளன. பட்டம் வழங்கப்பட்ட பிறகு உங்கள் பட்டயத்தை அச்சிடலாம்.",
+        ht: "Kou ou yo ak egzamen oral diplòm nan fini. W ap ka enprime diplòm ou apre yo fin bay li."
+      });
+    } else if (s && st && st.earned) {
+      s.className = "status eligible";
+      s.innerHTML = words({
+        en: "Your courses are complete. Before the degree is awarded, you need to pass the degree oral exam. You can print your diploma after the degree is awarded.",
+        es: "Sus cursos están completos. Antes de que se otorgue el título, debe aprobar el examen oral de grado. Podrá imprimir su diploma cuando el título se haya otorgado.",
+        fr: "Vos cours sont terminés. Avant que le diplôme soit décerné, vous devez réussir l’examen oral de diplôme. Vous pourrez l’imprimer une fois qu’il aura été décerné.",
+        sw: "Kozi zako zimekamilika. Kabla shahada haijatolewa, unahitaji kufaulu mtihani wa mdomo wa shahada. Utaweza kuchapisha shahada yako baada ya kutolewa.",
+        pt: "Seus cursos estão completos. Antes que o grau seja concedido, você precisa ser aprovado no exame oral de grau. Você poderá imprimir o diploma depois que o grau for concedido.",
+        ta: "உங்கள் பாடநெறிகள் நிறைவடைந்துள்ளன. பட்டம் வழங்கப்படுவதற்கு முன், பட்டத்திற்கான வாய்மொழித் தேர்வில் நீங்கள் தேர்ச்சி பெற வேண்டும். பட்டம் வழங்கப்பட்ட பிறகு உங்கள் பட்டயத்தை அச்சிடலாம்.",
+        ht: "Kou ou yo fini. Anvan yo bay diplòm nan, ou bezwen pase egzamen oral diplòm nan. W ap ka enprime diplòm ou apre yo fin bay li."
+      }) + ' <a href="/CTSOralExam.html?degree=' + degree + '">' + words({
+        en: "Take the degree oral exam", es: "Presentar el examen oral de grado", fr: "Passer l’examen oral de diplôme",
+        sw: "Fanya mtihani wa mdomo wa shahada", pt: "Fazer o exame oral de grau", ta: "பட்டத்திற்கான வாய்மொழித் தேர்வை எழுதுங்கள்", ht: "Pase egzamen oral diplòm nan" }) + "</a>";
+    }
+    return ok;
+  }
+  /* The record arrives, or the degree is registered, after the page has drawn. */
+  if (typeof document !== "undefined" && document.addEventListener) ["cts-sync-applied", "cts-degree-awarded"].forEach(function (ev) {
+    document.addEventListener(ev, function () {
+      var m = /CTS(ThM|MDiv|JTS)Certificate(\.html)?$/i.exec(location.pathname);
+      if (m) gate(m[1].toLowerCase());
+    });
+  });
+
   window.CTSDegrees = {
+    awarded: awarded, printable: printable, gate: gate,
     FOUNDATION: FOUNDATION, MDIV_CORE: MDIV_CORE, DEGREES: DEGREES,
     JTS_REQUIRED: JTS_REQUIRED, JTS_BRIDGING: JTS_BRIDGING, JTS_EITHER: JTS_EITHER, JTS_ONLY: JTS_ONLY, JTS_ELECTIVE_POOL: JTS_ELECTIVE_POOL, JTS_ELECTIVES: JTS_ELECTIVES, jtsCodes: jtsCodes,
     studyPlan: studyPlan, grandfather: grandfather, levels: levels, status: status, goalIsAssoc: goalIsAssoc

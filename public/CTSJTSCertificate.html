@@ -37,6 +37,7 @@ main{max-width:940px;margin:0 auto;padding:28px 18px 56px}.nav{display:flex;just
   </section>
 
   <section class="diploma" id="diploma">
+    <img class="cts-official-seal" src="assets/img/cts-seal-320.png" alt="Seal of Chapala Theological Seminary" width="120" height="120" style="display:block;width:1.25in;height:1.25in;margin:0 auto 10px">
     <div class="seal">Chapala Theological Seminary · Seminario Teológico de Chapala</div>
     <p><span class="lang-en">The faculty and administration certify that</span><span class="lang-es">El profesorado y la administración certifican que</span></p>
     <div class="name" id="certName">—</div>
@@ -98,9 +99,10 @@ main{max-width:940px;margin:0 auto;padding:28px 18px 56px}.nav{display:flex;just
   var nm=student&&student.name?String(student.name).trim():"";document.getElementById("certName").textContent=nm||"—";
   }
   render();
-  document.addEventListener("cts-sync-applied",render);
+  document.addEventListener("cts-sync-applied",function(){render();window.CTSDegrees.gate("jts")});
   var dt=new Date();document.getElementById("certDate").innerHTML=say(dt.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),dt.toLocaleDateString("es-MX",{year:"numeric",month:"long",day:"numeric"}),dt.toLocaleDateString("fr-FR",{year:"numeric",month:"long",day:"numeric"}));
-  document.getElementById("printBtn").addEventListener("click",function(){if(window.CTSDegrees.status("jts").earned)window.print()});
+  document.getElementById("printBtn").addEventListener("click",function(){if(window.CTSDegrees.printable("jts"))window.print()});
+  window.CTSDegrees.gate("jts");
   document.getElementById("langBtn").addEventListener("click",function(){document.body.classList.toggle("es")});
 })();
 </script>

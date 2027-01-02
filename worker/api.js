@@ -677,6 +677,11 @@ async function issueCertificate(request, env) {
     if (r.why) return fail(409, r.why);
     ({ course, awardLevel } = r);
   } else {
+    // A degree already on the register stands: no rule added later is asked of it
+    // (a Th.M. finished on 30 Nov 2026, before the degree oral; Dr. Cook, 2 Jan 2027).
+    const held = await env.DB.prepare(
+      'SELECT verify_code, issued_at FROM certificates WHERE student_id = ? AND level = ? AND revoked_at IS NULL').bind(id, level).first();
+    if (held) return json({ verifyCode: held.verify_code, reissued: true, issuedAt: held.issued_at });
     const rows = await env.DB.prepare(
       'SELECT code, track, jts_at FROM course_completions WHERE student_id = ?').bind(id).all();
     const plan = level === 'thm' ? await loadThmStudyPlan(env, id) : null;

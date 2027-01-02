@@ -93,6 +93,17 @@
     return null;
   }
 
+  /* The Th.M., M.Div. and JTS diplomas are drawn for print only, so nothing on
+     screen ever counted as an unlocked diploma there and this panel (the
+     verification code, the degree oral) never opened (found 2 Jan 2027). On
+     those pages it goes beside the status line once the courses are done. */
+  function degreeSpot() {
+    if (!a || ['thm', 'mdiv', 'jts'].indexOf(a.level) < 0 || !window.CTSDegrees) return null;
+    var st = window.CTSDegrees.status(a.level), line = document.getElementById('status');
+    return st && (st.earned || window.CTSDegrees.awarded(a.level)) && line ? line.parentNode : null;
+  }
+  function printed(dip) { return a && a.level !== 'course' && document.querySelector('.certificate, #certificate, #diploma') || dip; }
+
   // ---- the network ------------------------------------------------------
   function post(path, payload) {
     payload.lang = window.CTSLanguage?.lang || get('cts_lang');
@@ -272,7 +283,15 @@
     return pre.then(function () { return post('/certificate', payload); }).then(function (r) {
       if (r.ok && r.body && r.body.verifyCode) {
         state.verifyCode = r.body.verifyCode; state.emailed = !!r.body.emailed; state.step = 'done'; render();
-        stamp(dip || diploma(), state.verifyCode);
+        // On the register now: the degree page may offer the diploma (cts-degrees.js).
+        if (a.level !== 'course') {
+          var kept = parse(get('cts_degree_awards'), null);
+          if (!kept || kept.studentId !== code) kept = { studentId: code, awards: {} };
+          if (!kept.awards[a.level]) kept.awards[a.level] = { date: String(r.body.issuedAt || new Date().toISOString()).slice(0, 10), code: r.body.verifyCode };
+          try { localStorage.setItem('cts_degree_awards', JSON.stringify(kept)); } catch (e) {}
+          document.dispatchEvent(new CustomEvent('cts-degree-awarded'));
+        }
+        stamp(printed(dip || diploma()), state.verifyCode);
         return;
       }
       if (r.status === 403 && r.body && r.body.needs === 'email') { state.step = 'email'; render(); return; }
@@ -369,7 +388,7 @@
       else {
         // Registered earlier without an email: show its code, ask nothing.
         var had = (rec.certificates || []).filter(function (c) { return !c.revoked_at && c.level === a.level && (a.level !== 'course' || same(c.course) === same(a.course)); })[0];
-        if (had) { state.verifyCode = had.verify_code; state.step = 'done'; render(); stamp(dip, had.verify_code); }
+        if (had) { state.verifyCode = had.verify_code; state.step = 'done'; render(); stamp(printed(dip), had.verify_code); }
         else { state.step = 'email'; render(); }
       }
     });
@@ -383,7 +402,7 @@
     var tries = 0;
     polling = setInterval(function () {
       tries++;
-      var dip = diploma();
+      var dip = diploma() || degreeSpot();
       if (dip) {
         // The code is issued by the first sync, which may still be in flight
         // for a student who just passed the last unit; wait for it a little.
