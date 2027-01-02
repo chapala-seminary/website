@@ -72,8 +72,10 @@ try {
 
   // At most half the program: seven of the Th.M.'s fifteen.
   const spare = Object.keys(catalog.completions).filter((c) => !catalog.completions[c].track && !state.doneCodes.includes(c));
-  for (const c of spare.slice(0, 4)) check((await send({ code: c })).status === 303, 'up to seven transfers are accepted');
-  check((await send({ code: spare[4] })).status === 409, 'an eighth is refused on the Th.M.');
+  for (const c of spare.slice(0, 3)) check((await send({ code: c })).status === 303, 'up to seven transfers are accepted');
+  const both = (await Promise.all([spare[3], spare[4]].map((c) => send({ code: c })))).map((r) => r.status).sort();
+  check(both[0] === 303 && both[1] === 409, 'two approvals at once cannot pass the limit');
+  check((await send({ code: spare[5] })).status === 409, 'an eighth is refused on the Th.M.');
   const full = await (await staff(path)).text();
   check(full.includes('7 of 7') && !full.includes('Accept course</button>'), 'the page shows the limit and offers no more');
 

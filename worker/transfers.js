@@ -39,8 +39,9 @@ export async function handleTransfers(request, env, n, staff, { esc, html, STYLE
         .bind(Number(form.get('id')) || 0, student.id).first();
       if (!row) return html('<p>That transfer is not active.</p>' + back, 409);
       await env.DB.batch([
-        env.DB.prepare("DELETE FROM course_completions WHERE student_id = ? AND code = ? AND source = 'transfer'").bind(student.id, row.code),
-        env.DB.prepare('UPDATE transfer_credits SET withdrawn_at = ?, withdrawn_by = ? WHERE id = ?').bind(now, staff, row.id),
+        // The course goes only if this request is the one that closed the approval.
+        env.DB.prepare('UPDATE transfer_credits SET withdrawn_at = ?, withdrawn_by = ? WHERE id = ? AND withdrawn_at IS NULL').bind(now, staff, row.id),
+        env.DB.prepare("DELETE FROM course_completions WHERE changes() = 1 AND student_id = ? AND code = ? AND source = 'transfer'").bind(student.id, row.code),
       ]);
       return seeOther(here);
     }
@@ -49,16 +50,19 @@ export async function handleTransfers(request, env, n, staff, { esc, html, STYLE
     if (!LEVEL_NAMES[level]) return html('<p>Transfers are not accepted on the JTS Transfer Associate.</p>' + back, 400);
     if (!school || !coursework || school.length > MAX.school || coursework.length > MAX.coursework)
       return html('<p>Give the school, and the courses or certificates accepted.</p>' + back, 400);
-    if (await activeTransfers(env, student.id) >= transferLimit(level))
-      return html(`<p>This student already has ${transferLimit(level)} transfer courses, the most allowed for the ${esc(LEVEL_NAMES[level])}: half of its courses.</p>` + back, 409);
+    const full = () => html(`<p>This student already has ${transferLimit(level)} transfer courses, the most allowed for the ${esc(LEVEL_NAMES[level])}: half of its courses.</p>` + back, 409);
+    if (await activeTransfers(env, student.id) >= transferLimit(level)) return full();
+    // The limit is checked again in the insert itself, for two approvals at once.
     // The approval is written only if the course row beside it is this one: a
     // course already on the record, from here or elsewhere, is left alone.
     const [added] = await env.DB.batch([
-      env.DB.prepare(`INSERT INTO course_completions (student_id, code, track, completed_at, source) VALUES (?, ?, ?, ?, 'transfer')
-        ON CONFLICT(student_id, code) DO NOTHING`).bind(student.id, code, level, now),
+      env.DB.prepare(`INSERT INTO course_completions (student_id, code, track, completed_at, source) SELECT ?1, ?2, ?3, ?4, 'transfer'
+        WHERE (SELECT COUNT(*) FROM course_completions WHERE student_id = ?1 AND source = 'transfer') < ?5
+        ON CONFLICT(student_id, code) DO NOTHING`).bind(student.id, code, level, now, transferLimit(level)),
       env.DB.prepare(`INSERT INTO transfer_credits (student_id, code, level, school, coursework, approved_at, approved_by)
         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7 WHERE changes() = 1`).bind(student.id, code, level, school, coursework, now, staff),
     ]);
+    if (!added.meta?.changes && await activeTransfers(env, student.id) >= transferLimit(level)) return full();
     if (!added.meta?.changes) return html('<p>That course is already on this student’s record.</p>' + back, 409);
     return seeOther(here);
   }
