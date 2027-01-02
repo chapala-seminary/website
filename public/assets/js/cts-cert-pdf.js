@@ -426,6 +426,9 @@
       var doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'pt', format: 'letter' });
       doc.setProperties({ title: W[lang].school, author: W[lang].school, creator: 'chapalaseminary.org' });
       var when = new Date();
+      // a registered degree keeps the date it was awarded, whenever it is downloaded
+      var award = DEGREE[file] && window.CTSDegrees && window.CTSDegrees.awarded && window.CTSDegrees.awarded(DEGREE[file]);
+      if (award) when = new Date(award.date + 'T12:00:00');
       if (DEGREE[file]) degreePdf(doc, lang, sig, who, when); else coursePdf(doc, lang, sig, who, when);
       var what = DEGREE[file] ? DEGREE_NAME[DEGREE[file]].en
         : ((window.CTS_CERT_NAMES || {})[file] || {}).en || 'Course';

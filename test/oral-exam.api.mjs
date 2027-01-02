@@ -196,6 +196,11 @@ const dSid = await sidByCode(dCode);
 a = await post('/api/attempt', { code: dCode, scope: 'od:thm', lang: 'en' });
 ok(a.status === 409 && a.body?.shortfall, 'the degree oral waits until the degree courses are done', a);
 giveThm(dSid);
+// A degree already on the register is handed back as it is: a rule added later is not asked of it (2 Jan 2027).
+q(`INSERT INTO certificates (verify_code, student_id, student_name, level, course, title, issued_at) VALUES ('T${RUN.toUpperCase().slice(-8)}', '${dSid}', 'x', 'thm', NULL, 'Master of Theology', '2026-11-30T23:59:59.000Z')`);
+let held = await post('/api/certificate', { code: dCode, level: 'thm', title: 'Master of Theology' });
+ok(held.status === 200 && held.body?.reissued && held.body.issuedAt === '2026-11-30T23:59:59.000Z', 'a degree on the register stands without the degree oral', held);
+q(`DELETE FROM certificates WHERE student_id = '${dSid}' AND level = 'thm'`);
 let dcert = await post('/api/certificate', { code: dCode, level: 'thm', title: 'Master of Theology' });
 ok(dcert.status === 409 && dcert.body?.needs === 'degree-oral', 'courses done, but no Th.M. without the degree oral', dcert);
 a = await post('/api/attempt', { code: dCode, scope: 'od:thm', lang: 'en' });

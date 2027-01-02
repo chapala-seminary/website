@@ -212,7 +212,8 @@ for (const [label, list, want] of JTS_CASES) {
     return { earned: st.earned, poolSet: st.poolSet, count: st.count, shown: !!main && !main.hidden,
       note: !!note && getComputedStyle(note).display !== 'none', printable: !document.getElementById('printBtn').disabled };
   });
-  ok(r && r.earned === want && r.printable === want, `browser — ${label}: ${want ? 'earned and printable' : 'not earned, cannot be printed'}`, JSON.stringify(r));
+  // printable only once awarded (test/degree-page-gate.test.mjs); nothing is on the register here
+  ok(r && r.earned === want && !r.printable, `browser — ${label}: ${want ? 'courses done, not printable before the award' : 'not earned, cannot be printed'}`, JSON.stringify(r));
   ok(r && r.shown && !r.note, 'CTSJTSCertificate.html — shown off the live site, with no elective note', JSON.stringify(r));
   ok(!errs.length, 'CTSJTSCertificate.html: no page errors', errs.join(' | '));
   await ctx.close();

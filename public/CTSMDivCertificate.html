@@ -98,7 +98,8 @@ main{max-width:940px;margin:0 auto;padding:28px 18px 56px}.nav{display:flex;just
   var student=null;try{student=JSON.parse(localStorage.getItem("cts_student")||"null")}catch(e){}
   var nm=student&&student.name?String(student.name).trim():"";document.getElementById("certName").textContent=nm||"—";
   var dt=new Date();document.getElementById("certDate").innerHTML=say(dt.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),dt.toLocaleDateString("es-MX",{year:"numeric",month:"long",day:"numeric"}),dt.toLocaleDateString("fr-FR",{year:"numeric",month:"long",day:"numeric"}));
-  document.getElementById("printBtn").addEventListener("click",function(){if(earned)window.print()});
+  document.getElementById("printBtn").addEventListener("click",function(){if(window.CTSDegrees.printable("mdiv"))window.print()});
+  window.CTSDegrees.gate("mdiv");
   document.getElementById("langBtn").addEventListener("click",function(){document.body.classList.toggle("es")});
 })();
 </script>

@@ -273,6 +273,13 @@
     // (cts-certify.js); it is empty on a device that was already up to date.
     var credit = [];
     // Server-owned approval cache: replace or clear it; never send it in snapshot().
+    // The degrees on the seminary's register: a master's diploma prints only from
+    // here (cts-degrees.js). Replaced each time; a revoked one is gone.
+    if (Array.isArray(state.certificates)) {
+      var awards = {};
+      state.certificates.forEach(function (c) { if (c && !c.revoked_at && c.level !== 'course') awards[c.level] = { date: String(c.issued_at).slice(0, 10), code: c.verify_code }; });
+      set('cts_degree_awards', JSON.stringify({ studentId: state.student.id, awards: awards }));
+    }
     set('cts_thm_study_plan', JSON.stringify({ studentId: state.student.id, plan: state.thmStudyPlan || null }));
     // A record that is no longer whole starts from the track still saved beside
     // it, so a track change on its way is kept, and takes the rest from the server.
