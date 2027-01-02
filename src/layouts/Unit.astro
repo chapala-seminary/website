@@ -323,6 +323,8 @@ const lang = /lang-es/.test(bodyClass) ? 'es' : 'en';
     {/* The lesson and the exam are never shown together, so the browser's
         Find cannot search the lesson for an answer (Dr. Cook's review, 29 Sept). */}
     <script is:inline src={version('/assets/js/cts-exam-view.js')} defer></script>
+    {/* Three easy questions near the top of a new student's first lesson (Dr. Cook, 1 Jan 2027). */}
+    {pagePrefix === 'CTSNT' && Number(unit.unit) === 1 && <script is:inline src={version('/assets/js/cts-warmup.js')} defer></script>}
     {/* A pledge before each exam, and a note for AI assistants (Dr. Cook, 31 Oct). */}
     <script is:inline src={version('/assets/js/cts-integrity.js')} defer></script>
     {/* Listen to the lesson with the device's own voice (Dr. Cook, 30 Oct). */}
